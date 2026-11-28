@@ -112,7 +112,7 @@ describe('editing a project', () => {
 
       const card = within(findCard('Telja'));
       expect(card.getByRole('img', { name: 'Jumper' })).toBeInTheDocument();
-      expect(card.getByRole('checkbox', { name: 'Swatch' })).toBeChecked();
+      expect(card.getByRole('checkbox', { name: 'Swatch done' })).toBeChecked();
     });
 
     it('shows the chosen craft on the card', async () => {

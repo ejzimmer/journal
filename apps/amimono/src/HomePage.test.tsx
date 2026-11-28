@@ -105,11 +105,11 @@ function findProjectNamesIn(listName: string) {
 async function toggleSubtask(
   user: ReturnType<typeof renderHomePage>['user'],
   projectName: string,
-  subtaskName: string,
+  subtaskCheckboxName: string,
 ) {
   const card = within(findCard(projectName));
   await user.click(card.getByRole('button', { name: 'Expand project' }));
-  await user.click(card.getByRole('checkbox', { name: subtaskName }));
+  await user.click(card.getByRole('checkbox', { name: subtaskCheckboxName }));
 }
 
 function showPageAgain() {
@@ -311,14 +311,14 @@ describe('HomePage', () => {
       it('keeps it in its list until the page is shown again', async () => {
         const { user } = renderHomePage(finishingSeed);
 
-        await toggleSubtask(user, 'Hat', 'Crown');
+        await toggleSubtask(user, 'Hat', 'Crown ready');
 
         expect(findProjectNamesIn('Portable')).toEqual(['Hat', 'Scarf']);
       });
 
       it('moves it to the end of the done list when the page is shown again', async () => {
         const { user } = renderHomePage(finishingSeed);
-        await toggleSubtask(user, 'Hat', 'Crown');
+        await toggleSubtask(user, 'Hat', 'Crown ready');
 
         showPageAgain();
 
@@ -374,7 +374,7 @@ describe('HomePage', () => {
       it('stays in the done list until the page is shown again', async () => {
         const { user } = renderHomePage(finishingSeed);
 
-        await toggleSubtask(user, 'Bonnet', 'Ties');
+        await toggleSubtask(user, 'Bonnet', 'Ties done');
 
         expect(findProjectNamesIn('Done')).toEqual([
           'Bonnet',
@@ -385,7 +385,7 @@ describe('HomePage', () => {
 
       it('goes back where it was when the page is shown again', async () => {
         const { user } = renderHomePage(finishingSeed);
-        await toggleSubtask(user, 'Bonnet', 'Ties');
+        await toggleSubtask(user, 'Bonnet', 'Ties done');
 
         showPageAgain();
 
@@ -401,7 +401,7 @@ describe('HomePage', () => {
     describe('when it has no saved spot', () => {
       it('goes to the end of the future list once unticked', async () => {
         const { user } = renderHomePage(finishingSeed);
-        await toggleSubtask(user, 'Booties', 'Soles');
+        await toggleSubtask(user, 'Booties', 'Soles done');
 
         showPageAgain();
 
