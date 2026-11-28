@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 
+import { Tooltip } from 'shared/controls/Tooltip';
 import { PlusIcon } from 'shared/icons/Plus';
 
 type AddSubtaskFormProps = {
@@ -24,14 +25,18 @@ export function AddSubtaskForm({ onAdd }: AddSubtaskFormProps) {
         value={description}
         onChange={(event) => setDescription(event.target.value)}
       />
-      <button
-        type="submit"
-        className="round-button"
-        aria-label="Add subtask"
-        title="Add subtask"
-      >
-        <PlusIcon width="14" />
-      </button>
+      <Tooltip label="Add subtask" position="top">
+        {(triggerProps) => (
+          <button
+            {...triggerProps}
+            type="submit"
+            className="round-button"
+            aria-label="Add subtask"
+          >
+            <PlusIcon width="14" />
+          </button>
+        )}
+      </Tooltip>
     </form>
   );
 }

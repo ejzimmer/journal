@@ -1,4 +1,6 @@
 .move-project-menu[popover] {
+  /* auto anchors the menu to the button whose popovertarget opened it. */
+  position-anchor: auto;
   inset: unset;
   position: absolute;
   margin: 0;

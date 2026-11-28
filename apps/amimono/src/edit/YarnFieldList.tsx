@@ -1,5 +1,6 @@
 import { useId } from 'react';
 
+import { Tooltip } from 'shared/controls/Tooltip';
 import { PlusIcon } from 'shared/icons/Plus';
 import { createYarnDraft, YarnDraft } from './projectDraft';
 import { YarnFields } from './YarnFields';
@@ -29,15 +30,19 @@ export function YarnFieldList({ yarns, onChange }: YarnFieldListProps) {
       {yarns.map((yarn) => (
         <YarnFields key={yarn.id} yarn={yarn} onChange={updateYarn} />
       ))}
-      <button
-        type="button"
-        className="round-button add-button"
-        aria-label="Add yarn"
-        title="Add yarn"
-        onClick={() => onChange([...yarns, createYarnDraft()])}
-      >
-        <PlusIcon width="20" />
-      </button>
+      <Tooltip label="Add yarn" position="top">
+        {(triggerProps) => (
+          <button
+            {...triggerProps}
+            type="button"
+            className="round-button add-button"
+            aria-label="Add yarn"
+            onClick={() => onChange([...yarns, createYarnDraft()])}
+          >
+            <PlusIcon width="20" />
+          </button>
+        )}
+      </Tooltip>
     </div>
   );
 }

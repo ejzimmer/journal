@@ -1,3 +1,4 @@
+import { Tooltip } from 'shared/controls/Tooltip';
 import { RestartArrowIcon } from 'shared/icons/RestartArrow';
 import { CellInput } from './CellInput';
 import {
@@ -42,15 +43,19 @@ export function SockNumberCell({
         onCommit={overrideNumber}
       />
       {isOverridden && (
-        <button
-          type="button"
-          className="reset-number"
-          aria-label={`Reset ${label.toLowerCase()} for ${recipient.name} to ${defaultValue}`}
-          title={`Reset to ${defaultValue}`}
-          onClick={() => onOverride(null)}
-        >
-          <RestartArrowIcon width="14" />
-        </button>
+        <Tooltip label={`Reset to ${defaultValue}`} position="top">
+          {(triggerProps) => (
+            <button
+              {...triggerProps}
+              type="button"
+              className="reset-number"
+              aria-label={`Reset ${label.toLowerCase()} for ${recipient.name} to ${defaultValue}`}
+              onClick={() => onOverride(null)}
+            >
+              <RestartArrowIcon width="14" />
+            </button>
+          )}
+        </Tooltip>
       )}
     </td>
   );

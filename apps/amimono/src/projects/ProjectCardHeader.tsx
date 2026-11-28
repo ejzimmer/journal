@@ -1,3 +1,4 @@
+import { Tooltip } from 'shared/controls/Tooltip';
 import { ChevronDownIcon } from 'shared/icons/ChevronDown';
 
 import { CraftIcon } from './CraftIcon';
@@ -33,15 +34,19 @@ export function ProjectCardHeader({
       <span className="project-name">{project.description}</span>
       {project.craft && <CraftIcon craft={project.craft} />}
       {onMove && <MoveProjectMenu currentList={listKey} onMove={onMove} />}
-      <button
-        className="card-control expand-toggle"
-        aria-label={expandLabel}
-        title={expandLabel}
-        aria-expanded={isExpanded}
-        onClick={onToggleExpanded}
-      >
-        <ChevronDownIcon width="18" />
-      </button>
+      <Tooltip label={expandLabel} position="top">
+        {(triggerProps) => (
+          <button
+            {...triggerProps}
+            className="card-control expand-toggle"
+            aria-label={expandLabel}
+            aria-expanded={isExpanded}
+            onClick={onToggleExpanded}
+          >
+            <ChevronDownIcon width="18" />
+          </button>
+        )}
+      </Tooltip>
     </div>
   );
 }
