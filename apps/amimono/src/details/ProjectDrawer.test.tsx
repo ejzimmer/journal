@@ -67,7 +67,7 @@ describe('the project drawer', () => {
               .getAllByRole('checkbox')[0]
               .getAttribute('aria-label'),
           ),
-      ).toEqual(['Swatch', 'Sleeves']);
+      ).toEqual(['Swatch done', 'Sleeves ready']);
     });
 
     it('starts with the details closed', async () => {
@@ -115,9 +115,9 @@ describe('the project drawer', () => {
       const card = within(findCard('Cardigan'));
       await user.click(card.getByRole('button', { name: 'Expand project' }));
 
-      await user.click(card.getByRole('checkbox', { name: 'Sleeves' }));
+      await user.click(card.getByRole('checkbox', { name: /^Sleeves/ }));
 
-      expect(card.getByRole('checkbox', { name: 'Sleeves' })).toBeChecked();
+      expect(card.getByRole('checkbox', { name: /^Sleeves/ })).toBeChecked();
       expect(card.getByText('2 of 2')).toBeInTheDocument();
     });
   });
@@ -142,7 +142,7 @@ describe('the project drawer', () => {
       const sleevesItem = within(card.getByRole('list', { name: 'Subtasks' }))
         .getAllByRole('listitem')
         .find((subtask) =>
-          within(subtask).queryByRole('checkbox', { name: 'Sleeves' }),
+          within(subtask).queryByRole('checkbox', { name: 'Sleeves ready' }),
         )!;
       const sleeves = within(sleevesItem);
       return { user, sleeves };
@@ -214,7 +214,67 @@ describe('the project drawer', () => {
               .getAllByRole('checkbox')[0]
               .getAttribute('aria-label'),
           ),
-      ).toEqual(['Swatch', 'Sleeves', 'Button band']);
+      ).toEqual(['Swatch done', 'Sleeves ready', 'Button band ready']);
+    });
+  });
+
+  describe('editing a subtask', () => {
+    it('saves the new description on Enter', async () => {
+      const { user } = renderHomePage(seed);
+      const card = within(findCard('Cardigan'));
+      await user.click(card.getByRole('button', { name: 'Expand project' }));
+
+      await user.click(card.getByRole('button', { name: 'Sleeves' }));
+      const input = card.getByRole('textbox', { name: 'Sleeves' });
+      await user.clear(input);
+      await user.type(input, 'Both sleeves{Enter}');
+
+      expect(
+        card.getByRole('button', { name: 'Both sleeves' }),
+      ).toBeInTheDocument();
+    });
+
+    describe('when the description is cleared', () => {
+      it('deletes the subtask', async () => {
+        const { user } = renderHomePage(seed);
+        const card = within(findCard('Cardigan'));
+        await user.click(card.getByRole('button', { name: 'Expand project' }));
+        const sleeves = card.getByRole('checkbox', { name: 'Sleeves ready' });
+
+        await user.click(card.getByRole('button', { name: 'Sleeves' }));
+        await user.clear(card.getByRole('textbox', { name: 'Sleeves' }));
+        await user.keyboard('{Enter}');
+
+        expect(sleeves).not.toBeInTheDocument();
+        expect(card.getByText('1 of 1')).toBeInTheDocument();
+      });
+    });
+  });
+
+  describe('reordering subtasks', () => {
+    describe('with the keyboard', () => {
+      it('moves the subtask up with the arrow key', async () => {
+        const { user } = renderHomePage(seed);
+        const card = within(findCard('Cardigan'));
+        await user.click(card.getByRole('button', { name: 'Expand project' }));
+        const subtaskList = within(
+          card.getByRole('list', { name: 'Subtasks' }),
+        );
+        const sleeves = subtaskList.getAllByRole('listitem')[1];
+
+        within(sleeves).getByRole('button', { name: 'drag menu' }).focus();
+        await user.keyboard('{ArrowUp}');
+
+        expect(
+          subtaskList
+            .getAllByRole('listitem')
+            .map((subtask) =>
+              within(subtask)
+                .getAllByRole('checkbox')[0]
+                .getAttribute('aria-label'),
+            ),
+        ).toEqual(['Sleeves ready', 'Swatch done']);
+      });
     });
   });
 });

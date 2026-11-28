@@ -7,6 +7,7 @@ import { DragHandleIcon } from '../icons/DragHandle';
 import { Menu, MenuHandle } from '../controls/Menu';
 import { Destination, SortableItem } from './types';
 import { getPosition, onChangePosition } from './utils';
+import './drag-and-drop.css';
 
 type DragHandleActions = {
   menuItems?: React.ReactNode;

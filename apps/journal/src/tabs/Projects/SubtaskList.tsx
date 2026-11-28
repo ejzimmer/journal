@@ -1,21 +1,16 @@
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useStorageContext } from 'shared/FirebaseContext';
 import { PlusIcon } from 'shared/icons/Plus';
 import { SortIcon } from 'shared/icons/Sort';
-import { Subtask } from './Subtask';
+import { SortableSubtasks } from 'shared/projects/SortableSubtasks';
 import { AddSubtaskForm } from './AddSubtaskForm';
 import { PROJECTS_KEY, ProjectSubtask, ProjectDetails } from '../../types';
 import { getSubtasksKey } from './utils';
-import { DragHandle } from 'shared/drag-and-drop/DragHandle';
-import { draggableTypeKey, SortableItem } from 'shared/drag-and-drop/types';
-import { useDropTarget } from 'shared/drag-and-drop/useDropTarget';
 import {
   getNextPosition,
-  isDraggable,
   renumberPositions,
   sortByPosition,
 } from 'shared/drag-and-drop/utils';
-import { useDraggableList } from 'shared/drag-and-drop/useDraggableList';
 import { Drawer } from 'shared/drawer/Drawer';
 import { useFormToggle } from 'shared/controls/useFormToggle';
 
@@ -26,7 +21,6 @@ type SubtasksProps = {
 
 export function SubtaskList({ projectId, isVisible }: SubtasksProps) {
   const { isFormOpen, triggerRef, toggleForm } = useFormToggle();
-  const listRef = useRef<HTMLOListElement>(null);
   const subtasksKey = getSubtasksKey(projectId);
 
   const { useValue, addItem, updateList } = useStorageContext();
@@ -46,20 +40,6 @@ export function SubtaskList({ projectId, isVisible }: SubtasksProps) {
       position: getNextPosition(subtasks),
     });
   };
-
-  useDropTarget({
-    dropTargetRef: listRef,
-    canDrop: ({ source }) => isDraggable(source.data),
-    getData: () => ({ listId: subtasksKey }),
-  });
-  useDraggableList({
-    listId: subtasksKey,
-    canDropSourceOnTarget: (source) => {
-      return source[draggableTypeKey] === `subtask-${subtasksKey}`;
-    },
-    getTargetListId: (source) => source.parentId,
-    getAxis: () => 'vertical',
-  });
 
   const sortedTasks = useMemo(() => sortByPosition(subtasks), [subtasks]);
 
@@ -86,25 +66,11 @@ export function SubtaskList({ projectId, isVisible }: SubtasksProps) {
 
   return (
     <Drawer isOpen={isVisible} className="subtasks-section">
-      <ol className="subtasks" ref={listRef}>
-        {sortedTasks.map((task, index) => (
-          <Subtask
-            key={task.id}
-            path={subtasksKey}
-            projectPath={`${PROJECTS_KEY}/${projectId}`}
-            {...task}
-            dragHandle={
-              <DragHandle
-                list={sortedTasks}
-                index={index}
-                onReorder={(tasks: SortableItem[]) => {
-                  updateList(subtasksKey, tasks);
-                }}
-              />
-            }
-          />
-        ))}
-      </ol>
+      <SortableSubtasks
+        sortedSubtasks={sortedTasks}
+        subtasksPath={subtasksKey}
+        dailyGoalProjectPath={`${PROJECTS_KEY}/${projectId}`}
+      />
       <div
         style={{
           display: 'flex',

@@ -1,17 +1,16 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { FirebaseContext } from 'shared/FirebaseContext';
-import { createMockFirebaseContext } from 'shared/mockFirebase';
-import { ProjectSubtask } from '../../types';
-import { SubtaskGoal, DAILY_GOALS_KEY } from 'shared/dailyGoals/types';
+import { FirebaseContext } from '../FirebaseContext';
+import { createMockFirebaseContext } from '../mockFirebase';
+import { SubtaskGoal, DAILY_GOALS_KEY } from '../dailyGoals/types';
 import { Subtask } from './Subtask';
+import { BaseSubtask } from './types';
 
 const projectPath = 'projects/shelves';
 const path = `${projectPath}/subtasks`;
-const drill: ProjectSubtask = {
+const drill: BaseSubtask = {
   id: 'drill',
   description: 'Borrow a drill',
-  category: '🚚',
   position: 0,
   status: 'ready',
 };
@@ -31,10 +30,10 @@ function renderSubtask(slots: Record<string, SubtaskGoal> = {}) {
     <FirebaseContext.Provider value={storage}>
       <ol>
         <Subtask
-          path={path}
-          projectPath={projectPath}
+          subtask={drill}
+          subtasksPath={path}
+          dailyGoalProjectPath={projectPath}
           dragHandle={<span />}
-          {...drill}
         />
       </ol>
     </FirebaseContext.Provider>,
