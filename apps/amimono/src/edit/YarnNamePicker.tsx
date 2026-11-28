@@ -1,6 +1,7 @@
 import { Combobox } from 'shared/controls/combobox/Combobox';
 
-import { useRavelryYarnSearch } from '../ravelry/useRavelryYarnSearch';
+import { searchRavelryYarns } from '../ravelry/searchRavelryYarns';
+import { useRavelrySearch } from '../ravelry/useRavelrySearch';
 
 const TYPED_YARN_ID = 'typed';
 
@@ -24,7 +25,8 @@ export function YarnNamePicker({
   ravelryId,
   onChange,
 }: YarnNamePickerProps) {
-  const { yarns, searchYarns } = useRavelryYarnSearch();
+  const { results: yarns, setSearchTerm } =
+    useRavelrySearch(searchRavelryYarns);
   const options: YarnOption[] = yarns.map((yarn) => ({
     id: String(yarn.id),
     label: yarn.name,
@@ -43,7 +45,7 @@ export function YarnNamePicker({
       ariaLabel="Yarn name"
       value={value}
       options={options}
-      onSearch={searchYarns}
+      onSearch={setSearchTerm}
       onClear={() => onChange({ name: '' })}
       filterOptions={false}
       createOption={(label): YarnOption => ({ id: TYPED_YARN_ID, label })}

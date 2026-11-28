@@ -12,6 +12,9 @@ import { createCardStyle } from './createCardStyle';
 import { MoveProjectMenu } from './MoveProjectMenu';
 import { PROJECT_TYPES } from './projectTypes';
 import { SubtaskProgress } from './SubtaskProgress';
+import { RavelryUpload } from '../ravelry/RavelryUpload';
+import { isRavelryCraft } from '../ravelry/isRavelryCraft';
+import { isProjectFinished } from './isProjectFinished';
 import { ListKey, Project } from './types';
 import { useProjectActions } from './useProjectActions';
 
@@ -58,6 +61,9 @@ export function ProjectCard({ project, listKey, onMove }: ProjectCardProps) {
           <CardActionButton onClick={() => startProject(project.id)}>
             Start
           </CardActionButton>
+        )}
+        {isRavelryCraft(project.craft) && isProjectFinished(project) && (
+          <RavelryUpload project={project} craft={project.craft} />
         )}
         {project.craft && <CraftIcon craft={project.craft} />}
         {onMove && <MoveProjectMenu currentList={listKey} onMove={onMove} />}

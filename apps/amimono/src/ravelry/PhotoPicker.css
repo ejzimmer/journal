@@ -1,0 +1,22 @@
+.photo-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .photo-previews {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    img {
+      display: block;
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+  }
+}
