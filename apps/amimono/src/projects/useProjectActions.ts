@@ -1,3 +1,4 @@
+import { getToday } from 'shared/dates';
 import { useStorageContext } from 'shared/FirebaseContext';
 import { ProjectFields } from '../edit/projectDraft';
 import {
@@ -102,6 +103,14 @@ export function useProjectActions() {
     );
   };
 
+  const startProject = (projectId: string) => {
+    setValues({ [`${PROJECTS_KEY}/${projectId}/startedOn`]: getToday() });
+  };
+
+  const saveNotes = (projectId: string, notes: string) => {
+    setValues({ [`${PROJECTS_KEY}/${projectId}/notes`]: notes || null });
+  };
+
   const deleteProject = (projectId: string, listKey: ListKey) => {
     setValues({
       [`${PROJECTS_KEY}/${projectId}`]: null,
@@ -109,5 +118,12 @@ export function useProjectActions() {
     });
   };
 
-  return { addProject, moveProject, updateProject, deleteProject };
+  return {
+    addProject,
+    moveProject,
+    updateProject,
+    startProject,
+    saveNotes,
+    deleteProject,
+  };
 }

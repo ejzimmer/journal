@@ -9,6 +9,7 @@ import { SockTracker } from '../socks/SockTracker';
 import { SubtaskList } from '../subtasks/SubtaskList';
 import { hasProjectDetails } from './hasProjectDetails';
 import { ProjectDetails } from './ProjectDetails';
+import { ProjectNotes } from './ProjectNotes';
 
 type ProjectDrawerProps = {
   project: Project;
@@ -48,6 +49,8 @@ export function ProjectDrawer({ project, onEdit }: ProjectDrawerProps) {
         projectId={project.id}
         subtasks={Object.values(project.subtasks ?? {})}
       />
+      {/* Remounting when the saved notes change shows edits made elsewhere. */}
+      <ProjectNotes key={project.notes} project={project} />
     </div>
   );
 }

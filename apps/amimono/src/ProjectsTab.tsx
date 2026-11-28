@@ -3,12 +3,14 @@ import { ProjectList } from './projects/ProjectList';
 import { useMoveFinishedProjects } from './projects/useMoveFinishedProjects';
 import { useProjectActions } from './projects/useProjectActions';
 import { useProjectLists } from './projects/useProjectLists';
+import { useRecordProgressDates } from './projects/useRecordProgressDates';
 import { YarnTracking } from './yarnBowl';
 
 export function ProjectsTab() {
   const { lists } = useProjectLists();
   const { addProject, moveProject } = useProjectActions();
   useMoveFinishedProjects();
+  useRecordProgressDates();
 
   return (
     <div className="projects-tab">

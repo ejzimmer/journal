@@ -95,6 +95,7 @@
   }
 
   input:not([type='radio'], [role='combobox']):focus-visible,
+  textarea:focus-visible,
   select:focus-visible,
   .single-value-container:focus-within,
   [role='radiogroup'].switch.craft-picker:has(input:focus-visible) {

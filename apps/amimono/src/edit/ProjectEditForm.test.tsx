@@ -311,9 +311,7 @@ describe('editing a project', () => {
       );
 
       expect(nameInput).not.toBeInTheDocument();
-      expect(
-        screen.getAllByRole('listitem').map((item) => item.textContent),
-      ).toEqual(['Hat']);
+      expect(screen.getAllByRole('listitem')).toEqual([findCard('Hat')]);
     });
   });
 });

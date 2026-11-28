@@ -62,6 +62,9 @@ export type Project = BaseProject & {
   subtasks?: Record<string, Subtask>;
   socks?: SockProgress;
   recipientId?: string;
+  notes?: string;
+  startedOn?: string;
+  finishedOn?: string;
 };
 
 export type ListPosition = {
