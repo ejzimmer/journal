@@ -17,9 +17,7 @@ type DrawerParams = {
 };
 
 export function useDrawer({ drawerRef, contentRef, isOpen }: DrawerParams) {
-  // Until it's first measured, a drawer that mounts open takes its natural
-  // height, so it appears already open instead of sliding open.
-  const [openHeight, setOpenHeight] = useState<number>();
+  const [openHeight, setOpenHeight] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const hasScrolledIntoView = useRef(false);
 
@@ -29,8 +27,8 @@ export function useDrawer({ drawerRef, contentRef, isOpen }: DrawerParams) {
   if (height !== previousHeight) {
     setPreviousHeight(height);
 
-    const isOpeningOrClosing = previousHeight === 0 || height === 0;
-    if (isOpeningOrClosing) {
+    const isResizingOpenDrawer = previousHeight > 0 && height > 0;
+    if (!isResizingOpenDrawer) {
       setIsAnimating(true);
     }
   }

@@ -1,4 +1,9 @@
 .project-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px;
+
   input {
     font: inherit;
     font-size: 15px;
@@ -21,22 +26,6 @@
     font-size: 13px;
     font-weight: normal;
     color: hsl(0 0% 45%);
-  }
-
-  .project-card-header .form-control {
-    flex: 1;
-  }
-
-  .name-input {
-    font-size: 17px;
-    font-weight: 500;
-  }
-
-  .edit-fields {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding: 16px;
   }
 
   .craft-and-type {
