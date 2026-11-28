@@ -1,11 +1,14 @@
 import {
   RefObject,
   useCallback,
+  useContext,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
 } from 'react';
+
+import { DRAWER_PAGE_END_SPACE, DrawerPageContext } from './DrawerPageContext';
 
 type DrawerParams = {
   drawerRef: RefObject<HTMLDivElement | null>;
@@ -14,7 +17,9 @@ type DrawerParams = {
 };
 
 export function useDrawer({ drawerRef, contentRef, isOpen }: DrawerParams) {
-  const [openHeight, setOpenHeight] = useState(0);
+  // Until it's first measured, a drawer that mounts open takes its natural
+  // height, so it appears already open instead of sliding open.
+  const [openHeight, setOpenHeight] = useState<number>();
   const [isAnimating, setIsAnimating] = useState(false);
   const hasScrolledIntoView = useRef(false);
 
@@ -24,8 +29,8 @@ export function useDrawer({ drawerRef, contentRef, isOpen }: DrawerParams) {
   if (height !== previousHeight) {
     setPreviousHeight(height);
 
-    const isResizingOpenDrawer = previousHeight > 0 && height > 0;
-    if (!isResizingOpenDrawer) {
+    const isOpeningOrClosing = previousHeight === 0 || height === 0;
+    if (isOpeningOrClosing) {
       setIsAnimating(true);
     }
   }
@@ -44,6 +49,17 @@ export function useDrawer({ drawerRef, contentRef, isOpen }: DrawerParams) {
     observer.observe(content);
     return () => observer.disconnect();
   }, [contentRef, measureContentHeight]);
+
+  const { reserveSpaceForDrawer, releaseSpaceForDrawer } =
+    useContext(DrawerPageContext);
+
+  useLayoutEffect(() => {
+    const drawer = drawerRef.current;
+    if (!drawer || !height) return;
+
+    reserveSpaceForDrawer(drawer, height);
+    return () => releaseSpaceForDrawer(drawer);
+  }, [drawerRef, height, reserveSpaceForDrawer, releaseSpaceForDrawer]);
 
   useEffect(() => {
     const drawer = drawerRef.current;
@@ -73,7 +89,10 @@ export function useDrawer({ drawerRef, contentRef, isOpen }: DrawerParams) {
 
     const cardTop = drawer.parentElement?.getBoundingClientRect().top ?? 0;
     const hiddenBelowFold =
-      drawer.getBoundingClientRect().top + openHeight - window.innerHeight;
+      drawer.getBoundingClientRect().top +
+      openHeight +
+      DRAWER_PAGE_END_SPACE -
+      window.innerHeight;
 
     if (hiddenBelowFold > 0) {
       window.scrollBy({

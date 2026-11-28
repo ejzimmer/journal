@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { FormControl } from 'shared/controls/FormControl';
+import { Drawer } from 'shared/drawer/Drawer';
 
 import './ProjectEditForm.css';
 import { createCardStyle } from '../projects/createCardStyle';
@@ -65,41 +66,43 @@ export function ProjectEditForm({
             autoFocus
           />
         </div>
-        <div className="edit-fields">
-          <div className="craft-and-type">
-            <CraftPicker
-              craft={draft.craft}
-              onChange={(craft) => updateDraft({ craft })}
+        <Drawer isOpen>
+          <div className="edit-fields">
+            <div className="craft-and-type">
+              <CraftPicker
+                craft={draft.craft}
+                onChange={(craft) => updateDraft({ craft })}
+              />
+              <TypePicker
+                type={draft.type}
+                onChange={(type) => updateDraft({ type })}
+              />
+            </div>
+            {draft.type === 'socks' && (
+              <RecipientPicker
+                recipientId={draft.recipientId}
+                onChange={(recipientId) => updateDraft({ recipientId })}
+              />
+            )}
+            <FormControl
+              label="Pattern"
+              value={draft.pattern}
+              onChange={(pattern) => updateDraft({ pattern })}
             />
-            <TypePicker
-              type={draft.type}
-              onChange={(type) => updateDraft({ type })}
+            <YarnFieldList
+              yarns={draft.yarns}
+              onChange={(yarns) => updateDraft({ yarns })}
+            />
+            <GaugeFields
+              gauge={draft.gauge}
+              onChange={(gauge) => updateDraft({ gauge })}
+            />
+            <EditFormActions
+              onCancel={onClose}
+              onDelete={() => deleteProject(project.id, listKey)}
             />
           </div>
-          {draft.type === 'socks' && (
-            <RecipientPicker
-              recipientId={draft.recipientId}
-              onChange={(recipientId) => updateDraft({ recipientId })}
-            />
-          )}
-          <FormControl
-            label="Pattern"
-            value={draft.pattern}
-            onChange={(pattern) => updateDraft({ pattern })}
-          />
-          <YarnFieldList
-            yarns={draft.yarns}
-            onChange={(yarns) => updateDraft({ yarns })}
-          />
-          <GaugeFields
-            gauge={draft.gauge}
-            onChange={(gauge) => updateDraft({ gauge })}
-          />
-          <EditFormActions
-            onCancel={onClose}
-            onDelete={() => deleteProject(project.id, listKey)}
-          />
-        </div>
+        </Drawer>
       </form>
     </li>
   );
