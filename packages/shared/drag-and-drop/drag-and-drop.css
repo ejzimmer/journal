@@ -56,6 +56,25 @@
   order: 3;
 }
 
+.drag-handle {
+  border: 0;
+  background: none;
+  opacity: 0.5;
+  padding: 6px;
+  height: auto;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    opacity: 1;
+    outline: 1px solid black;
+  }
+}
+
 .drag-handle.ghost:is(
     :focus,
     :has(~ .menu:focus-within),
