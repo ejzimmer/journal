@@ -1,4 +1,9 @@
 .project-edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 16px;
+
   input {
     font: inherit;
     font-size: 15px;
@@ -21,28 +26,6 @@
     font-size: 13px;
     font-weight: normal;
     color: hsl(0 0% 45%);
-  }
-
-  .project-card-header .form-control {
-    flex: 1;
-  }
-
-  .name-input {
-    font-size: 17px;
-    font-weight: 500;
-  }
-
-  .edit-fields {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    /* Bleed to the card's edges so the white panel fills everything below the header */
-    margin: 8px calc(-1 * var(--card-padding-inline))
-      calc(-1 * var(--card-padding-block));
-    padding: 16px;
-    background: white;
-    border-top: 2px solid rgb(var(--card-dark) / 0.55);
-    border-radius: 0 0 5px 5px;
   }
 
   .craft-and-type {

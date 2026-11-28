@@ -1,11 +1,14 @@
 import {
   RefObject,
   useCallback,
+  useContext,
   useEffect,
   useLayoutEffect,
   useRef,
   useState,
 } from 'react';
+
+import { DRAWER_PAGE_END_SPACE, DrawerPageContext } from './DrawerPageContext';
 
 type DrawerParams = {
   drawerRef: RefObject<HTMLDivElement | null>;
@@ -45,6 +48,17 @@ export function useDrawer({ drawerRef, contentRef, isOpen }: DrawerParams) {
     return () => observer.disconnect();
   }, [contentRef, measureContentHeight]);
 
+  const { reserveSpaceForDrawer, releaseSpaceForDrawer } =
+    useContext(DrawerPageContext);
+
+  useLayoutEffect(() => {
+    const drawer = drawerRef.current;
+    if (!drawer || !height) return;
+
+    reserveSpaceForDrawer(drawer, height);
+    return () => releaseSpaceForDrawer(drawer);
+  }, [drawerRef, height, reserveSpaceForDrawer, releaseSpaceForDrawer]);
+
   useEffect(() => {
     const drawer = drawerRef.current;
     if (!drawer) return;
@@ -73,7 +87,10 @@ export function useDrawer({ drawerRef, contentRef, isOpen }: DrawerParams) {
 
     const cardTop = drawer.parentElement?.getBoundingClientRect().top ?? 0;
     const hiddenBelowFold =
-      drawer.getBoundingClientRect().top + openHeight - window.innerHeight;
+      drawer.getBoundingClientRect().top +
+      openHeight +
+      DRAWER_PAGE_END_SPACE -
+      window.innerHeight;
 
     if (hiddenBelowFold > 0) {
       window.scrollBy({

@@ -1,15 +1,14 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
+import { Drawer } from 'shared/drawer/Drawer';
 
 import './ProjectCard.css';
 import { ProjectDrawer } from '../details/ProjectDrawer';
-import { ChevronDownIcon } from 'shared/icons/ChevronDown';
-import { Drawer } from 'shared/drawer/Drawer';
 import { ProjectEditForm } from '../edit/ProjectEditForm';
+import { ProjectNameField } from '../edit/ProjectNameField';
+import { createProjectDraft, ProjectDraft } from '../edit/projectDraft';
 import { countProjectSubtasks } from './countProjectSubtasks';
-import { CraftIcon } from './CraftIcon';
 import { createCardStyle } from './createCardStyle';
-import { MoveProjectMenu } from './MoveProjectMenu';
-import { PROJECT_TYPES } from './projectTypes';
+import { ProjectCardHeader } from './ProjectCardHeader';
 import { SubtaskProgress } from './SubtaskProgress';
 import { ListKey, Project } from './types';
 
@@ -21,47 +20,61 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project, listKey, onMove }: ProjectCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [isEditing, setIsEditing] = useState(false);
+  const [draft, setDraft] = useState<ProjectDraft>();
+  const editFormId = useId();
 
-  if (isEditing) {
-    return (
-      <ProjectEditForm
-        project={project}
-        listKey={listKey}
-        onClose={() => setIsEditing(false)}
-      />
-    );
-  }
+  const updateDraft = (changes: Partial<ProjectDraft>) =>
+    setDraft((currentDraft) => currentDraft && { ...currentDraft, ...changes });
 
-  const projectType = PROJECT_TYPES[project.type];
   const subtaskCounts = countProjectSubtasks(project);
-  const classNames = ['project-card', isExpanded && 'expanded'].filter(Boolean);
-  const expandLabel = isExpanded ? 'Collapse project' : 'Expand project';
+  const classNames = [
+    'project-card',
+    isExpanded && 'expanded',
+    draft && 'editing',
+  ].filter(Boolean);
 
   return (
-    <li className={classNames.join(' ')} style={createCardStyle(project.type)}>
-      <div className="project-card-header">
-        <img
-          className="project-type-icon"
-          src={projectType.icon}
-          alt={projectType.label}
+    <li
+      className={classNames.join(' ')}
+      style={createCardStyle(draft?.type ?? project.type)}
+    >
+      {draft ? (
+        <ProjectNameField
+          formId={editFormId}
+          type={draft.type}
+          name={draft.description}
+          onChange={(description) => updateDraft({ description })}
         />
-        <span className="project-name">{project.description}</span>
-        {project.craft && <CraftIcon craft={project.craft} />}
-        {onMove && <MoveProjectMenu currentList={listKey} onMove={onMove} />}
-        <button
-          className="card-control expand-toggle"
-          aria-label={expandLabel}
-          title={expandLabel}
-          aria-expanded={isExpanded}
-          onClick={() => setIsExpanded(!isExpanded)}
-        >
-          <ChevronDownIcon width="18" />
-        </button>
-      </div>
-      {subtaskCounts.totalCount > 0 && <SubtaskProgress {...subtaskCounts} />}
+      ) : (
+        <>
+          <ProjectCardHeader
+            project={project}
+            listKey={listKey}
+            isExpanded={isExpanded}
+            onToggleExpanded={() => setIsExpanded(!isExpanded)}
+            onMove={onMove}
+          />
+          {subtaskCounts.totalCount > 0 && (
+            <SubtaskProgress {...subtaskCounts} />
+          )}
+        </>
+      )}
       <Drawer isOpen={isExpanded}>
-        <ProjectDrawer project={project} onEdit={() => setIsEditing(true)} />
+        {draft ? (
+          <ProjectEditForm
+            id={editFormId}
+            project={project}
+            listKey={listKey}
+            draft={draft}
+            onChange={updateDraft}
+            onClose={() => setDraft(undefined)}
+          />
+        ) : (
+          <ProjectDrawer
+            project={project}
+            onEdit={() => setDraft(createProjectDraft(project))}
+          />
+        )}
       </Drawer>
     </li>
   );
