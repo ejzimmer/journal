@@ -2,7 +2,7 @@
   justify-self: center;
   width: min(100%, 760px);
   max-width: none;
-  margin-block-start: 16px;
+  margin-block-start: 8px;
 
   .today-task-description.add-todo-form {
     flex-direction: row;
