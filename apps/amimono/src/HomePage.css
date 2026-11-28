@@ -114,7 +114,7 @@
     border: 2px solid var(--border-colour);
     border-radius: 6px;
     background: white;
-    color: var(--error-colour);
+    color: var(--delete-colour);
     cursor: pointer;
 
     &:hover,

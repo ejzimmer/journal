@@ -144,14 +144,14 @@
 
     .delete {
       margin-inline-end: auto;
-      color: hsl(10 89% 41%);
+      color: var(--delete-colour);
 
       svg {
         width: 16px;
       }
 
       &.confirming {
-        background: hsl(10 89% 41%);
+        background: var(--delete-colour);
         color: white;
       }
     }
