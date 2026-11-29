@@ -79,37 +79,3 @@ body {
     }
   }
 }
-
-dialog {
-  border: 0;
-  border-radius: 10px;
-  padding-inline: 30px;
-  padding-block: 20px;
-  color: var(--body-colour);
-}
-
-/* The shared modal's buttons take their look from the journal's global
-   button styles, which Amimono doesn't have. */
-dialog.modal button {
-  padding-inline: 16px;
-  font-size: 1em;
-  line-height: 1.2;
-  height: 2.5rem;
-  cursor: pointer;
-  border-radius: 6px;
-  background: transparent;
-  border: 2px solid;
-
-  &.ghost {
-    border: 0;
-    opacity: 0.5;
-    padding: 6px;
-    height: auto;
-    line-height: 1;
-
-    &:hover,
-    &:focus-visible {
-      opacity: 1;
-    }
-  }
-}
