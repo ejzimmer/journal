@@ -54,25 +54,31 @@
     align-items: center;
   }
 
-  .class-kind-switch {
+  [role='radiogroup'].switch.class-kind-switch {
     grid-row: 1 / 3;
-    display: flex;
     flex-direction: column;
-    margin: 0;
     padding: 3px;
     border: none;
     border-radius: 999px;
     background: var(--switch-background);
 
+    &:focus-within {
+      outline: none;
+    }
+
     label {
-      position: relative;
-      display: grid;
-      place-items: center;
-      width: 32px;
-      height: 32px;
+      padding: 0;
       border-radius: 50%;
       color: var(--switch-icon);
-      cursor: pointer;
+      transition: none;
+
+      &:not(:last-of-type) {
+        border-inline-end: none;
+      }
+
+      &:has(input:not(:checked)) {
+        box-shadow: none;
+      }
 
       &:has(input:checked) {
         background: var(--switch-knob);
@@ -86,8 +92,19 @@
       }
     }
 
+    .class-kind-option {
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+    }
+
     svg {
       width: 18px;
+    }
+
+    .indicator {
+      display: none;
     }
   }
 

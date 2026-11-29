@@ -9,6 +9,7 @@ type SwitchProps<T extends string> = {
   name: string;
   Option?: React.FC<{ value: T }>;
   className?: string;
+  label?: string;
 };
 
 export function Switch<T extends string>({
@@ -18,6 +19,7 @@ export function Switch<T extends string>({
   name,
   Option,
   className,
+  label,
 }: SwitchProps<T>) {
   const radioGroupRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState<number>();
@@ -58,6 +60,7 @@ export function Switch<T extends string>({
     <div
       ref={radioGroupRef}
       role="radiogroup"
+      aria-label={label}
       className={`switch ${className ?? ''}`.trim()}
     >
       {options.map((option) => {

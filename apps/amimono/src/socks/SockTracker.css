@@ -91,23 +91,29 @@
     pointer-events: none;
   }
 
-  .sock-direction {
-    display: flex;
+  [role='radiogroup'].switch.sock-direction {
     gap: 2px;
     flex-shrink: 0;
-    margin: 0;
     padding: 2px;
     border: 2px solid color(from var(--sock-knit) srgb r g b / 0.9);
     border-radius: 999px;
 
+    &:focus-within {
+      outline: none;
+    }
+
     label {
-      display: grid;
-      place-items: center;
-      padding: 3px 8px;
+      padding: 0;
       border-radius: 999px;
       color: var(--sock-arrow);
-      cursor: pointer;
-      transition: all 0.2s;
+
+      &:not(:last-of-type) {
+        border-inline-end: none;
+      }
+
+      &:has(input:not(:checked)) {
+        box-shadow: none;
+      }
 
       &:has(input:checked) {
         background: color-mix(in srgb, var(--sock-knit) 42%, white);
@@ -120,8 +126,18 @@
       }
     }
 
+    .direction-option {
+      display: grid;
+      place-items: center;
+      padding: 3px 8px;
+    }
+
     svg {
       width: 12px;
+    }
+
+    .indicator {
+      display: none;
     }
   }
 
