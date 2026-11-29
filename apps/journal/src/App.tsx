@@ -1,5 +1,6 @@
 import './App.css';
 import { AuthGate } from 'shared/AuthGate';
+import { DrawerPage } from 'shared/drawer/DrawerPage';
 import { TopNav } from './TopNav';
 import { AppRoutes } from './AppRoutes';
 import { DailyJobs } from './DailyJobs';
@@ -11,9 +12,9 @@ export function App() {
       <DailyJobsProvider>
         <DailyJobs />
         <TopNav />
-        <div className="main-content">
+        <DrawerPage className="main-content">
           <AppRoutes />
-        </div>
+        </DrawerPage>
       </DailyJobsProvider>
     </AuthGate>
   );

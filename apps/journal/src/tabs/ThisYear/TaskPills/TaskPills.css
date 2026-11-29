@@ -28,7 +28,7 @@
     --light-lightness: 50%;
 
     width: 100%;
-    margin-block: 7px;
+    margin-block: 3.5px;
 
     .today-task-description {
       position: relative;
@@ -83,11 +83,11 @@
       place-items: center;
       flex-shrink: 0;
       overflow: hidden;
-      width: 44px;
-      height: 44px;
+      width: 36px;
+      height: 36px;
       padding: 0;
       border-radius: 50%;
-      font-size: 20px;
+      font-size: 17px;
       text-shadow: none;
       background: var(--button-face);
       box-shadow: var(--button-raised);
@@ -201,11 +201,11 @@
     .combobox .single-value-container {
       display: grid;
       place-items: center;
-      width: 44px;
-      height: 44px;
+      width: 36px;
+      height: 36px;
       border: 0;
       border-radius: 50%;
-      font-size: 20px;
+      font-size: 17px;
       background: var(--button-face);
       box-shadow: var(--button-raised);
 
@@ -260,7 +260,7 @@
       border-radius: 50%;
       background: none;
       color: inherit;
-      font-size: 20px;
+      font-size: 17px;
       cursor: pointer;
 
       &.highlighted {

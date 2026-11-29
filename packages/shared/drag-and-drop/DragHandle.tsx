@@ -7,6 +7,7 @@ import { DragHandleIcon } from '../icons/DragHandle';
 import { Menu, MenuHandle } from '../controls/Menu';
 import { Destination, SortableItem } from './types';
 import { getPosition, onChangePosition } from './utils';
+import './drag-and-drop.css';
 
 type DragHandleActions = {
   menuItems?: React.ReactNode;
@@ -48,9 +49,10 @@ export function DragHandle({
     const { reopenMenu } = pendingFocusRef.current;
     pendingFocusRef.current = null;
 
-    buttonRef.current?.focus();
-    if (reopenMenu) {
-      menuRef.current?.reopen();
+    const button = buttonRef.current;
+    button?.focus();
+    if (reopenMenu && button) {
+      menuRef.current?.reopen(button);
     }
   });
 

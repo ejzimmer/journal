@@ -41,7 +41,7 @@ describe('starting a project', () => {
       await user.click(card.getByRole('button', { name: 'Expand project' }));
       const startButton = card.getByRole('button', { name: 'Start' });
 
-      await user.click(card.getByRole('checkbox', { name: 'Brim' }));
+      await user.click(card.getByRole('checkbox', { name: /^Brim/ }));
 
       expect(startButton).not.toBeInTheDocument();
     });

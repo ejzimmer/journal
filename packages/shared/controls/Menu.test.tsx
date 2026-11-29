@@ -26,17 +26,18 @@ describe('Menu imperative handle', () => {
     expect(typeof ref.current?.isOpen()).toBe('boolean');
   });
 
-  it('reopen hides then shows the popover', () => {
+  it('reopen hides then shows the popover, anchored to the trigger', () => {
     const ref = createRef<MenuHandle>();
     renderMenu(ref);
 
+    const trigger = screen.getByRole('button', { name: 'open menu' });
     const popover = screen.getByRole('menu', { hidden: true });
     const hideSpy = jest.spyOn(popover, 'hidePopover');
     const showSpy = jest.spyOn(popover, 'showPopover');
 
-    ref.current?.reopen();
+    ref.current?.reopen(trigger);
 
     expect(hideSpy).toHaveBeenCalledTimes(1);
-    expect(showSpy).toHaveBeenCalledTimes(1);
+    expect(showSpy).toHaveBeenCalledWith({ source: trigger });
   });
 });

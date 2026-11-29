@@ -1,4 +1,4 @@
-import { CSSProperties, useRef } from 'react';
+import { AnchoredPopoverProps } from 'shared/controls/useAnchoredPopover';
 
 import './StatusPicker.css';
 
@@ -8,34 +8,26 @@ export type StatusPickerOption<S extends string> = {
 };
 
 type StatusPickerProps<S extends string> = {
-  id: string;
-  anchorName: string;
+  popoverProps: AnchoredPopoverProps;
   options: StatusPickerOption<S>[];
   onSelect: (status: S) => void;
+  onClose: () => void;
 };
 
 export function StatusPicker<S extends string>({
-  id,
-  anchorName,
+  popoverProps,
   options,
   onSelect,
+  onClose,
 }: StatusPickerProps<S>) {
-  const popoverRef = useRef<HTMLDivElement>(null);
-
   return (
-    <div
-      id={id}
-      ref={popoverRef}
-      className="status-picker"
-      popover="auto"
-      style={{ positionAnchor: anchorName } as CSSProperties}
-    >
+    <div {...popoverProps} className="status-picker">
       {options.map(({ status, glyph }) => (
         <button
           key={status}
           aria-label={status}
           onClick={() => {
-            popoverRef.current?.hidePopover();
+            onClose();
             onSelect(status);
           }}
         >

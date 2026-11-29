@@ -112,7 +112,7 @@ describe('editing a project', () => {
 
       const card = within(findCard('Telja'));
       expect(card.getByRole('img', { name: 'Jumper' })).toBeInTheDocument();
-      expect(card.getByRole('checkbox', { name: 'Swatch' })).toBeChecked();
+      expect(card.getByRole('checkbox', { name: 'Swatch done' })).toBeChecked();
     });
 
     it('shows the chosen craft on the card', async () => {
@@ -311,7 +311,11 @@ describe('editing a project', () => {
       );
 
       expect(nameInput).not.toBeInTheDocument();
-      expect(screen.getAllByRole('listitem')).toEqual([findCard('Hat')]);
+      expect(
+        screen
+          .getAllByRole('listitem')
+          .map((card) => card.querySelector('.project-name')?.textContent),
+      ).toEqual(['Hat']);
     });
   });
 });

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AppUpdateButton } from 'shared/AppUpdateButton';
 import { Tab, Tabs } from 'shared/controls/Tabs';
+import { DrawerPage } from 'shared/drawer/DrawerPage';
 
 import './HomePage.css';
 import { JumpersTab } from './jumpers/JumpersTab';
@@ -27,17 +28,19 @@ export function HomePage() {
   const SelectedTab = TAB_CONTENTS[selectedTab];
 
   return (
-    <main className="home-page" style={YARN_COLOUR_PROPERTIES}>
-      <h1 className="visually-hidden">Amimono</h1>
-      <AppUpdateButton />
-      <Tabs
-        tabs={TABS}
-        selectedTab={selectedTab}
-        onSelectTab={setSelectedTab}
-        label="Amimono"
-      >
-        <SelectedTab />
-      </Tabs>
-    </main>
+    <DrawerPage>
+      <main className="home-page" style={YARN_COLOUR_PROPERTIES}>
+        <h1 className="visually-hidden">Amimono</h1>
+        <AppUpdateButton />
+        <Tabs
+          tabs={TABS}
+          selectedTab={selectedTab}
+          onSelectTab={setSelectedTab}
+          label="Amimono"
+        >
+          <SelectedTab />
+        </Tabs>
+      </main>
+    </DrawerPage>
   );
 }

@@ -1,4 +1,5 @@
-import { CSSProperties, useId, useRef } from 'react';
+import { IconButton } from 'shared/controls/IconButton';
+import { useAnchoredPopover } from 'shared/controls/useAnchoredPopover';
 
 import './MoveProjectMenu.css';
 import { MoveArrowsIcon } from '../icons/MoveArrowsIcon';
@@ -11,34 +12,27 @@ type MoveProjectMenuProps = {
 };
 
 export function MoveProjectMenu({ currentList, onMove }: MoveProjectMenuProps) {
-  const id = useId();
-  const popoverRef = useRef<HTMLDivElement>(null);
-  const anchorName = `--move-anchor-${id.replace(/[^a-zA-Z0-9]/g, '')}`;
+  const { triggerProps, popoverProps, closePopover } = useAnchoredPopover();
 
   const moveTo = (targetList: ListKey) => {
-    popoverRef.current?.hidePopover();
+    closePopover();
     onMove(targetList);
   };
 
   return (
     <>
-      <button
+      <IconButton
+        {...triggerProps}
         className="card-control"
-        popoverTarget={id}
-        aria-label="Move to another list"
-        title="Move to another list"
-        style={{ anchorName } as CSSProperties}
+        label="Move to another list"
       >
         <MoveArrowsIcon />
-      </button>
+      </IconButton>
       <div
-        id={id}
-        ref={popoverRef}
+        {...popoverProps}
         className="move-project-menu"
-        popover="auto"
         role="group"
         aria-label="Move to list"
-        style={{ positionAnchor: anchorName } as CSSProperties}
       >
         <div className="queue-wireframes">
           <ListWireframeButton

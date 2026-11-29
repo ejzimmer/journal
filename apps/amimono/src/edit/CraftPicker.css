@@ -31,7 +31,9 @@
     top: 2px;
     height: calc(100% - 4px);
     border-radius: 999px;
-    background: rgb(var(--card-pastel) / 0.55);
+    --indicator-fill: rgb(var(--card-pastel) / 0.55);
+    background: linear-gradient(var(--indicator-fill), var(--indicator-fill))
+      white;
     box-shadow: none;
   }
 }

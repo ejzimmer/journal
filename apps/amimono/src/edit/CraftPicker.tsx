@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { Switch } from 'shared/controls/Switch';
+import { Tooltip } from 'shared/controls/Tooltip';
 
 import { CRAFTS } from '../projects/crafts';
 import { Craft } from '../projects/types';
@@ -37,9 +38,13 @@ export function CraftPicker({ craft, onChange, hideLabel }: CraftPickerProps) {
 function CraftOptionLabel({ value }: { value: Craft }) {
   const { label, Icon } = CRAFTS[value];
   return (
-    <span className="craft-option" title={label}>
-      <Icon />
-      <span className="visually-hidden">{label}</span>
-    </span>
+    <Tooltip label={label} position="top">
+      {(triggerProps) => (
+        <span {...triggerProps} className="craft-option">
+          <Icon />
+          <span className="visually-hidden">{label}</span>
+        </span>
+      )}
+    </Tooltip>
   );
 }

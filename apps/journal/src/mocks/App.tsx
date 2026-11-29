@@ -3,15 +3,16 @@ import { TopNav } from '../TopNav';
 import { AppRoutes } from '../AppRoutes';
 import { DailyJobs } from '../DailyJobs';
 import { DailyJobsProvider } from 'shared/dailyJobs/DailyJobsContext';
+import { DrawerPage } from 'shared/drawer/DrawerPage';
 
 export function App() {
   return (
     <DailyJobsProvider>
       <DailyJobs />
       <TopNav />
-      <div className="main-content">
+      <DrawerPage className="main-content">
         <AppRoutes />
-      </div>
+      </DrawerPage>
     </DailyJobsProvider>
   );
 }

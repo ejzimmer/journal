@@ -1,11 +1,10 @@
 import './SubtaskList.css';
-import { Checkbox } from 'shared/controls/Checkbox';
-import { TodayLinkCheckbox } from 'shared/dailyGoals/TodayLinkCheckbox';
+import { SortableSubtasks } from 'shared/projects/SortableSubtasks';
+import { sortByPosition } from 'shared/drag-and-drop/utils';
 import { createJournalPath } from '../localFirst/amimonoDataShape';
 import { PROJECTS_KEY, Subtask } from '../projects/types';
-import { sortByPosition } from 'shared/drag-and-drop/utils';
 import { AddSubtaskForm } from './AddSubtaskForm';
-import { useSubtaskActions } from './useSubtaskActions';
+import { useAddSubtask } from './useAddSubtask';
 
 type SubtaskListProps = {
   projectId: string;
@@ -13,36 +12,19 @@ type SubtaskListProps = {
 };
 
 export function SubtaskList({ projectId, subtasks }: SubtaskListProps) {
-  const { markSubtaskDone, addSubtask } = useSubtaskActions(
-    projectId,
-    subtasks,
-  );
+  const projectPath = `${PROJECTS_KEY}/${projectId}`;
+  const subtasksPath = `${projectPath}/subtasks`;
+  const addSubtask = useAddSubtask(subtasksPath, subtasks);
   const orderedSubtasks = sortByPosition(subtasks);
-  const journalProjectPath = createJournalPath(`${PROJECTS_KEY}/${projectId}`);
 
   return (
     <div className="subtask-list">
       {orderedSubtasks.length > 0 && (
-        <ul aria-label="Subtasks">
-          {orderedSubtasks.map((subtask) => (
-            <li
-              key={subtask.id}
-              className={subtask.status === 'done' ? 'done' : undefined}
-            >
-              <Checkbox
-                aria-label={subtask.description}
-                isChecked={subtask.status === 'done'}
-                onChange={(isDone) => markSubtaskDone(subtask, isDone)}
-                useTickForDone
-              />
-              <span className="subtask-description">{subtask.description}</span>
-              <TodayLinkCheckbox
-                projectPath={journalProjectPath}
-                subtaskPath={`${journalProjectPath}/subtasks/${subtask.id}`}
-              />
-            </li>
-          ))}
-        </ul>
+        <SortableSubtasks
+          sortedSubtasks={orderedSubtasks}
+          subtasksPath={subtasksPath}
+          dailyGoalProjectPath={createJournalPath(projectPath)}
+        />
       )}
       <AddSubtaskForm onAdd={addSubtask} />
     </div>

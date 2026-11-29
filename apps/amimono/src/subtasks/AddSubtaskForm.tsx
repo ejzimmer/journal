@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 
+import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
 
 type AddSubtaskFormProps = {
@@ -24,14 +25,9 @@ export function AddSubtaskForm({ onAdd }: AddSubtaskFormProps) {
         value={description}
         onChange={(event) => setDescription(event.target.value)}
       />
-      <button
-        type="submit"
-        className="round-button"
-        aria-label="Add subtask"
-        title="Add subtask"
-      >
+      <IconButton type="submit" className="round-button" label="Add subtask">
         <PlusIcon width="14" />
-      </button>
+      </IconButton>
     </form>
   );
 }
