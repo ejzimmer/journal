@@ -20,7 +20,7 @@ type MenuProps = {
 
 export type MenuHandle = {
   isOpen: () => boolean;
-  reopen: () => void;
+  reopen: (trigger: HTMLElement) => void;
 };
 
 const MenuBase = forwardRef<MenuHandle, MenuProps>(function Menu(

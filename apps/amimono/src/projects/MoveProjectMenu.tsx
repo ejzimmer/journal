@@ -1,3 +1,4 @@
+import { IconButton } from 'shared/controls/IconButton';
 import { useAnchoredPopover } from 'shared/controls/useAnchoredPopover';
 
 import './MoveProjectMenu.css';
@@ -20,14 +21,13 @@ export function MoveProjectMenu({ currentList, onMove }: MoveProjectMenuProps) {
 
   return (
     <>
-      <button
+      <IconButton
         {...triggerProps}
         className="card-control"
-        aria-label="Move to another list"
-        title="Move to another list"
+        label="Move to another list"
       >
         <MoveArrowsIcon />
-      </button>
+      </IconButton>
       <div
         {...popoverProps}
         className="move-project-menu"

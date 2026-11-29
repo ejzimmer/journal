@@ -49,9 +49,10 @@ export function DragHandle({
     const { reopenMenu } = pendingFocusRef.current;
     pendingFocusRef.current = null;
 
-    buttonRef.current?.focus();
-    if (reopenMenu) {
-      menuRef.current?.reopen();
+    const button = buttonRef.current;
+    button?.focus();
+    if (reopenMenu && button) {
+      menuRef.current?.reopen(button);
     }
   });
 

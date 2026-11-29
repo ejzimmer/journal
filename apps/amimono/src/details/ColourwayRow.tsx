@@ -1,18 +1,24 @@
+import { Tooltip } from 'shared/controls/Tooltip';
 import { Colourway } from '../projects/types';
-import { SkeinBalls } from './SkeinBalls';
+import { ColourwayRowContent } from './ColourwayRowContent';
 
 type ColourwayRowProps = {
   colourway: Colourway;
 };
 
 export function ColourwayRow({ colourway }: ColourwayRowProps) {
+  if (!colourway.dyeLot) {
+    return <ColourwayRowContent colourway={colourway} />;
+  }
+
   return (
-    <div
-      className="colourway-row"
-      title={colourway.dyeLot ? `Dye lot ${colourway.dyeLot}` : undefined}
-    >
-      <span>{colourway.name}</span>
-      <SkeinBalls skeins={colourway.skeins} colour={colourway.colour} />
-    </div>
+    <Tooltip label={`Dye lot ${colourway.dyeLot}`} position="top">
+      {(triggerProps) => (
+        <ColourwayRowContent
+          colourway={colourway}
+          tooltipTriggerProps={triggerProps}
+        />
+      )}
+    </Tooltip>
   );
 }

@@ -1,3 +1,4 @@
+import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
 import { useRavelryColourways } from '../ravelry/useRavelryColourways';
 import { ColourwayFields } from './ColourwayFields';
@@ -62,11 +63,9 @@ export function YarnFields({ yarn, onChange }: YarnFieldsProps) {
           ))}
         </tbody>
       </table>
-      <button
-        type="button"
+      <IconButton
         className="round-button add-button"
-        aria-label="Add colourway"
-        title="Add colourway"
+        label="Add colourway"
         onClick={() =>
           onChange({
             ...yarn,
@@ -75,7 +74,7 @@ export function YarnFields({ yarn, onChange }: YarnFieldsProps) {
         }
       >
         <PlusIcon width="18" />
-      </button>
+      </IconButton>
     </div>
   );
 }
