@@ -76,7 +76,7 @@ export function RavelryUpload({ project, craft }: RavelryUploadProps) {
           <CardActionLink href={project.ravelryUrl}>On Ravelry</CardActionLink>
         ) : (
           <CardActionButton {...props}>
-            <ArrowUpIcon width="12" aria-hidden="true" />
+            <ArrowUpIcon width="12" strokeWidth="2.5" aria-hidden="true" />
             <span className="visually-hidden">Upload to </span>Ravelry
           </CardActionButton>
         )

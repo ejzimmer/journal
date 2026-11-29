@@ -18,8 +18,7 @@
       border-box;
   font: inherit;
   font-size: 14px;
-  font-weight: 500;
-  color: var(--body-colour);
+  color: hsl(0 0% 35%);
   cursor: pointer;
   transition:
     filter 0.15s,
@@ -28,6 +27,7 @@
   &:hover,
   &:focus-visible {
     outline: none;
+    color: hsl(0 0% 15%);
     filter: brightness(1.08) saturate(1.4);
     box-shadow: 0 0 10px 2px
       color-mix(in oklch, var(--acrylic-colour) 55%, transparent);
