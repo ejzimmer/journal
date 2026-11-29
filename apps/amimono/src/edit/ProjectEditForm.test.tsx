@@ -28,9 +28,17 @@ const seed = {
               position: 1,
             },
           },
+          gauges: {
+            stocking: {
+              id: 'stocking',
+              stitches: 22,
+              rows: 30,
+              needleMm: 4,
+              position: 1,
+            },
+          },
         },
       },
-      gauge: { stitches: 22, rows: 30, needleMm: 4 },
       subtasks: {
         swatch: {
           id: 'swatch',
@@ -189,6 +197,11 @@ describe('editing a project', () => {
       await user.clear(screen.getByRole('textbox', { name: 'Colourway' }));
       await user.clear(screen.getByRole('spinbutton', { name: 'Skeins' }));
       await user.clear(screen.getByRole('textbox', { name: 'Dye lot' }));
+      await user.clear(screen.getByRole('spinbutton', { name: 'sts' }));
+      await user.clear(screen.getByRole('spinbutton', { name: 'rows' }));
+      await user.clear(
+        screen.getByRole('spinbutton', { name: 'Needle size in mm' }),
+      );
       await user.click(screen.getByRole('button', { name: 'Save changes' }));
       await user.click(
         within(findCard('Cardigan')).getByRole('button', {
@@ -209,6 +222,7 @@ describe('editing a project', () => {
         screen.getByRole('textbox', { name: 'Pattern' }),
         'Fair Isle tam',
       );
+      await user.click(screen.getByRole('button', { name: 'Add yarn' }));
       await user.type(
         screen.getByRole('spinbutton', { name: 'Needle size in mm' }),
         '3.25',
@@ -283,6 +297,46 @@ describe('editing a project', () => {
         await user.click(screen.getByRole('button', { name: 'Save changes' }));
 
         expect(screen.getByRole('textbox', { name: 'Name' })).toBeInvalid();
+      });
+    });
+
+    describe('when a yarn gets a second gauge', () => {
+      it('shows both gauges with the yarn', async () => {
+        const { user } = renderHomePage(seed);
+        await openEditForm(user, 'Cardigan');
+
+        await user.click(screen.getByRole('button', { name: 'Add gauge' }));
+        const [, ribbing] = within(
+          screen.getByRole('group', { name: 'Gauge' }),
+        ).getAllByRole('spinbutton', { name: 'Needle size in mm' });
+        await user.type(ribbing, '3.25');
+        const [, ribbingPattern] = screen.getAllByRole('textbox', {
+          name: 'Stitch pattern',
+        });
+        await user.type(ribbingPattern, '2x2 rib');
+        await user.click(screen.getByRole('button', { name: 'Save changes' }));
+        const card = within(findCard('Cardigan'));
+        await user.click(card.getByRole('button', { name: 'Details' }));
+
+        expect(card.getByText('4 mm')).toBeInTheDocument();
+        expect(card.getByText('3.25 mm')).toBeInTheDocument();
+        expect(card.getByText('2x2 rib')).toBeInTheDocument();
+      });
+    });
+
+    describe('when a gauge has stitches but no needle size', () => {
+      it('asks for the needle size', async () => {
+        const { user } = renderHomePage(seed);
+        await openEditForm(user, 'Cardigan');
+
+        await user.clear(
+          screen.getByRole('spinbutton', { name: 'Needle size in mm' }),
+        );
+        await user.click(screen.getByRole('button', { name: 'Save changes' }));
+
+        expect(
+          screen.getByRole('spinbutton', { name: 'Needle size in mm' }),
+        ).toBeInvalid();
       });
     });
   });

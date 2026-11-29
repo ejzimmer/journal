@@ -41,7 +41,8 @@
     text-align: center;
   }
 
-  .needle-size {
+  .needle-size,
+  .stitch-pattern {
     color: hsl(0 0% 35%);
   }
 }

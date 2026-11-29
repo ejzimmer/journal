@@ -20,6 +20,7 @@ function createYarn(ravelryId?: number): YarnDraft {
     name: 'Rowan Felted Tweed',
     ...(ravelryId && { ravelryId }),
     colourways: [{ id: 'first', name: '', skeins: '', dyeLot: '' }],
+    gauges: [],
   };
 }
 

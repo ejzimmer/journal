@@ -7,7 +7,7 @@ type GaugeSummaryProps = {
 };
 
 export function GaugeSummary({ gauge }: GaugeSummaryProps) {
-  const { stitches, rows, needleMm } = gauge;
+  const { stitches, rows, needleMm, stitchPattern } = gauge;
 
   return (
     <div className="gauge-summary">
@@ -22,7 +22,8 @@ export function GaugeSummary({ gauge }: GaugeSummaryProps) {
           {!!stitches && <span className="gauge-stitches">{stitches}</span>}
         </div>
       )}
-      {!!needleMm && <span className="needle-size">{needleMm} mm</span>}
+      <span className="needle-size">{needleMm} mm</span>
+      {stitchPattern && <span className="stitch-pattern">{stitchPattern}</span>}
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
 import { useRavelryColourways } from '../ravelry/useRavelryColourways';
 import { ColourwayFields } from './ColourwayFields';
+import { GaugeFieldList } from './GaugeFieldList';
 import { YarnName, YarnNamePicker } from './YarnNamePicker';
 import {
   ColourwayDraft,
@@ -75,6 +76,10 @@ export function YarnFields({ yarn, onChange }: YarnFieldsProps) {
       >
         <PlusIcon width="18" />
       </IconButton>
+      <GaugeFieldList
+        gauges={yarn.gauges}
+        onChange={(gauges) => onChange({ ...yarn, gauges })}
+      />
     </div>
   );
 }

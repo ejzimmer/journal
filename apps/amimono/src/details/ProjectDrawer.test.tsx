@@ -25,10 +25,18 @@ const seed = {
               position: 1,
             },
           },
+          gauges: {
+            stocking: {
+              id: 'stocking',
+              stitches: 22,
+              rows: 30,
+              needleMm: 4,
+              position: 1,
+            },
+          },
           position: 1,
         },
       },
-      gauge: { stitches: 22, rows: 30, needleMm: 4 },
       subtasks: {
         swatch: {
           id: 'swatch',

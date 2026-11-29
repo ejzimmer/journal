@@ -24,14 +24,18 @@ async function findPatternId(pattern: RavelryProjectUpload['pattern']) {
   return patterns.find(({ permalink }) => permalink === slug)?.id;
 }
 
-async function findNeedleSizeId({ craft, gauge }: RavelryProjectUpload) {
-  if (!gauge?.needleMm) return undefined;
+async function findNeedleSizeIds({
+  craft,
+  needleSizesMm,
+}: RavelryProjectUpload) {
+  if (!needleSizesMm.length) return [];
 
   const { needle_sizes } = await callRavelry<NeedleSizesResponse>(
     `/needles/sizes.json?craft=${craft}`,
   );
-  return needle_sizes.find(({ metric }) => Number(metric) === gauge.needleMm)
-    ?.id;
+  return needle_sizes
+    .filter(({ metric }) => needleSizesMm.includes(Number(metric)))
+    .map(({ id }) => id);
 }
 
 async function findFinishedStatusId() {
@@ -45,10 +49,10 @@ async function findFinishedStatusId() {
 export async function findRavelryLookups(
   upload: RavelryProjectUpload,
 ): Promise<RavelryProjectLookups> {
-  const [patternId, needleSizeId, finishedStatusId] = await Promise.all([
+  const [patternId, needleSizeIds, finishedStatusId] = await Promise.all([
     findPatternId(upload.pattern),
-    findNeedleSizeId(upload),
+    findNeedleSizeIds(upload),
     findFinishedStatusId(),
   ]);
-  return { patternId, needleSizeId, finishedStatusId };
+  return { patternId, needleSizeIds, finishedStatusId };
 }

@@ -71,6 +71,7 @@ describe('uploading a finished project to Ravelry', () => {
           startedOn: '2026-09-01',
           finishedOn: '2026-11-20',
           gauge: undefined,
+          needleSizesMm: [],
           packs: [
             {
               yarnName: 'Felted Tweed',
