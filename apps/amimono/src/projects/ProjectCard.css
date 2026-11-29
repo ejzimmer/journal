@@ -101,7 +101,7 @@
     }
   }
 
-  .project-list.done &:not(.editing) {
+  .project-list.done &:not(:has(.project-edit-form)) {
     opacity: 0.55;
     filter: saturate(0.5);
     transition:

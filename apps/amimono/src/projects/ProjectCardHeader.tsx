@@ -3,6 +3,7 @@ import { ChevronDownIcon } from 'shared/icons/ChevronDown';
 
 import { CraftIcon } from './CraftIcon';
 import { MoveProjectMenu } from './MoveProjectMenu';
+import { ProjectNameText } from './ProjectNameText';
 import { PROJECT_TYPES } from './projectTypes';
 import { ListKey, Project } from './types';
 
@@ -31,7 +32,7 @@ export function ProjectCardHeader({
         src={projectType.icon}
         alt={projectType.label}
       />
-      <span className="project-name">{project.description}</span>
+      <ProjectNameText project={project} />
       {project.craft && <CraftIcon craft={project.craft} />}
       {onMove && <MoveProjectMenu currentList={listKey} onMove={onMove} />}
       <IconButton

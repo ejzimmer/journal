@@ -1,4 +1,4 @@
-import { FormEvent } from 'react';
+import { FormEvent, useState } from 'react';
 import { FormControl } from 'shared/controls/FormControl';
 
 import './ProjectEditForm.css';
@@ -7,29 +7,31 @@ import { useProjectActions } from '../projects/useProjectActions';
 import { CraftPicker } from './CraftPicker';
 import { EditFormActions } from './EditFormActions';
 import { GaugeFields } from './GaugeFields';
-import { convertDraftToFields, ProjectDraft } from './projectDraft';
+import {
+  convertDraftToFields,
+  createProjectDraft,
+  ProjectDraft,
+} from './projectDraft';
 import { RecipientPicker } from './RecipientPicker';
 import { TypePicker } from './TypePicker';
 import { YarnFieldList } from './YarnFieldList';
 
 type ProjectEditFormProps = {
-  id: string;
   project: Project;
   listKey: ListKey;
-  draft: ProjectDraft;
-  onChange: (changes: Partial<ProjectDraft>) => void;
   onClose: () => void;
 };
 
 export function ProjectEditForm({
-  id,
   project,
   listKey,
-  draft,
-  onChange,
   onClose,
 }: ProjectEditFormProps) {
   const { updateProject, deleteProject } = useProjectActions();
+  const [draft, setDraft] = useState(() => createProjectDraft(project));
+
+  const updateDraft = (changes: Partial<ProjectDraft>) =>
+    setDraft((currentDraft) => ({ ...currentDraft, ...changes }));
 
   const saveProject = (event: FormEvent) => {
     event.preventDefault();
@@ -39,7 +41,6 @@ export function ProjectEditForm({
 
   return (
     <form
-      id={id}
       className="project-edit-form"
       aria-label="Edit project"
       onSubmit={saveProject}
@@ -47,28 +48,31 @@ export function ProjectEditForm({
       <div className="craft-and-type">
         <CraftPicker
           craft={draft.craft}
-          onChange={(craft) => onChange({ craft })}
+          onChange={(craft) => updateDraft({ craft })}
         />
-        <TypePicker type={draft.type} onChange={(type) => onChange({ type })} />
+        <TypePicker
+          type={draft.type}
+          onChange={(type) => updateDraft({ type })}
+        />
       </div>
       {draft.type === 'socks' && (
         <RecipientPicker
           recipientId={draft.recipientId}
-          onChange={(recipientId) => onChange({ recipientId })}
+          onChange={(recipientId) => updateDraft({ recipientId })}
         />
       )}
       <FormControl
         label="Pattern"
         value={draft.pattern}
-        onChange={(pattern) => onChange({ pattern })}
+        onChange={(pattern) => updateDraft({ pattern })}
       />
       <YarnFieldList
         yarns={draft.yarns}
-        onChange={(yarns) => onChange({ yarns })}
+        onChange={(yarns) => updateDraft({ yarns })}
       />
       <GaugeFields
         gauge={draft.gauge}
-        onChange={(gauge) => onChange({ gauge })}
+        onChange={(gauge) => updateDraft({ gauge })}
       />
       <EditFormActions
         onCancel={onClose}
