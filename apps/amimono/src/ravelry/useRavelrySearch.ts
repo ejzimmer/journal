@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 
-import { searchRavelryYarns } from './searchRavelryYarns';
-import { RavelryYarn } from './types';
-
 const MIN_QUERY_LENGTH = 3;
 const SEARCH_DELAY_MS = 300;
 
-export function useRavelryYarnSearch() {
+export function useRavelrySearch<T>(
+  search: (query: string, signal: AbortSignal) => Promise<T[]>,
+) {
   const [searchTerm, setSearchTerm] = useState('');
-  const [yarns, setYarns] = useState<RavelryYarn[]>([]);
+  const [results, setResults] = useState<T[]>([]);
   const query = searchTerm.trim();
   const isSearchable = query.length >= MIN_QUERY_LENGTH;
 
@@ -17,10 +16,10 @@ export function useRavelryYarnSearch() {
 
     const controller = new AbortController();
     const timeout = setTimeout(() => {
-      searchRavelryYarns(query, controller.signal)
-        .then(setYarns)
+      search(query, controller.signal)
+        .then(setResults)
         .catch(() => {
-          if (!controller.signal.aborted) setYarns([]);
+          if (!controller.signal.aborted) setResults([]);
         });
     }, SEARCH_DELAY_MS);
 
@@ -28,10 +27,10 @@ export function useRavelryYarnSearch() {
       clearTimeout(timeout);
       controller.abort();
     };
-  }, [query, isSearchable]);
+  }, [search, query, isSearchable]);
 
   return {
-    yarns: isSearchable ? yarns : [],
-    searchYarns: setSearchTerm,
+    results: isSearchable ? results : [],
+    setSearchTerm,
   };
 }

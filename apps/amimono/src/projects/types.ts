@@ -65,6 +65,7 @@ export type Project = BaseProject & {
   notes?: string;
   startedOn?: string;
   finishedOn?: string;
+  ravelryUrl?: string;
 };
 
 export type ListPosition = {

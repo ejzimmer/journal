@@ -1,6 +1,7 @@
 import { getToday } from 'shared/dates';
 import { useStorageContext } from 'shared/FirebaseContext';
 import { ProjectFields } from '../edit/projectDraft';
+import { RavelryUploadDraft } from '../ravelry/createRavelryProjectUpload';
 import {
   Craft,
   ProjectPosition,
@@ -111,6 +112,24 @@ export function useProjectActions() {
     setValues({ [`${PROJECTS_KEY}/${projectId}/notes`]: notes || null });
   };
 
+  const saveRavelryUpload = (
+    projectId: string,
+    { name, pattern, startedOn, finishedOn, notes }: RavelryUploadDraft,
+    ravelryUrl: string,
+  ) => {
+    const projectPath = `${PROJECTS_KEY}/${projectId}`;
+    setValues({
+      [`${projectPath}/description`]: name,
+      [`${projectPath}/pattern`]: pattern
+        ? { name: pattern.name ?? null, url: pattern.url ?? null }
+        : null,
+      [`${projectPath}/startedOn`]: startedOn || null,
+      [`${projectPath}/finishedOn`]: finishedOn || null,
+      [`${projectPath}/notes`]: notes || null,
+      [`${projectPath}/ravelryUrl`]: ravelryUrl,
+    });
+  };
+
   const deleteProject = (projectId: string, listKey: ListKey) => {
     setValues({
       [`${PROJECTS_KEY}/${projectId}`]: null,
@@ -124,6 +143,7 @@ export function useProjectActions() {
     updateProject,
     startProject,
     saveNotes,
+    saveRavelryUpload,
     deleteProject,
   };
 }

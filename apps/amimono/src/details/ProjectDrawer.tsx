@@ -4,9 +4,12 @@ import './ProjectDrawer.css';
 import { ChevronDownIcon } from 'shared/icons/ChevronDown';
 import { PencilIcon } from 'shared/icons/Pencil';
 import { canStartProject } from '../projects/canStartProject';
+import { isProjectFinished } from '../projects/isProjectFinished';
 import { StartProjectButton } from '../projects/StartProjectButton';
 import { ListKey, Project } from '../projects/types';
 import { useProjectActions } from '../projects/useProjectActions';
+import { isRavelryCraft } from '../ravelry/isRavelryCraft';
+import { RavelryUpload } from '../ravelry/RavelryUpload';
 import { getSockProgress } from '../socks/getSockProgress';
 import { SockTracker } from '../socks/SockTracker';
 import { SubtaskList } from '../subtasks/SubtaskList';
@@ -45,6 +48,9 @@ export function ProjectDrawer({
         )}
         {canStartProject(project, listKey) && (
           <StartProjectButton onClick={() => startProject(project.id)} />
+        )}
+        {isRavelryCraft(project.craft) && isProjectFinished(project) && (
+          <RavelryUpload project={project} craft={project.craft} />
         )}
         <button
           className="card-control edit-button"
