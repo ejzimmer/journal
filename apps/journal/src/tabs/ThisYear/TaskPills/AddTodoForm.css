@@ -64,6 +64,14 @@
 
   .add-todo-description {
     flex: 1;
+    box-sizing: border-box;
+    height: 36px;
+    padding-inline: 14px;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    box-shadow:
+      inset 2px 2px 4px var(--pill-shade),
+      inset -2px -2px 4px hsl(0 0% 100%);
   }
 
   .add-todo-frequency {
