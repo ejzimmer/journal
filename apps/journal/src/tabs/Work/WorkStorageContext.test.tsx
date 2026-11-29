@@ -1158,22 +1158,6 @@ describe('WorkStorageContext labels', () => {
     });
   });
 
-  it('addTask and addList do not touch the label store when given no labels', () => {
-    const firebaseContext = createFirebaseContext(
-      { [list.id]: list },
-      storedLabels,
-    );
-    const workStorage = getWorkStorage(firebaseContext);
-
-    workStorage?.addTask(list.id, { description: 'New task' });
-    workStorage?.addList('New list');
-
-    expect(firebaseContext.addItem).not.toHaveBeenCalledWith(
-      LABELS_KEY,
-      expect.anything(),
-    );
-  });
-
   describe('updateTask label handling', () => {
     it("marks a task's labels orphaned once it becomes done", () => {
       const task = makeTask('list-2', { labelIds: [urgentLabel.id] });

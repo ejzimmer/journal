@@ -99,7 +99,10 @@ function findProjectNamesIn(listName: string) {
   return within(list)
     .getAllByRole('listitem')
     .filter((card) => card.parentElement === list)
-    .map((card) => card.querySelector('.project-name')?.textContent);
+    .map(
+      (card) =>
+        within(card).getByRole('button', { name: 'Project name' }).textContent,
+    );
 }
 
 async function toggleSubtask(

@@ -312,7 +312,11 @@ describe('editing a project', () => {
       expect(
         screen
           .getAllByRole('listitem')
-          .map((card) => card.querySelector('.project-name')?.textContent),
+          .map(
+            (card) =>
+              within(card).getByRole('button', { name: 'Project name' })
+                .textContent,
+          ),
       ).toEqual(['Hat']);
     });
   });
