@@ -119,6 +119,10 @@
         outline-offset: 1px;
       }
     }
+
+    svg {
+      width: 12px;
+    }
   }
 
   .sock-annotations {

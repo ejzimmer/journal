@@ -86,12 +86,6 @@
       }
     }
 
-    input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-
     svg {
       width: 18px;
     }
