@@ -114,7 +114,7 @@
     border: 0;
     border-radius: 6px;
     background: none;
-    color: var(--error-colour);
+    color: var(--delete-colour);
     cursor: pointer;
     opacity: 0;
 
@@ -133,7 +133,7 @@
     }
 
     &.confirming {
-      background: var(--error-colour);
+      background: var(--delete-colour);
       color: white;
     }
   }
