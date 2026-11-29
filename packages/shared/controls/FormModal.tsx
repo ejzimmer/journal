@@ -10,6 +10,7 @@ export type FormModalProps = {
   submitButtonContent?: React.ReactNode;
   submitButtonClassName?: string;
   cancelButtonContent?: React.ReactNode;
+  cancelButtonClassName?: string;
   onClose?: () => void;
   trigger: ModalProps['trigger'];
   formRef?: RefObject<HTMLFormElement | null>;

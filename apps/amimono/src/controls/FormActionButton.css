@@ -1,5 +1,4 @@
-/* The shared FormModal renders its own footer buttons, so they take this look from here. */
-:is(.form-action-button, dialog.modal .footer button) {
+.form-action-button {
   display: grid;
   place-items: center;
   width: 44px;
