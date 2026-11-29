@@ -5,7 +5,7 @@ import './Project.css';
 import { EmojiCheckbox } from 'shared/controls/EmojiCheckbox';
 import { ChevronDownIcon } from 'shared/icons/ChevronDown';
 import { SubtaskList } from './SubtaskList';
-import { SubtaskProgress } from './SubtaskProgress';
+import { SubtaskProgress } from 'shared/projects/SubtaskProgress';
 import {
   ProjectDetails,
   PROJECT_COLOURS,
@@ -168,8 +168,8 @@ export function Project({
         {status === 'in_progress' && (
           <div className="project-meta-row">
             <SubtaskProgress
-              done={doneSubtasks.length}
-              total={subtasks.length}
+              doneCount={doneSubtasks.length}
+              totalCount={subtasks.length}
             />
             <div className="project-actions">
               {onMoveToStart && (

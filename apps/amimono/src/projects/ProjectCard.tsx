@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { Drawer } from 'shared/drawer/Drawer';
+import { SubtaskProgress } from 'shared/projects/SubtaskProgress';
 
 import './ProjectCard.css';
 import { ProjectDrawer } from '../details/ProjectDrawer';
@@ -9,7 +10,6 @@ import { createProjectDraft, ProjectDraft } from '../edit/projectDraft';
 import { countProjectSubtasks } from './countProjectSubtasks';
 import { createCardStyle } from './createCardStyle';
 import { ProjectCardHeader } from './ProjectCardHeader';
-import { SubtaskProgress } from './SubtaskProgress';
 import { ListKey, Project } from './types';
 
 type ProjectCardProps = {
@@ -26,7 +26,6 @@ export function ProjectCard({ project, listKey, onMove }: ProjectCardProps) {
   const updateDraft = (changes: Partial<ProjectDraft>) =>
     setDraft((currentDraft) => currentDraft && { ...currentDraft, ...changes });
 
-  const subtaskCounts = countProjectSubtasks(project);
   const classNames = [
     'project-card',
     isExpanded && 'expanded',
@@ -54,9 +53,7 @@ export function ProjectCard({ project, listKey, onMove }: ProjectCardProps) {
             onToggleExpanded={() => setIsExpanded(!isExpanded)}
             onMove={onMove}
           />
-          {subtaskCounts.totalCount > 0 && (
-            <SubtaskProgress {...subtaskCounts} />
-          )}
+          <SubtaskProgress {...countProjectSubtasks(project)} />
         </>
       )}
       <Drawer isOpen={isExpanded}>

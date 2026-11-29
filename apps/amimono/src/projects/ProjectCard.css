@@ -112,4 +112,15 @@
       opacity: 0.85;
     }
   }
+
+  .subtask-progress {
+    --subtask-progress-track-colour: rgb(var(--card-pastel) / 0.8);
+    --subtask-progress-fill-colour: rgb(var(--card-dark));
+
+    margin: 6px 0 0 24px;
+    border-top: 1px solid rgb(var(--card-dark) / 0.3);
+    padding-top: 6px;
+    font-size: 13px;
+    color: hsl(0 0% 30%);
+  }
 }

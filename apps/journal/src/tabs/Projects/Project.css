@@ -313,30 +313,20 @@
     }
   }
 
-  .subtasks-progress {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  .subtask-progress {
+    --subtask-progress-track-colour: color(
+      from var(--project-colour) srgb r g b / 0.3
+    );
+    --subtask-progress-fill-colour: var(--project-colour-solid);
+
     flex-grow: 1;
-    min-width: 0;
+
+    progress::-webkit-progress-value {
+      transition: width 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
   }
 
-  .subtasks-progress-track {
-    flex-grow: 1;
-    height: 6px;
-    border-radius: 1000px;
-    overflow: hidden;
-    background: color(from var(--project-colour) srgb r g b / 0.3);
-  }
-
-  .subtasks-progress-fill {
-    height: 100%;
-    border-radius: 1000px;
-    background: var(--project-colour-solid);
-    transition: width 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
-  }
-
-  .subtasks-progress-count {
+  .subtask-progress-count {
     font-size: 0.72em;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
