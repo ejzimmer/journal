@@ -3,9 +3,9 @@ import { useState } from 'react';
 import './ProjectDrawer.css';
 import { ChevronDownIcon } from 'shared/icons/ChevronDown';
 import { PencilIcon } from 'shared/icons/Pencil';
-import { CardActionButton } from '../projects/CardActionButton';
 import { canStartProject } from '../projects/canStartProject';
 import { isProjectFinished } from '../projects/isProjectFinished';
+import { StartProjectButton } from '../projects/StartProjectButton';
 import { ListKey, Project } from '../projects/types';
 import { useProjectActions } from '../projects/useProjectActions';
 import { isRavelryCraft } from '../ravelry/isRavelryCraft';
@@ -47,9 +47,7 @@ export function ProjectDrawer({
           </button>
         )}
         {canStartProject(project, listKey) && (
-          <CardActionButton onClick={() => startProject(project.id)}>
-            Start
-          </CardActionButton>
+          <StartProjectButton onClick={() => startProject(project.id)} />
         )}
         {isRavelryCraft(project.craft) && isProjectFinished(project) && (
           <RavelryUpload project={project} craft={project.craft} />
