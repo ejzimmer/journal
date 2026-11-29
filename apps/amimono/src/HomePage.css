@@ -111,7 +111,7 @@
     width: 44px;
     height: 36px;
     padding: 0;
-    border: 2px solid var(--border-colour);
+    border: 2px solid transparent;
     border-radius: 6px;
     background: white;
     color: var(--delete-colour);
@@ -120,15 +120,8 @@
     &:hover,
     &:focus-visible {
       outline: none;
-      background:
-        linear-gradient(white, white) padding-box,
-        linear-gradient(
-            135deg in oklch,
-            var(--wool-colour),
-            var(--sock-yarn-colour)
-          )
-          border-box;
-      border-color: transparent;
+      background: var(--delete-colour);
+      color: white;
     }
 
     &.primary {
@@ -139,7 +132,6 @@
         var(--wool-colour),
         var(--acrylic-colour)
       );
-      border-color: transparent;
       background: var(--button-gradient) border-box;
       color: white;
       transition:
