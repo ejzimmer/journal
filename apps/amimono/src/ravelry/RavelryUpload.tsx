@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { FormModal } from 'shared/controls/FormModal';
+import { ArrowUpIcon } from 'shared/icons/ArrowUp';
 import { TickIcon } from 'shared/icons/Tick';
 import { XIcon } from 'shared/icons/X';
 
@@ -74,7 +75,10 @@ export function RavelryUpload({ project, craft }: RavelryUploadProps) {
         project.ravelryUrl ? (
           <CardActionLink href={project.ravelryUrl}>On Ravelry</CardActionLink>
         ) : (
-          <CardActionButton {...props}>Upload to Ravelry</CardActionButton>
+          <CardActionButton {...props}>
+            <ArrowUpIcon width="12" aria-hidden="true" />
+            <span className="visually-hidden">Upload to </span>Ravelry
+          </CardActionButton>
         )
       }
       onSubmit={uploadProject}

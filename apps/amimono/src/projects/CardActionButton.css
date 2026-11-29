@@ -1,5 +1,8 @@
 .card-action-button {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   padding: 2px 12px;
   border: 2px solid transparent;
   border-radius: 999px;
