@@ -3,7 +3,10 @@ import { useState } from 'react';
 import './ProjectDrawer.css';
 import { ChevronDownIcon } from 'shared/icons/ChevronDown';
 import { PencilIcon } from 'shared/icons/Pencil';
-import { Project } from '../projects/types';
+import { CardActionButton } from '../projects/CardActionButton';
+import { canStartProject } from '../projects/canStartProject';
+import { ListKey, Project } from '../projects/types';
+import { useProjectActions } from '../projects/useProjectActions';
 import { getSockProgress } from '../socks/getSockProgress';
 import { SockTracker } from '../socks/SockTracker';
 import { SubtaskList } from '../subtasks/SubtaskList';
@@ -13,13 +16,19 @@ import { ProjectNotes } from './ProjectNotes';
 
 type ProjectDrawerProps = {
   project: Project;
+  listKey: ListKey;
   onEdit: () => void;
 };
 
-export function ProjectDrawer({ project, onEdit }: ProjectDrawerProps) {
+export function ProjectDrawer({
+  project,
+  listKey,
+  onEdit,
+}: ProjectDrawerProps) {
   const [areDetailsOpen, setAreDetailsOpen] = useState(false);
   const hasDetails = hasProjectDetails(project);
   const socks = getSockProgress(project);
+  const { startProject } = useProjectActions();
 
   return (
     <div className="project-drawer">
@@ -33,6 +42,11 @@ export function ProjectDrawer({ project, onEdit }: ProjectDrawerProps) {
             <ChevronDownIcon />
             Details
           </button>
+        )}
+        {canStartProject(project, listKey) && (
+          <CardActionButton onClick={() => startProject(project.id)}>
+            Start
+          </CardActionButton>
         )}
         <button
           className="card-control edit-button"
