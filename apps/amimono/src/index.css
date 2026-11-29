@@ -20,6 +20,7 @@ body {
   --action-colour-dark: hsl(211 81% 36%);
   --success-colour: hsl(108 81% 36%);
   --error-colour: hsl(10 89% 41%);
+  --delete-colour: hsl(355 75% 64%);
 
   color: var(--body-colour);
 }
