@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { CSSProperties, useEffect, useRef, useState } from 'react';
 
 import './Switch.css';
+
+type SwitchOrientation = 'horizontal' | 'vertical';
 
 type SwitchProps<T extends string> = {
   options: T[];
@@ -9,6 +11,8 @@ type SwitchProps<T extends string> = {
   name: string;
   Option?: React.FC<{ value: T }>;
   className?: string;
+  label?: string;
+  orientation?: SwitchOrientation;
 };
 
 export function Switch<T extends string>({
@@ -18,10 +22,11 @@ export function Switch<T extends string>({
   name,
   Option,
   className,
+  label,
+  orientation = 'horizontal',
 }: SwitchProps<T>) {
   const radioGroupRef = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState<number>();
-  const [left, setLeft] = useState<number>();
+  const [indicatorPosition, setIndicatorPosition] = useState<CSSProperties>();
 
   useEffect(() => {
     const radioGroup = radioGroupRef.current;
@@ -37,10 +42,23 @@ export function Switch<T extends string>({
         return;
       }
 
-      setWidth(checkedOptionLabel.clientWidth);
-      const labelLeft = checkedOptionLabel.getBoundingClientRect().left;
-      const parentLeft = radioGroup.getBoundingClientRect().left;
-      setLeft(labelLeft - parentLeft - 1);
+      const labelBounds = checkedOptionLabel.getBoundingClientRect();
+      const radioGroupBounds = radioGroup.getBoundingClientRect();
+      setIndicatorPosition(
+        orientation === 'vertical'
+          ? {
+              top:
+                labelBounds.top - radioGroupBounds.top - radioGroup.clientTop,
+              height: checkedOptionLabel.clientHeight,
+            }
+          : {
+              left:
+                labelBounds.left -
+                radioGroupBounds.left -
+                radioGroup.clientLeft,
+              width: checkedOptionLabel.clientWidth,
+            },
+      );
     };
 
     positionIndicator();
@@ -48,16 +66,14 @@ export function Switch<T extends string>({
     const observer = new ResizeObserver(positionIndicator);
     observer.observe(radioGroup);
     return () => observer.disconnect();
-  }, [value]);
-
-  const borderRadiusLeft = value === options[0] ? 'inherit' : undefined;
-  const borderRadiusRight =
-    value === options[options.length - 1] ? 'inherit' : undefined;
+  }, [value, orientation]);
 
   return (
     <div
       ref={radioGroupRef}
       role="radiogroup"
+      aria-label={label}
+      aria-orientation={orientation}
       className={`switch ${className ?? ''}`.trim()}
     >
       {options.map((option) => {
@@ -79,15 +95,44 @@ export function Switch<T extends string>({
         <div
           className="indicator"
           style={{
-            width,
-            left,
-            borderTopLeftRadius: borderRadiusLeft,
-            borderTopRightRadius: borderRadiusRight,
-            borderBottomLeftRadius: borderRadiusLeft,
-            borderBottomRightRadius: borderRadiusRight,
+            ...indicatorPosition,
+            ...getIndicatorCornerRadii({
+              isFirst: value === options[0],
+              isLast: value === options[options.length - 1],
+              orientation,
+            }),
           }}
         />
       )}
     </div>
   );
+}
+
+type IndicatorCorners = {
+  isFirst: boolean;
+  isLast: boolean;
+  orientation: SwitchOrientation;
+};
+
+function getIndicatorCornerRadii({
+  isFirst,
+  isLast,
+  orientation,
+}: IndicatorCorners): CSSProperties {
+  const startRadius = isFirst ? 'inherit' : undefined;
+  const endRadius = isLast ? 'inherit' : undefined;
+
+  return orientation === 'vertical'
+    ? {
+        borderTopLeftRadius: startRadius,
+        borderTopRightRadius: startRadius,
+        borderBottomLeftRadius: endRadius,
+        borderBottomRightRadius: endRadius,
+      }
+    : {
+        borderTopLeftRadius: startRadius,
+        borderBottomLeftRadius: startRadius,
+        borderTopRightRadius: endRadius,
+        borderBottomRightRadius: endRadius,
+      };
 }

@@ -1,12 +1,16 @@
 import { useId } from 'react';
+import { Switch } from 'shared/controls/Switch';
+import { SwitchIconOption } from 'shared/controls/SwitchIconOption';
 import { ArrowDownIcon } from 'shared/icons/ArrowDown';
 import { ArrowUpIcon } from 'shared/icons/ArrowUp';
 import { SockDirection } from './types';
 
-const DIRECTIONS = [
-  { direction: 'cuff_down', label: 'Cuff down', Icon: ArrowDownIcon },
-  { direction: 'toe_up', label: 'Toe up', Icon: ArrowUpIcon },
-] as const;
+const DIRECTIONS = {
+  cuff_down: { label: 'Cuff down', Icon: ArrowDownIcon },
+  toe_up: { label: 'Toe up', Icon: ArrowUpIcon },
+} satisfies Record<SockDirection, object>;
+
+const DIRECTION_OPTIONS = Object.keys(DIRECTIONS) as SockDirection[];
 
 type DirectionSwitchProps = {
   value: SockDirection;
@@ -17,21 +21,24 @@ export function DirectionSwitch({ value, onChange }: DirectionSwitchProps) {
   const name = useId();
 
   return (
-    <fieldset className="sock-direction" aria-label="Knitting direction">
-      {DIRECTIONS.map(({ direction, label, Icon }) => (
-        <label key={direction} title={label}>
-          <input
-            type="radio"
-            className="hidden"
-            name={name}
-            value={direction}
-            aria-label={label}
-            checked={value === direction}
-            onChange={() => onChange(direction)}
-          />
-          <Icon width="12px" />
-        </label>
-      ))}
-    </fieldset>
+    <Switch
+      label="Knitting direction"
+      options={DIRECTION_OPTIONS}
+      value={value}
+      onChange={onChange}
+      name={name}
+      Option={DirectionOption}
+      className="sock-direction"
+    />
+  );
+}
+
+function DirectionOption({ value }: { value: SockDirection }) {
+  return (
+    <SwitchIconOption
+      {...DIRECTIONS[value]}
+      tooltipPosition="top"
+      className="direction-option"
+    />
   );
 }
