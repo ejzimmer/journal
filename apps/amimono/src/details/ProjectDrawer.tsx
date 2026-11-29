@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Ref, useState } from 'react';
 
 import './ProjectDrawer.css';
 import { IconButton } from 'shared/controls/IconButton';
@@ -22,12 +22,14 @@ type ProjectDrawerProps = {
   project: Project;
   listKey: ListKey;
   onEdit: () => void;
+  editButtonRef: Ref<HTMLButtonElement>;
 };
 
 export function ProjectDrawer({
   project,
   listKey,
   onEdit,
+  editButtonRef,
 }: ProjectDrawerProps) {
   const [areDetailsOpen, setAreDetailsOpen] = useState(false);
   const hasDetails = hasProjectDetails(project);
@@ -56,6 +58,7 @@ export function ProjectDrawer({
         <IconButton
           className="card-control edit-button"
           label="Edit project"
+          ref={editButtonRef}
           onClick={onEdit}
         >
           <PencilIcon width="17" />

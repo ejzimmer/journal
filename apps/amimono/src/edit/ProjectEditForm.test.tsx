@@ -98,6 +98,19 @@ describe('editing a project', () => {
   });
 
   describe('saving', () => {
+    it('returns focus to the edit button', async () => {
+      const { user } = renderHomePage(seed);
+      await openEditForm(user, 'Cardigan');
+
+      await user.click(screen.getByRole('button', { name: 'Save changes' }));
+
+      expect(
+        within(findCard('Cardigan')).getByRole('button', {
+          name: 'Edit project',
+        }),
+      ).toHaveFocus();
+    });
+
     it('shows the new name and type on the card, with its subtasks kept', async () => {
       const { user } = renderHomePage(seed);
       await openEditForm(user, 'Cardigan');
@@ -296,6 +309,19 @@ describe('editing a project', () => {
       await user.click(screen.getByRole('button', { name: 'Cancel changes' }));
 
       expect(findCard('Cardigan')).toBeInTheDocument();
+    });
+
+    it('returns focus to the edit button', async () => {
+      const { user } = renderHomePage(seed);
+      await openEditForm(user, 'Cardigan');
+
+      await user.click(screen.getByRole('button', { name: 'Cancel changes' }));
+
+      expect(
+        within(findCard('Cardigan')).getByRole('button', {
+          name: 'Edit project',
+        }),
+      ).toHaveFocus();
     });
   });
 

@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { useFocusReturn } from 'shared/controls/useFocusReturn';
 import { Drawer } from 'shared/drawer/Drawer';
 
 import './ProjectCard.css';
@@ -22,6 +23,7 @@ export function ProjectCard({ project, listKey, onMove }: ProjectCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [draft, setDraft] = useState<ProjectDraft>();
   const editFormId = useId();
+  const { triggerRef: editButtonRef, closeAndFocusTrigger } = useFocusReturn();
 
   const updateDraft = (changes: Partial<ProjectDraft>) =>
     setDraft((currentDraft) => currentDraft && { ...currentDraft, ...changes });
@@ -67,13 +69,14 @@ export function ProjectCard({ project, listKey, onMove }: ProjectCardProps) {
             listKey={listKey}
             draft={draft}
             onChange={updateDraft}
-            onClose={() => setDraft(undefined)}
+            onClose={() => closeAndFocusTrigger(() => setDraft(undefined))}
           />
         ) : (
           <ProjectDrawer
             project={project}
             listKey={listKey}
             onEdit={() => setDraft(createProjectDraft(project))}
+            editButtonRef={editButtonRef}
           />
         )}
       </Drawer>

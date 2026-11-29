@@ -1,16 +1,13 @@
-import { useRef, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { useState } from 'react';
+import { useFocusReturn } from './useFocusReturn';
 
 export function useFormToggle<T extends HTMLElement = HTMLButtonElement>() {
   const [isFormOpen, setIsFormOpen] = useState(false);
-  const triggerRef = useRef<T>(null);
+  const { triggerRef, closeAndFocusTrigger } = useFocusReturn<T>();
 
   const openForm = () => setIsFormOpen(true);
 
-  const closeForm = () => {
-    flushSync(() => setIsFormOpen(false));
-    triggerRef.current?.focus();
-  };
+  const closeForm = () => closeAndFocusTrigger(() => setIsFormOpen(false));
 
   const toggleForm = () => {
     if (isFormOpen) {
