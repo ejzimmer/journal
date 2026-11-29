@@ -1,13 +1,13 @@
 import { FormEvent, useState } from 'react';
 
 import './AddProjectForm.css';
-import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
 import { CraftPicker } from '../edit/CraftPicker';
 import { TypePicker } from '../edit/TypePicker';
 import { createCardStyle } from './createCardStyle';
 import { NON_BLANK_PATTERN } from './nonBlankPattern';
 import { Craft, ProjectType } from './types';
+import { FormActionButton } from '../controls/FormActionButton';
 
 type AddProjectFormProps = {
   onAdd: (description: string, type: ProjectType, craft?: Craft) => void;
@@ -39,13 +39,9 @@ export function AddProjectForm({ onAdd }: AddProjectFormProps) {
       />
       <CraftPicker craft={craft} onChange={setCraft} hideLabel />
       <TypePicker type={type} onChange={setType} hideLabel />
-      <IconButton
-        type="submit"
-        className="form-action primary"
-        label="Add project"
-      >
+      <FormActionButton type="submit" primary label="Add project">
         <PlusIcon width="16" strokeWidth="3" />
-      </IconButton>
+      </FormActionButton>
     </form>
   );
 }

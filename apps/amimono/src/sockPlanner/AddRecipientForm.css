@@ -68,4 +68,8 @@
     font-size: 14px;
     color: white;
   }
+
+  .form-action-button.primary {
+    border-color: white;
+  }
 }

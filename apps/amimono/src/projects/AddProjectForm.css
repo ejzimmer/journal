@@ -48,4 +48,8 @@
       border-top-color: white;
     }
   }
+
+  .form-action-button.primary {
+    border-color: white;
+  }
 }
