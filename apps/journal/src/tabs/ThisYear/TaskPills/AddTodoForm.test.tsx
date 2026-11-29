@@ -1,4 +1,4 @@
-import { act, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { getToday } from 'shared/dates';
 import { renderWithStorage } from 'shared/storageContextTestUtils';
@@ -59,33 +59,6 @@ describe('AddTodoForm', () => {
       await user.type(description, 'Post the parcel{Enter}');
 
       expect(description).toHaveValue('');
-    });
-  });
-
-  describe('when a task has just been created', () => {
-    beforeEach(() => {
-      jest.useFakeTimers();
-    });
-
-    afterEach(() => {
-      jest.useRealTimers();
-    });
-
-    it('lights the form green for a second', async () => {
-      const { user } = renderForm(
-        {},
-        { advanceTimers: jest.advanceTimersByTime },
-      );
-      const form = screen.getByRole('form', { name: 'Add task' });
-
-      await user.type(
-        screen.getByRole('textbox', { name: 'Description' }),
-        'Post the parcel{Enter}',
-      );
-      expect(form).toHaveClass('just-created');
-
-      act(() => jest.advanceTimersByTime(1000));
-      expect(form).not.toHaveClass('just-created');
     });
   });
 

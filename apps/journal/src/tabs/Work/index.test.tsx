@@ -103,7 +103,7 @@ async function renderWork(lists: Record<string, unknown>) {
 }
 
 describe('Work', () => {
-  it('settles instead of reordering its lists forever', async () => {
+  it('shows lists whose positions are already in order', async () => {
     await renderWork({
       'list-today': createList('list-today', 'Today', 0, {
         'task-1': createTask('task-1', 'Fix the thing', 0, 'list-today'),
@@ -115,7 +115,7 @@ describe('Work', () => {
     expect(await screen.findByText('Fix the thing')).toBeInTheDocument();
   });
 
-  it('still tidies up positions that are out of order', async () => {
+  it('renumbers positions that are out of order', async () => {
     await renderWork({
       'list-today': createList('list-today', 'Today', 0, {
         'task-1': createTask('task-1', 'Fix the thing', 7, 'list-today'),

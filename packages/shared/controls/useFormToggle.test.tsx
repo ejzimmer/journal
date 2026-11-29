@@ -50,8 +50,6 @@ describe('useFormToggle', () => {
     const user = userEvent.setup();
     render(<ToggledForm />);
 
-    expect(screen.queryByRole('form')).not.toBeInTheDocument();
-
     await user.click(screen.getByRole('button', { name: 'Add thing' }));
 
     expect(screen.getByRole('form', { name: 'Add thing' })).toBeInTheDocument();

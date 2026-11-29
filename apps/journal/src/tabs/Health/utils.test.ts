@@ -1,4 +1,4 @@
-import { setupDays, STARTING_BALANCE } from './utils';
+import { getWeekLowestShare, setupDays, STARTING_BALANCE } from './utils';
 import { DayData } from '../../types';
 
 describe('setupDays', () => {
@@ -27,5 +27,29 @@ describe('setupDays', () => {
     expect(days[2].balance).toBe(STARTING_BALANCE - 400);
 
     expect(days[3].balance).toBe(STARTING_BALANCE - 400 + 200);
+  });
+});
+
+describe('getWeekLowestShare', () => {
+  describe('for a week between the lowest week and 19,000', () => {
+    it('puts a week halfway between them at half', () => {
+      expect(getWeekLowestShare({ balance: 17000, lowestBalance: 15000 })).toBe(
+        0.5,
+      );
+    });
+
+    it('gives weeks in the same thousand the same share', () => {
+      expect(getWeekLowestShare({ balance: 17453, lowestBalance: 15000 })).toBe(
+        getWeekLowestShare({ balance: 17999, lowestBalance: 15000 }),
+      );
+    });
+
+    it('gives a week in a lower thousand a larger share', () => {
+      expect(
+        getWeekLowestShare({ balance: 17999, lowestBalance: 15000 }),
+      ).toBeGreaterThan(
+        getWeekLowestShare({ balance: 18076, lowestBalance: 15000 }),
+      );
+    });
   });
 });

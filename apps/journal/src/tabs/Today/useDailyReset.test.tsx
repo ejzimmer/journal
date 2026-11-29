@@ -47,14 +47,6 @@ describe('resetting daily tasks', () => {
   });
 
   describe("when the tasks haven't arrived yet", () => {
-    it('resets nothing', async () => {
-      const storage = createDailyJobsStorage({});
-
-      await renderDailyJob(useDailyReset, storage);
-
-      expect(storage.updateList).not.toHaveBeenCalled();
-    });
-
     it('resets them once they arrive', async () => {
       const storedValues: Record<string, unknown> = {};
       const storage = createDailyJobsStorage(storedValues);

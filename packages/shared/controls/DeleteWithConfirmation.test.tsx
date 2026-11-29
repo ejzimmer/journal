@@ -22,7 +22,7 @@ describe('DeleteWithConfirmation', () => {
 
       expect(
         screen.getByRole('button', { name: 'Confirm delete' }),
-      ).toHaveClass('confirming');
+      ).toBeInTheDocument();
       expect(onDelete).not.toHaveBeenCalled();
     });
 

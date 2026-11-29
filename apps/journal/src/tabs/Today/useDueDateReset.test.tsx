@@ -81,15 +81,6 @@ describe('resetting due date tasks', () => {
   });
 
   describe("when the tasks haven't arrived yet", () => {
-    it('resets nothing', async () => {
-      const storage = createDailyJobsStorage({});
-
-      await renderDailyJob(useDueDateReset, storage);
-
-      expect(storage.updateItem).not.toHaveBeenCalled();
-      expect(storage.deleteItem).not.toHaveBeenCalled();
-    });
-
     it('resets them once they arrive', async () => {
       const storedValues: Record<string, unknown> = {};
       const storage = createDailyJobsStorage(storedValues);

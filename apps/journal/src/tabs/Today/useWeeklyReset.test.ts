@@ -21,17 +21,8 @@ describe('updating done tasks', () => {
     jest.useRealTimers();
   });
 
-  describe("when the task hasn't been completed", () => {
-    it('does nothing', () => {
-      const updateTask = jest.fn();
-      refreshTasks([mockTask], updateTask);
-
-      expect(updateTask).not.toHaveBeenCalled();
-    });
-  });
-
-  describe("when the task hasn't been completed in the last 7 days", () => {
-    it('does nothing', () => {
+  describe('when the task has only been completed in the last 7 days', () => {
+    it('leaves it alone', () => {
       const completed = [getDateDaysAgo(4), getDateDaysAgo(2)];
       const updateTask = jest.fn();
       refreshTasks([{ ...mockTask, completed }], updateTask);

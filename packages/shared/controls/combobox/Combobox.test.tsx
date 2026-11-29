@@ -34,11 +34,10 @@ describe('Combobox', () => {
         const user = userEvent.setup();
         render(<Combobox {...commonProps} value={options[0]} />);
         const popover = screen.getByTestId('popover');
-        jest.spyOn(popover, 'showPopover');
 
         await user.type(screen.getByRole('combobox'), ' ');
 
-        expect(popover.showPopover).toHaveBeenCalled();
+        expect(popover.matches(':popover-open')).toBe(true);
       });
     });
 
@@ -47,11 +46,10 @@ describe('Combobox', () => {
         const user = userEvent.setup();
         render(<Combobox {...commonProps} value={options[0]} />);
         const popover = screen.getByTestId('popover');
-        jest.spyOn(popover, 'showPopover');
 
         await user.click(screen.getByRole('combobox'));
 
-        expect(popover.showPopover).toHaveBeenCalled();
+        expect(popover.matches(':popover-open')).toBe(true);
       });
     });
 
@@ -60,12 +58,11 @@ describe('Combobox', () => {
         const user = userEvent.setup();
         render(<Combobox {...commonProps} value={options[0]} />);
         const popover = screen.getByTestId('popover');
-        jest.spyOn(popover, 'showPopover');
 
         await user.click(screen.getByTestId('arrow'));
 
         expect(screen.getByRole('combobox')).toHaveFocus();
-        expect(popover.showPopover).toHaveBeenCalled();
+        expect(popover.matches(':popover-open')).toBe(true);
       });
     });
   });
@@ -75,15 +72,13 @@ describe('Combobox', () => {
       const user = userEvent.setup();
       render(<Combobox {...commonProps} />);
       const popover = screen.getByTestId('popover');
-      jest.spyOn(popover, 'showPopover');
-      jest.spyOn(popover, 'hidePopover');
       const input = screen.getByRole('combobox');
 
       await user.type(input, ' ');
-      expect(popover.showPopover).toHaveBeenCalled();
+      expect(popover.matches(':popover-open')).toBe(true);
       await user.keyboard('{Tab}');
 
-      expect(popover.hidePopover).toHaveBeenCalled();
+      expect(popover.matches(':popover-open')).toBe(false);
       expect(input).toHaveValue('');
     });
   });
@@ -190,14 +185,13 @@ describe('Combobox', () => {
             <Combobox {...commonProps} onChange={onChange} />,
           );
           const popover = screen.getByTestId('popover');
-          jest.spyOn(popover, 'showPopover');
           const input = screen.getByRole('combobox');
 
           await user.tab();
           await user.type(input, '{ArrowDown}');
 
           expect(onChange).toHaveBeenCalledWith(options[0]);
-          expect(popover.showPopover).not.toHaveBeenCalled();
+          expect(popover.matches(':popover-open')).toBe(false);
 
           rerender(
             <Combobox
@@ -226,7 +220,6 @@ describe('Combobox', () => {
           });
           const input = screen.getByRole('combobox');
           const popover = screen.getByTestId('popover');
-          jest.spyOn(popover, 'hidePopover');
           await user.tab();
           await user.type(input, ' '); // open popover
 
@@ -239,7 +232,7 @@ describe('Combobox', () => {
 
           expect(onChange).toHaveBeenCalledWith(options[1]);
           expect(onKeydown).not.toHaveBeenCalled();
-          expect(popover.hidePopover).toHaveBeenCalled();
+          expect(popover.matches(':popover-open')).toBe(false);
         });
       });
     });
@@ -250,12 +243,11 @@ describe('Combobox', () => {
         const onChange = jest.fn();
         render(<Combobox {...commonProps} onChange={onChange} />);
         const popover = screen.getByTestId('popover');
-        jest.spyOn(popover, 'showPopover');
         const input = screen.getByRole('combobox');
 
         await user.type(input, 'g');
 
-        expect(popover.showPopover).toHaveBeenCalled();
+        expect(popover.matches(':popover-open')).toBe(true);
         expect(onChange).toHaveBeenCalledWith({ id: '5', label: 'g' });
 
         expect(
@@ -342,7 +334,6 @@ describe('Combobox', () => {
         const onChange = jest.fn();
         render(<Combobox {...commonProps} onChange={onChange} />);
         const popover = screen.getByTestId('popover');
-        jest.spyOn(popover, 'hidePopover');
         const input = screen.getByRole('combobox');
 
         await user.type(input, 'g');
@@ -350,7 +341,7 @@ describe('Combobox', () => {
 
         expect(onChange).toHaveBeenCalledWith(options[3]);
         expect(input).toHaveValue('');
-        expect(popover.hidePopover).toHaveBeenCalled();
+        expect(popover.matches(':popover-open')).toBe(false);
       });
     });
 
@@ -433,12 +424,11 @@ describe('Combobox', () => {
           const onChange = jest.fn();
           render(<Combobox {...multivalueProps} onChange={onChange} />);
           const popover = screen.getByTestId('popover');
-          jest.spyOn(popover, 'showPopover');
           const input = screen.getByRole('combobox');
 
           await user.type(input, '{ArrowUp}');
 
-          expect(popover.showPopover).toHaveBeenCalled();
+          expect(popover.matches(':popover-open')).toBe(true);
           expect(onChange).not.toHaveBeenCalled();
 
           await user.type(input, '{Enter}');
@@ -461,7 +451,6 @@ describe('Combobox', () => {
           });
           const input = screen.getByRole('combobox');
           const popover = screen.getByTestId('popover');
-          jest.spyOn(popover, 'hidePopover');
           await user.tab();
           await user.type(input, ' '); // open popover
 
@@ -474,7 +463,7 @@ describe('Combobox', () => {
 
           expect(onChange).toHaveBeenCalledWith([options[0], options[1]]);
           expect(onKeydown).not.toHaveBeenCalled();
-          expect(popover.hidePopover).not.toHaveBeenCalled();
+          expect(popover.matches(':popover-open')).toBe(true);
         });
       });
     });
@@ -485,11 +474,10 @@ describe('Combobox', () => {
         const onChange = jest.fn();
         render(<Combobox {...multivalueProps} onChange={onChange} />);
         const popover = screen.getByTestId('popover');
-        jest.spyOn(popover, 'showPopover');
         const input = screen.getByRole('combobox');
 
         await user.type(input, 'gr');
-        expect(popover.showPopover).toHaveBeenCalled();
+        expect(popover.matches(':popover-open')).toBe(true);
         expect(onChange).not.toHaveBeenCalled();
         await user.type(input, '{Enter}');
         expect(onChange).toHaveBeenCalledWith([options[0], options[2]]);
@@ -625,7 +613,6 @@ describe('Combobox', () => {
         const onChange = jest.fn();
         render(<Combobox {...multivalueProps} onChange={onChange} />);
         const popover = screen.getByTestId('popover');
-        jest.spyOn(popover, 'hidePopover');
         const input = screen.getByRole('combobox');
 
         await user.type(input, 'g');

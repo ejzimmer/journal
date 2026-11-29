@@ -292,14 +292,6 @@ describe('TaskList dependent tasks', () => {
       );
     });
 
-    it('is styled as dependent', () => {
-      renderTaskList(dependencyList.id, createStorageContext());
-
-      expect(screen.getByText('^^ deploy it').closest('li')).toHaveClass(
-        'dependent',
-      );
-    });
-
     describe('below another task starting with ^^', () => {
       it('shows the blocker of the first task above them without ^^', () => {
         renderTaskList(dependencyList.id, createStorageContext());

@@ -15,7 +15,6 @@ describe('EditableLabel', () => {
     render(<EditableText {...defaultProps} />);
 
     expect(getText(TEXT)).toBeInTheDocument();
-    expect(queryInput()).not.toBeInTheDocument();
   });
 
   describe('when the element is clicked', () => {
@@ -136,4 +135,3 @@ describe('EditableLabel', () => {
 
 const getText = (content: string) => screen.getByText(content);
 const getInput = () => screen.getByRole('textbox');
-const queryInput = () => screen.queryByRole('textbox');

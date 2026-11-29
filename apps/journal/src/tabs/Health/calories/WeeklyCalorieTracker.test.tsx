@@ -17,7 +17,7 @@ const mockDays: Balance[] = Array.from({ length: 18 }).map((_, index) => {
 });
 
 describe('WeeklyCalorieTracker', () => {
-  it("doesn't show a duplicate bar when today completes a week", () => {
+  it('shows one bar when today completes the first week', () => {
     render(<WeeklyCalorieTracker days={mockDays.slice(0, 7)} />);
 
     const bars = screen.getAllByText(/^\d+ Jan: /);
@@ -94,19 +94,6 @@ describe('WeeklyCalorieTracker', () => {
       it('shades it between the darkest and lightest greens', () => {
         const [, between] = renderWeeks([15000, 17000, 19000]);
         expect(between).toHaveClass('week-between');
-        expect(between).toHaveStyle({ '--lowest-share': '50%' });
-      });
-
-      it('gives weeks in the same thousand the same shade', () => {
-        const [, first, second] = renderWeeks([15000, 17453, 17999]);
-        expect(first).toHaveStyle({ '--lowest-share': '50%' });
-        expect(second).toHaveStyle({ '--lowest-share': '50%' });
-      });
-
-      it('gives weeks in different thousands different shades', () => {
-        const [, first, second] = renderWeeks([15000, 17999, 18076]);
-        expect(first).toHaveStyle({ '--lowest-share': '50%' });
-        expect(second).toHaveStyle({ '--lowest-share': '25%' });
       });
     });
   });

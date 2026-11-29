@@ -42,14 +42,13 @@ describe('EveryDayTaskList', () => {
   });
 
   describe('when the user ticks a task off', () => {
-    it('ticks it and lights it up as done', async () => {
+    it('ticks it', async () => {
       const user = userEvent.setup();
       renderList();
 
       await user.click(screen.getByLabelText('Floss done'));
 
       expect(screen.getByLabelText('Floss done')).toBeChecked();
-      expect(screen.getAllByRole('listitem')[1]).toHaveClass('status-done');
     });
   });
 

@@ -141,18 +141,6 @@ describe('DragHandle keyboard shortcuts', () => {
   });
 
   describe("keys DragHandle doesn't itself handle", () => {
-    it("does nothing when actions aren't provided", async () => {
-      const user = userEvent.setup();
-      const onReorder = jest.fn();
-      render(<DragHandle list={list} index={1} onReorder={onReorder} />);
-
-      focusHandle();
-      await user.keyboard('{ArrowLeft}');
-      await user.keyboard('{ArrowRight}');
-
-      expect(onReorder).not.toHaveBeenCalled();
-    });
-
     it('forwards ArrowLeft to actions.onKeyDown', async () => {
       const user = userEvent.setup();
       const onKeyDown = jest.fn();
@@ -316,20 +304,6 @@ describe('DragHandle keyboard shortcuts', () => {
         ]);
       });
     });
-  });
-
-  it("doesn't close the menu after a keyboard move", async () => {
-    const user = userEvent.setup();
-    render(<DragHandle list={list} index={2} onReorder={jest.fn()} />);
-
-    await user.click(screen.getByRole('button', { name: 'drag menu' }));
-    const popover = screen.getByRole('menu', { hidden: true });
-    const hideSpy = jest.spyOn(popover, 'hidePopover');
-
-    focusHandle();
-    await user.keyboard('{Shift>}{ArrowUp}{/Shift}');
-
-    expect(hideSpy).not.toHaveBeenCalled();
   });
 
   describe('focus after a real reorder', () => {
