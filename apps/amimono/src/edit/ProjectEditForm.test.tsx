@@ -81,9 +81,6 @@ describe('editing a project', () => {
 
       await openEditForm(user, 'Cardigan');
 
-      expect(screen.getByRole('textbox', { name: 'Name' })).toHaveValue(
-        'Cardigan',
-      );
       expect(
         within(screen.getByRole('form', { name: 'Edit project' })).getByRole(
           'radio',
@@ -106,19 +103,29 @@ describe('editing a project', () => {
   });
 
   describe('saving', () => {
-    it('shows the new name and type on the card, with its subtasks kept', async () => {
+    it('returns focus to the edit button', async () => {
       const { user } = renderHomePage(seed);
       await openEditForm(user, 'Cardigan');
 
-      const nameInput = screen.getByRole('textbox', { name: 'Name' });
-      await user.clear(nameInput);
-      await user.type(nameInput, 'Telja');
+      await user.click(screen.getByRole('button', { name: 'Save changes' }));
+
+      expect(
+        within(findCard('Cardigan')).getByRole('button', {
+          name: 'Edit project',
+        }),
+      ).toHaveFocus();
+    });
+
+    it('shows the new type on the card, with its subtasks kept', async () => {
+      const { user } = renderHomePage(seed);
+      await openEditForm(user, 'Cardigan');
+
       const form = within(screen.getByRole('form', { name: 'Edit project' }));
       await user.click(form.getByRole('combobox', { name: 'Type' }));
       await user.click(form.getByRole('option', { name: 'Jumper' }));
       await user.click(screen.getByRole('button', { name: 'Save changes' }));
 
-      const card = within(findCard('Telja'));
+      const card = within(findCard('Cardigan'));
       expect(card.getByRole('img', { name: 'Jumper' })).toBeInTheDocument();
       expect(card.getByRole('checkbox', { name: 'Swatch done' })).toBeChecked();
     });
@@ -274,32 +281,6 @@ describe('editing a project', () => {
       });
     });
 
-    describe('when the name is blank', () => {
-      it('stays in edit mode', async () => {
-        const { user } = renderHomePage(seed);
-        await openEditForm(user, 'Cardigan');
-
-        await user.clear(screen.getByRole('textbox', { name: 'Name' }));
-        await user.click(screen.getByRole('button', { name: 'Save changes' }));
-
-        expect(screen.getByRole('textbox', { name: 'Name' })).toBeInvalid();
-      });
-    });
-
-    describe('when the name is only spaces', () => {
-      it('stays in edit mode', async () => {
-        const { user } = renderHomePage(seed);
-        await openEditForm(user, 'Cardigan');
-
-        const nameInput = screen.getByRole('textbox', { name: 'Name' });
-        await user.clear(nameInput);
-        await user.type(nameInput, '   ');
-        await user.click(screen.getByRole('button', { name: 'Save changes' }));
-
-        expect(screen.getByRole('textbox', { name: 'Name' })).toBeInvalid();
-      });
-    });
-
     describe('when a yarn gets a second gauge', () => {
       it('shows both gauges with the yarn', async () => {
         const { user } = renderHomePage(seed);
@@ -346,10 +327,27 @@ describe('editing a project', () => {
       const { user } = renderHomePage(seed);
       await openEditForm(user, 'Cardigan');
 
-      await user.type(screen.getByRole('textbox', { name: 'Name' }), '!!');
+      const form = within(screen.getByRole('form', { name: 'Edit project' }));
+      await user.click(form.getByRole('combobox', { name: 'Type' }));
+      await user.click(form.getByRole('option', { name: 'Jumper' }));
       await user.click(screen.getByRole('button', { name: 'Cancel changes' }));
 
-      expect(findCard('Cardigan')).toBeInTheDocument();
+      expect(
+        within(findCard('Cardigan')).getByRole('img', { name: 'Cardigan' }),
+      ).toBeInTheDocument();
+    });
+
+    it('returns focus to the edit button', async () => {
+      const { user } = renderHomePage(seed);
+      await openEditForm(user, 'Cardigan');
+
+      await user.click(screen.getByRole('button', { name: 'Cancel changes' }));
+
+      expect(
+        within(findCard('Cardigan')).getByRole('button', {
+          name: 'Edit project',
+        }),
+      ).toHaveFocus();
     });
   });
 
@@ -357,14 +355,14 @@ describe('editing a project', () => {
     it('removes the project once confirmed', async () => {
       const { user } = renderHomePage(seed);
       await openEditForm(user, 'Cardigan');
-      const nameInput = screen.getByRole('textbox', { name: 'Name' });
+      const form = screen.getByRole('form', { name: 'Edit project' });
 
       await user.click(screen.getByRole('button', { name: 'Delete project' }));
       await user.click(
         screen.getByRole('button', { name: 'Confirm delete project' }),
       );
 
-      expect(nameInput).not.toBeInTheDocument();
+      expect(form).not.toBeInTheDocument();
       expect(
         screen
           .getAllByRole('listitem')

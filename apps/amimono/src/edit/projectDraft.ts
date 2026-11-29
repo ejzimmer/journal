@@ -20,7 +20,10 @@ export type YarnDraft = Omit<Yarn, 'colourways' | 'gauges' | 'position'> & {
   gauges: GaugeDraft[];
 };
 
-export type ProjectDraft = Omit<Project, 'pattern' | 'yarns'> & {
+export type ProjectDraft = Omit<
+  Project,
+  'description' | 'pattern' | 'yarns'
+> & {
   pattern: string;
   yarns: YarnDraft[];
 };
@@ -29,7 +32,7 @@ export type ProjectDraft = Omit<Project, 'pattern' | 'yarns'> & {
 // user cleared has to be sent as null rather than left out.
 type Removable<T> = { [K in keyof T]-?: T[K] | null };
 
-export type ProjectFields = Pick<Project, 'description' | 'type'> &
+export type ProjectFields = Pick<Project, 'type'> &
   Removable<Pick<Project, 'craft' | 'pattern' | 'yarns' | 'recipientId'>>;
 
 export function removeRavelryPhoto({
@@ -93,7 +96,6 @@ export function createProjectDraft(project: Project): ProjectDraft {
 
 export function convertDraftToFields(draft: ProjectDraft): ProjectFields {
   return {
-    description: draft.description.trim(),
     type: draft.type,
     craft: draft.craft ?? null,
     pattern: convertPattern(draft.pattern),

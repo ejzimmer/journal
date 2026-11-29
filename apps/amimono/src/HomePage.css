@@ -89,7 +89,7 @@
     }
 
     &[aria-selected='true'] {
-      background: rgb(var(--card-pastel));
+      background: var(--card-pastel);
       color: inherit;
     }
   }

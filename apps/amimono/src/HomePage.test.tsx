@@ -367,7 +367,7 @@ describe('HomePage', () => {
         within(cardHeader!)
           .getAllByRole('button')
           .map((button) => button.getAttribute('aria-label')),
-      ).toEqual(['Expand project']);
+      ).toEqual(['Project name', 'Expand project']);
     });
 
     describe('when a subtask is unticked', () => {
