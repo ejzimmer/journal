@@ -72,6 +72,7 @@ export function ProjectCard({ project, listKey, onMove }: ProjectCardProps) {
         ) : (
           <ProjectDrawer
             project={project}
+            listKey={listKey}
             onEdit={() => setDraft(createProjectDraft(project))}
           />
         )}

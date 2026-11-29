@@ -4,22 +4,35 @@ import './ProjectDrawer.css';
 import { IconButton } from 'shared/controls/IconButton';
 import { ChevronDownIcon } from 'shared/icons/ChevronDown';
 import { PencilIcon } from 'shared/icons/Pencil';
-import { Project } from '../projects/types';
+import { canStartProject } from '../projects/canStartProject';
+import { isProjectFinished } from '../projects/isProjectFinished';
+import { StartProjectButton } from '../projects/StartProjectButton';
+import { ListKey, Project } from '../projects/types';
+import { useProjectActions } from '../projects/useProjectActions';
+import { isRavelryCraft } from '../ravelry/isRavelryCraft';
+import { RavelryUpload } from '../ravelry/RavelryUpload';
 import { getSockProgress } from '../socks/getSockProgress';
 import { SockTracker } from '../socks/SockTracker';
 import { SubtaskList } from '../subtasks/SubtaskList';
 import { hasProjectDetails } from './hasProjectDetails';
 import { ProjectDetails } from './ProjectDetails';
+import { ProjectNotes } from './ProjectNotes';
 
 type ProjectDrawerProps = {
   project: Project;
+  listKey: ListKey;
   onEdit: () => void;
 };
 
-export function ProjectDrawer({ project, onEdit }: ProjectDrawerProps) {
+export function ProjectDrawer({
+  project,
+  listKey,
+  onEdit,
+}: ProjectDrawerProps) {
   const [areDetailsOpen, setAreDetailsOpen] = useState(false);
   const hasDetails = hasProjectDetails(project);
   const socks = getSockProgress(project);
+  const { startProject } = useProjectActions();
 
   return (
     <div className="project-drawer">
@@ -33,6 +46,12 @@ export function ProjectDrawer({ project, onEdit }: ProjectDrawerProps) {
             <ChevronDownIcon />
             Details
           </button>
+        )}
+        {canStartProject(project, listKey) && (
+          <StartProjectButton onClick={() => startProject(project.id)} />
+        )}
+        {isRavelryCraft(project.craft) && isProjectFinished(project) && (
+          <RavelryUpload project={project} craft={project.craft} />
         )}
         <IconButton
           className="card-control edit-button"
@@ -48,6 +67,8 @@ export function ProjectDrawer({ project, onEdit }: ProjectDrawerProps) {
         projectId={project.id}
         subtasks={Object.values(project.subtasks ?? {})}
       />
+      {/* Remounting when the saved notes change shows edits made elsewhere. */}
+      <ProjectNotes key={project.notes} project={project} />
     </div>
   );
 }

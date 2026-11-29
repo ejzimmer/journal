@@ -1,0 +1,52 @@
+.ravelry-upload-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 15px;
+  text-align: start;
+
+  label,
+  .label,
+  .field-label {
+    margin: 0;
+    font-size: 13px;
+    font-weight: normal;
+    color: hsl(0 0% 45%);
+  }
+
+  .form-control {
+    gap: 4px;
+  }
+
+  input:not([type='file']),
+  textarea {
+    padding: 5px 7px;
+    border: 2px solid var(--border-colour);
+    border-radius: 6px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--body-colour);
+  }
+
+  .ravelry-upload-pattern,
+  .ravelry-upload-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .ravelry-upload-dates {
+    display: flex;
+    gap: 12px;
+
+    .form-control {
+      flex: 1;
+    }
+  }
+
+  textarea {
+    min-height: 4lh;
+    field-sizing: content;
+    resize: none;
+  }
+}
