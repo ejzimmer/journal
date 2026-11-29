@@ -176,10 +176,6 @@
       flex: 1 1 auto;
       min-width: 0;
     }
-
-    .form-action.primary {
-      border-color: white;
-    }
   }
 
   .saved-patterns {

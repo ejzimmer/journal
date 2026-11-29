@@ -25,7 +25,11 @@ export function AddSubtaskForm({ onAdd }: AddSubtaskFormProps) {
         value={description}
         onChange={(event) => setDescription(event.target.value)}
       />
-      <IconButton type="submit" className="round-button" label="Add subtask">
+      <IconButton
+        type="submit"
+        className="add-subtask-button"
+        label="Add subtask"
+      >
         <PlusIcon width="14" />
       </IconButton>
     </form>

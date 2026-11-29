@@ -18,7 +18,7 @@ export function SavePatternForm({ onSave }: SavePatternFormProps) {
 
   return (
     <form
-      className="save-pattern-form"
+      className="save-pattern-form on-sky"
       aria-label="Save pattern"
       onSubmit={savePattern}
     >
@@ -29,11 +29,7 @@ export function SavePatternForm({ onSave }: SavePatternFormProps) {
         required
         pattern={NON_BLANK_PATTERN}
       />
-      <IconButton
-        type="submit"
-        className="form-action primary"
-        label="Save pattern"
-      >
+      <IconButton type="submit" label="Save pattern">
         <TickIcon width="16" />
       </IconButton>
     </form>

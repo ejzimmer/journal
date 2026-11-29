@@ -26,7 +26,7 @@ export function AddProjectForm({ onAdd }: AddProjectFormProps) {
 
   return (
     <form
-      className="add-project-form"
+      className="add-project-form on-sky"
       style={createCardStyle(type)}
       onSubmit={addProject}
     >
@@ -39,11 +39,7 @@ export function AddProjectForm({ onAdd }: AddProjectFormProps) {
       />
       <CraftPicker craft={craft} onChange={setCraft} hideLabel />
       <TypePicker type={type} onChange={setType} hideLabel />
-      <IconButton
-        type="submit"
-        className="form-action primary"
-        label="Add project"
-      >
+      <IconButton type="submit" label="Add project">
         <PlusIcon width="16" strokeWidth="3" />
       </IconButton>
     </form>

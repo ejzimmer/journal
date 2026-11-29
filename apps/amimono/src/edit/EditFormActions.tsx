@@ -18,17 +18,13 @@ export function EditFormActions({ onCancel, onDelete }: EditFormActionsProps) {
         onDelete={onDelete}
       />
       <IconButton
-        className="form-action"
+        className="cancel-button"
         label="Cancel changes"
         onClick={onCancel}
       >
         <XIcon width="14" />
       </IconButton>
-      <IconButton
-        type="submit"
-        className="form-action primary"
-        label="Save changes"
-      >
+      <IconButton type="submit" label="Save changes">
         <TickIcon width="18" strokeWidth="3" />
       </IconButton>
     </div>

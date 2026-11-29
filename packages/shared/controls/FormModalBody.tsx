@@ -9,6 +9,7 @@ export function FormModalBody({
   submitButtonContent,
   submitButtonClassName,
   cancelButtonContent = 'Cancel',
+  cancelButtonClassName,
   onSubmit,
   children,
   formRef,
@@ -33,8 +34,13 @@ export function FormModalBody({
         </div>
       </Modal.Body>
       <Modal.Footer>
-        <Modal.Cancel>{cancelButtonContent}</Modal.Cancel>
-        <Modal.Action className={`primary ${submitButtonClassName ?? ''}`}>
+        <Modal.Cancel className={cancelButtonClassName}>
+          {cancelButtonContent}
+        </Modal.Cancel>
+        <Modal.Action
+          type="submit"
+          className={`primary ${submitButtonClassName ?? ''}`}
+        >
           {submitButtonContent}
         </Modal.Action>
       </Modal.Footer>
