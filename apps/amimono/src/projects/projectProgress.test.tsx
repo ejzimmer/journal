@@ -26,9 +26,9 @@ describe('starting a project', () => {
   describe('in a queue, before anything is ticked', () => {
     it('hides the start button once it is clicked', async () => {
       const { user } = renderHomePage(createSeed('priority'));
-      const startButton = within(findCard('Hat')).getByRole('button', {
-        name: 'Start',
-      });
+      const card = within(findCard('Hat'));
+      await user.click(card.getByRole('button', { name: 'Expand project' }));
+      const startButton = card.getByRole('button', { name: 'Start' });
 
       await user.click(startButton);
 
@@ -38,9 +38,9 @@ describe('starting a project', () => {
     it('hides the start button once a subtask is ticked', async () => {
       const { user } = renderHomePage(createSeed('portable'));
       const card = within(findCard('Hat'));
+      await user.click(card.getByRole('button', { name: 'Expand project' }));
       const startButton = card.getByRole('button', { name: 'Start' });
 
-      await user.click(card.getByRole('button', { name: 'Expand project' }));
       await user.click(card.getByRole('checkbox', { name: 'Brim' }));
 
       expect(startButton).not.toBeInTheDocument();

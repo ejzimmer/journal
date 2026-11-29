@@ -44,11 +44,9 @@ const seed = {
 
 async function uploadTelja() {
   const { user } = renderHomePage(seed);
-  await user.click(
-    within(findCard('Telja')).getByRole('button', {
-      name: 'Upload to Ravelry',
-    }),
-  );
+  const card = within(findCard('Telja'));
+  await user.click(card.getByRole('button', { name: 'Expand project' }));
+  await user.click(card.getByRole('button', { name: 'Upload to Ravelry' }));
   await user.click(screen.getByRole('button', { name: 'Upload' }));
   return { user };
 }

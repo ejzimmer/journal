@@ -8,15 +8,13 @@
   .drawer-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
+    gap: 8px;
     margin-block: -6px;
   }
 
-  .edit-button {
-    margin-inline-start: auto;
-  }
-
   .details-toggle {
+    margin-inline-end: auto;
     display: inline-flex;
     align-items: center;
     gap: 4px;
