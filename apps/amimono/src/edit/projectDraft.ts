@@ -61,6 +61,13 @@ export function isGaugeDraftEmpty({ id, ...fields }: GaugeDraft) {
   return Object.values(fields).every((value) => !value.trim());
 }
 
+export function listStitchPatterns(yarns: YarnDraft[]) {
+  const stitchPatterns = yarns.flatMap(({ gauges }) =>
+    gauges.map(({ stitchPattern }) => stitchPattern.trim()),
+  );
+  return [...new Set(stitchPatterns.filter(Boolean))];
+}
+
 export function createYarnDraft(): YarnDraft {
   return {
     id: crypto.randomUUID(),

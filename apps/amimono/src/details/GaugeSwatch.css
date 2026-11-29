@@ -1,0 +1,41 @@
+.gauge-swatch {
+  --rows-width: 18px;
+  --icon-size: 52px;
+  --stitches-height: 18px;
+
+  position: relative;
+  flex: none;
+  width: calc(var(--rows-width) + var(--icon-size) - 2px);
+  height: calc(var(--icon-size) + var(--stitches-height));
+
+  img {
+    position: absolute;
+    left: calc(var(--rows-width) - 2px);
+    top: 0;
+    width: var(--icon-size);
+    height: var(--icon-size);
+  }
+
+  .gauge-rows,
+  .gauge-stitches {
+    position: absolute;
+    display: flex;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+  }
+
+  .gauge-rows {
+    left: 0;
+    top: calc(var(--icon-size) * 0.27);
+    width: var(--rows-width);
+    justify-content: flex-end;
+  }
+
+  .gauge-stitches {
+    left: calc(var(--rows-width) + var(--icon-size) * 0.23);
+    top: var(--icon-size);
+    width: calc(var(--icon-size) * 0.69);
+    justify-content: center;
+  }
+}

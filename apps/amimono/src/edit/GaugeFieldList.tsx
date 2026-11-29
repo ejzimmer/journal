@@ -7,10 +7,15 @@ import { createGaugeDraft, GaugeDraft } from './projectDraft';
 
 type GaugeFieldListProps = {
   gauges: GaugeDraft[];
+  stitchPatterns: string[];
   onChange: (gauges: GaugeDraft[]) => void;
 };
 
-export function GaugeFieldList({ gauges, onChange }: GaugeFieldListProps) {
+export function GaugeFieldList({
+  gauges,
+  stitchPatterns,
+  onChange,
+}: GaugeFieldListProps) {
   const labelId = useId();
 
   const updateGauge = (updatedGauge: GaugeDraft) =>
@@ -26,7 +31,12 @@ export function GaugeFieldList({ gauges, onChange }: GaugeFieldListProps) {
         Gauge
       </span>
       {gauges.map((gauge) => (
-        <GaugeFields key={gauge.id} gauge={gauge} onChange={updateGauge} />
+        <GaugeFields
+          key={gauge.id}
+          gauge={gauge}
+          stitchPatterns={stitchPatterns}
+          onChange={updateGauge}
+        />
       ))}
       <IconButton
         className="round-button add-button"

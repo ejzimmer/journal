@@ -2,7 +2,7 @@ import { useId } from 'react';
 
 import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
-import { createYarnDraft, YarnDraft } from './projectDraft';
+import { createYarnDraft, listStitchPatterns, YarnDraft } from './projectDraft';
 import { YarnFields } from './YarnFields';
 
 type YarnFieldListProps = {
@@ -12,6 +12,8 @@ type YarnFieldListProps = {
 
 export function YarnFieldList({ yarns, onChange }: YarnFieldListProps) {
   const labelId = useId();
+
+  const stitchPatterns = listStitchPatterns(yarns);
 
   const updateYarn = (updatedYarn: YarnDraft) =>
     onChange(
@@ -28,7 +30,12 @@ export function YarnFieldList({ yarns, onChange }: YarnFieldListProps) {
         Yarn
       </span>
       {yarns.map((yarn) => (
-        <YarnFields key={yarn.id} yarn={yarn} onChange={updateYarn} />
+        <YarnFields
+          key={yarn.id}
+          yarn={yarn}
+          stitchPatterns={stitchPatterns}
+          onChange={updateYarn}
+        />
       ))}
       <IconButton
         className="round-button add-button"

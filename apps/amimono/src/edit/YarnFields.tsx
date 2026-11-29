@@ -13,10 +13,15 @@ import {
 
 type YarnFieldsProps = {
   yarn: YarnDraft;
+  stitchPatterns: string[];
   onChange: (yarn: YarnDraft) => void;
 };
 
-export function YarnFields({ yarn, onChange }: YarnFieldsProps) {
+export function YarnFields({
+  yarn,
+  stitchPatterns,
+  onChange,
+}: YarnFieldsProps) {
   const ravelryColourways = useRavelryColourways(yarn.ravelryId);
   const updateColourway = (updatedColourway: ColourwayDraft) =>
     onChange({
@@ -78,6 +83,7 @@ export function YarnFields({ yarn, onChange }: YarnFieldsProps) {
       </IconButton>
       <GaugeFieldList
         gauges={yarn.gauges}
+        stitchPatterns={stitchPatterns}
         onChange={(gauges) => onChange({ ...yarn, gauges })}
       />
     </div>

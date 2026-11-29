@@ -102,6 +102,36 @@ describe('editing a project', () => {
     });
   });
 
+  describe('choosing a stitch pattern', () => {
+    it('starts at stocking stitch', async () => {
+      const { user } = renderHomePage(seed);
+      await openEditForm(user, 'Cardigan');
+
+      expect(
+        screen.getByRole('combobox', { name: 'Stitch pattern' }),
+      ).toHaveValue('stocking stitch');
+    });
+
+    it('offers the stitch patterns of the other gauges', async () => {
+      const { user } = renderHomePage(seed);
+      await openEditForm(user, 'Cardigan');
+
+      await user.type(
+        screen.getByRole('combobox', { name: 'Stitch pattern' }),
+        'seed stitch{Enter}',
+      );
+      await user.click(screen.getByRole('button', { name: 'Add gauge' }));
+      const [, newPattern] = screen.getAllByRole('combobox', {
+        name: 'Stitch pattern',
+      });
+      await user.click(newPattern);
+
+      expect(
+        screen.getAllByRole('option').map((option) => option.textContent),
+      ).toEqual(['stocking stitch', 'seed stitch']);
+    });
+  });
+
   describe('saving', () => {
     it('returns focus to the edit button', async () => {
       const { user } = renderHomePage(seed);
@@ -204,8 +234,12 @@ describe('editing a project', () => {
       await user.clear(screen.getByRole('textbox', { name: 'Colourway' }));
       await user.clear(screen.getByRole('spinbutton', { name: 'Skeins' }));
       await user.clear(screen.getByRole('textbox', { name: 'Dye lot' }));
-      await user.clear(screen.getByRole('spinbutton', { name: 'sts' }));
-      await user.clear(screen.getByRole('spinbutton', { name: 'rows' }));
+      await user.clear(
+        screen.getByRole('spinbutton', { name: 'Stitches per 10 cm' }),
+      );
+      await user.clear(
+        screen.getByRole('spinbutton', { name: 'Rows per 10 cm' }),
+      );
       await user.clear(
         screen.getByRole('spinbutton', { name: 'Needle size in mm' }),
       );
@@ -291,10 +325,10 @@ describe('editing a project', () => {
           screen.getByRole('group', { name: 'Gauge' }),
         ).getAllByRole('spinbutton', { name: 'Needle size in mm' });
         await user.type(ribbing, '3.25');
-        const [, ribbingPattern] = screen.getAllByRole('textbox', {
+        const [, ribbingPattern] = screen.getAllByRole('combobox', {
           name: 'Stitch pattern',
         });
-        await user.type(ribbingPattern, '2x2 rib');
+        await user.type(ribbingPattern, '2x2 rib{Enter}');
         await user.click(screen.getByRole('button', { name: 'Save changes' }));
         const card = within(findCard('Cardigan'));
         await user.click(card.getByRole('button', { name: 'Details' }));
