@@ -1,4 +1,5 @@
 import { CSSProperties, KeyboardEventHandler, RefObject } from 'react';
+import { AnchoredPopoverTriggerProps } from 'shared/controls/useAnchoredPopover';
 
 import './Spine.css';
 
@@ -18,8 +19,7 @@ type SpineProps = SpineAppearance & {
   titleRef?: RefObject<HTMLButtonElement | null>;
   onTitleClick: () => void;
   onStatusClick?: () => void;
-  statusPopoverTarget?: string;
-  statusAnchorName?: string;
+  statusPopoverTriggerProps?: AnchoredPopoverTriggerProps;
   onTitleKeyDown?: KeyboardEventHandler<HTMLButtonElement>;
   titleKeyShortcuts?: string;
 };
@@ -37,8 +37,7 @@ export function Spine({
   titleRef,
   onTitleClick,
   onStatusClick,
-  statusPopoverTarget,
-  statusAnchorName,
+  statusPopoverTriggerProps,
   onTitleKeyDown,
   titleKeyShortcuts,
 }: SpineProps) {
@@ -68,10 +67,9 @@ export function Spine({
       </button>
 
       <button
+        {...statusPopoverTriggerProps}
         className="status"
         aria-label={statusAriaLabel}
-        popoverTarget={statusPopoverTarget}
-        style={{ anchorName: statusAnchorName } as CSSProperties}
         onClick={onStatusClick}
       >
         {glyph}
