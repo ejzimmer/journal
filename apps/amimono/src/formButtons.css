@@ -1,4 +1,4 @@
-form button:not([type='button'], .round-button),
+form button[type='submit'],
 .cancel-button {
   display: grid;
   place-items: center;
@@ -19,7 +19,7 @@ form button:not([type='button'], .round-button),
   }
 }
 
-form button:not([type='button'], .round-button) {
+form button[type='submit'] {
   --button-gradient: linear-gradient(
     135deg in oklch,
     var(--sock-yarn-colour),

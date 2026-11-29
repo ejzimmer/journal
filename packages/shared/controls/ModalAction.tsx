@@ -1,7 +1,7 @@
 import React from 'react';
 import { useModal } from './ModalContext';
 
-type ModalActionProps = React.HTMLAttributes<HTMLButtonElement>;
+type ModalActionProps = React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 export function ModalAction({ onClick, ...props }: ModalActionProps) {
   const { closeModal } = useModal();

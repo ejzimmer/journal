@@ -37,7 +37,10 @@ export function FormModalBody({
         <Modal.Cancel className={cancelButtonClassName}>
           {cancelButtonContent}
         </Modal.Cancel>
-        <Modal.Action className={`primary ${submitButtonClassName ?? ''}`}>
+        <Modal.Action
+          type="submit"
+          className={`primary ${submitButtonClassName ?? ''}`}
+        >
           {submitButtonContent}
         </Modal.Action>
       </Modal.Footer>
