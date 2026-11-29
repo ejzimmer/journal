@@ -1,4 +1,4 @@
-import { Tooltip } from 'shared/controls/Tooltip';
+import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
 import { useRavelryColourways } from '../ravelry/useRavelryColourways';
 import { ColourwayFields } from './ColourwayFields';
@@ -63,24 +63,18 @@ export function YarnFields({ yarn, onChange }: YarnFieldsProps) {
           ))}
         </tbody>
       </table>
-      <Tooltip label="Add colourway" position="top">
-        {(triggerProps) => (
-          <button
-            {...triggerProps}
-            type="button"
-            className="round-button add-button"
-            aria-label="Add colourway"
-            onClick={() =>
-              onChange({
-                ...yarn,
-                colourways: [...yarn.colourways, createColourwayDraft()],
-              })
-            }
-          >
-            <PlusIcon width="18" />
-          </button>
-        )}
-      </Tooltip>
+      <IconButton
+        className="round-button add-button"
+        label="Add colourway"
+        onClick={() =>
+          onChange({
+            ...yarn,
+            colourways: [...yarn.colourways, createColourwayDraft()],
+          })
+        }
+      >
+        <PlusIcon width="18" />
+      </IconButton>
     </div>
   );
 }

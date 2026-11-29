@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { Tooltip } from 'shared/controls/Tooltip';
+import { IconButton } from 'shared/controls/IconButton';
 import { TickIcon } from 'shared/icons/Tick';
 import { NON_BLANK_PATTERN } from '../projects/nonBlankPattern';
 
@@ -29,18 +29,13 @@ export function SavePatternForm({ onSave }: SavePatternFormProps) {
         required
         pattern={NON_BLANK_PATTERN}
       />
-      <Tooltip label="Save pattern" position="top">
-        {(triggerProps) => (
-          <button
-            {...triggerProps}
-            type="submit"
-            className="form-action primary"
-            aria-label="Save pattern"
-          >
-            <TickIcon width="16" />
-          </button>
-        )}
-      </Tooltip>
+      <IconButton
+        type="submit"
+        className="form-action primary"
+        label="Save pattern"
+      >
+        <TickIcon width="16" />
+      </IconButton>
     </form>
   );
 }

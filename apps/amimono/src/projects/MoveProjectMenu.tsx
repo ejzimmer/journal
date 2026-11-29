@@ -1,5 +1,5 @@
 import { useId, useRef } from 'react';
-import { Tooltip } from 'shared/controls/Tooltip';
+import { IconButton } from 'shared/controls/IconButton';
 
 import './MoveProjectMenu.css';
 import { MoveArrowsIcon } from '../icons/MoveArrowsIcon';
@@ -22,18 +22,13 @@ export function MoveProjectMenu({ currentList, onMove }: MoveProjectMenuProps) {
 
   return (
     <>
-      <Tooltip label="Move to another list" position="top">
-        {(triggerProps) => (
-          <button
-            {...triggerProps}
-            className="card-control"
-            popoverTarget={id}
-            aria-label="Move to another list"
-          >
-            <MoveArrowsIcon />
-          </button>
-        )}
-      </Tooltip>
+      <IconButton
+        className="card-control"
+        popoverTarget={id}
+        label="Move to another list"
+      >
+        <MoveArrowsIcon />
+      </IconButton>
       <div
         id={id}
         ref={popoverRef}

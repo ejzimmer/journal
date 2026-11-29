@@ -1,5 +1,5 @@
 import { DeleteWithConfirmation } from 'shared/controls/DeleteWithConfirmation';
-import { Tooltip } from 'shared/controls/Tooltip';
+import { IconButton } from 'shared/controls/IconButton';
 import { TickIcon } from 'shared/icons/Tick';
 import { XIcon } from 'shared/icons/X';
 
@@ -17,31 +17,20 @@ export function EditFormActions({ onCancel, onDelete }: EditFormActionsProps) {
         confirmLabel="Confirm delete project"
         onDelete={onDelete}
       />
-      <Tooltip label="Cancel changes" position="top">
-        {(triggerProps) => (
-          <button
-            {...triggerProps}
-            type="button"
-            className="form-action"
-            aria-label="Cancel changes"
-            onClick={onCancel}
-          >
-            <XIcon width="14" />
-          </button>
-        )}
-      </Tooltip>
-      <Tooltip label="Save changes" position="top">
-        {(triggerProps) => (
-          <button
-            {...triggerProps}
-            type="submit"
-            className="form-action primary"
-            aria-label="Save changes"
-          >
-            <TickIcon width="18" strokeWidth="3" />
-          </button>
-        )}
-      </Tooltip>
+      <IconButton
+        className="form-action"
+        label="Cancel changes"
+        onClick={onCancel}
+      >
+        <XIcon width="14" />
+      </IconButton>
+      <IconButton
+        type="submit"
+        className="form-action primary"
+        label="Save changes"
+      >
+        <TickIcon width="18" strokeWidth="3" />
+      </IconButton>
     </div>
   );
 }

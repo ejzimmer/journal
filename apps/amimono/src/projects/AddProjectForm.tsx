@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react';
 
 import './AddProjectForm.css';
-import { Tooltip } from 'shared/controls/Tooltip';
+import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
 import { CraftPicker } from '../edit/CraftPicker';
 import { TypePicker } from '../edit/TypePicker';
@@ -39,18 +39,13 @@ export function AddProjectForm({ onAdd }: AddProjectFormProps) {
       />
       <CraftPicker craft={craft} onChange={setCraft} hideLabel />
       <TypePicker type={type} onChange={setType} hideLabel />
-      <Tooltip label="Add project" position="top">
-        {(triggerProps) => (
-          <button
-            {...triggerProps}
-            type="submit"
-            className="form-action primary"
-            aria-label="Add project"
-          >
-            <PlusIcon width="16" strokeWidth="3" />
-          </button>
-        )}
-      </Tooltip>
+      <IconButton
+        type="submit"
+        className="form-action primary"
+        label="Add project"
+      >
+        <PlusIcon width="16" strokeWidth="3" />
+      </IconButton>
     </form>
   );
 }
