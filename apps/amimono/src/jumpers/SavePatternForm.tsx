@@ -18,7 +18,7 @@ export function SavePatternForm({ onSave }: SavePatternFormProps) {
 
   return (
     <form
-      className="save-pattern-form"
+      className="save-pattern-form on-sky"
       aria-label="Save pattern"
       onSubmit={savePattern}
     >

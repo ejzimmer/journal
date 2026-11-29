@@ -26,7 +26,7 @@ export function AddProjectForm({ onAdd }: AddProjectFormProps) {
 
   return (
     <form
-      className="add-project-form"
+      className="add-project-form on-sky"
       style={createCardStyle(type)}
       onSubmit={addProject}
     >

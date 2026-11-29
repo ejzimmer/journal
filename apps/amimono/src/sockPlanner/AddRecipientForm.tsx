@@ -28,7 +28,7 @@ export function AddRecipientForm({ onAdd }: AddRecipientFormProps) {
 
   return (
     <form
-      className="add-recipient-form"
+      className="add-recipient-form on-sky"
       aria-label="New person"
       onSubmit={addRecipient}
     >
