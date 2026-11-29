@@ -1,4 +1,5 @@
 import { FormEvent, useState } from 'react';
+import { IconButton } from 'shared/controls/IconButton';
 import { TickIcon } from 'shared/icons/Tick';
 import { NON_BLANK_PATTERN } from '../projects/nonBlankPattern';
 
@@ -28,14 +29,13 @@ export function SavePatternForm({ onSave }: SavePatternFormProps) {
         required
         pattern={NON_BLANK_PATTERN}
       />
-      <button
+      <IconButton
         type="submit"
         className="form-action primary"
-        aria-label="Save pattern"
-        title="Save pattern"
+        label="Save pattern"
       >
         <TickIcon width="16" />
-      </button>
+      </IconButton>
     </form>
   );
 }

@@ -1,4 +1,9 @@
 dialog.modal {
+  border: 0;
+  border-radius: 10px;
+  padding-inline: 30px;
+  padding-block: 20px;
+  color: var(--body-colour);
   width: 400px;
   max-width: 100vw;
   font-size: 1.2rem;
@@ -22,4 +27,28 @@ dialog.modal {
     justify-content: end;
     margin-block-start: 30px;
   }
+}
+
+/* Zero specificity, so an app's own button styles always win. */
+:where(dialog.modal button) {
+  padding-inline: 16px;
+  font-size: 1em;
+  line-height: 1.2;
+  height: 2.5rem;
+  cursor: pointer;
+  border-radius: 6px;
+  background: transparent;
+  border: 2px solid;
+}
+
+:where(dialog.modal button.ghost) {
+  border: 0;
+  opacity: 0.5;
+  padding: 6px;
+  height: auto;
+  line-height: 1;
+}
+
+:where(dialog.modal button.ghost:is(:hover, :focus-visible)) {
+  opacity: 1;
 }

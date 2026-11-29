@@ -1,4 +1,5 @@
 import { FormEvent, useState } from 'react';
+import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
 import { NON_BLANK_PATTERN } from '../projects/nonBlankPattern';
 import { convertToEuSize, SIZE_SYSTEMS, SizeSystem } from './sizeConversion';
@@ -63,14 +64,13 @@ export function AddRecipientForm({ onAdd }: AddRecipientFormProps) {
       {sizeSystem !== 'eu' && euSize !== undefined && (
         <output className="eu-size">EU {euSize}</output>
       )}
-      <button
+      <IconButton
         type="submit"
         className="form-action primary"
-        aria-label="Add person"
-        title="Add person"
+        label="Add person"
       >
         <PlusIcon width="16" strokeWidth="3" />
-      </button>
+      </IconButton>
     </form>
   );
 }

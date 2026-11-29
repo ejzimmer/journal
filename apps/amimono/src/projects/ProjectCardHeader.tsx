@@ -1,3 +1,4 @@
+import { IconButton } from 'shared/controls/IconButton';
 import { ChevronDownIcon } from 'shared/icons/ChevronDown';
 
 import { CraftIcon } from './CraftIcon';
@@ -33,15 +34,14 @@ export function ProjectCardHeader({
       <span className="project-name">{project.description}</span>
       {project.craft && <CraftIcon craft={project.craft} />}
       {onMove && <MoveProjectMenu currentList={listKey} onMove={onMove} />}
-      <button
+      <IconButton
         className="card-control expand-toggle"
-        aria-label={expandLabel}
-        title={expandLabel}
+        label={expandLabel}
         aria-expanded={isExpanded}
         onClick={onToggleExpanded}
       >
         <ChevronDownIcon width="18" />
-      </button>
+      </IconButton>
     </div>
   );
 }
