@@ -3,8 +3,8 @@ import { useState } from 'react';
 import './ProjectDrawer.css';
 import { ChevronDownIcon } from 'shared/icons/ChevronDown';
 import { PencilIcon } from 'shared/icons/Pencil';
-import { CardActionButton } from '../projects/CardActionButton';
 import { canStartProject } from '../projects/canStartProject';
+import { StartProjectButton } from '../projects/StartProjectButton';
 import { ListKey, Project } from '../projects/types';
 import { useProjectActions } from '../projects/useProjectActions';
 import { getSockProgress } from '../socks/getSockProgress';
@@ -44,9 +44,7 @@ export function ProjectDrawer({
           </button>
         )}
         {canStartProject(project, listKey) && (
-          <CardActionButton onClick={() => startProject(project.id)}>
-            Start
-          </CardActionButton>
+          <StartProjectButton onClick={() => startProject(project.id)} />
         )}
         <button
           className="card-control edit-button"
