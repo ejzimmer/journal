@@ -176,10 +176,6 @@
       flex: 1 1 auto;
       min-width: 0;
     }
-
-    button[type='submit'] {
-      border-color: white;
-    }
   }
 
   .saved-patterns {

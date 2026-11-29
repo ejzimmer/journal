@@ -5,11 +5,14 @@ form button[type='submit'],
   width: 44px;
   height: 36px;
   padding: 0;
-  border: 2px solid transparent;
+  border: 0;
   border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancel-button {
   background: white;
   color: var(--delete-colour);
-  cursor: pointer;
 
   &:hover,
   &:focus-visible {
@@ -27,7 +30,8 @@ form button[type='submit'] {
     var(--wool-colour),
     var(--acrylic-colour)
   );
-  background: var(--button-gradient) border-box;
+  outline: 2px solid white;
+  background: var(--button-gradient);
   color: white;
   transition:
     filter 0.15s,
@@ -35,7 +39,6 @@ form button[type='submit'] {
 
   &:hover,
   &:focus-visible {
-    background: var(--button-gradient) border-box;
     filter: brightness(1.08) saturate(1.4);
     box-shadow: 0 0 10px 2px
       color-mix(in oklch, var(--acrylic-colour) 55%, transparent);
