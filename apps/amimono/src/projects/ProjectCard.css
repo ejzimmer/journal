@@ -1,3 +1,41 @@
+/* Each colour channel is a registered number so a card's colour can fade
+   between types: an unregistered "r g b" string can't be interpolated. */
+@property --card-pastel-red {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --card-pastel-green {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --card-pastel-blue {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --card-dark-red {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --card-dark-green {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --card-dark-blue {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
 .project-card {
   position: relative;
   list-style: none;
@@ -11,6 +49,15 @@
   --card-padding-block: 6px;
   --card-padding-inline: 8px;
   padding: var(--card-padding-block) var(--card-padding-inline);
+  transition:
+    opacity 0.15s,
+    filter 0.15s,
+    --card-pastel-red 1.5s ease-in-out,
+    --card-pastel-green 1.5s ease-in-out,
+    --card-pastel-blue 1.5s ease-in-out,
+    --card-dark-red 1.5s ease-in-out,
+    --card-dark-green 1.5s ease-in-out,
+    --card-dark-blue 1.5s ease-in-out;
 
   .project-list:is(.priority, .portable) & {
     --card-border-width: 2px;
@@ -104,9 +151,6 @@
   .project-list.done &:not(:has(.project-edit-form)) {
     opacity: 0.55;
     filter: saturate(0.5);
-    transition:
-      opacity 0.15s,
-      filter 0.15s;
 
     &:is(:hover, :focus-within, .expanded) {
       opacity: 0.85;
