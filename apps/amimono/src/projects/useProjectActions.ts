@@ -104,6 +104,10 @@ export function useProjectActions() {
     );
   };
 
+  const renameProject = (projectId: string, description: string) => {
+    setValues({ [`${PROJECTS_KEY}/${projectId}/description`]: description });
+  };
+
   const startProject = (projectId: string) => {
     setValues({ [`${PROJECTS_KEY}/${projectId}/startedOn`]: getToday() });
   };
@@ -141,6 +145,7 @@ export function useProjectActions() {
     addProject,
     moveProject,
     updateProject,
+    renameProject,
     startProject,
     saveNotes,
     saveRavelryUpload,

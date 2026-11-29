@@ -58,10 +58,10 @@
   }
 
   &.current {
-    background: rgb(var(--card-pastel) / 0.7);
+    background: rgb(from var(--card-pastel) r g b / 0.7);
 
     span {
-      background: rgb(var(--card-dark) / 0.7);
+      background: rgb(from var(--card-dark) r g b / 0.7);
     }
 
     &:disabled {
@@ -91,7 +91,7 @@
     }
 
     &.current {
-      background: rgb(var(--card-pastel) / 0.7);
+      background: rgb(from var(--card-pastel) r g b / 0.7);
     }
   }
 }

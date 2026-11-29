@@ -1,12 +1,9 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { Drawer } from 'shared/drawer/Drawer';
 import { SubtaskProgress } from 'shared/projects/SubtaskProgress';
 
 import './ProjectCard.css';
 import { ProjectDrawer } from '../details/ProjectDrawer';
-import { ProjectEditForm } from '../edit/ProjectEditForm';
-import { ProjectNameField } from '../edit/ProjectNameField';
-import { createProjectDraft, ProjectDraft } from '../edit/projectDraft';
 import { countProjectSubtasks } from './countProjectSubtasks';
 import { createCardStyle } from './createCardStyle';
 import { ProjectCardHeader } from './ProjectCardHeader';
@@ -20,59 +17,21 @@ type ProjectCardProps = {
 
 export function ProjectCard({ project, listKey, onMove }: ProjectCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
-  const [draft, setDraft] = useState<ProjectDraft>();
-  const editFormId = useId();
 
-  const updateDraft = (changes: Partial<ProjectDraft>) =>
-    setDraft((currentDraft) => currentDraft && { ...currentDraft, ...changes });
-
-  const classNames = [
-    'project-card',
-    isExpanded && 'expanded',
-    draft && 'editing',
-  ].filter(Boolean);
+  const classNames = ['project-card', isExpanded && 'expanded'].filter(Boolean);
 
   return (
-    <li
-      className={classNames.join(' ')}
-      style={createCardStyle(draft?.type ?? project.type)}
-    >
-      {draft ? (
-        <ProjectNameField
-          formId={editFormId}
-          type={draft.type}
-          name={draft.description}
-          onChange={(description) => updateDraft({ description })}
-        />
-      ) : (
-        <>
-          <ProjectCardHeader
-            project={project}
-            listKey={listKey}
-            isExpanded={isExpanded}
-            onToggleExpanded={() => setIsExpanded(!isExpanded)}
-            onMove={onMove}
-          />
-          <SubtaskProgress {...countProjectSubtasks(project)} />
-        </>
-      )}
+    <li className={classNames.join(' ')} style={createCardStyle(project.type)}>
+      <ProjectCardHeader
+        project={project}
+        listKey={listKey}
+        isExpanded={isExpanded}
+        onToggleExpanded={() => setIsExpanded(!isExpanded)}
+        onMove={onMove}
+      />
+      <SubtaskProgress {...countProjectSubtasks(project)} />
       <Drawer isOpen={isExpanded}>
-        {draft ? (
-          <ProjectEditForm
-            id={editFormId}
-            project={project}
-            listKey={listKey}
-            draft={draft}
-            onChange={updateDraft}
-            onClose={() => setDraft(undefined)}
-          />
-        ) : (
-          <ProjectDrawer
-            project={project}
-            listKey={listKey}
-            onEdit={() => setDraft(createProjectDraft(project))}
-          />
-        )}
+        <ProjectDrawer project={project} listKey={listKey} />
       </Drawer>
     </li>
   );

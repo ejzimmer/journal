@@ -1,7 +1,7 @@
 .sock-tracker {
-  --sock-knit: rgb(var(--card-dark));
-  --sock-arrow: rgb(var(--card-dark) / 0.6);
-  --sock-arrow-selected: rgb(var(--card-dark));
+  --sock-knit: var(--card-dark);
+  --sock-arrow: rgb(from var(--card-dark) r g b / 0.6);
+  --sock-arrow-selected: var(--card-dark);
   display: flex;
   align-items: flex-start;
   gap: 8px;
