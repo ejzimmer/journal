@@ -1,5 +1,5 @@
-import { useId, useRef } from 'react';
 import { IconButton } from 'shared/controls/IconButton';
+import { useAnchoredPopover } from 'shared/controls/useAnchoredPopover';
 
 import './MoveProjectMenu.css';
 import { MoveArrowsIcon } from '../icons/MoveArrowsIcon';
@@ -12,28 +12,25 @@ type MoveProjectMenuProps = {
 };
 
 export function MoveProjectMenu({ currentList, onMove }: MoveProjectMenuProps) {
-  const id = useId();
-  const popoverRef = useRef<HTMLDivElement>(null);
+  const { triggerProps, popoverProps, closePopover } = useAnchoredPopover();
 
   const moveTo = (targetList: ListKey) => {
-    popoverRef.current?.hidePopover();
+    closePopover();
     onMove(targetList);
   };
 
   return (
     <>
       <IconButton
+        {...triggerProps}
         className="card-control"
-        popoverTarget={id}
         label="Move to another list"
       >
         <MoveArrowsIcon />
       </IconButton>
       <div
-        id={id}
-        ref={popoverRef}
+        {...popoverProps}
         className="move-project-menu"
-        popover="auto"
         role="group"
         aria-label="Move to list"
       >

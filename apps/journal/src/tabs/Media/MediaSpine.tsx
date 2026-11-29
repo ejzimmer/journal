@@ -1,4 +1,4 @@
-import { ComponentType, KeyboardEvent, useEffect, useId, useRef } from 'react';
+import { ComponentType, KeyboardEvent, useEffect, useRef } from 'react';
 import { DraggableListItem } from 'shared/drag-and-drop/DraggableListItem';
 import { Destination, draggableTypeKey } from 'shared/drag-and-drop/types';
 import { MediaDetails } from './types';
@@ -7,6 +7,7 @@ import { Spine, SpineAppearance } from './Spine';
 import { SpineCopy } from './SpineCopy';
 import { StatusPicker } from './StatusPicker';
 import { useFormToggle } from 'shared/controls/useFormToggle';
+import { useAnchoredPopover } from 'shared/controls/useAnchoredPopover';
 
 export type MediaEditFormProps<T extends MediaDetails> = {
   item: T;
@@ -76,8 +77,7 @@ export function MediaSpine<T extends MediaDetails, S extends string>({
   const { updateMedia } = useMediaStorage();
   const { isFormOpen, triggerRef, openForm, closeForm } = useFormToggle();
   const refocusAfterMoveRef = useRef(false);
-  const pickerId = useId();
-  const statusAnchorName = `--status-${pickerId.replace(/[^a-zA-Z0-9]/g, '')}`;
+  const statusPopover = useAnchoredPopover();
 
   useEffect(() => {
     if (!refocusAfterMoveRef.current) return;
@@ -124,8 +124,9 @@ export function MediaSpine<T extends MediaDetails, S extends string>({
       onStatusClick={
         hasChoice ? undefined : () => updateStatus(nextStatuses[0])
       }
-      statusPopoverTarget={hasChoice ? pickerId : undefined}
-      statusAnchorName={hasChoice ? statusAnchorName : undefined}
+      statusPopoverTriggerProps={
+        hasChoice ? statusPopover.triggerProps : undefined
+      }
       onTitleKeyDown={moveOnArrowKey}
       titleKeyShortcuts={isDraggable ? MOVE_KEYS : undefined}
     />
@@ -135,13 +136,13 @@ export function MediaSpine<T extends MediaDetails, S extends string>({
   );
   const statusPicker = hasChoice && (
     <StatusPicker
-      id={pickerId}
-      anchorName={statusAnchorName}
+      popoverProps={statusPopover.popoverProps}
       options={nextStatuses.map((nextStatus) => ({
         status: nextStatus,
         glyph: config.glyph[nextStatus],
       }))}
       onSelect={updateStatus}
+      onClose={statusPopover.closePopover}
     />
   );
 
