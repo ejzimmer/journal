@@ -95,8 +95,9 @@ describe('the project drawer', () => {
       expect(
         card.getByRole('link', { name: 'Telja Cardigan' }),
       ).toHaveAttribute('href', 'https://example.com/telja');
-      const mineral = card.getByTitle('Dye lot 0917');
-      expect(mineral).toHaveTextContent('Mineral');
+      expect(
+        card.getByText('Mineral').parentElement,
+      ).toHaveAccessibleDescription('Dye lot 0917');
       expect(card.getByRole('img', { name: '1.5 skeins' })).toContainHTML(
         'fill="#5d7f8c"',
       );

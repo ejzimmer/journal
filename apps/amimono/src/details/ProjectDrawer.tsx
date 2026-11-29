@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import './ProjectDrawer.css';
+import { IconButton } from 'shared/controls/IconButton';
 import { ChevronDownIcon } from 'shared/icons/ChevronDown';
 import { PencilIcon } from 'shared/icons/Pencil';
 import { Project } from '../projects/types';
@@ -33,14 +34,13 @@ export function ProjectDrawer({ project, onEdit }: ProjectDrawerProps) {
             Details
           </button>
         )}
-        <button
+        <IconButton
           className="card-control edit-button"
-          aria-label="Edit project"
-          title="Edit project"
+          label="Edit project"
           onClick={onEdit}
         >
           <PencilIcon width="17" />
-        </button>
+        </IconButton>
       </div>
       {hasDetails && areDetailsOpen && <ProjectDetails project={project} />}
       {socks && <SockTracker project={project} socks={socks} />}

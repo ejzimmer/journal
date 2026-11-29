@@ -312,7 +312,9 @@ describe('editing a project', () => {
 
       expect(nameInput).not.toBeInTheDocument();
       expect(
-        screen.getAllByRole('listitem').map((item) => item.textContent),
+        screen
+          .getAllByRole('listitem')
+          .map((card) => card.querySelector('.project-name')?.textContent),
       ).toEqual(['Hat']);
     });
   });

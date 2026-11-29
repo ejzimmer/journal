@@ -12,7 +12,7 @@ import { createHoverHandlers } from './createHoverHandlers';
 import { useTouchLongPress } from './useTouchLongPress';
 import './Tooltip.css';
 
-type TooltipPosition = 'top' | 'right' | 'top-right';
+export type TooltipPosition = 'top' | 'right' | 'top-right';
 
 export type TooltipTriggerProps = {
   ref: (trigger: HTMLElement | null) => void;
