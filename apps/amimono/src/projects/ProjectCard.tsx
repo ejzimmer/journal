@@ -3,7 +3,7 @@ import { Drawer } from 'shared/drawer/Drawer';
 import { SubtaskProgress } from 'shared/projects/SubtaskProgress';
 
 import './ProjectCard.css';
-import { ProjectDrawerContent } from '../details/ProjectDrawerContent';
+import { ProjectDrawer } from '../details/ProjectDrawer';
 import { countProjectSubtasks } from './countProjectSubtasks';
 import { createCardStyle } from './createCardStyle';
 import { ProjectCardHeader } from './ProjectCardHeader';
@@ -31,7 +31,7 @@ export function ProjectCard({ project, listKey, onMove }: ProjectCardProps) {
       />
       <SubtaskProgress {...countProjectSubtasks(project)} />
       <Drawer isOpen={isExpanded}>
-        <ProjectDrawerContent project={project} listKey={listKey} />
+        <ProjectDrawer project={project} listKey={listKey} />
       </Drawer>
     </li>
   );

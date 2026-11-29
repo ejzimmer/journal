@@ -1,9 +1,11 @@
-import { Ref, useState } from 'react';
+import { useState } from 'react';
 
 import './ProjectDrawer.css';
 import { IconButton } from 'shared/controls/IconButton';
+import { useFormToggle } from 'shared/controls/useFormToggle';
 import { ChevronDownIcon } from 'shared/icons/ChevronDown';
 import { PencilIcon } from 'shared/icons/Pencil';
+import { ProjectEditForm } from '../edit/ProjectEditForm';
 import { canStartProject } from '../projects/canStartProject';
 import { isProjectFinished } from '../projects/isProjectFinished';
 import { StartProjectButton } from '../projects/StartProjectButton';
@@ -21,20 +23,29 @@ import { ProjectNotes } from './ProjectNotes';
 type ProjectDrawerProps = {
   project: Project;
   listKey: ListKey;
-  onEdit: () => void;
-  editButtonRef: Ref<HTMLButtonElement>;
 };
 
-export function ProjectDrawer({
-  project,
-  listKey,
-  onEdit,
-  editButtonRef,
-}: ProjectDrawerProps) {
+export function ProjectDrawer({ project, listKey }: ProjectDrawerProps) {
   const [areDetailsOpen, setAreDetailsOpen] = useState(false);
+  const {
+    isFormOpen: isEditing,
+    triggerRef: editButtonRef,
+    openForm: startEditing,
+    closeForm: stopEditing,
+  } = useFormToggle();
   const hasDetails = hasProjectDetails(project);
   const socks = getSockProgress(project);
   const { startProject } = useProjectActions();
+
+  if (isEditing) {
+    return (
+      <ProjectEditForm
+        project={project}
+        listKey={listKey}
+        onClose={stopEditing}
+      />
+    );
+  }
 
   return (
     <div className="project-drawer">
@@ -59,7 +70,7 @@ export function ProjectDrawer({
           className="card-control edit-button"
           label="Edit project"
           ref={editButtonRef}
-          onClick={onEdit}
+          onClick={startEditing}
         >
           <PencilIcon width="17" />
         </IconButton>
