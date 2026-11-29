@@ -92,6 +92,7 @@
   }
 
   [role='radiogroup'].switch.sock-direction {
+    isolation: isolate;
     gap: 2px;
     flex-shrink: 0;
     padding: 2px;
@@ -116,7 +117,6 @@
       }
 
       &:has(input:checked) {
-        background: color-mix(in srgb, var(--sock-knit) 42%, white);
         color: var(--sock-arrow-selected);
       }
 
@@ -137,7 +137,11 @@
     }
 
     .indicator {
-      display: none;
+      top: 2px;
+      height: calc(100% - 4px);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--sock-knit) 42%, white);
+      box-shadow: none;
     }
   }
 

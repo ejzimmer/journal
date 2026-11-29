@@ -5,6 +5,10 @@
   display: flex;
   position: relative;
 
+  &[aria-orientation='vertical'] {
+    flex-direction: column;
+  }
+
   label {
     padding: 8px;
     cursor: pointer;

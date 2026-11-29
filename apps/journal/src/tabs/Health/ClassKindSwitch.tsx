@@ -24,6 +24,7 @@ export function ClassKindSwitch({ value, onChange }: ClassKindSwitchProps) {
   return (
     <Switch
       label="Kind of class"
+      orientation="vertical"
       options={CLASS_KIND_OPTIONS}
       value={value}
       onChange={onChange}
