@@ -83,8 +83,7 @@ export function RavelryUpload({ project, craft }: RavelryUploadProps) {
       }
       onSubmit={uploadProject}
       onClose={resetForm}
-      submitButtonClassName="form-action-button"
-      cancelButtonClassName="form-action-button"
+      cancelButtonClassName="cancel-button"
       submitButtonContent={
         <TickIcon width="18px" strokeWidth="3" role="img" aria-label="Upload" />
       }

@@ -177,7 +177,7 @@
       min-width: 0;
     }
 
-    .form-action-button.primary {
+    button[type='submit'] {
       border-color: white;
     }
   }

@@ -69,7 +69,7 @@
     color: white;
   }
 
-  .form-action-button.primary {
+  button[type='submit'] {
     border-color: white;
   }
 }

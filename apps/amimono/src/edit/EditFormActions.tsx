@@ -1,7 +1,7 @@
 import { DeleteWithConfirmation } from 'shared/controls/DeleteWithConfirmation';
+import { IconButton } from 'shared/controls/IconButton';
 import { TickIcon } from 'shared/icons/Tick';
 import { XIcon } from 'shared/icons/X';
-import { FormActionButton } from '../controls/FormActionButton';
 
 type EditFormActionsProps = {
   onCancel: () => void;
@@ -17,12 +17,16 @@ export function EditFormActions({ onCancel, onDelete }: EditFormActionsProps) {
         confirmLabel="Confirm delete project"
         onDelete={onDelete}
       />
-      <FormActionButton label="Cancel changes" onClick={onCancel}>
+      <IconButton
+        className="cancel-button"
+        label="Cancel changes"
+        onClick={onCancel}
+      >
         <XIcon width="14" />
-      </FormActionButton>
-      <FormActionButton type="submit" primary label="Save changes">
+      </IconButton>
+      <IconButton type="submit" label="Save changes">
         <TickIcon width="18" strokeWidth="3" />
-      </FormActionButton>
+      </IconButton>
     </div>
   );
 }

@@ -48,8 +48,7 @@ export function YarnTrackingForm() {
           </button>
         )}
         onSubmit={updateYarn}
-        submitButtonClassName="form-action-button"
-        cancelButtonClassName="form-action-button"
+        cancelButtonClassName="cancel-button"
         submitButtonContent={
           <TickIcon
             width="18px"
