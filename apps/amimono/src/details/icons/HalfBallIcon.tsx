@@ -1,13 +1,13 @@
 import { useId } from 'react';
 
-import { BallShape } from './BallShape';
+import { BallOfYarnShape } from 'shared/icons/BallOfYarnShape';
 
 type HalfBallIconProps = {
   colour: string;
 };
 
 export function HalfBallIcon({ colour }: HalfBallIconProps) {
-  const halfId = `${useId().replace(/[^\w-]/g, '')}-half`;
+  const halfId = `${useId()}-half`;
 
   return (
     <svg viewBox="0 0 20 20" aria-hidden>
@@ -17,10 +17,10 @@ export function HalfBallIcon({ colour }: HalfBallIconProps) {
         </clipPath>
       </defs>
       <g opacity=".25">
-        <BallShape colour={colour} />
+        <BallOfYarnShape colour={colour} />
       </g>
       <g clipPath={`url(#${halfId})`}>
-        <BallShape colour={colour} />
+        <BallOfYarnShape colour={colour} />
       </g>
     </svg>
   );

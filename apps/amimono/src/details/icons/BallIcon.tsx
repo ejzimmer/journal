@@ -1,4 +1,4 @@
-import { BallShape } from './BallShape';
+import { BallOfYarnShape } from 'shared/icons/BallOfYarnShape';
 
 type BallIconProps = {
   colour: string;
@@ -7,7 +7,7 @@ type BallIconProps = {
 export function BallIcon({ colour }: BallIconProps) {
   return (
     <svg viewBox="0 0 20 20" aria-hidden>
-      <BallShape colour={colour} />
+      <BallOfYarnShape colour={colour} />
     </svg>
   );
 }
