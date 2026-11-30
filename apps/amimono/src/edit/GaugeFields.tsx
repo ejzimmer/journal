@@ -33,21 +33,23 @@ export function GaugeFields({
           />
         }
       />
-      <span className="needle-size">
-        <GaugeNumberInput
-          label="Needle size in mm"
-          step="0.25"
-          required={!isGaugeDraftEmpty(gauge)}
-          value={gauge.needleMm}
-          onChange={(needleMm) => onChange({ ...gauge, needleMm })}
+      <div className="gauge-details">
+        <span className="needle-size">
+          <GaugeNumberInput
+            label="Needle size in mm"
+            step="0.25"
+            required={!isGaugeDraftEmpty(gauge)}
+            value={gauge.needleMm}
+            onChange={(needleMm) => onChange({ ...gauge, needleMm })}
+          />
+          <span aria-hidden="true">mm</span>
+        </span>
+        <StitchPatternPicker
+          stitchPattern={gauge.stitchPattern}
+          stitchPatterns={stitchPatterns}
+          onChange={(stitchPattern) => onChange({ ...gauge, stitchPattern })}
         />
-        <span aria-hidden="true">mm</span>
-      </span>
-      <StitchPatternPicker
-        stitchPattern={gauge.stitchPattern}
-        stitchPatterns={stitchPatterns}
-        onChange={(stitchPattern) => onChange({ ...gauge, stitchPattern })}
-      />
+      </div>
     </div>
   );
 }

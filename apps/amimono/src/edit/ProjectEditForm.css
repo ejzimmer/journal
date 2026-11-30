@@ -118,19 +118,32 @@
   }
 
   .gauge-fields {
+    --gauge-icon-size: 48px;
+
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 8px;
+    align-items: flex-start;
+    gap: 4px;
     font-size: 15px;
 
     .gauge-swatch.editable {
-      --rows-width: 34px;
+      --icon-size: var(--gauge-icon-size);
+      --rows-width: 31px;
       --stitches-height: 24px;
+    }
+
+    .gauge-details {
+      flex: 1 1 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      min-height: var(--gauge-icon-size);
     }
 
     .gauge-rows,
     .gauge-stitches {
+      justify-content: center;
       line-height: 20px;
     }
 
@@ -176,9 +189,10 @@
       font-size: 12px;
     }
 
+    /* 10em fits "stocking stitch" beside the combobox's dropdown arrow. */
     .stitch-pattern-picker {
-      flex: 1 1 100px;
-      min-width: 0;
+      flex: 1 0 10em;
+      min-width: 10em;
     }
   }
 

@@ -23,8 +23,15 @@ export function GaugeNumberInput({
       aria-label={label}
       placeholder="??"
       value={value}
-      style={{ width: `calc(${Math.max(value.length, 2)}ch + 8px)` }}
+      style={{ width: `calc(${measureNumberWidth(value)}ch + 8px)` }}
       onChange={(event) => onChange(event.target.value)}
     />
   );
+}
+
+// A ch is the width of a digit, and a decimal point is about half that.
+function measureNumberWidth(value: string) {
+  const digitCount = value.replace('.', '').length;
+  const pointWidth = value.includes('.') ? 0.5 : 0;
+  return Math.max(digitCount + pointWidth, 2);
 }
