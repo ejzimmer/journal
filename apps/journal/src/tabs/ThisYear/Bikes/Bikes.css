@@ -46,14 +46,16 @@ ul.bike-grid {
   }
 
   label.done {
+    --light: hsl(var(--bike-light, 108 95% 50%));
+
     opacity: 1;
     filter: grayscale(0%);
-    background: hsl(108 45% 92%);
+    background: color-mix(in hsl, var(--light) 15%, hsl(216 15% 94%));
     box-shadow:
-      inset 2px 2px 4px hsl(108 60% 30% / 0.35),
-      inset -2px -2px 4px hsl(108 90% 85%),
-      inset 0 0 6px 3px hsl(108 95% 50% / 0.95),
-      0 0 14px 2px hsl(108 95% 50% / 0.6);
+      inset 2px 2px 4px color-mix(in hsl, var(--light) 35%, transparent),
+      inset -2px -2px 4px color-mix(in hsl, var(--light) 30%, hsl(0 0% 100%)),
+      inset 0 0 6px 3px color-mix(in hsl, var(--light) 95%, transparent),
+      0 0 14px 2px color-mix(in hsl, var(--light) 60%, transparent);
   }
 
   label:hover {
