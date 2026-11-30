@@ -74,6 +74,8 @@
   &:popover-open {
     display: grid;
     grid-template-rows: 1fr auto auto 1fr;
+    grid-template-columns: max-content;
+    justify-content: center;
     justify-items: center;
     gap: 6px;
   }
@@ -88,22 +90,18 @@
     right: 42px;
   }
 
-  h2 {
-    align-self: end;
-    margin: 0;
-    font-size: 14px;
-  }
-
   form {
     display: contents;
 
-    .day-trackers {
-      align-self: start;
-      display: flex;
-      align-items: center;
-      gap: 4px;
+    .calorie-form-heading {
+      align-self: end;
+      position: relative;
 
       .emoji-checkbox {
+        position: absolute;
+        top: 50%;
+        right: calc(100% + 4px);
+        translate: 0 -50%;
         opacity: 0.35;
         filter: grayscale(60%);
         transition:
@@ -116,6 +114,18 @@
           filter: none;
         }
       }
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .symptom-trigger {
+      align-self: start;
+      justify-self: stretch;
+      contain: inline-size;
+      padding-inline: 0;
     }
 
     button[type='submit'] {

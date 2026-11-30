@@ -101,6 +101,7 @@ export function SymptomPicker({ trackers, onChange }: SymptomPickerProps) {
               symptom={symptom}
               magnitude={magnitude}
               width="28px"
+              isTrimmed
             />
           ))
         ) : (

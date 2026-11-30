@@ -9,10 +9,7 @@ import {
 import { FormControl } from 'shared/controls/FormControl';
 import { XIcon } from 'shared/icons/X';
 import { SymptomPicker } from './SymptomPicker';
-import { EmojiCheckbox } from 'shared/controls/EmojiCheckbox';
-import { Tooltip } from 'shared/controls/Tooltip';
-import { SymptomIcon } from './SymptomIcon';
-import { isWatchCharged, setWatchCharged, WATCH } from './watchCharging';
+import { WatchChargedToggle } from './WatchChargedToggle';
 
 type CalorieFormProps = {
   date: { day: number; month: string };
@@ -49,12 +46,15 @@ export function CalorieForm({
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    const [consumedElement, expendedElement] = (event.target as HTMLFormElement)
-      .elements;
+    const { elements } = event.target as HTMLFormElement;
 
     onSubmit({
-      consumed: parseCalories(consumedElement as HTMLInputElement),
-      expended: parseCalories(expendedElement as HTMLInputElement),
+      consumed: parseCalories(
+        elements.namedItem('consumed') as HTMLInputElement,
+      ),
+      expended: parseCalories(
+        elements.namedItem('expended') as HTMLInputElement,
+      ),
       trackers,
     });
     onClose();
@@ -89,11 +89,15 @@ export function CalorieForm({
       >
         <XIcon width="16px" />
       </button>
-      <h2 id={dateHeadingId}>
-        {date.day} {date.month}
-      </h2>
       <form onSubmit={handleSubmit} onKeyDown={submitOnEnter}>
+        <div className="calorie-form-heading">
+          <WatchChargedToggle trackers={trackers} onChange={setTrackers} />
+          <h2 id={dateHeadingId}>
+            {date.day} {date.month}
+          </h2>
+        </div>
         <FormControl
+          name="consumed"
           hideLabel
           pattern="[0-9]{1,4}"
           label="In"
@@ -101,30 +105,14 @@ export function CalorieForm({
           size={4}
         />
         <FormControl
+          name="expended"
           hideLabel
           pattern="[0-9]{1,4}"
           label="Out"
           defaultValue={`${expended ?? ''}`}
           size={4}
         />
-        <div className="day-trackers">
-          <Tooltip label={WATCH.label}>
-            {(triggerProps) => (
-              <EmojiCheckbox
-                emoji={
-                  <SymptomIcon symptom={WATCH} magnitude={1} width="24px" />
-                }
-                label={WATCH.label}
-                isChecked={isWatchCharged(trackers)}
-                onChange={(event) =>
-                  setTrackers(setWatchCharged(trackers, event.target.checked))
-                }
-                tooltipTriggerProps={triggerProps}
-              />
-            )}
-          </Tooltip>
-          <SymptomPicker trackers={trackers} onChange={setTrackers} />
-        </div>
+        <SymptomPicker trackers={trackers} onChange={setTrackers} />
         <button type="submit" />
       </form>
     </div>
