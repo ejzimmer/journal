@@ -17,11 +17,18 @@ const mockDays: Balance[] = Array.from({ length: 18 }).map((_, index) => {
 });
 
 describe('WeeklyCalorieTracker', () => {
+<<<<<<< HEAD
   it('shows one bar when today completes the first week', () => {
     render(<WeeklyCalorieTracker days={mockDays.slice(0, 7)} />);
+=======
+  describe('when the days make up exactly one week', () => {
+    it('shows one bar', () => {
+      render(<WeeklyCalorieTracker days={mockDays.slice(0, 7)} />);
+>>>>>>> origin/main
 
-    const bars = screen.getAllByText(/^\d+ Jan: /);
-    expect(bars).toHaveLength(1);
+      const bars = screen.getAllByText(/^\d+ Jan: /);
+      expect(bars).toHaveLength(1);
+    });
   });
 
   it('shows a bar for every week, including the current, incomplete week', () => {
@@ -59,7 +66,7 @@ describe('WeeklyCalorieTracker', () => {
       });
 
       describe('and it is over 20,000', () => {
-        it('still shows it as blue', () => {
+        it('shows it as blue', () => {
           const [lowest] = renderWeeks([20500, 21000, 22000]);
           expect(lowest).toHaveClass('week-min');
         });

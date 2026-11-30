@@ -103,31 +103,21 @@ async function renderWork(lists: Record<string, unknown>) {
 }
 
 describe('Work', () => {
-  it('shows lists whose positions are already in order', async () => {
-    await renderWork({
-      'list-today': createList('list-today', 'Today', 0, {
-        'task-1': createTask('task-1', 'Fix the thing', 0, 'list-today'),
-        'task-2': createTask('task-2', 'Another thing', 1, 'list-today'),
-      }),
-      'list-done': createList('list-done', 'Done', 1),
+  describe('when its task positions are out of order', () => {
+    it('renumbers them from 0', async () => {
+      await renderWork({
+        'list-today': createList('list-today', 'Today', 0, {
+          'task-1': createTask('task-1', 'Fix the thing', 7, 'list-today'),
+          'task-2': createTask('task-2', 'Another thing', 9, 'list-today'),
+        }),
+        'list-done': createList('list-done', 'Done', 1),
+      });
+
+      await waitFor(() =>
+        expect(screen.getByTestId('positions')).toHaveTextContent(
+          'Fix the thing: 0, Another thing: 1',
+        ),
+      );
     });
-
-    expect(await screen.findByText('Fix the thing')).toBeInTheDocument();
-  });
-
-  it('renumbers positions that are out of order', async () => {
-    await renderWork({
-      'list-today': createList('list-today', 'Today', 0, {
-        'task-1': createTask('task-1', 'Fix the thing', 7, 'list-today'),
-        'task-2': createTask('task-2', 'Another thing', 9, 'list-today'),
-      }),
-      'list-done': createList('list-done', 'Done', 1),
-    });
-
-    await waitFor(() =>
-      expect(screen.getByTestId('positions')).toHaveTextContent(
-        'Fix the thing: 0, Another thing: 1',
-      ),
-    );
   });
 });

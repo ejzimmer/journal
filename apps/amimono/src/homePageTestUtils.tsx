@@ -1,5 +1,5 @@
 import userEvent from '@testing-library/user-event';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 
 import { HomePage } from './HomePage';
 import { FirebaseContext } from 'shared/FirebaseContext';
@@ -20,7 +20,8 @@ export function findCard(projectName: string) {
     .getAllByRole('listitem')
     .find(
       (listItem) =>
-        listItem.querySelector('.project-name')?.textContent === projectName,
+        within(listItem).queryByRole('button', { name: 'Project name' })
+          ?.textContent === projectName,
     );
   if (!card) throw new Error(`No card for ${projectName}`);
   return card;

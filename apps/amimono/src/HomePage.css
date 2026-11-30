@@ -89,7 +89,7 @@
     }
 
     &[aria-selected='true'] {
-      background: rgb(var(--card-pastel));
+      background: var(--card-pastel);
       color: inherit;
     }
   }
@@ -104,53 +104,6 @@
       linear-gradient(white, white) padding-box,
       linear-gradient(135deg in oklch, var(--gradient-colours)) border-box;
     border-color: transparent;
-  }
-
-  :is(.form-action, dialog.modal .footer button) {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 36px;
-    padding: 0;
-    border: 2px solid transparent;
-    border-radius: 6px;
-    background: white;
-    color: var(--delete-colour);
-    cursor: pointer;
-
-    &:hover,
-    &:focus-visible {
-      outline: none;
-      background: var(--delete-colour);
-      color: white;
-    }
-
-    &.primary {
-      --button-gradient: linear-gradient(
-        135deg in oklch,
-        var(--sock-yarn-colour),
-        var(--cotton-colour),
-        var(--wool-colour),
-        var(--acrylic-colour)
-      );
-      background: var(--button-gradient) border-box;
-      color: white;
-      transition:
-        filter 0.15s,
-        box-shadow 0.15s;
-
-      :is(.add-project-form, .add-recipient-form) & {
-        border-color: white;
-      }
-
-      &:hover,
-      &:focus-visible {
-        background: var(--button-gradient) border-box;
-        filter: brightness(1.08) saturate(1.4);
-        box-shadow: 0 0 10px 2px
-          color-mix(in oklch, var(--acrylic-colour) 55%, transparent);
-      }
-    }
   }
 
   .app-update-button {

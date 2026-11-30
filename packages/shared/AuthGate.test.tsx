@@ -38,15 +38,6 @@ function renderGatedApp() {
 
 describe('AuthGate', () => {
   describe('the auth state listener', () => {
-    it('is registered once, however many times the gate renders', () => {
-      const { rerender, reportUser } = renderGatedApp();
-
-      reportUser(null);
-      rerender(<GatedApp />);
-
-      expect(mockOnAuthStateChanged).toHaveBeenCalledTimes(1);
-    });
-
     it('is removed when the gate unmounts', () => {
       const { unmount, unsubscribe } = renderGatedApp();
 

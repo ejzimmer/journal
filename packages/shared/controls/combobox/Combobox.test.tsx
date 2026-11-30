@@ -37,7 +37,7 @@ describe('Combobox', () => {
 
         await user.type(screen.getByRole('combobox'), ' ');
 
-        expect(popover.matches(':popover-open')).toBe(true);
+        expect(popover).toBeVisible();
       });
     });
 
@@ -49,7 +49,7 @@ describe('Combobox', () => {
 
         await user.click(screen.getByRole('combobox'));
 
-        expect(popover.matches(':popover-open')).toBe(true);
+        expect(popover).toBeVisible();
       });
     });
 
@@ -62,7 +62,7 @@ describe('Combobox', () => {
         await user.click(screen.getByTestId('arrow'));
 
         expect(screen.getByRole('combobox')).toHaveFocus();
-        expect(popover.matches(':popover-open')).toBe(true);
+        expect(popover).toBeVisible();
       });
     });
   });
@@ -75,10 +75,10 @@ describe('Combobox', () => {
       const input = screen.getByRole('combobox');
 
       await user.type(input, ' ');
-      expect(popover.matches(':popover-open')).toBe(true);
+      expect(popover).toBeVisible();
       await user.keyboard('{Tab}');
 
-      expect(popover.matches(':popover-open')).toBe(false);
+      expect(popover).not.toBeVisible();
       expect(input).toHaveValue('');
     });
   });
@@ -191,7 +191,7 @@ describe('Combobox', () => {
           await user.type(input, '{ArrowDown}');
 
           expect(onChange).toHaveBeenCalledWith(options[0]);
-          expect(popover.matches(':popover-open')).toBe(false);
+          expect(popover).not.toBeVisible();
 
           rerender(
             <Combobox
@@ -232,7 +232,7 @@ describe('Combobox', () => {
 
           expect(onChange).toHaveBeenCalledWith(options[1]);
           expect(onKeydown).not.toHaveBeenCalled();
-          expect(popover.matches(':popover-open')).toBe(false);
+          expect(popover).not.toBeVisible();
         });
       });
     });
@@ -247,7 +247,7 @@ describe('Combobox', () => {
 
         await user.type(input, 'g');
 
-        expect(popover.matches(':popover-open')).toBe(true);
+        expect(popover).toBeVisible();
         expect(onChange).toHaveBeenCalledWith({ id: '5', label: 'g' });
 
         expect(
@@ -341,7 +341,7 @@ describe('Combobox', () => {
 
         expect(onChange).toHaveBeenCalledWith(options[3]);
         expect(input).toHaveValue('');
-        expect(popover.matches(':popover-open')).toBe(false);
+        expect(popover).not.toBeVisible();
       });
     });
 
@@ -428,7 +428,7 @@ describe('Combobox', () => {
 
           await user.type(input, '{ArrowUp}');
 
-          expect(popover.matches(':popover-open')).toBe(true);
+          expect(popover).toBeVisible();
           expect(onChange).not.toHaveBeenCalled();
 
           await user.type(input, '{Enter}');
@@ -463,7 +463,7 @@ describe('Combobox', () => {
 
           expect(onChange).toHaveBeenCalledWith([options[0], options[1]]);
           expect(onKeydown).not.toHaveBeenCalled();
-          expect(popover.matches(':popover-open')).toBe(true);
+          expect(popover).toBeVisible();
         });
       });
     });
@@ -477,7 +477,7 @@ describe('Combobox', () => {
         const input = screen.getByRole('combobox');
 
         await user.type(input, 'gr');
-        expect(popover.matches(':popover-open')).toBe(true);
+        expect(popover).toBeVisible();
         expect(onChange).not.toHaveBeenCalled();
         await user.type(input, '{Enter}');
         expect(onChange).toHaveBeenCalledWith([options[0], options[2]]);
@@ -620,6 +620,7 @@ describe('Combobox', () => {
 
         expect(onChange).toHaveBeenCalledWith([options[0], options[3]]);
         expect(input).toHaveValue('');
+        expect(popover).toBeVisible();
       });
     });
 

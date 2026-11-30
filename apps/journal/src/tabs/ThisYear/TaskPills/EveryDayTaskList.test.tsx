@@ -42,7 +42,7 @@ describe('EveryDayTaskList', () => {
   });
 
   describe('when the user ticks a task off', () => {
-    it('ticks it', async () => {
+    it('ticks it off', async () => {
       const user = userEvent.setup();
       renderList();
 

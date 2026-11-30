@@ -1,22 +1,39 @@
+@property --card-pastel {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+@property --card-dark {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
 .project-card {
   position: relative;
   list-style: none;
   border-radius: 7px;
   font-size: 18px;
   --card-border-width: 1px;
-  --card-border-colour: rgb(var(--card-pastel));
-  --card-fill: rgb(var(--card-pastel) / 0.3);
+  --card-border-colour: var(--card-pastel);
+  --card-fill: rgb(from var(--card-pastel) r g b / 0.3);
   background: linear-gradient(var(--card-fill), var(--card-fill)) white;
   border: var(--card-border-width) solid var(--card-border-colour);
   --card-padding-block: 6px;
   --card-padding-inline: 8px;
   padding: var(--card-padding-block) var(--card-padding-inline);
+  transition:
+    opacity 0.15s,
+    filter 0.15s,
+    --card-pastel 1.5s ease-in-out,
+    --card-dark 1.5s ease-in-out;
 
   .project-list:is(.priority, .portable) & {
     --card-border-width: 2px;
-    --card-border-colour: rgb(var(--card-dark) / 0.55);
-    --card-fill: rgb(var(--card-pastel) / 0.55);
-    box-shadow: 0 2px 7px rgb(var(--card-pastel) / 0.45);
+    --card-border-colour: rgb(from var(--card-dark) r g b / 0.55);
+    --card-fill: rgb(from var(--card-pastel) r g b / 0.55);
+    box-shadow: 0 2px 7px rgb(from var(--card-pastel) r g b / 0.45);
     --card-padding-block: 7px;
   }
 
@@ -30,7 +47,7 @@
   }
 
   .drawer.open {
-    box-shadow: 0 6px 14px rgb(var(--card-dark) / 0.18);
+    box-shadow: 0 6px 14px rgb(from var(--card-dark) r g b / 0.18);
   }
 
   .project-card-header {
@@ -57,7 +74,7 @@
 
   .craft-icon {
     display: inline-flex;
-    color: rgb(var(--card-dark));
+    color: var(--card-dark);
   }
 
   .expand-toggle svg {
@@ -65,7 +82,7 @@
   }
 
   .expand-toggle[aria-expanded='true'] {
-    background: rgb(var(--card-dark) / 0.2);
+    background: rgb(from var(--card-dark) r g b / 0.2);
 
     svg {
       rotate: 180deg;
@@ -87,7 +104,7 @@
 
     &:hover,
     &:focus-visible {
-      background: rgb(var(--card-pastel) / 0.25);
+      background: rgb(from var(--card-pastel) r g b / 0.25);
     }
   }
 
@@ -101,15 +118,23 @@
     }
   }
 
-  .project-list.done &:not(.editing) {
+  .project-list.done &:not(:has(.project-edit-form)) {
     opacity: 0.55;
     filter: saturate(0.5);
-    transition:
-      opacity 0.15s,
-      filter 0.15s;
 
     &:is(:hover, :focus-within, .expanded) {
       opacity: 0.85;
     }
+  }
+
+  .subtask-progress {
+    --subtask-progress-track-colour: rgb(from var(--card-pastel) r g b / 0.8);
+    --subtask-progress-fill-colour: var(--card-dark);
+
+    margin: 6px 0 0 24px;
+    border-top: 1px solid rgb(from var(--card-dark) r g b / 0.3);
+    padding-top: 6px;
+    font-size: 13px;
+    color: hsl(0 0% 30%);
   }
 }

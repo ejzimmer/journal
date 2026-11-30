@@ -306,6 +306,22 @@ describe('DragHandle keyboard shortcuts', () => {
     });
   });
 
+  describe('when the menu is open', () => {
+    describe('and the item is moved with the keyboard', () => {
+      it('keeps the menu open', async () => {
+        const user = userEvent.setup();
+        render(<DragHandle list={list} index={2} onReorder={jest.fn()} />);
+        await user.click(screen.getByRole('button', { name: 'drag menu' }));
+        const menu = screen.getByRole('menu');
+
+        focusHandle();
+        await user.keyboard('{Shift>}{ArrowUp}{/Shift}');
+
+        expect(menu).toBeVisible();
+      });
+    });
+  });
+
   describe('focus after a real reorder', () => {
     function ReorderableList({ initialList }: { initialList: SortableItem[] }) {
       const [items, setItems] = useState(initialList);

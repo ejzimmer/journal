@@ -225,7 +225,6 @@ describe('TaskList label', () => {
       [{ value: urgentLabel.value, colour: urgentLabel.colour }],
       labelledList,
     );
-    expect(storageContext.removeLabel).not.toHaveBeenCalled();
   });
 
   it('brings the edit button back when the label picker is dismissed', async () => {

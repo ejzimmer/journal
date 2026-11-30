@@ -28,7 +28,7 @@ export function AddRecipientForm({ onAdd }: AddRecipientFormProps) {
 
   return (
     <form
-      className="add-recipient-form"
+      className="add-recipient-form on-sky"
       aria-label="New person"
       onSubmit={addRecipient}
     >
@@ -64,11 +64,7 @@ export function AddRecipientForm({ onAdd }: AddRecipientFormProps) {
       {sizeSystem !== 'eu' && euSize !== undefined && (
         <output className="eu-size">EU {euSize}</output>
       )}
-      <IconButton
-        type="submit"
-        className="form-action primary"
-        label="Add person"
-      >
+      <IconButton type="submit" label="Add person">
         <PlusIcon width="16" strokeWidth="3" />
       </IconButton>
     </form>
