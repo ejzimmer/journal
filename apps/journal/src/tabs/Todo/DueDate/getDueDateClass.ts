@@ -1,6 +1,6 @@
 import { isBeforeToday, isThisWeek, isToday } from 'shared/dates';
 
-export function getDueDateUrgency(dueDate: string) {
+export function getDueDateClass(dueDate: string) {
   if (isBeforeToday(dueDate)) {
     return 'overdue';
   }

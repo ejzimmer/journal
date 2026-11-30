@@ -1,5 +1,16 @@
-import { formatWeekdayDayAndMonth } from 'shared/dates';
-import { getPlannedDateUrgency } from './getPlannedDateUrgency';
+import { formatWeekdayDayAndMonth, getDaysUntil } from 'shared/dates';
+
+const findUrgencyClass = (date: string) => {
+  const daysUntil = getDaysUntil(date);
+
+  if (daysUntil <= 7) {
+    return 'very-soon';
+  }
+  if (daysUntil <= 21) {
+    return 'soon';
+  }
+  return '';
+};
 
 type PlannedDateProps = {
   date: string;
@@ -8,9 +19,7 @@ type PlannedDateProps = {
 
 export function PlannedDate({ date, isDone }: PlannedDateProps) {
   return (
-    <span
-      className={`planned-date ${isDone ? '' : getPlannedDateUrgency(date)}`}
-    >
+    <span className={`planned-date ${isDone ? '' : findUrgencyClass(date)}`}>
       {formatWeekdayDayAndMonth(date)}
     </span>
   );
