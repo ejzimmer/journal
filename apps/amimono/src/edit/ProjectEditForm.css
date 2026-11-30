@@ -137,7 +137,6 @@
     .needle-size {
       display: flex;
       align-items: center;
-      gap: 2px;
       color: hsl(0 0% 35%);
     }
 
@@ -166,6 +165,11 @@
       &:hover:not(:focus-visible) {
         border-color: var(--border-colour);
       }
+    }
+
+    .needle-size input.gauge-number {
+      padding-inline-end: 0;
+      text-align: end;
     }
 
     .gauge-swatch input.gauge-number {

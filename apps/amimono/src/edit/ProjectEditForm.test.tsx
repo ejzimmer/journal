@@ -273,7 +273,7 @@ describe('editing a project', () => {
       await user.click(card.getByRole('button', { name: 'Details' }));
 
       expect(card.getByText('Fair Isle tam')).toBeInTheDocument();
-      expect(card.getByText('3.25 mm')).toBeInTheDocument();
+      expect(card.getByText('3.25mm')).toBeInTheDocument();
     });
 
     describe('when the pattern is a Ravelry link', () => {
@@ -333,8 +333,8 @@ describe('editing a project', () => {
         const card = within(findCard('Cardigan'));
         await user.click(card.getByRole('button', { name: 'Details' }));
 
-        expect(card.getByText('4 mm')).toBeInTheDocument();
-        expect(card.getByText('3.25 mm')).toBeInTheDocument();
+        expect(card.getByText('4mm')).toBeInTheDocument();
+        expect(card.getByText('3.25mm')).toBeInTheDocument();
         expect(card.getByText('2x2 rib')).toBeInTheDocument();
       });
     });

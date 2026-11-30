@@ -114,7 +114,7 @@ describe('the project drawer', () => {
           name: 'Gauge: 22 stitches and 30 rows per 10 cm',
         }),
       ).toBeInTheDocument();
-      expect(card.getByText('4 mm')).toBeInTheDocument();
+      expect(card.getByText('4mm')).toBeInTheDocument();
     });
   });
 

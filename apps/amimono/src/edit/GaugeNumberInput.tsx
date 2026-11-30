@@ -23,7 +23,7 @@ export function GaugeNumberInput({
       aria-label={label}
       placeholder="??"
       value={value}
-      style={{ width: `${Math.max(value.length, 2) + 1}ch` }}
+      style={{ width: `calc(${Math.max(value.length, 2)}ch + 8px)` }}
       onChange={(event) => onChange(event.target.value)}
     />
   );
