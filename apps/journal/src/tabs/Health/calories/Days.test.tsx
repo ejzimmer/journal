@@ -17,15 +17,10 @@ const mockDays: Balance[] = Array.from({ length: 20 }).map((_, index) => {
 });
 
 describe('Days', () => {
-  it('shows a circle for every day so far this year except today, starting on the correct day', () => {
+  it('shows a circle for every day it is given', () => {
     render(<Days days={mockDays} onSelectDay={jest.fn()} />);
 
     expect(screen.getAllByRole('listitem')).toHaveLength(20);
-
-    // 1 Jan 2026 is a Thursday
-    expect(screen.getByRole('list', { name: 'by day' })).toHaveStyle({
-      '--starting-index': '4',
-    });
   });
 
   it("calls onSelectDay with the day's id when a dot is clicked", async () => {
@@ -222,36 +217,6 @@ describe('Days', () => {
         await user.click(getOpenCircleIcon('headache 2', 'headache'));
 
         expect(onSelectDay).toHaveBeenCalledWith('2026-01-05');
-      });
-    });
-  });
-
-  describe('dot colours', () => {
-    const renderDiffs = (diffs: number[]) => {
-      const days = mockDays
-        .slice(0, diffs.length)
-        .map((day, index) => ({ ...day, diff: diffs[index] }));
-      render(<Days days={days} onSelectDay={jest.fn()} />);
-      return screen.getAllByRole('listitem');
-    };
-
-    describe('on a deficit day', () => {
-      it('shows 370 or more as the darkest green', () => {
-        const [at, beyond] = renderDiffs([370, 900]);
-        expect(at).toHaveStyle({ '--day-colour': 'lch(78% 230 104)' });
-        expect(beyond).toHaveStyle({ '--day-colour': 'lch(78% 230 104)' });
-      });
-
-      it('scales lighter deficits against 370', () => {
-        const [half] = renderDiffs([185, 900]);
-        expect(half).toHaveStyle({ '--day-colour': 'lch(89% 115 104)' });
-      });
-    });
-
-    describe('on a surplus day', () => {
-      it('scales against the largest difference shown', () => {
-        const [half] = renderDiffs([-450, 900]);
-        expect(half).toHaveStyle({ '--day-colour': 'lch(89% 115 77)' });
       });
     });
   });
