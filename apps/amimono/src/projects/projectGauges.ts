@@ -2,7 +2,7 @@ import { sortByPosition } from 'shared/drag-and-drop/utils';
 
 import { Project } from './types';
 
-export function listProjectGauges({ yarns }: Pick<Project, 'yarns'>) {
+function listProjectGauges({ yarns }: Pick<Project, 'yarns'>) {
   return sortByPosition(Object.values(yarns ?? {})).flatMap((yarn) =>
     sortByPosition(Object.values(yarn.gauges ?? {})),
   );

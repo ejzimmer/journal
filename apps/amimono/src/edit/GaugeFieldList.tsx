@@ -1,5 +1,6 @@
 import { useId } from 'react';
 
+import './GaugeFieldList.css';
 import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
 import { GaugeFields } from './GaugeFields';

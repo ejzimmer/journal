@@ -38,7 +38,7 @@ export type Colourway = {
   position: number;
 };
 
-// A gauge without a stitch pattern was measured in stockinette.
+// A gauge without a stitch pattern was measured in stocking stitch.
 export type Gauge = {
   id: string;
   stitches?: number;

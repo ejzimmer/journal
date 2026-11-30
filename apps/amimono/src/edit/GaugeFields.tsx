@@ -1,3 +1,4 @@
+import './GaugeFields.css';
 import { GaugeSwatch } from '../details/GaugeSwatch';
 import { GaugeNumberInput } from './GaugeNumberInput';
 import { GaugeDraft, isGaugeDraftEmpty } from './projectDraft';
@@ -17,7 +18,6 @@ export function GaugeFields({
   return (
     <div className="gauge-fields">
       <GaugeSwatch
-        className="editable"
         rows={
           <GaugeNumberInput
             label="Rows per 10 cm"

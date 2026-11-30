@@ -14,6 +14,9 @@ jest.mock(
 );
 
 const database = {} as Database;
+
+const createTestUuid = (count: number) =>
+  `00000000-0000-0000-0000-${String(count).padStart(12, '0')}` as const;
 const gauge = { stitches: 22, rows: 30, needleMm: 4 };
 
 function setProjects(projects: Record<string, object>) {
@@ -24,10 +27,14 @@ describe('moving project gauges onto yarns', () => {
   beforeEach(() => {
     resetMockDatabase();
     mockUpdate.mockClear();
-    let uuid = 0;
+    let uuidCount = 0;
     jest
       .spyOn(crypto, 'randomUUID')
-      .mockImplementation(() => `00000000-0000-0000-0000-00000000000${++uuid}`);
+      .mockImplementation(() => createTestUuid(++uuidCount));
+  });
+
+  afterEach(() => {
+    jest.restoreAllMocks();
   });
 
   describe('when a project with a gauge has yarns', () => {
@@ -44,16 +51,16 @@ describe('moving project gauges onto yarns', () => {
 
       expect(mockUpdate).toHaveBeenCalledWith({
         'cardi/yarns/tweed/gauges': {
-          '00000000-0000-0000-0000-000000000001': {
+          [createTestUuid(1)]: {
             ...gauge,
-            id: '00000000-0000-0000-0000-000000000001',
+            id: createTestUuid(1),
             position: 1,
           },
         },
         'cardi/yarns/mohair/gauges': {
-          '00000000-0000-0000-0000-000000000002': {
+          [createTestUuid(2)]: {
             ...gauge,
-            id: '00000000-0000-0000-0000-000000000002',
+            id: createTestUuid(2),
             position: 1,
           },
         },
@@ -69,14 +76,14 @@ describe('moving project gauges onto yarns', () => {
       await moveGaugesOntoYarns(database);
 
       expect(mockUpdate).toHaveBeenCalledWith({
-        'hat/yarns/00000000-0000-0000-0000-000000000001': {
-          id: '00000000-0000-0000-0000-000000000001',
+        [`hat/yarns/${createTestUuid(1)}`]: {
+          id: createTestUuid(1),
           name: '',
           position: 1,
           gauges: {
-            '00000000-0000-0000-0000-000000000002': {
+            [createTestUuid(2)]: {
               ...gauge,
-              id: '00000000-0000-0000-0000-000000000002',
+              id: createTestUuid(2),
               position: 1,
             },
           },

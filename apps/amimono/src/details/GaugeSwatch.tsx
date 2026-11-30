@@ -8,20 +8,12 @@ type GaugeSwatchProps = Omit<ComponentProps<'div'>, 'children'> & {
   stitches?: ReactNode;
 };
 
-export function GaugeSwatch({
-  rows,
-  stitches,
-  className,
-  ...divProps
-}: GaugeSwatchProps) {
+export function GaugeSwatch({ rows, stitches, ...divProps }: GaugeSwatchProps) {
   return (
-    <div
-      {...divProps}
-      className={['gauge-swatch', className].filter(Boolean).join(' ')}
-    >
+    <div {...divProps} className="gauge-swatch">
       <img src={gaugeIcon} alt="" />
-      {rows && <span className="gauge-rows">{rows}</span>}
-      {stitches && <span className="gauge-stitches">{stitches}</span>}
+      <span className="gauge-rows">{rows}</span>
+      <span className="gauge-stitches">{stitches}</span>
     </div>
   );
 }

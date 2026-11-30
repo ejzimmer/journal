@@ -15,8 +15,8 @@ export function GaugeSummary({ gauge }: GaugeSummaryProps) {
         <GaugeSwatch
           role="img"
           aria-label={describeGauge(stitches, rows)}
-          rows={rows || undefined}
-          stitches={stitches || undefined}
+          rows={rows}
+          stitches={stitches}
         />
       )}
       <span className="needle-size">{needleMm}mm</span>

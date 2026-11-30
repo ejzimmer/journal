@@ -1,5 +1,7 @@
 import { Combobox } from 'shared/controls/combobox/Combobox';
 
+import './StitchPatternPicker.css';
+
 const STOCKING_STITCH = 'stocking stitch';
 
 type StitchPatternOption = {
@@ -13,11 +15,8 @@ type StitchPatternPickerProps = {
   onChange: (stitchPattern: string) => void;
 };
 
-function createStitchPatternOption(stitchPattern: string): StitchPatternOption {
-  return {
-    id: stitchPattern || STOCKING_STITCH,
-    label: stitchPattern || STOCKING_STITCH,
-  };
+function createStitchPatternOption(label: string): StitchPatternOption {
+  return { id: label, label };
 }
 
 export function StitchPatternPicker({
@@ -25,13 +24,15 @@ export function StitchPatternPicker({
   stitchPatterns,
   onChange,
 }: StitchPatternPickerProps) {
-  const options = ['', ...stitchPatterns].map(createStitchPatternOption);
+  const options = [STOCKING_STITCH, ...stitchPatterns].map(
+    createStitchPatternOption,
+  );
 
   return (
     <div className="stitch-pattern-picker">
       <Combobox
         ariaLabel="Stitch pattern"
-        value={createStitchPatternOption(stitchPattern)}
+        value={createStitchPatternOption(stitchPattern || STOCKING_STITCH)}
         options={options}
         createOption={createStitchPatternOption}
         onClear={() => onChange('')}

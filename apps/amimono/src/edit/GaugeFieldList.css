@@ -1,0 +1,11 @@
+.gauge-field-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 4px;
+
+  .gauge-label {
+    font-size: 12px;
+    color: hsl(0 0% 45%);
+  }
+}
