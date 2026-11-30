@@ -37,6 +37,9 @@ export function CalorieForm({
   onSubmit,
 }: CalorieFormProps) {
   const popoverRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const isCancellingRef = useRef(false);
+  const isReopeningRef = useRef(false);
   const dateHeadingId = useId();
   const [trackers, setTrackers] = useState<string[]>(initialTrackers ?? []);
 
@@ -46,18 +49,37 @@ export function CalorieForm({
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    const { elements } = event.target as HTMLFormElement;
-
     onSubmit({
-      consumed: parseCalories(
-        elements.namedItem('consumed') as HTMLInputElement,
-      ),
-      expended: parseCalories(
-        elements.namedItem('expended') as HTMLInputElement,
-      ),
+      ...readCalories(event.target as HTMLFormElement),
       trackers,
     });
     onClose();
+  };
+
+  const hasUnsavedChanges = (form: HTMLFormElement) => {
+    const entered = readCalories(form);
+    return (
+      entered.consumed !== consumed ||
+      entered.expended !== expended ||
+      trackers.join() !== (initialTrackers ?? []).join()
+    );
+  };
+
+  const saveOnLightDismiss = () => {
+    const form = formRef.current;
+    if (isCancellingRef.current || !form || !hasUnsavedChanges(form)) {
+      onClose();
+    } else if (form.checkValidity()) {
+      form.requestSubmit();
+    } else {
+      isReopeningRef.current = true;
+    }
+  };
+
+  const reopenToShowErrors = () => {
+    isReopeningRef.current = false;
+    popoverRef.current?.showPopover();
+    formRef.current?.reportValidity();
   };
 
   const submitOnEnter = (event: KeyboardEvent<HTMLFormElement>) => {
@@ -73,12 +95,24 @@ export function CalorieForm({
       className="calorie-form-card"
       role="dialog"
       aria-labelledby={dateHeadingId}
-      onToggle={(event) => {
+      onKeyDown={(event) => {
+        isCancellingRef.current = event.key === 'Escape';
+      }}
+      onBeforeToggle={(event) => {
         if (
           event.target === event.currentTarget &&
           event.newState === 'closed'
         ) {
-          onClose();
+          saveOnLightDismiss();
+        }
+      }}
+      onToggle={(event) => {
+        if (
+          event.target === event.currentTarget &&
+          event.newState === 'closed' &&
+          isReopeningRef.current
+        ) {
+          reopenToShowErrors();
         }
       }}
     >
@@ -89,7 +123,7 @@ export function CalorieForm({
       >
         <XIcon width="16px" />
       </button>
-      <form onSubmit={handleSubmit} onKeyDown={submitOnEnter}>
+      <form ref={formRef} onSubmit={handleSubmit} onKeyDown={submitOnEnter}>
         <div className="calorie-form-heading">
           <WatchChargedToggle trackers={trackers} onChange={setTrackers} />
           <h2 id={dateHeadingId}>
@@ -117,6 +151,17 @@ export function CalorieForm({
       </form>
     </div>
   );
+}
+
+function readCalories(form: HTMLFormElement) {
+  return {
+    consumed: parseCalories(
+      form.elements.namedItem('consumed') as HTMLInputElement,
+    ),
+    expended: parseCalories(
+      form.elements.namedItem('expended') as HTMLInputElement,
+    ),
+  };
 }
 
 function parseCalories(input: HTMLInputElement) {
