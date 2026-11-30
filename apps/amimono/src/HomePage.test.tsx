@@ -360,17 +360,27 @@ describe('HomePage', () => {
   });
 
   describe('a done project', () => {
-    it('can be expanded but not moved', () => {
+    describe('when the user clicks its expand button', () => {
+      it('expands the project', async () => {
+        const { user } = renderHomePage(finishingSeed);
+        const card = within(findCard('Bonnet'));
+
+        await user.click(card.getByRole('button', { name: 'Expand project' }));
+
+        expect(
+          card.getByRole('button', { name: 'Collapse project' }),
+        ).toHaveAttribute('aria-expanded', 'true');
+      });
+    });
+
+    it('has no menu for moving it to another list', () => {
       renderHomePage(finishingSeed);
-      const cardHeader = findCard('Bonnet').querySelector<HTMLElement>(
-        '.project-card-header',
-      );
 
       expect(
-        within(cardHeader!)
-          .getAllByRole('button')
-          .map((button) => button.getAttribute('aria-label')),
-      ).toEqual(['Project name', 'Expand project']);
+        within(findCard('Bonnet')).queryByRole('button', {
+          name: 'Move to another list',
+        }),
+      ).not.toBeInTheDocument();
     });
 
     describe('when a subtask is unticked', () => {
