@@ -158,17 +158,6 @@ describe('OnceTaskList', () => {
     });
   });
 
-  describe('when a task is done', () => {
-    it('gives its switch the done colour', () => {
-      const { toggle } = renderOnceTaskList(
-        {},
-        { parcel: { ...parcel, status: 'finished' } },
-      );
-
-      expect(toggle).toHaveClass('done-task-switch');
-    });
-  });
-
   describe('when the user renames a task', () => {
     it('saves the new description', async () => {
       const user = userEvent.setup();

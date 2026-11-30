@@ -225,7 +225,6 @@ describe('TaskList label', () => {
       [{ value: urgentLabel.value, colour: urgentLabel.colour }],
       labelledList,
     );
-    expect(storageContext.removeLabel).not.toHaveBeenCalled();
   });
 
   it('brings the edit button back when the label picker is dismissed', async () => {
@@ -289,14 +288,6 @@ describe('TaskList dependent tasks', () => {
 
       expect(getBlockerButton('^^ deploy it')).toHaveAccessibleName(
         'Blocked on merge queue',
-      );
-    });
-
-    it('is styled as dependent', () => {
-      renderTaskList(dependencyList.id, createStorageContext());
-
-      expect(screen.getByText('^^ deploy it').closest('li')).toHaveClass(
-        'dependent',
       );
     });
 

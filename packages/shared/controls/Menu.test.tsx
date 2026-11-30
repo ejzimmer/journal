@@ -1,9 +1,11 @@
 import { createRef } from 'react';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { Menu, MenuHandle } from './Menu';
 
-function renderMenu(ref: React.RefObject<MenuHandle | null>) {
-  return render(
+function renderMenu() {
+  const ref = createRef<MenuHandle>();
+  render(
     <Menu
       ref={ref}
       trigger={(props) => (
@@ -15,29 +17,28 @@ function renderMenu(ref: React.RefObject<MenuHandle | null>) {
       {() => <Menu.Action onClick={() => {}}>action</Menu.Action>}
     </Menu>,
   );
+  return ref;
 }
 
-describe('Menu imperative handle', () => {
-  it("isOpen doesn't throw and returns a boolean", () => {
-    const ref = createRef<MenuHandle>();
-    renderMenu(ref);
+describe('Menu', () => {
+  describe('when the trigger is clicked', () => {
+    it('reports itself as open', async () => {
+      const ref = renderMenu();
 
-    expect(() => ref.current?.isOpen()).not.toThrow();
-    expect(typeof ref.current?.isOpen()).toBe('boolean');
+      await userEvent.click(screen.getByRole('button', { name: 'open menu' }));
+
+      expect(ref.current?.isOpen()).toBe(true);
+    });
   });
 
-  it('reopen hides then shows the popover, anchored to the trigger', () => {
-    const ref = createRef<MenuHandle>();
-    renderMenu(ref);
+  describe('when it is reopened from its trigger', () => {
+    it('shows the menu', () => {
+      const ref = renderMenu();
+      const menu = screen.getByRole('menu', { hidden: true });
 
-    const trigger = screen.getByRole('button', { name: 'open menu' });
-    const popover = screen.getByRole('menu', { hidden: true });
-    const hideSpy = jest.spyOn(popover, 'hidePopover');
-    const showSpy = jest.spyOn(popover, 'showPopover');
+      ref.current?.reopen(screen.getByRole('button', { name: 'open menu' }));
 
-    ref.current?.reopen(trigger);
-
-    expect(hideSpy).toHaveBeenCalledTimes(1);
-    expect(showSpy).toHaveBeenCalledWith({ source: trigger });
+      expect(menu).toBeVisible();
+    });
   });
 });

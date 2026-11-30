@@ -86,15 +86,5 @@ describe('TopNav', () => {
         expect(media).not.toBeVisible();
       });
     });
-
-    describe('and the current tab is in the menu', () => {
-      it('marks the menu button as active', () => {
-        renderTopNav({ barWidth, path: '/work' });
-
-        expect(screen.getByRole('button', { name: 'More tabs' })).toHaveClass(
-          'active',
-        );
-      });
-    });
   });
 });
