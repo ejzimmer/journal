@@ -6,7 +6,7 @@ import './WeeklyCalorieTracker.css';
 import {
   Balance,
   STARTING_BALANCE,
-  getWeekClass,
+  getWeekShade,
   getWeekLowestShare,
   getWeeklyBalance,
 } from '../utils';
@@ -42,10 +42,10 @@ export function WeeklyCalorieTracker({ days }: WeeklyCalorieTrackerProps) {
           {(triggerProps) => (
             <div
               {...triggerProps}
-              className={getWeekClass({
+              className={`week week-${getWeekShade({
                 balance: balance.balance,
                 lowestBalance,
-              })}
+              })}`}
               style={
                 {
                   height: (balance.balance / heightScale) * 100 + '%',

@@ -275,17 +275,27 @@ describe('AddMediaForm', () => {
   });
 
   describe('the author field', () => {
-    it("isn't shown when the config has no author options", async () => {
-      const user = userEvent.setup();
-      renderWithMediaStorage(
-        <AddMediaForm ariaLabel="Add an item" config={createItemConfig()} />,
-      );
+    describe('when the config has no author options', () => {
+      it('creates the item without an author', async () => {
+        const user = userEvent.setup();
+        const addMedia = jest.fn();
+        renderWithMediaStorage(
+          <AddMediaForm ariaLabel="Add an item" config={createItemConfig()} />,
+          { addMedia },
+        );
 
-      await user.click(screen.getByRole('button', { name: 'Add an item' }));
+        await user.click(screen.getByRole('button', { name: 'Add an item' }));
+        await user.type(
+          screen.getByRole('textbox', { name: 'Item title' }),
+          'Frankenstein',
+        );
+        await user.click(screen.getByRole('button', { name: 'Save' }));
 
-      expect(
-        screen.queryByRole('combobox', { name: 'Author name' }),
-      ).not.toBeInTheDocument();
+        expect(addMedia).toHaveBeenCalledWith({
+          type: 'book',
+          title: 'Frankenstein',
+        });
+      });
     });
 
     it('creates the item with a new author', async () => {

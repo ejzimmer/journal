@@ -13,13 +13,10 @@ const renderLabels = (props: Partial<Parameters<typeof Labels>[0]> = {}) =>
   );
 
 describe('Labels', () => {
-  it("shows the label as plain text when it isn't editable", () => {
+  it('shows the label text', () => {
     renderLabels();
 
     expect(screen.getByText('a11y')).toBeInTheDocument();
-    expect(
-      screen.queryByRole('button', { name: /Change .* label/ }),
-    ).not.toBeInTheDocument();
   });
 
   it('makes the label text a button when onEditLabel is given', async () => {

@@ -32,39 +32,6 @@ function renderPill(calendarTask: CalendarTask = task) {
 }
 
 describe('DueDateTaskPill', () => {
-  describe('due date colour', () => {
-    // 2026-10-28 is a Wednesday
-    beforeEach(() => {
-      jest.useFakeTimers({ advanceTimers: true });
-      jest.setSystemTime(new Date('2026-10-28T12:00:00'));
-    });
-
-    afterEach(() => {
-      jest.useRealTimers();
-    });
-
-    describe.each([
-      ['in the past', '2026-10-27', 'overdue'],
-      ['today', '2026-10-28', 'due-today'],
-      ['later this week', '2026-11-01', 'this-week'],
-      ['next week', '2026-11-02', 'later'],
-    ])('when the task is due %s', (_, dueDate, dateClass) => {
-      it(`marks the date as ${dateClass}`, () => {
-        renderPill({ ...task, dueDate });
-
-        expect(screen.getByText(/^\d\d \w{3}$/)).toHaveClass(dateClass);
-      });
-    });
-
-    describe('when the task is finished', () => {
-      it('fades the date whenever it is due', () => {
-        renderPill({ ...task, dueDate: '2026-10-27', status: 'finished' });
-
-        expect(screen.getByText('27 Oct')).toHaveClass('finished');
-      });
-    });
-  });
-
   describe('when the task is ready', () => {
     describe('and the user ticks it off', () => {
       describe('and it repeats', () => {

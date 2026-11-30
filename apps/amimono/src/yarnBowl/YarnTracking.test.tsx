@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { FirebaseContext } from 'shared/FirebaseContext';
 import { createMockFirebaseContext } from 'shared/mockFirebase';
@@ -13,12 +13,13 @@ const renderYarnTracking = (seed: Record<string, unknown>) => {
   jest.useFakeTimers({ advanceTimers: true });
   jest.setSystemTime(new Date(2028, 1, 10));
   const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+  const storage = createMockFirebaseContext(seed);
   render(
-    <FirebaseContext.Provider value={createMockFirebaseContext(seed)}>
+    <FirebaseContext.Provider value={storage}>
       <YarnTracking />
     </FirebaseContext.Provider>,
   );
-  return { user };
+  return { user, storage };
 };
 
 describe('YarnTracking', () => {
@@ -26,12 +27,20 @@ describe('YarnTracking', () => {
     jest.useRealTimers();
   });
 
-  describe('when only this year has yarn', () => {
+  describe('when only this year is left with yarn', () => {
     it('shows this year without any tabs', () => {
-      renderYarnTracking({ yarn: { '2028': createYarn('2028-01', 400) } });
+      const { storage } = renderYarnTracking({
+        yarn: {
+          '2027': createYarn('2027-05', 600),
+          '2028': createYarn('2028-01', 400),
+        },
+      });
+      const tabs = screen.getByRole('tablist');
 
+      act(() => storage.setValue('yarn/2027', null));
+
+      expect(tabs).not.toBeInTheDocument();
       expect(screen.getByText('400g')).toBeInTheDocument();
-      expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
     });
   });
 
@@ -92,7 +101,7 @@ describe('YarnTracking', () => {
   });
 
   describe('when this year has no yarn yet but last year does', () => {
-    it('still shows a tab for this year', () => {
+    it('shows a tab for this year as well', () => {
       renderYarnTracking({ yarn: { '2027': createYarn('2027-05', 600) } });
 
       expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([

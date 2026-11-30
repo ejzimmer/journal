@@ -67,27 +67,29 @@ export const getWeeklyBalance = (balances: Balance[]): Required<Balance>[] => {
 const OVER_BALANCE = 20000;
 const BAND_SIZE = 1000;
 
-export const getWeekClass = ({
+type WeekShade =
+  'lowest' | 'over' | 'near-lowest' | 'near-limit' | 'between';
+
+export const getWeekShade = ({
   balance,
   lowestBalance,
 }: {
   balance: number;
   lowestBalance: number;
-}) => {
-  const className = 'week';
+}): WeekShade => {
   if (balance === lowestBalance) {
-    return `${className} week-min`;
+    return 'lowest';
   }
   if (balance > OVER_BALANCE) {
-    return `${className} week-over`;
+    return 'over';
   }
   if (balance < lowestBalance + BAND_SIZE) {
-    return `${className} week-lowest`;
+    return 'near-lowest';
   }
   if (balance >= OVER_BALANCE - BAND_SIZE) {
-    return className;
+    return 'near-limit';
   }
-  return `${className} week-between`;
+  return 'between';
 };
 
 export const getWeekLowestShare = ({
