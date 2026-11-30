@@ -109,6 +109,23 @@ projects['priority-1'] = {
           position: 2,
         },
       },
+      gauges: {
+        stocking: {
+          id: 'stocking',
+          stitches: 22,
+          rows: 30,
+          needleMm: 4,
+          position: 1,
+        },
+        rib: {
+          id: 'rib',
+          stitches: 26,
+          rows: 32,
+          needleMm: 3.25,
+          stitchPattern: '2×2 rib',
+          position: 2,
+        },
+      },
       position: 1,
     },
     kidSilk: {
@@ -123,10 +140,19 @@ projects['priority-1'] = {
           position: 1,
         },
       },
+      gauges: {
+        lace: {
+          id: 'lace',
+          stitches: 18,
+          rows: 24,
+          needleMm: 4.5,
+          stitchPattern: 'lace',
+          position: 1,
+        },
+      },
       position: 2,
     },
   },
-  gauge: { stitches: 22, rows: 30, needleMm: 4 },
 };
 
 const yarn: StoredYarn = {

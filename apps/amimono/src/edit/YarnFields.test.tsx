@@ -20,6 +20,7 @@ function createYarn(ravelryId?: number): YarnDraft {
     name: 'Rowan Felted Tweed',
     ...(ravelryId && { ravelryId }),
     colourways: [{ id: 'first', name: '', skeins: '', dyeLot: '' }],
+    gauges: [],
   };
 }
 
@@ -41,7 +42,13 @@ describe('YarnFields', () => {
   describe('when the yarn came from Ravelry', () => {
     it('fetches its colourways from Ravelry', async () => {
       const fetchMock = mockRavelryColourways();
-      render(<YarnFields yarn={createYarn(42)} onChange={jest.fn()} />);
+      render(
+        <YarnFields
+          yarn={createYarn(42)}
+          stitchPatterns={[]}
+          onChange={jest.fn()}
+        />,
+      );
 
       await screen.findByRole('combobox', { name: 'Colourway' });
 
@@ -55,7 +62,13 @@ describe('YarnFields', () => {
       it('shows each colourway with its photo and code', async () => {
         const user = userEvent.setup();
         mockRavelryColourways();
-        render(<YarnFields yarn={createYarn(42)} onChange={jest.fn()} />);
+        render(
+          <YarnFields
+            yarn={createYarn(42)}
+            stitchPatterns={[]}
+            onChange={jest.fn()}
+          />,
+        );
 
         await user.click(
           await screen.findByRole('combobox', { name: 'Colourway' }),
@@ -78,7 +91,13 @@ describe('YarnFields', () => {
           const user = userEvent.setup();
           mockRavelryColourways();
           const onChange = jest.fn();
-          render(<YarnFields yarn={createYarn(42)} onChange={onChange} />);
+          render(
+            <YarnFields
+              yarn={createYarn(42)}
+              stitchPatterns={[]}
+              onChange={onChange}
+            />,
+          );
 
           await user.click(
             await screen.findByRole('combobox', { name: 'Colourway' }),
@@ -111,7 +130,9 @@ describe('YarnFields', () => {
           name: 'Ancient',
           photoUrl: 'https://images.example/ancient.jpg',
         };
-        render(<YarnFields yarn={yarn} onChange={onChange} />);
+        render(
+          <YarnFields yarn={yarn} stitchPatterns={[]} onChange={onChange} />,
+        );
 
         await waitFor(() =>
           expect(onChange).toHaveBeenLastCalledWith(
@@ -137,7 +158,13 @@ describe('YarnFields', () => {
         const user = userEvent.setup();
         mockRavelryColourways();
         const onChange = jest.fn();
-        render(<YarnFields yarn={createYarn(42)} onChange={onChange} />);
+        render(
+          <YarnFields
+            yarn={createYarn(42)}
+            stitchPatterns={[]}
+            onChange={onChange}
+          />,
+        );
 
         await user.type(
           await screen.findByRole('combobox', { name: 'Colourway' }),
@@ -167,7 +194,9 @@ describe('YarnFields', () => {
         photoUrl: 'https://images.example/ancient.jpg',
         colour: '#8a7a5c',
       };
-      render(<YarnFields yarn={yarn} onChange={onChange} />);
+      render(
+        <YarnFields yarn={yarn} stitchPatterns={[]} onChange={onChange} />,
+      );
 
       await user.type(screen.getByRole('combobox', { name: 'Yarn name' }), 's');
 
@@ -183,7 +212,13 @@ describe('YarnFields', () => {
 
   describe('when the yarn didn’t come from Ravelry', () => {
     it('has a plain text colourway field', () => {
-      render(<YarnFields yarn={createYarn()} onChange={jest.fn()} />);
+      render(
+        <YarnFields
+          yarn={createYarn()}
+          stitchPatterns={[]}
+          onChange={jest.fn()}
+        />,
+      );
 
       expect(
         screen.getByRole('textbox', { name: 'Colourway' }),

@@ -1,0 +1,50 @@
+/* The hidden copy of the value sets the width of the grid cell it shares with
+   the input, so the input is always as wide as what's typed in it. A width of
+   0 stops the input's own default width from widening the cell. */
+.gauge-number {
+  display: inline-grid;
+  font-weight: 600;
+
+  &::after,
+  .gauge-number-input {
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+    padding: 1px;
+    padding-inline-end: var(--gauge-number-end-padding, 1px);
+    border: 2px solid transparent;
+    font: inherit;
+    text-align: center;
+  }
+
+  &::after {
+    content: attr(data-value);
+    visibility: hidden;
+    white-space: pre;
+  }
+
+  .gauge-number-input {
+    width: 0;
+    min-width: 100%;
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+
+    &::placeholder {
+      color: hsl(0 0% 55%);
+    }
+
+    background: transparent;
+
+    &:hover {
+      border-color: var(--border-colour);
+    }
+  }
+}
+
+.gauge-swatch .gauge-number {
+  font-size: 12px;
+}

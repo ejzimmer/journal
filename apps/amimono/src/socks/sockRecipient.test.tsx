@@ -40,7 +40,24 @@ describe('sock recipients', () => {
     describe('at the gauge of the project', () => {
       it('works out the cast-on for that gauge', async () => {
         const { user } = renderHomePage(
-          createSeed({ recipientId: 'dad', gauge: { stitches: 28 } }),
+          createSeed({
+            recipientId: 'dad',
+            yarns: {
+              merino: {
+                id: 'merino',
+                name: 'Merino',
+                position: 1,
+                gauges: {
+                  plain: {
+                    id: 'plain',
+                    stitches: 28,
+                    needleMm: 2.5,
+                    position: 1,
+                  },
+                },
+              },
+            },
+          }),
         );
 
         const card = await expandCard(user);
