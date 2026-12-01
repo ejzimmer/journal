@@ -1,4 +1,4 @@
-import { CSSProperties, Ref, useState } from 'react';
+import { CSSProperties, useState } from 'react';
 import { useStorageContext } from 'shared/FirebaseContext';
 
 import './Project.css';
@@ -19,7 +19,6 @@ import { updateCompletionDate } from 'shared/years';
 
 type ProjectProps = {
   project: ProjectDetails;
-  nameRef?: Ref<HTMLElement>;
   onMoveToStart?: () => void;
   onMoveToEnd?: () => void;
   onDelete: () => void;
@@ -55,7 +54,6 @@ function setProjectOpen(projectId: string, isOpen: boolean) {
 
 export function Project({
   project,
-  nameRef,
   onMoveToStart,
   onMoveToEnd,
   onDelete,
@@ -138,7 +136,6 @@ export function Project({
           />
           <EditableText
             className="project-name"
-            elementRef={nameRef}
             label="project"
             value={project.description}
             onChange={(description) => {

@@ -40,6 +40,26 @@ function renderProjects(projects: ProjectDetails[]) {
 }
 
 describe('Projects', () => {
+  describe('order', () => {
+    describe('when projects are stored with statuses mixed together', () => {
+      it('shows the in progress projects, then the ready ones, then the done ones', () => {
+        renderProjects([
+          createProject('sewing', 0, 'ready'),
+          createProject('weaving', 1, 'done'),
+          createProject('knitting', 2, 'in_progress'),
+          createProject('quilting', 3, 'ready'),
+          createProject('spinning', 4, 'in_progress'),
+        ]);
+
+        expect(
+          screen
+            .getAllByRole('button', { name: 'project' })
+            .map((project) => project.textContent),
+        ).toEqual(['knitting', 'spinning', 'sewing', 'quilting', 'weaving']);
+      });
+    });
+  });
+
   describe('move to end', () => {
     const projects = [
       createProject('knitting', 0, 'in_progress'),
@@ -49,7 +69,7 @@ describe('Projects', () => {
     ];
 
     describe('on a ready project', () => {
-      it('moves it to just before the done projects', async () => {
+      it('moves it after the last ready project', async () => {
         const user = userEvent.setup();
         const { updateList } = renderProjects(projects);
 
