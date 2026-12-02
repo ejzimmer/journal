@@ -14,6 +14,7 @@ export type DailyTaskDetails = {
   type: '毎日' | '一度';
   status: 'ready' | 'done' | 'finished';
   lastCompleted: string;
+  staysHome?: boolean;
 };
 export type DailyTask = DailyTaskDetails & TodoTask;
 
@@ -25,6 +26,7 @@ export const WEEKLY_RESET_KEY = `${TODO_KEY}/weeklyReset`;
 export type WeeklyTaskDetails = {
   frequency: number;
   completed?: string[];
+  staysHome?: boolean;
 };
 export type WeeklyTask = WeeklyTaskDetails & TodoTask;
 

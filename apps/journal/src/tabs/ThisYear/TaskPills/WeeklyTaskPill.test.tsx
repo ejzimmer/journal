@@ -1,9 +1,14 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { getDateDaysAgo, getToday } from 'shared/dates';
+import { getDateDaysAgo, getDateDaysAhead, getToday } from 'shared/dates';
 import { ContextType } from 'shared/FirebaseContext';
 import { renderWithStorage } from 'shared/storageContextTestUtils';
-import { WEEKLY_KEY, WeeklyTask } from '../../../types';
+import {
+  CALENDAR_KEY,
+  CalendarTask,
+  WEEKLY_KEY,
+  WeeklyTask,
+} from '../../../types';
 import { CategoriesContext } from '../../Todo/TodoCategoriesProvider';
 import { WeeklyTaskPill } from './WeeklyTaskPill';
 
@@ -33,7 +38,59 @@ function renderPill(
   return { updateItem, deleteItem };
 }
 
+const trip: CalendarTask = {
+  id: 'trip',
+  description: 'Tokyo',
+  category: '✈️',
+  parentId: CALENDAR_KEY,
+  position: 0,
+  dueDate: getDateDaysAgo(1),
+  endDate: getDateDaysAhead(3),
+  status: 'ready',
+  statusUpdateDate: getToday(),
+};
+
+const travellingStorage: Partial<ContextType> = {
+  useValue: <T,>(key?: string) => ({
+    value: (key === CALENDAR_KEY ? { trip } : undefined) as T,
+    loading: false,
+    synced: true,
+  }),
+};
+
 describe('WeeklyTaskPill', () => {
+  describe('while travelling', () => {
+    describe('when the task stays home', () => {
+      const homeTask = { ...task, staysHome: true };
+
+      it('shows the stays home latch pushed in', () => {
+        renderPill(homeTask, travellingStorage);
+
+        expect(
+          screen.getByRole('button', { name: 'Strength training stays home' }),
+        ).toHaveAttribute('aria-pressed', 'true');
+      });
+
+      describe('and the user pushes the latch', () => {
+        it('lets the task travel', async () => {
+          const user = userEvent.setup();
+          const { updateItem } = renderPill(homeTask, travellingStorage);
+
+          await user.click(
+            screen.getByRole('button', {
+              name: 'Strength training stays home',
+            }),
+          );
+
+          expect(updateItem).toHaveBeenCalledWith(WEEKLY_KEY, {
+            ...homeTask,
+            staysHome: false,
+          });
+        });
+      });
+    });
+  });
+
   describe('in view mode', () => {
     it('shows how many times the task has been done out of how many are needed', () => {
       renderPill();
@@ -216,6 +273,23 @@ describe('WeeklyTaskPill', () => {
         screen.getByRole('button', { name: 'Strength training' }),
       );
     };
+
+    describe('when the user pushes the stays home latch', () => {
+      it('marks the task as staying home', async () => {
+        const user = userEvent.setup();
+        const { updateItem } = renderPill();
+
+        await startEditing(user);
+        await user.click(
+          screen.getByRole('button', { name: 'Strength training stays home' }),
+        );
+
+        expect(updateItem).toHaveBeenCalledWith(WEEKLY_KEY, {
+          ...task,
+          staysHome: true,
+        });
+      });
+    });
 
     describe('when the user changes the description and frequency and presses Enter', () => {
       it('saves both and returns to the meter', async () => {

@@ -9,6 +9,10 @@ import {
   WeeklyTask,
 } from '../../types';
 import { isWeeklyTaskDue } from '../Todo/ThisWeek/utils';
+import {
+  isAwayFromHome,
+  isTravellingToday,
+} from '../Todo/DueDate/isTravellingToday';
 
 export type TodoLists = {
   daily?: Record<string, DailyTask>;
@@ -28,12 +32,23 @@ export function findEntriesForToday({
   weekly = {},
   calendar = {},
 }: TodoLists): SnapshotEntry[] {
+  const isTravelling = isTravellingToday(Object.values(calendar));
+  const isAtHome = (task: DailyTask | WeeklyTask) =>
+    !isAwayFromHome(task, isTravelling);
+
   return [
     ...createEntries(
       DAILY_KEY,
-      Object.values(daily).filter((task) => task.type === '毎日'),
+      Object.values(daily).filter(
+        (task) => task.type === '毎日' && isAtHome(task),
+      ),
     ),
-    ...createEntries(WEEKLY_KEY, Object.values(weekly).filter(isWeeklyTaskDue)),
+    ...createEntries(
+      WEEKLY_KEY,
+      Object.values(weekly).filter(
+        (task) => isWeeklyTaskDue(task) && isAtHome(task),
+      ),
+    ),
     ...createEntries(
       CALENDAR_KEY,
       Object.values(calendar).filter(isCalendarTaskForToday),
