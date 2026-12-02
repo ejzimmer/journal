@@ -159,6 +159,65 @@ describe('AddTodoForm', () => {
       });
     });
 
+    describe('and adds an end date', () => {
+      it('adds a task that runs from the due date to the end date', async () => {
+        const { addItem, user } = renderForm();
+
+        await fillInDueDateTask(user);
+        await user.click(screen.getByRole('button', { name: 'Add end date' }));
+        await user.type(screen.getByLabelText('End date'), '2026-12-16');
+        await user.click(screen.getByRole('button', { name: 'Create' }));
+
+        expect(addItem).toHaveBeenCalledWith(
+          CALENDAR_KEY,
+          expect.objectContaining({
+            dueDate: '2026-12-14',
+            endDate: '2026-12-16',
+          }),
+        );
+      });
+    });
+
+    describe('and picks the travel category', () => {
+      const pickTravel = async (user: ReturnType<typeof userEvent.setup>) => {
+        const category = screen.getByRole('combobox', { name: 'Category' });
+        await user.clear(category);
+        await user.type(category, '✈️{Enter}');
+      };
+
+      describe('and submits without an end date', () => {
+        it('adds nothing', async () => {
+          const { addItem, user } = renderForm();
+
+          await fillInDueDateTask(user);
+          await pickTravel(user);
+          await user.click(screen.getByRole('button', { name: 'Create' }));
+
+          expect(addItem).not.toHaveBeenCalled();
+        });
+      });
+
+      describe('and fills in the end date', () => {
+        it('adds a task that runs from the due date to the end date', async () => {
+          const { addItem, user } = renderForm();
+
+          await fillInDueDateTask(user);
+          await pickTravel(user);
+          await user.type(screen.getByLabelText('End date'), '2026-12-20');
+          await user.click(screen.getByRole('button', { name: 'Create' }));
+
+          expect(addItem).toHaveBeenCalledWith(
+            CALENDAR_KEY,
+            expect.objectContaining({
+              category: '✈️',
+              dueDate: '2026-12-14',
+              endDate: '2026-12-20',
+            }),
+          );
+        });
+      });
+    });
+
     describe('and leaves Repeats unpressed', () => {
       it('adds a task that only happens once', async () => {
         const { addItem, user } = renderForm();

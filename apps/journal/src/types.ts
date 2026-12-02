@@ -34,6 +34,7 @@ export const CALENDAR_RESET_KEY = `${TODO_KEY}/calendarReset`;
 export const STATUSES = ['ready', 'paused', 'finished'] as const;
 export type CalendarTaskDetails = {
   dueDate: string;
+  endDate?: string;
   status: (typeof STATUSES)[number];
   statusUpdateDate: string;
   repeats?: boolean;

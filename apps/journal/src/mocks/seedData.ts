@@ -490,6 +490,14 @@ const calendarTasks = indexById([
     'ready',
     5,
   ),
+  {
+    ...createCalendarTask('calendar-sydney', 'Sydney', '✈️', -3, 'ready', 6),
+    endDate: getDateDaysAhead(2),
+  },
+  {
+    ...createCalendarTask('calendar-tokyo', 'Tokyo', '✈️', 4, 'paused', 7),
+    endDate: getDateDaysAhead(11),
+  },
   createCalendarTask(
     'calendar-rego',
     'Renew car rego',

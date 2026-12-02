@@ -1,16 +1,42 @@
+import { CSSProperties } from 'react';
 import { formatDayAndMonth } from 'shared/dates';
 import { getDueDateClass } from '../../Todo/DueDate/getDueDateClass';
+import { calculateTripProgress } from '../../Todo/DueDate/calculateTripProgress';
 
 import './DueDateChip.css';
 
-type DueDateChipProps = { dueDate: string; isFinished: boolean };
+type DueDateChipProps = {
+  dueDate: string;
+  endDate?: string;
+  isFinished: boolean;
+};
 
-export function DueDateChip({ dueDate, isFinished }: DueDateChipProps) {
-  const urgencyClass = isFinished ? 'finished' : getDueDateClass(dueDate);
+export function DueDateChip({
+  dueDate,
+  endDate,
+  isFinished,
+}: DueDateChipProps) {
+  const urgencyClass = isFinished
+    ? 'finished'
+    : getDueDateClass(dueDate, endDate);
+  const progress =
+    endDate && !isFinished
+      ? calculateTripProgress(dueDate, endDate)
+      : undefined;
+  const dates = endDate
+    ? `${formatDayAndMonth(dueDate)} – ${formatDayAndMonth(endDate)}`
+    : formatDayAndMonth(dueDate);
 
   return (
-    <span className={`due-date-chip ${urgencyClass}`}>
-      {formatDayAndMonth(dueDate)}
+    <span
+      className={`due-date-chip ${urgencyClass}${progress === undefined ? '' : ' in-progress'}`}
+      style={
+        progress === undefined
+          ? undefined
+          : ({ '--trip-progress': `${progress * 100}%` } as CSSProperties)
+      }
+    >
+      {dates}
     </span>
   );
 }

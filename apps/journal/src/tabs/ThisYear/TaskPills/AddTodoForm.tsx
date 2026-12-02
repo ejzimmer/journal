@@ -15,8 +15,10 @@ import {
   LIST_IDS,
   TODO_TYPES,
   TodoType,
+  TRAVEL_CATEGORY,
   TypeFieldValues,
 } from '../../Todo/todoTypes';
+import { EndDateField } from './EndDateField';
 import { LatchButton } from './LatchButton';
 
 import './AddTodoForm.css';
@@ -26,6 +28,7 @@ const CREATED_FLASH_MS = 1000;
 const INITIAL_TYPE_FIELDS: TypeFieldValues = {
   frequency: '1',
   dueDate: getToday(),
+  endDate: '',
   repeats: false,
 };
 
@@ -68,7 +71,8 @@ export function AddTodoForm() {
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const typeDetails = createTypeDetails(type, typeFields);
+    const typeDetails =
+      category && createTypeDetails(type, category.label, typeFields);
     if (!description || !category || !typeDetails) {
       return;
     }
@@ -138,6 +142,13 @@ export function AddTodoForm() {
                 onChange={(event) =>
                   changeTypeFields({ dueDate: event.target.value })
                 }
+              />
+              <EndDateField
+                value={typeFields.endDate}
+                min={typeFields.dueDate}
+                isRequired={category?.label === TRAVEL_CATEGORY}
+                inputClassName="add-todo-input add-todo-due-date"
+                onChange={(endDate) => changeTypeFields({ endDate })}
               />
               <LatchButton
                 label="Repeats"

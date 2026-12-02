@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { InlineEditor } from 'shared/controls/InlineEditor';
 import { CalendarTask } from '../../../types';
 import { CategoryCombobox } from '../../Todo/CategoryCombobox';
+import { isEndDateValid, TRAVEL_CATEGORY } from '../../Todo/todoTypes';
+import { EndDateField } from './EndDateField';
 
 type DueDateTaskEditorProps = {
   task: CalendarTask;
@@ -19,6 +21,7 @@ export function DueDateTaskEditor({
   const descriptionRef = useRef<HTMLInputElement>(null);
   const [description, setDescription] = useState(task.description);
   const [dueDate, setDueDate] = useState(task.dueDate);
+  const [endDate, setEndDate] = useState(task.endDate ?? '');
 
   useEffect(() => {
     descriptionRef.current?.focus();
@@ -30,14 +33,25 @@ export function DueDateTaskEditor({
       return;
     }
 
-    const updatedTask = {
-      ...task,
+    const { endDate: previousEndDate, ...taskWithoutEndDate } = task;
+    const updatedDueDate = dueDate || task.dueDate;
+    const updatedEndDate = isEndDateValid(
+      task.category,
+      updatedDueDate,
+      endDate,
+    )
+      ? endDate
+      : previousEndDate;
+    const updatedTask: CalendarTask = {
+      ...taskWithoutEndDate,
       description,
-      dueDate: dueDate || task.dueDate,
+      dueDate: updatedDueDate,
+      ...(updatedEndDate && { endDate: updatedEndDate }),
     };
     if (
       updatedTask.description !== task.description ||
-      updatedTask.dueDate !== task.dueDate
+      updatedTask.dueDate !== task.dueDate ||
+      updatedTask.endDate !== task.endDate
     ) {
       onChange(updatedTask);
     }
@@ -70,6 +84,13 @@ export function DueDateTaskEditor({
         aria-label="Due date"
         value={dueDate}
         onChange={(event) => setDueDate(event.target.value)}
+      />
+      <EndDateField
+        value={endDate}
+        min={dueDate}
+        isRequired={task.category === TRAVEL_CATEGORY}
+        inputClassName="subtle due-date-input"
+        onChange={setEndDate}
       />
     </InlineEditor>
   );
