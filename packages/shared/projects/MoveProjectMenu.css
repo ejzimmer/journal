@@ -58,10 +58,10 @@
   }
 
   &.current {
-    background: rgb(from var(--card-pastel) r g b / 0.7);
+    background: var(--current-list-colour);
 
     span {
-      background: rgb(from var(--card-dark) r g b / 0.7);
+      background: var(--current-list-bar-colour);
     }
 
     &:disabled {
@@ -91,7 +91,7 @@
     }
 
     &.current {
-      background: rgb(from var(--card-pastel) r g b / 0.7);
+      background: var(--current-list-colour);
     }
   }
 }

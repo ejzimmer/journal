@@ -11,6 +11,8 @@
 }
 
 .project-card {
+  --current-list-colour: rgb(from var(--card-pastel) r g b / 0.7);
+  --current-list-bar-colour: rgb(from var(--card-dark) r g b / 0.7);
   position: relative;
   list-style: none;
   border-radius: 7px;

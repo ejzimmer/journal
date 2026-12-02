@@ -6,21 +6,19 @@ import { EmojiCheckbox } from 'shared/controls/EmojiCheckbox';
 import { ChevronDownIcon } from 'shared/icons/ChevronDown';
 import { SubtaskList } from './SubtaskList';
 import { SubtaskProgress } from 'shared/projects/SubtaskProgress';
-import {
-  ProjectDetails,
-  PROJECT_COLOURS,
-  PROJECTS_KEY,
-  ProjectStatus,
-} from '../../types';
-import { ArrowToEndIcon } from 'shared/icons/ArrowToEnd';
-import { ArrowToStartIcon } from 'shared/icons/ArrowToStart';
+import { MoveProjectMenu } from 'shared/projects/MoveProjectMenu';
+import { StartProjectButton } from 'shared/projects/StartProjectButton';
+import { getToday } from 'shared/dates';
+import { ProjectDetails, PROJECT_COLOURS, PROJECTS_KEY } from '../../types';
 import { EditableText } from 'shared/controls/EditableText';
-import { updateCompletionDate } from 'shared/years';
+import { canStartProject, countSubtasks } from './projectProgress';
+import { getStatus } from './utils';
+import { MovableStatus, PROJECT_LIST_OPTIONS } from './projectLists';
 
 type ProjectProps = {
   project: ProjectDetails;
-  onMoveToStart?: () => void;
-  onMoveToEnd?: () => void;
+  onMove: (status: MovableStatus) => void;
+  onChangeDone: (isDone: boolean) => void;
   onDelete: () => void;
 };
 
@@ -54,8 +52,8 @@ function setProjectOpen(projectId: string, isOpen: boolean) {
 
 export function Project({
   project,
-  onMoveToStart,
-  onMoveToEnd,
+  onMove,
+  onChangeDone,
   onDelete,
 }: ProjectProps) {
   const [subtasksVisible, setSubtasksVisible] = useState(() =>
@@ -63,31 +61,12 @@ export function Project({
   );
   const [hasOpenedSubtasks, setHasOpenedSubtasks] = useState(subtasksVisible);
 
-  const status = project.status ?? 'ready';
+  const status = getStatus(project);
 
   const { updateItem } = useStorageContext();
 
-  const saveStatus = (nextStatus: ProjectStatus) =>
-    updateItem(
-      PROJECTS_KEY,
-      updateCompletionDate(
-        { ...project, status: nextStatus },
-        nextStatus === 'done',
-      ),
-    );
-
-  const onChangeStatus = () => {
-    if (status === 'in_progress') {
-      saveStatus('done');
-    } else if (status === 'done') {
-      saveStatus('ready');
-    } else {
-      saveStatus('in_progress');
-    }
-  };
-
   const subtasks = Object.values(project.subtasks ?? {});
-  const doneSubtasks = subtasks.filter((subtask) => subtask.status === 'done');
+  const { doneCount, totalCount } = countSubtasks(project);
   const longestSubtaskLength = Math.max(
     0,
     ...subtasks.map((subtask) => subtask.description.length),
@@ -101,12 +80,15 @@ export function Project({
     '--longest-subtask-chars': longestSubtaskLength,
   } as CSSProperties;
 
-  if (status === 'ready' && doneSubtasks.length > 0) {
-    updateItem<ProjectDetails>(PROJECTS_KEY, {
-      ...project,
-      status: 'in_progress',
-    });
-  }
+  const moveMenu = status !== 'done' && (
+    <MoveProjectMenu
+      queues={[PROJECT_LIST_OPTIONS.in_progress]}
+      future={PROJECT_LIST_OPTIONS.ready}
+      currentList={status}
+      onMove={onMove}
+      triggerClassName="icon ghost project-action-button"
+    />
+  );
 
   const expandButton = (
     <button
@@ -131,7 +113,8 @@ export function Project({
             emoji={project.category}
             isChecked={status === 'done'}
             useTickForDone
-            onChange={onChangeStatus}
+            disabled={totalCount > 0}
+            onChange={(event) => onChangeDone(event.target.checked)}
             label={''}
           />
           <EditableText
@@ -150,38 +133,29 @@ export function Project({
               flexGrow: 1,
             }}
           />
-          {onMoveToEnd && (
-            <button
-              className="icon ghost project-action-button"
-              onClick={onMoveToEnd}
-              aria-label="Move to end"
-            >
-              <ArrowToEndIcon width="20px" colour="var(--action-colour)" />
-            </button>
+          {status !== 'in_progress' && (
+            <>
+              {moveMenu}
+              {expandButton}
+            </>
           )}
-          {status !== 'in_progress' && expandButton}
         </div>
 
         {status === 'in_progress' && (
           <div className="project-meta-row">
-            <SubtaskProgress
-              doneCount={doneSubtasks.length}
-              totalCount={subtasks.length}
-            />
+            <SubtaskProgress doneCount={doneCount} totalCount={totalCount} />
             <div className="project-actions">
-              {onMoveToStart && (
-                <button
-                  className="icon ghost project-action-button"
-                  onClick={onMoveToStart}
-                  aria-label="Move to start"
-                >
-                  <ArrowToStartIcon
-                    width="20px"
-                    colour="var(--action-colour)"
-                  />
-                </button>
+              {canStartProject(project) && (
+                <StartProjectButton
+                  onClick={() =>
+                    updateItem<ProjectDetails>(PROJECTS_KEY, {
+                      ...project,
+                      startedOn: getToday(),
+                    })
+                  }
+                />
               )}
-
+              {moveMenu}
               {expandButton}
             </div>
           </div>

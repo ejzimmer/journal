@@ -14,19 +14,7 @@ export function reorderProjects(
   return renumberPositions(projects.toSpliced(indexToRemove, 1));
 }
 
-const getStatus = (project: ProjectDetails) => project.status ?? 'ready';
-
-function moveProject(
-  projects: ProjectDetails[],
-  indexToMove: number,
-  destination: number,
-) {
-  return renumberPositions(
-    projects
-      .toSpliced(indexToMove, 1)
-      .toSpliced(destination, 0, projects[indexToMove]),
-  );
-}
+export const getStatus = (project: ProjectDetails) => project.status ?? 'ready';
 
 const findFirstWithStatus = (
   projects: ProjectDetails[],
@@ -38,36 +26,32 @@ const findLastWithStatus = (
   status: ProjectStatus,
 ) => projects.findLastIndex((project) => getStatus(project) === status);
 
-export const moveProjectToStart = (
+export function moveProjectToTop(
   projects: ProjectDetails[],
   indexToMove: number,
-) =>
-  moveProject(
-    projects,
-    indexToMove,
-    findFirstWithStatus(projects, getStatus(projects[indexToMove])),
+) {
+  const project = projects[indexToMove];
+  const remainingProjects = projects.toSpliced(indexToMove, 1);
+  const destination = Math.max(
+    0,
+    findFirstWithStatus(remainingProjects, getStatus(project)),
   );
 
-export const moveProjectToEnd = (
-  projects: ProjectDetails[],
-  indexToMove: number,
-) =>
-  moveProject(
-    projects,
-    indexToMove,
-    findLastWithStatus(projects, getStatus(projects[indexToMove])),
+  return renumberPositions(
+    remainingProjects.toSpliced(destination, 0, project),
   );
+}
 
-export const isProjectAtStart = (
+export function moveProjectToEndOfList(
   projects: ProjectDetails[],
   indexToMove: number,
-) =>
-  findFirstWithStatus(projects, getStatus(projects[indexToMove])) ===
-  indexToMove;
+  updatedProject: ProjectDetails,
+) {
+  const remainingProjects = projects.toSpliced(indexToMove, 1);
+  const destination =
+    findLastWithStatus(remainingProjects, getStatus(updatedProject)) + 1;
 
-export const isProjectAtEnd = (
-  projects: ProjectDetails[],
-  indexToMove: number,
-) =>
-  findLastWithStatus(projects, getStatus(projects[indexToMove])) ===
-  indexToMove;
+  return renumberPositions(
+    remainingProjects.toSpliced(destination, 0, updatedProject),
+  );
+}

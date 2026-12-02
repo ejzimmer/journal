@@ -8,7 +8,7 @@ import { PencilIcon } from 'shared/icons/Pencil';
 import { ProjectEditForm } from '../edit/ProjectEditForm';
 import { canStartProject } from '../projects/canStartProject';
 import { isProjectFinished } from '../projects/isProjectFinished';
-import { StartProjectButton } from '../projects/StartProjectButton';
+import { StartProjectButton } from 'shared/projects/StartProjectButton';
 import { ListKey, Project } from '../projects/types';
 import { useProjectActions } from '../projects/useProjectActions';
 import { isRavelryCraft } from '../ravelry/isRavelryCraft';

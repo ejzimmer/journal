@@ -1,7 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithStorage } from 'shared/storageContextTestUtils';
-import { ProjectDetails, PROJECTS_KEY } from '../../types';
+import { ProjectDetails, PROJECTS_KEY, ProjectSubtask } from '../../types';
 import { Projects } from '.';
 
 const createProject = (
@@ -18,6 +18,22 @@ const createProject = (
   position,
   ...extra,
 });
+
+const createSubtasks = (
+  statuses: ProjectSubtask['status'][],
+): Record<string, ProjectSubtask> =>
+  Object.fromEntries(
+    statuses.map((status, index) => [
+      `subtask-${index}`,
+      {
+        id: `subtask-${index}`,
+        description: `Subtask ${index}`,
+        category: '🧶',
+        status,
+        position: index,
+      },
+    ]),
+  );
 
 function renderProjects(projects: ProjectDetails[]) {
   const updateList = jest.fn();
@@ -60,32 +76,82 @@ describe('Projects', () => {
     });
   });
 
-  describe('move to end', () => {
+  describe('moving projects', () => {
     const projects = [
       createProject('knitting', 0, 'in_progress'),
-      createProject('sewing', 1, 'ready'),
+      createProject('sewing', 1, 'in_progress'),
       createProject('quilting', 2, 'ready'),
-      createProject('weaving', 3, 'done'),
+      createProject('weaving', 3, 'ready'),
+      createProject('spinning', 4, 'done'),
     ];
 
-    describe('on a ready project', () => {
-      it('moves it after the last ready project', async () => {
-        const user = userEvent.setup();
-        const { updateList } = renderProjects(projects);
+    async function moveProject(projectName: string, target: string) {
+      const user = userEvent.setup();
+      const listItem = screen
+        .getAllByRole('listitem')
+        .find((item) => within(item).queryByText(projectName));
+      if (!listItem) throw new Error(`No project called ${projectName}`);
 
-        await user.click(screen.getByRole('button', { name: 'Move to end' }));
+      await user.click(
+        within(listItem).getByRole('button', { name: 'Move to another list' }),
+      );
+      await user.click(within(listItem).getByRole('button', { name: target }));
+    }
 
-        expect(updateList).toHaveBeenCalledWith(
-          PROJECTS_KEY,
-          expect.any(Array),
-        );
-        const reordered: ProjectDetails[] = updateList.mock.calls[0][1];
-        expect(reordered.map((project) => project.id)).toEqual([
-          'knitting',
-          'quilting',
-          'sewing',
-          'weaving',
-        ]);
+    const findSavedOrder = (updateList: jest.Mock) =>
+      (updateList.mock.lastCall[1] as ProjectDetails[]).map(
+        (project) => `${project.id}:${project.status}`,
+      );
+
+    describe('a future project', () => {
+      describe('when moved to the doing queue', () => {
+        it('goes to the end of the queue', async () => {
+          const { updateList } = renderProjects(projects);
+
+          await moveProject('weaving', 'Move to Doing');
+
+          expect(findSavedOrder(updateList)).toEqual([
+            'knitting:in_progress',
+            'sewing:in_progress',
+            'weaving:in_progress',
+            'quilting:ready',
+            'spinning:done',
+          ]);
+        });
+      });
+    });
+
+    describe('a project in the doing queue', () => {
+      describe('when moved to the top of the queue', () => {
+        it('goes before the other queued projects', async () => {
+          const { updateList } = renderProjects(projects);
+
+          await moveProject('sewing', 'Move to top of Doing');
+
+          expect(findSavedOrder(updateList)).toEqual([
+            'sewing:in_progress',
+            'knitting:in_progress',
+            'quilting:ready',
+            'weaving:ready',
+            'spinning:done',
+          ]);
+        });
+      });
+
+      describe('when moved out of the queue', () => {
+        it('goes to the end of the future projects', async () => {
+          const { updateList } = renderProjects(projects);
+
+          await moveProject('knitting', 'Move to Future');
+
+          expect(findSavedOrder(updateList)).toEqual([
+            'sewing:in_progress',
+            'quilting:ready',
+            'weaving:ready',
+            'knitting:ready',
+            'spinning:done',
+          ]);
+        });
       });
     });
   });
@@ -179,7 +245,7 @@ describe('Projects', () => {
     });
   });
 
-  describe('finishing a project', () => {
+  describe('with the date fixed', () => {
     beforeEach(() => {
       jest.useFakeTimers({ advanceTimers: true });
       jest.setSystemTime(new Date('2027-02-10'));
@@ -189,44 +255,155 @@ describe('Projects', () => {
       jest.useRealTimers();
     });
 
-    describe('when an in-progress project is ticked off', () => {
-      it('records today as the date it was finished', async () => {
-        const user = userEvent.setup({
-          advanceTimers: jest.advanceTimersByTime,
+    const setUpUser = () =>
+      userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+
+    const findSavedProject = (updateList: jest.Mock, id: string) =>
+      (updateList.mock.lastCall[1] as ProjectDetails[]).find(
+        (project) => project.id === id,
+      );
+
+    describe('starting a project', () => {
+      describe('when an unstarted project in the doing queue is started', () => {
+        it('records today as the date it was started', async () => {
+          const user = setUpUser();
+          const knitting = createProject('knitting', 0, 'in_progress');
+          const { updateItem } = renderProjects([knitting]);
+
+          await user.click(screen.getByRole('button', { name: 'Start' }));
+
+          expect(updateItem).toHaveBeenCalledWith(PROJECTS_KEY, {
+            ...knitting,
+            startedOn: '2027-02-10',
+          });
         });
-        const knitting = createProject('knitting', 0, 'in_progress');
-        const { updateItem } = renderProjects([knitting]);
+      });
 
-        await user.click(
-          within(screen.getByRole('listitem')).getByRole('checkbox'),
-        );
+      describe('when a queued project has a subtask done but no start date', () => {
+        it('records today as the date it was started', () => {
+          const { updateList } = renderProjects([
+            createProject('knitting', 0, 'in_progress', {
+              subtasks: createSubtasks(['done', 'ready']),
+            }),
+          ]);
 
-        expect(updateItem).toHaveBeenCalledWith(PROJECTS_KEY, {
-          ...knitting,
-          status: 'done',
-          completedAt: '2027-02-10',
+          expect(findSavedProject(updateList, 'knitting')?.startedOn).toBe(
+            '2027-02-10',
+          );
+        });
+      });
+
+      describe('when a future project has a start date', () => {
+        it('drops the date', () => {
+          const { updateList } = renderProjects([
+            createProject('knitting', 0, 'ready', { startedOn: '2027-02-01' }),
+          ]);
+
+          expect(findSavedProject(updateList, 'knitting')).toEqual(
+            createProject('knitting', 0, 'ready'),
+          );
         });
       });
     });
 
-    describe('when a finished project is unticked', () => {
-      it('drops the date it was finished', async () => {
-        const user = userEvent.setup({
-          advanceTimers: jest.advanceTimersByTime,
-        });
-        const knitting = createProject('knitting', 0, 'done', {
-          completedAt: '2027-02-01',
-        });
-        const { updateItem } = renderProjects([knitting]);
+    describe('finishing a project', () => {
+      describe('without subtasks', () => {
+        describe('when it is ticked off', () => {
+          it('moves it to done with today as the date it was finished', async () => {
+            const user = setUpUser();
+            const { updateList } = renderProjects([
+              createProject('knitting', 0, 'in_progress'),
+            ]);
 
-        await user.click(
-          within(screen.getByRole('listitem')).getByRole('checkbox'),
-        );
+            await user.click(
+              within(screen.getByRole('listitem')).getByRole('checkbox'),
+            );
 
-        expect(updateItem).toHaveBeenCalledWith(
-          PROJECTS_KEY,
-          createProject('knitting', 0, 'ready'),
-        );
+            expect(findSavedProject(updateList, 'knitting')).toEqual(
+              createProject('knitting', 0, 'done', {
+                completedAt: '2027-02-10',
+              }),
+            );
+          });
+        });
+
+        describe('when a finished project is unticked', () => {
+          it('moves it to the future projects and drops the finish date', async () => {
+            const user = setUpUser();
+            const { updateList } = renderProjects([
+              createProject('knitting', 0, 'done', {
+                completedAt: '2027-02-01',
+              }),
+            ]);
+
+            await user.click(
+              within(screen.getByRole('listitem')).getByRole('checkbox'),
+            );
+
+            expect(findSavedProject(updateList, 'knitting')).toEqual(
+              createProject('knitting', 0, 'ready'),
+            );
+          });
+        });
+      });
+
+      describe('with subtasks', () => {
+        it("can't be ticked off by hand", () => {
+          renderProjects([
+            createProject('knitting', 0, 'in_progress', {
+              startedOn: '2027-02-01',
+              subtasks: createSubtasks(['done', 'ready']),
+            }),
+          ]);
+
+          expect(
+            within(screen.getByRole('listitem')).getByRole('checkbox'),
+          ).toBeDisabled();
+        });
+
+        describe('when every subtask is done', () => {
+          it('moves it to done with today as the date it was finished', () => {
+            const subtasks = createSubtasks(['done', 'done']);
+            const { updateList } = renderProjects([
+              createProject('knitting', 0, 'in_progress', {
+                startedOn: '2027-02-01',
+                subtasks,
+              }),
+              createProject('sewing', 1, 'done', {
+                completedAt: '2027-01-05',
+              }),
+            ]);
+
+            expect(
+              (updateList.mock.lastCall[1] as ProjectDetails[]).map(
+                (project) => project.id,
+              ),
+            ).toEqual(['sewing', 'knitting']);
+            expect(findSavedProject(updateList, 'knitting')).toMatchObject({
+              status: 'done',
+              completedAt: '2027-02-10',
+            });
+          });
+        });
+
+        describe('when a finished project has a subtask unticked', () => {
+          it('moves it back to the doing queue and drops the finish date', () => {
+            const { updateList } = renderProjects([
+              createProject('knitting', 0, 'done', {
+                startedOn: '2027-01-01',
+                completedAt: '2027-02-01',
+                subtasks: createSubtasks(['done', 'ready']),
+              }),
+            ]);
+
+            expect(findSavedProject(updateList, 'knitting')).toEqual(
+              createProject('knitting', 0, 'in_progress', {
+                startedOn: '2027-01-01',
+                subtasks: createSubtasks(['done', 'ready']),
+              }),
+            );
+          });
+        });
       });
     });
   });

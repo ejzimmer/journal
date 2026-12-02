@@ -15,18 +15,20 @@ import { EmojiCheckbox } from 'shared/controls/EmojiCheckbox';
 import { XIcon } from 'shared/icons/X';
 import { sortByPosition } from 'shared/drag-and-drop/utils';
 import {
-  isProjectAtEnd,
-  isProjectAtStart,
-  moveProjectToEnd,
-  moveProjectToStart,
+  getStatus,
+  moveProjectToEndOfList,
+  moveProjectToTop,
   reorderProjects,
 } from './utils';
+import { useProjectProgress } from './useProjectProgress';
 import { ProjectList } from './ProjectList';
 import { ProjectsSkeleton } from './ProjectsSkeleton';
 import { YearTabs } from 'shared/controls/YearTabs';
-import { getCompletionYear, useItemYears } from 'shared/years';
-
-const getStatus = (project: ProjectDetails) => project.status ?? 'ready';
+import {
+  getCompletionYear,
+  updateCompletionDate,
+  useItemYears,
+} from 'shared/years';
 
 const isProjectDone = (project: ProjectDetails) =>
   getStatus(project) === 'done';
@@ -42,6 +44,7 @@ export function Projects() {
     () => sortByPosition(value ? Object.values(value) : []),
     [value],
   );
+  useProjectProgress(sortedProjects, loading);
 
   const {
     years,
@@ -69,6 +72,11 @@ export function Projects() {
 
   const renderProject = (project: ProjectDetails) => {
     const index = sortedProjects.indexOf(project);
+    const moveToEndOfList = (updatedProject: ProjectDetails) =>
+      updateList(
+        PROJECTS_KEY,
+        moveProjectToEndOfList(sortedProjects, index, updatedProject),
+      );
 
     return (
       <Project
@@ -77,25 +85,18 @@ export function Projects() {
           updateList(PROJECTS_KEY, reorderProjects(sortedProjects, index));
           deleteItem(PROJECTS_KEY, project);
         }}
-        onMoveToStart={
-          getStatus(project) !== 'in_progress' ||
-          isProjectAtStart(sortedProjects, index)
-            ? undefined
-            : () =>
-                updateList(
-                  PROJECTS_KEY,
-                  moveProjectToStart(sortedProjects, index),
-                )
+        onMove={(status) =>
+          status === getStatus(project)
+            ? updateList(PROJECTS_KEY, moveProjectToTop(sortedProjects, index))
+            : moveToEndOfList({ ...project, status })
         }
-        onMoveToEnd={
-          getStatus(project) !== 'ready' ||
-          isProjectAtEnd(sortedProjects, index)
-            ? undefined
-            : () =>
-                updateList(
-                  PROJECTS_KEY,
-                  moveProjectToEnd(sortedProjects, index),
-                )
+        onChangeDone={(isDone) =>
+          moveToEndOfList(
+            updateCompletionDate(
+              { ...project, status: isDone ? 'done' : 'ready' },
+              isDone,
+            ),
+          )
         }
       />
     );
