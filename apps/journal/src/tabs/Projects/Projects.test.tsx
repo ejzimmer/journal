@@ -307,7 +307,7 @@ describe('Projects', () => {
     });
 
     describe('finishing a project', () => {
-      describe('without subtasks', () => {
+      describe('by hand', () => {
         describe('when it is ticked off', () => {
           it('moves it to done with today as the date it was finished', async () => {
             const user = setUpUser();
@@ -347,18 +347,32 @@ describe('Projects', () => {
         });
       });
 
-      describe('with subtasks', () => {
-        it("can't be ticked off by hand", () => {
-          renderProjects([
-            createProject('knitting', 0, 'in_progress', {
-              startedOn: '2027-02-01',
-              subtasks: createSubtasks(['done', 'ready']),
-            }),
-          ]);
+      describe('from its subtasks', () => {
+        describe('when it was ticked off by hand with subtasks still to do', () => {
+          it('stays done', () => {
+            const { updateList } = renderProjects([
+              createProject('knitting', 0, 'done', {
+                startedOn: '2027-01-01',
+                completedAt: '2027-02-01',
+                subtasks: createSubtasks(['done', 'ready']),
+              }),
+            ]);
 
-          expect(
-            within(screen.getByRole('listitem')).getByRole('checkbox'),
-          ).toBeDisabled();
+            expect(updateList).not.toHaveBeenCalled();
+          });
+        });
+
+        describe('when it was unticked by hand with every subtask done', () => {
+          it('stays out of done', () => {
+            const { updateList } = renderProjects([
+              createProject('knitting', 0, 'ready', {
+                allSubtasksDone: true,
+                subtasks: createSubtasks(['done', 'done']),
+              }),
+            ]);
+
+            expect(updateList).not.toHaveBeenCalled();
+          });
         });
 
         describe('when every subtask is done', () => {
@@ -382,16 +396,18 @@ describe('Projects', () => {
             expect(findSavedProject(updateList, 'knitting')).toMatchObject({
               status: 'done',
               completedAt: '2027-02-10',
+              allSubtasksDone: true,
             });
           });
         });
 
-        describe('when a finished project has a subtask unticked', () => {
+        describe('when a subtask of a finished project is unticked', () => {
           it('moves it back to the doing queue and drops the finish date', () => {
             const { updateList } = renderProjects([
               createProject('knitting', 0, 'done', {
                 startedOn: '2027-01-01',
                 completedAt: '2027-02-01',
+                allSubtasksDone: true,
                 subtasks: createSubtasks(['done', 'ready']),
               }),
             ]);

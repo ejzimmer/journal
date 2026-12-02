@@ -108,4 +108,5 @@ export type ProjectDetails = OrderedListItem &
     subtasks?: Record<string, ProjectSubtask>;
     startedOn?: string;
     completedAt?: string;
+    allSubtasksDone?: boolean;
   };

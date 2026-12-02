@@ -113,7 +113,6 @@ export function Project({
             emoji={project.category}
             isChecked={status === 'done'}
             useTickForDone
-            disabled={totalCount > 0}
             onChange={(event) => onChangeDone(event.target.checked)}
             label={''}
           />

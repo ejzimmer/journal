@@ -17,11 +17,6 @@ const isProjectFinished = (project: ProjectDetails) => {
   return totalCount > 0 && doneCount === totalCount;
 };
 
-const isProjectUnfinished = (project: ProjectDetails) => {
-  const { doneCount, totalCount } = countSubtasks(project);
-  return doneCount < totalCount;
-};
-
 export const canStartProject = (project: ProjectDetails) =>
   getStatus(project) === 'in_progress' &&
   !project.startedOn &&
@@ -71,26 +66,39 @@ export function recordStartDates(
   return hasChanged ? updatedProjects : undefined;
 }
 
-const shouldMoveIntoDone = (project: ProjectDetails) =>
-  getStatus(project) !== 'done' && isProjectFinished(project);
+function updateFinishedState(project: ProjectDetails): ProjectDetails {
+  const isFinished = isProjectFinished(project);
+  const { allSubtasksDone: _, ...projectWithoutFlag } = project;
+  const updatedProject: ProjectDetails = isFinished
+    ? { ...project, allSubtasksDone: true }
+    : projectWithoutFlag;
 
-const shouldMoveOutOfDone = (project: ProjectDetails) =>
-  getStatus(project) === 'done' && isProjectUnfinished(project);
-
-export function moveFinishedProjects(projects: ProjectDetails[]) {
-  const projectsToMove = projects.filter(
-    (project) => shouldMoveIntoDone(project) || shouldMoveOutOfDone(project),
-  );
-  if (projectsToMove.length === 0) return undefined;
-
-  return projectsToMove.reduce((updatedProjects, project) => {
-    const isFinished = shouldMoveIntoDone(project);
-    const status: ProjectStatus = isFinished ? 'done' : 'in_progress';
-
-    return moveProjectToEndOfList(
-      updatedProjects,
-      updatedProjects.findIndex(({ id }) => id === project.id),
-      updateCompletionDate({ ...project, status }, isFinished),
+  if (isFinished && getStatus(project) !== 'done') {
+    return updateCompletionDate({ ...updatedProject, status: 'done' }, true);
+  }
+  if (!isFinished && getStatus(project) === 'done') {
+    return updateCompletionDate(
+      { ...updatedProject, status: 'in_progress' },
+      false,
     );
+  }
+  return updatedProject;
+}
+
+// A project only moves when its subtasks change, so a project ticked or
+// unticked by hand stays where it was put.
+export function moveFinishedProjects(projects: ProjectDetails[]) {
+  const changedProjects = projects.filter(
+    (project) => isProjectFinished(project) !== !!project.allSubtasksDone,
+  );
+  if (changedProjects.length === 0) return undefined;
+
+  return changedProjects.reduce((updatedProjects, project) => {
+    const index = updatedProjects.findIndex(({ id }) => id === project.id);
+    const updatedProject = updateFinishedState(project);
+
+    return getStatus(updatedProject) === getStatus(project)
+      ? updatedProjects.with(index, updatedProject)
+      : moveProjectToEndOfList(updatedProjects, index, updatedProject);
   }, projects);
 }
