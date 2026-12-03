@@ -1,8 +1,4 @@
-import {
-  addEase,
-  JumperNumbers,
-  roundToNearestMultiple,
-} from './jumperNumbers';
+import { JumperNumbers, roundToNearestMultiple } from './jumperNumbers';
 import { planTwoRateShaping, ShapingRate } from './shaping';
 import { JumperInputs } from './types';
 
@@ -65,11 +61,11 @@ export function calculateSleeveNumbers(
   const convertCmToStitches = (cm: number) => cm * stitchesPerCm;
 
   const castOnStitches = roundToNearestMultiple(
-    convertCmToStitches(addEase(inputs.wrist)),
+    convertCmToStitches(inputs.wrist),
     2,
   );
   const bicepsStitches = roundToNearestMultiple(
-    convertCmToStitches(addEase(inputs.biceps)),
+    convertCmToStitches(inputs.biceps),
     2,
   );
   const increaseRows = Math.round(

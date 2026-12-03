@@ -7,16 +7,16 @@ const EXAMPLE_INPUTS: JumperInputs = {
   armholeDepth: 23,
   hemToArmhole: 41,
   waistToHip: 28,
-  bust: { cm: 101.5, source: 'body', easeCm: 5 },
-  waist: { cm: 86, source: 'body', easeCm: 12.5 },
-  hips: { cm: 105, source: 'body', easeCm: 10 },
-  biceps: { cm: 29, source: 'body', easeCm: 5 },
-  wrist: { cm: 16, source: 'body', easeCm: 7.5 },
+  bust: 106.5,
+  waist: 98.5,
+  hips: 115,
+  biceps: 34,
+  wrist: 23.5,
   wristToUnderarm: 50,
   neckToBackOfHead: 7,
   hoodWidth: 33,
-  hoodHeight: { cm: 32, source: 'body', easeCm: 5 },
-  hoodDepth: { cm: 47, source: 'body', easeCm: 10 },
+  hoodHeight: 37,
+  hoodDepth: 57,
   gauge: { stitches: 22, rows: 29, needleMm: 4.5, yarn: 'grey' },
   sleeveGauge: { stitches: 24, rows: 31, needleMm: 4 },
   capTopPercent: 30,
@@ -108,19 +108,6 @@ describe('writeJumperPattern', () => {
     });
   });
 
-  describe('when a measurement comes from a garment', () => {
-    it('adds no ease to it', () => {
-      const inputs: JumperInputs = {
-        ...EXAMPLE_INPUTS,
-        hips: { cm: 115, source: 'garment', easeCm: 10 },
-      };
-
-      expect(findSteps(inputs, 'Back')[0]).toBe(
-        'With smaller needles and the grey yarn, cast on 128 sts.',
-      );
-    });
-  });
-
   describe('when there is no yarn name', () => {
     it('casts on without naming one', () => {
       const inputs: JumperInputs = {
@@ -138,7 +125,7 @@ describe('writeJumperPattern', () => {
     it('knits straight up to the armholes', () => {
       const inputs: JumperInputs = {
         ...EXAMPLE_INPUTS,
-        waist: { cm: 107.2, source: 'garment' },
+        waist: 107.2,
       };
 
       expect(findSteps(inputs, 'Back')[4]).toBe('Knit straight for 38 rows.');

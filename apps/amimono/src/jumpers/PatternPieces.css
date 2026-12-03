@@ -1,0 +1,20 @@
+.pattern-pieces {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.85);
+  line-height: 1.5;
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+  }
+
+  ol {
+    margin: 0;
+    padding-inline-start: 24px;
+  }
+}

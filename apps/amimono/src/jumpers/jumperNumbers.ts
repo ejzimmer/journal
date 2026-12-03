@@ -4,7 +4,7 @@ import {
   planTwoRateShaping,
   ShapingRate,
 } from './shaping';
-import { EasedMeasurement, JumperInputs } from './types';
+import { JumperInputs } from './types';
 
 export const RIBBING_CM = 5;
 export const FRONT_NECK_DEPTH_CM = 9;
@@ -34,10 +34,6 @@ export type JumperNumbers = {
   frontNeckDecreasesEverySecondRow: number;
 };
 
-export function addEase({ cm, source, easeCm = 0 }: EasedMeasurement) {
-  return source === 'body' ? cm + easeCm : cm;
-}
-
 export function roundToNearestMultiple(value: number, multiple: number) {
   return Math.round(value / multiple) * multiple;
 }
@@ -53,11 +49,11 @@ export function calculateJumperNumbers(inputs: JumperInputs): JumperNumbers {
   const convertCmToRows = (cm: number) => Math.round(cm * rowsPerCm);
 
   const castOnStitches = roundToNearestMultiple(
-    convertCmToStitches(addEase(inputs.hips) / 2),
+    convertCmToStitches(inputs.hips / 2),
     4,
   );
   const waistStitches = roundUpToMultiple(
-    convertCmToStitches(addEase(inputs.waist) / 2),
+    convertCmToStitches(inputs.waist / 2),
     2,
   );
   const waistShapingRows = convertCmToRows(
@@ -71,7 +67,7 @@ export function calculateJumperNumbers(inputs: JumperInputs): JumperNumbers {
   const spareRows = waistShaping ? waistShaping.spareRows : waistShapingRows;
 
   const bustStitches = roundToNearestMultiple(
-    convertCmToStitches(addEase(inputs.bust) / 2),
+    convertCmToStitches(inputs.bust / 2),
     2,
   );
   const bustRows = convertCmToRows(inputs.hemToArmhole - inputs.waistToHip);

@@ -1,0 +1,19 @@
+.based-on {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted-colour);
+
+  select {
+    font: inherit;
+    font-size: 14px;
+    color: var(--body-colour);
+    padding: 3px 6px;
+    border: 2px solid var(--border-colour);
+    border-radius: 8px;
+    background: white;
+  }
+}

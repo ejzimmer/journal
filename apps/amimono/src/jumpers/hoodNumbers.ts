@@ -1,4 +1,4 @@
-import { addEase, FRONT_NECK_DEPTH_CM, JumperNumbers } from './jumperNumbers';
+import { FRONT_NECK_DEPTH_CM, JumperNumbers } from './jumperNumbers';
 import { planTwoRateShaping, ShapingRate } from './shaping';
 import { JumperInputs } from './types';
 
@@ -60,8 +60,8 @@ export function calculateHoodNumbers(
     Math.round((inputs.hoodWidth - halfCentreCm) * stitchesPerCm),
   );
 
-  const sideRows = convertCmToRows(addEase(inputs.hoodHeight) - halfCentreCm);
-  const centreRows = convertCmToRows(addEase(inputs.hoodDepth));
+  const sideRows = convertCmToRows(inputs.hoodHeight - halfCentreCm);
+  const centreRows = convertCmToRows(inputs.hoodDepth);
   const increaseRows = Math.min(
     sideRows,
     convertCmToRows(inputs.neckToBackOfHead),

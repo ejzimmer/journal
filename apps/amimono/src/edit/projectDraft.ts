@@ -177,7 +177,9 @@ function convertColourway(
   };
 }
 
-function convertGauge(draft: GaugeDraft): Omit<Gauge, 'position'> | null {
+export function convertGauge(
+  draft: GaugeDraft,
+): Omit<Gauge, 'position'> | null {
   const needleMm = parseNumber(draft.needleMm);
   if (needleMm === undefined) return null;
 
@@ -193,7 +195,7 @@ function convertGauge(draft: GaugeDraft): Omit<Gauge, 'position'> | null {
   };
 }
 
-function parseNumber(value: string) {
+export function parseNumber(value: string) {
   const number = parseFloat(value);
   return Number.isNaN(number) ? undefined : number;
 }

@@ -1,0 +1,75 @@
+.measurement-rows {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+
+  .measurement-row {
+    display: grid;
+    align-items: center;
+    column-gap: 12px;
+    padding-block: 4px;
+  }
+
+  .body-measurement-row,
+  .pattern-measurement-row {
+    grid-template-columns: 170px 104px 32px;
+  }
+
+  .block-measurement-row {
+    grid-template-columns: 170px 56px 84px 104px 32px;
+  }
+
+  .block-column-headings {
+    padding-block: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-colour);
+
+    span {
+      text-align: end;
+    }
+
+    span:nth-child(4) {
+      padding-inline-end: 26px;
+    }
+  }
+
+  .measurement-value {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+
+  .body-cm {
+    text-align: end;
+    color: var(--muted-colour);
+  }
+
+  .unit {
+    width: 22px;
+    font-size: 13px;
+    color: var(--muted-colour);
+  }
+
+  .measurement-value > .unit:first-child {
+    width: auto;
+  }
+
+  @media (width < 600px) {
+    .body-measurement-row,
+    .pattern-measurement-row {
+      grid-template-columns: minmax(0, 1fr) 104px 32px;
+    }
+
+    .block-measurement-row {
+      grid-template-columns: minmax(0, 1fr) 74px 100px 30px;
+      column-gap: 4px;
+    }
+
+    .body-cm,
+    .block-column-headings span:nth-child(2) {
+      display: none;
+    }
+  }
+}
