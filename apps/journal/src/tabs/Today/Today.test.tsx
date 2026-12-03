@@ -1,7 +1,12 @@
 import { act, fireEvent, screen } from '@testing-library/react';
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { getDateDaysAgo, getDateDaysAhead, getToday } from 'shared/dates';
+import {
+  formatDayAndMonth,
+  getDateDaysAgo,
+  getDateDaysAhead,
+  getToday,
+} from 'shared/dates';
 import { ContextType, FirebaseContext } from 'shared/FirebaseContext';
 import { createMockFirebaseContext } from 'shared/mockFirebase';
 import {
@@ -150,6 +155,29 @@ describe('Today tab', () => {
   });
 
   describe('a due date task', () => {
+    describe('when it runs over several days and is under way', () => {
+      it('shows only the start date, lit as due today', async () => {
+        renderToday({
+          today: {
+            暦: {
+              trip: {
+                ...tax,
+                id: 'trip',
+                description: 'Tokyo',
+                dueDate: getDateDaysAgo(2),
+                endDate: getDateDaysAhead(2),
+              },
+            },
+          },
+        });
+        await screen.findByText('Tokyo');
+
+        expect(
+          screen.getByText(formatDayAndMonth(getDateDaysAgo(2))),
+        ).toHaveClass('due-today');
+      });
+    });
+
     describe('when the user finishes it', () => {
       it('saves the new status', async () => {
         const { storage, user } = renderToday();

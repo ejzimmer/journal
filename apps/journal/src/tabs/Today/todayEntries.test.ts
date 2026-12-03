@@ -101,6 +101,56 @@ describe('finding the tasks for today', () => {
     });
   });
 
+  describe('home-only tasks', () => {
+    const createTrip = (startInDays: number, endInDays: number) => ({
+      ...createCalendarTask('trip', startInDays, 'ready'),
+      category: '✈️',
+      endDate: getDateDaysAhead(endInDays),
+    });
+    const lists = {
+      daily: {
+        vitamins: createDailyTask('vitamins', '毎日'),
+        kitchen: { ...createDailyTask('kitchen', '毎日'), staysHome: true },
+      },
+      weekly: {
+        yoga: createWeeklyTask('yoga', []),
+        sewing: { ...createWeeklyTask('sewing', []), staysHome: true },
+      },
+    };
+
+    describe('while a trip is under way', () => {
+      it('leaves them out', () => {
+        expect(
+          findIds({ ...lists, calendar: { trip: createTrip(-1, 2) } }),
+        ).toEqual(['vitamins', 'yoga', 'trip']);
+      });
+    });
+
+    describe('on the last day of a trip', () => {
+      it('leaves them out', () => {
+        expect(
+          findIds({ ...lists, calendar: { trip: createTrip(-3, 0) } }),
+        ).toEqual(['vitamins', 'yoga', 'trip']);
+      });
+    });
+
+    describe('once a trip has ended', () => {
+      it('takes them again', () => {
+        expect(
+          findIds({ ...lists, calendar: { trip: createTrip(-5, -1) } }),
+        ).toEqual(['vitamins', 'kitchen', 'yoga', 'sewing', 'trip']);
+      });
+    });
+
+    describe('before a trip starts', () => {
+      it('takes them', () => {
+        expect(
+          findIds({ ...lists, calendar: { trip: createTrip(1, 4) } }),
+        ).toEqual(['vitamins', 'kitchen', 'yoga', 'sewing', 'trip']);
+      });
+    });
+  });
+
   describe('across all the lists', () => {
     it('records which list each task came from', () => {
       expect(

@@ -21,4 +21,22 @@ describe('getDueDateUrgency', () => {
       expect(getDueDateUrgency(dueDate)).toBe(urgency);
     });
   });
+
+  describe('when the dates span several days', () => {
+    describe.each([
+      ['starts later this week', '2026-10-31', '2026-11-03', 'this-week'],
+      ['starts next week', '2026-11-02', '2026-11-05', 'later'],
+      [
+        'has started and not yet ended',
+        '2026-10-26',
+        '2026-10-30',
+        'due-today',
+      ],
+      ['ended yesterday', '2026-10-20', '2026-10-27', 'overdue'],
+    ])('and it %s', (_, startDate, endDate, urgency) => {
+      it(`is ${urgency}`, () => {
+        expect(getDueDateUrgency(startDate, endDate)).toBe(urgency);
+      });
+    });
+  });
 });

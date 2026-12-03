@@ -8,6 +8,9 @@ import { CompletedDates } from '../../Todo/ThisWeek/CompletedDates';
 import { getWeeklyProgress } from '../../Todo/ThisWeek/weeklyProgress';
 import { BubbleMeter } from './BubbleMeter';
 import { WeeklyTaskEditor } from './WeeklyTaskEditor';
+import { StaysHomeLatch } from './StaysHomeLatch';
+import { isAwayFromHome } from '../../Todo/DueDate/isTravellingToday';
+import { useIsTravelling } from '../../Todo/DueDate/useIsTravelling';
 
 import './TaskPills.css';
 import './WeeklyTaskPill.css';
@@ -22,6 +25,7 @@ export function WeeklyTaskPill({ task }: WeeklyTaskPillProps) {
     closeForm: stopEditing,
   } = useFormToggle();
   const { updateItem, deleteItem } = useStorageContext();
+  const isAway = isAwayFromHome(task, useIsTravelling());
 
   const updateTask = (task: WeeklyTask) =>
     updateItem<WeeklyTask>(WEEKLY_KEY, task);
@@ -50,7 +54,9 @@ export function WeeklyTaskPill({ task }: WeeklyTaskPillProps) {
     updateTask({ ...task, completed: completedDates.slice(0, -1) });
 
   return (
-    <div className="today-task-description has-end-control weekly-task-pill">
+    <div
+      className={`today-task-description has-end-control weekly-task-pill${isAway ? ' is-away' : ''}`}
+    >
       <AddDoneMenu
         category={task.category}
         className="weekly-add-done"
@@ -77,6 +83,13 @@ export function WeeklyTaskPill({ task }: WeeklyTaskPillProps) {
         />
         {numberDone > 0 && <CompletedDates dates={completedDates} />}
       </div>
+      {isAway && (
+        <StaysHomeLatch
+          description={task.description}
+          staysHome
+          onChange={(staysHome) => updateTask({ ...task, staysHome })}
+        />
+      )}
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { InlineEditor } from 'shared/controls/InlineEditor';
 import { WeeklyTask } from '../../../types';
 import { CategoryCombobox } from '../../Todo/CategoryCombobox';
+import { StaysHomeLatch } from './StaysHomeLatch';
 
 type WeeklyTaskEditorProps = {
   task: WeeklyTask;
@@ -72,6 +73,11 @@ export function WeeklyTaskEditor({
         aria-label="Frequency"
         value={frequency}
         onChange={(event) => setFrequency(event.target.value)}
+      />
+      <StaysHomeLatch
+        description={task.description}
+        staysHome={task.staysHome ?? false}
+        onChange={(staysHome) => onChange({ ...task, staysHome })}
       />
     </InlineEditor>
   );

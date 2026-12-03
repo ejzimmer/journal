@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import { InlineEditor } from 'shared/controls/InlineEditor';
 import { CategoryCombobox } from '../CategoryCombobox';
 
@@ -8,6 +8,7 @@ type TodayTaskEditorProps = {
   onChangeCategory: (category: string) => void;
   onChangeDescription: (description: string) => void;
   onClose: () => void;
+  children?: ReactNode;
 };
 
 export function TodayTaskEditor({
@@ -16,6 +17,7 @@ export function TodayTaskEditor({
   onChangeCategory,
   onChangeDescription,
   onClose,
+  children,
 }: TodayTaskEditorProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [inputValue, setInputValue] = useState(description);
@@ -49,6 +51,7 @@ export function TodayTaskEditor({
         onChange={(event) => setInputValue(event.target.value)}
         size={inputValue.length}
       />
+      {children}
     </InlineEditor>
   );
 }
