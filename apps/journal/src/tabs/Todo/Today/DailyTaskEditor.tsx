@@ -1,5 +1,6 @@
 import { useStorageContext } from 'shared/FirebaseContext';
 import { DailyTask } from '../../../types';
+import { StaysHomeLatch } from '../../ThisYear/TaskPills/StaysHomeLatch';
 import { TodayTaskEditor } from './TodayTaskEditor';
 
 type DailyTaskEditorProps = {
@@ -30,6 +31,14 @@ export function DailyTaskEditor({
         }
       }}
       onClose={onClose}
-    />
+    >
+      {task.type === '毎日' && (
+        <StaysHomeLatch
+          description={task.description}
+          staysHome={task.staysHome ?? false}
+          onChange={(staysHome) => onChange({ ...task, staysHome })}
+        />
+      )}
+    </TodayTaskEditor>
   );
 }

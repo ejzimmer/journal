@@ -54,6 +54,19 @@ describe('resetting due date tasks', () => {
 
       expect(storage.deleteItem).not.toHaveBeenCalled();
     });
+
+    it("is kept until the day after its end date when it's multi-day", async () => {
+      const storage = await resetTasks([
+        createTask('trip', {
+          status: 'finished',
+          dueDate: getDateDaysAgo(3),
+          endDate: getToday(),
+          statusUpdateDate: getDateDaysAgo(1),
+        }),
+      ]);
+
+      expect(storage.deleteItem).not.toHaveBeenCalled();
+    });
   });
 
   describe('a paused task', () => {

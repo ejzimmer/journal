@@ -1,13 +1,13 @@
-import { isBeforeToday, isThisWeek, isToday } from 'shared/dates';
+import { isAfterToday, isBeforeToday, isThisWeek } from 'shared/dates';
 
-export function getDueDateClass(dueDate: string) {
-  if (isBeforeToday(dueDate)) {
+export function getDueDateClass(startDate: string, endDate = startDate) {
+  if (isBeforeToday(endDate)) {
     return 'overdue';
   }
-  if (isToday(dueDate)) {
+  if (!isAfterToday(startDate)) {
     return 'due-today';
   }
-  if (isThisWeek(dueDate)) {
+  if (isThisWeek(startDate)) {
     return 'this-week';
   }
 

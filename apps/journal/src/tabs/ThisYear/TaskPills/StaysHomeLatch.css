@@ -1,0 +1,3 @@
+.latch-button.stays-home-latch {
+  --latch-hue: var(--stays-home-hue, 205);
+}

@@ -5,7 +5,7 @@ import { CALENDAR_KEY, CALENDAR_RESET_KEY, CalendarTask } from '../../types';
 
 const readyToDelete = (task: CalendarTask) =>
   task.status === 'finished' &&
-  isBeforeToday(task.dueDate) &&
+  isBeforeToday(task.endDate ?? task.dueDate) &&
   isBeforeToday(task.statusUpdateDate);
 
 const taskIsToday = (task: CalendarTask) => isToday(task.dueDate);

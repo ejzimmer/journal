@@ -8,7 +8,9 @@ type TodayDueDateTaskProps = { task: CalendarTask };
 export function TodayDueDateTask({ task }: TodayDueDateTaskProps) {
   return (
     <>
-      <div className={`due-date ${getDueDateClass(task.dueDate)}`}>
+      <div
+        className={`due-date ${getDueDateClass(task.dueDate, task.endDate)}`}
+      >
         {formatDayAndMonth(task.dueDate)}
       </div>
       <div className="description">

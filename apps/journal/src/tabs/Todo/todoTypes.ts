@@ -11,11 +11,23 @@ export type ReorderControls = {
   move: (destination: Destination) => void;
 };
 
+export const TRAVEL_CATEGORY = '✈️';
+
 export type TypeFieldValues = {
   frequency: string;
   dueDate: string;
+  endDate: string;
   repeats: boolean;
 };
+
+export const isEndDateValid = (
+  category: string,
+  dueDate: string,
+  endDate: string,
+) =>
+  endDate === ''
+    ? category !== TRAVEL_CATEGORY
+    : Temporal.PlainDate.compare(endDate, dueDate) >= 0;
 
 export const LIST_IDS: Record<TodoType, string> = {
   毎日: DAILY_KEY,
@@ -26,7 +38,8 @@ export const LIST_IDS: Record<TodoType, string> = {
 
 export function createTypeDetails(
   type: TodoType,
-  { frequency, dueDate, repeats }: TypeFieldValues,
+  category: string,
+  { frequency, dueDate, endDate, repeats }: TypeFieldValues,
 ) {
   switch (type) {
     case '毎日':
@@ -39,6 +52,8 @@ export function createTypeDetails(
         : { frequency: timesPerWeek, completed: [] };
     }
     case '期日':
-      return dueDate ? { dueDate, repeats } : undefined;
+      return dueDate && isEndDateValid(category, dueDate, endDate)
+        ? { dueDate, ...(endDate && { endDate }), repeats }
+        : undefined;
   }
 }

@@ -2,13 +2,18 @@ import { useStorageContext } from 'shared/FirebaseContext';
 import { getToday } from 'shared/dates';
 import { CalendarTask, CALENDAR_KEY } from '../../../types';
 
+const addWeek = (date: string) =>
+  Temporal.PlainDate.from(date).add({ weeks: 1 }).toString();
+
 const createNextOccurrence = ({
   id,
   dueDate,
+  endDate,
   ...task
 }: CalendarTask): Omit<CalendarTask, 'id'> => ({
   ...task,
-  dueDate: Temporal.PlainDate.from(dueDate).add({ weeks: 1 }).toString(),
+  dueDate: addWeek(dueDate),
+  ...(endDate && { endDate: addWeek(endDate) }),
   status: 'ready',
 });
 

@@ -407,7 +407,17 @@ const stations = indexById(
 
 const weeklyTasks = indexById([
   createWeeklyTask('weekly-run', 'Go for a run', '🏃‍♀️', 3, [0, 2], 0),
-  createWeeklyTask('weekly-piano', 'Practise piano', '🎹', 5, [1, 3, 4], 1),
+  {
+    ...createWeeklyTask(
+      'weekly-piano',
+      'Practise piano',
+      '🎹',
+      5,
+      [1, 3, 4],
+      1,
+    ),
+    staysHome: true,
+  },
   createWeeklyTask('weekly-plants', 'Water the plants', '🪴', 2, [4], 2),
   createWeeklyTask('weekly-call', 'Call home', '📞', 1, [1], 3),
   createWeeklyTask('weekly-yoga', 'Yoga', '🧘', 4, [], 4),
@@ -436,6 +446,17 @@ function createDailyTask(
 const dailyTasks = indexById([
   createDailyTask(DAILY_KEY, 'daily-meds', 'Take vitamins', '💊', '毎日', 0),
   createDailyTask(DAILY_KEY, 'daily-duo', 'Duolingo', '🦉', '毎日', 1),
+  {
+    ...createDailyTask(
+      DAILY_KEY,
+      'daily-kitchen',
+      'Clean the kitchen',
+      '🧹',
+      '毎日',
+      2,
+    ),
+    staysHome: true,
+  },
 ]);
 
 const onceTasks = indexById([
@@ -490,6 +511,14 @@ const calendarTasks = indexById([
     'ready',
     5,
   ),
+  {
+    ...createCalendarTask('calendar-sydney', 'Sydney', '✈️', -3, 'ready', 6),
+    endDate: getDateDaysAhead(2),
+  },
+  {
+    ...createCalendarTask('calendar-tokyo', 'Tokyo', '✈️', 4, 'paused', 7),
+    endDate: getDateDaysAhead(11),
+  },
   createCalendarTask(
     'calendar-rego',
     'Renew car rego',

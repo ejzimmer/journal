@@ -2,7 +2,9 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { FirebaseContext } from 'shared/FirebaseContext';
 import { createMockFirebaseContext } from 'shared/mockFirebase';
+import { getDateDaysAhead, getToday } from 'shared/dates';
 import { DAILY_KEY, DailyTask } from '../../../types';
+import { CategoriesContext } from '../../Todo/TodoCategoriesProvider';
 import { EveryDayTaskList } from './EveryDayTaskList';
 
 const createTask = (description: string, position: number): DailyTask => ({
@@ -18,13 +20,18 @@ const createTask = (description: string, position: number): DailyTask => ({
 
 const tasks = ['Brush teeth', 'Floss', 'Stretch', 'Read'].map(createTask);
 
-function renderList() {
+function renderList(seed: Record<string, unknown> = {}) {
   const storage = createMockFirebaseContext({
-    today: { 日: Object.fromEntries(tasks.map((task) => [task.id, task])) },
+    today: {
+      日: Object.fromEntries(tasks.map((task) => [task.id, task])),
+      ...seed,
+    },
   });
   render(
     <FirebaseContext.Provider value={storage}>
-      <EveryDayTaskList />
+      <CategoriesContext.Provider value={['🪥']}>
+        <EveryDayTaskList />
+      </CategoriesContext.Provider>
     </FirebaseContext.Provider>,
   );
 }
@@ -35,6 +42,54 @@ const getTaskOrder = () =>
     .map((item) => within(item).getByRole('group').getAttribute('aria-label'));
 
 describe('EveryDayTaskList', () => {
+  describe('when the user edits a task and pushes the stays home latch', () => {
+    it('marks the task as staying home', async () => {
+      const user = userEvent.setup();
+      renderList();
+
+      await user.click(screen.getByRole('button', { name: 'Floss' }));
+      await user.click(
+        screen.getByRole('button', { name: 'Floss stays home' }),
+      );
+
+      expect(
+        screen.getByRole('button', { name: 'Floss stays home' }),
+      ).toHaveAttribute('aria-pressed', 'true');
+    });
+  });
+
+  describe('while travelling', () => {
+    describe('when a task stays home', () => {
+      it('shows its stays home latch pushed in', () => {
+        renderList({
+          日: Object.fromEntries(
+            tasks.map((task) => [
+              task.id,
+              { ...task, staysHome: task.id === 'Stretch' },
+            ]),
+          ),
+          暦: {
+            trip: {
+              id: 'trip',
+              description: 'Tokyo',
+              category: '✈️',
+              parentId: 'today/暦',
+              position: 0,
+              dueDate: getToday(),
+              endDate: getDateDaysAhead(3),
+              status: 'ready',
+              statusUpdateDate: getToday(),
+            },
+          },
+        });
+
+        expect(
+          screen.getByRole('button', { name: 'Stretch stays home' }),
+        ).toHaveAttribute('aria-pressed', 'true');
+      });
+    });
+  });
+
   it('lists the tasks in position order', () => {
     renderList();
 
