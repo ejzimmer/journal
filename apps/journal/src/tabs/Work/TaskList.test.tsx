@@ -156,23 +156,29 @@ function renderTaskList(
   listId: string,
   storageContext: WorkStorageContextType,
 ) {
-  return render(
-    <WorkStorageContext.Provider value={storageContext}>
+  const createTaskListElement = (context: WorkStorageContextType) => (
+    <WorkStorageContext.Provider value={context}>
       <TaskList
         listId={listId}
         index={0}
         parentListId="work"
         additionalMoveDestinations={noop}
       />
-    </WorkStorageContext.Provider>,
+    </WorkStorageContext.Provider>
   );
+  const result = render(createTaskListElement(storageContext));
+  const rerenderWithLists = (storedLists: Record<string, WorkTask>) =>
+    result.rerender(createTaskListElement(createStorageContext(storedLists)));
+  return { ...result, rerenderWithLists };
 }
 
-function createStorageContext(): WorkStorageContextType {
+function createStorageContext(
+  storedLists: Record<string, WorkTask> = lists,
+): WorkStorageContextType {
   return createWorkStorageContext({
-    lists,
-    getList: (listId) => lists[listId],
-    getTask: (listId, taskId) => lists[listId]?.items?.[taskId],
+    lists: storedLists,
+    getList: (listId) => storedLists[listId],
+    getTask: (listId, taskId) => storedLists[listId]?.items?.[taskId],
     labels: mockLabels,
     getLabel: (id) => mockLabels.find((l) => l.id === id),
   });
@@ -191,13 +197,21 @@ describe('TaskList label', () => {
     expect(screen.getByRole('combobox')).toBeInTheDocument();
   });
 
-  it("doesn't show a label or edit button when the list has none", () => {
-    renderTaskList(unlabelledList.id, createStorageContext());
+  describe('when the list loses its label', () => {
+    it('hides the label', () => {
+      const { rerenderWithLists } = renderTaskList(
+        labelledList.id,
+        createStorageContext(),
+      );
+      const label = screen.getByRole('button', { name: 'Change a11y label' });
 
-    expect(screen.queryByText('a11y')).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole('button', { name: /Change .* label/ }),
-    ).not.toBeInTheDocument();
+      rerenderWithLists({
+        ...lists,
+        [labelledList.id]: { ...labelledList, labelIds: [] },
+      });
+
+      expect(label).not.toBeInTheDocument();
+    });
   });
 
   it('removes the label when its remove button is clicked', async () => {
@@ -266,10 +280,21 @@ describe('TaskList count', () => {
     );
   });
 
-  it('hides the count for a list with no items', () => {
-    renderTaskList(labelledList.id, createStorageContext());
+  describe('when the list is emptied', () => {
+    it('hides the count', () => {
+      const { rerenderWithLists } = renderTaskList(
+        unlabelledList.id,
+        createStorageContext(),
+      );
+      const count = screen.getByLabelText('2 of 3 tasks remaining');
 
-    expect(screen.queryByLabelText(/tasks remaining/)).not.toBeInTheDocument();
+      rerenderWithLists({
+        ...lists,
+        [unlabelledList.id]: { ...unlabelledList, items: {} },
+      });
+
+      expect(count).not.toBeInTheDocument();
+    });
   });
 });
 

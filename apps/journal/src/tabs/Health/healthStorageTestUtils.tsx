@@ -34,5 +34,15 @@ export function renderWithHealthStorage(
       {ui}
     </HealthStorageContext.Provider>,
   );
-  return { ...result, storageContext };
+  const rerenderWithStorage = (
+    newOverrides: Partial<HealthStorageContextType>,
+  ) =>
+    result.rerender(
+      <HealthStorageContext.Provider
+        value={createHealthStorageContext(newOverrides)}
+      >
+        {ui}
+      </HealthStorageContext.Provider>,
+    );
+  return { ...result, storageContext, rerenderWithStorage };
 }
