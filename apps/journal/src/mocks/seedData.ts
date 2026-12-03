@@ -22,6 +22,12 @@ import {
   WEEKLY_KEY,
   WeeklyTask,
 } from '../types';
+import {
+  PACKING_KEY,
+  PackingItem,
+  PackingList,
+  PackingStage,
+} from '../tabs/ThisYear/PackingList/packingTypes';
 import { Adventure, AdventureMode } from '../tabs/ThisYear/Adventures/types';
 import {
   BookDetails,
@@ -529,6 +535,49 @@ const calendarTasks = indexById([
   ),
 ]);
 
+function createPackingItems(
+  entries: [string, PackingStage, boolean][],
+): Record<string, PackingItem> {
+  return indexById(
+    entries.map(([description, stage, isPacked], position) => ({
+      id: `packing-${description.toLowerCase().replaceAll(' ', '-')}`,
+      description,
+      stage,
+      isPacked,
+      position,
+    })),
+  );
+}
+
+const packingLists: Record<string, PackingList> = {
+  'calendar-sydney': {
+    id: 'calendar-sydney',
+    description: 'Sydney',
+    dueDate: getDateDaysAhead(-3),
+    items: createPackingItems([
+      ['T-shirts', 'now', false],
+      ['Shorts', 'now', false],
+      ['Sunglasses', 'now', false],
+      ['Vitamins', 'now', true],
+      ['Sunscreen', 'now', true],
+      ['Book', 'later', false],
+      ['Thongs', 'later', false],
+      ['Toothbrush', 'leaving', false],
+      ['Phone charger', 'leaving', false],
+    ]),
+  },
+  'packing-hobart': {
+    id: 'packing-hobart',
+    description: 'Hobart',
+    dueDate: getDateDaysAgo(110),
+    items: createPackingItems([
+      ['Jumper', 'now', true],
+      ['Beanie', 'now', true],
+      ['Toothbrush', 'leaving', true],
+    ]),
+  },
+};
+
 export const seedData = {
   [WORK_KEY]: {
     [backlog.id]: { ...backlog, items: { [backlogTask.id]: backlogTask } },
@@ -589,6 +638,7 @@ export const seedData = {
     週: weeklyTasks,
     暦: calendarTasks,
   },
+  [PACKING_KEY]: packingLists,
   [PROJECTS_KEY]: projects,
   [HEALTH_PATH]: { exercises, classes },
   bikes: {
