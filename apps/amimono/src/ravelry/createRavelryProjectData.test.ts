@@ -7,7 +7,8 @@ const upload: RavelryProjectUpload = {
   pattern: { name: 'Telja Cardigan' },
   startedOn: '2026-09-01',
   finishedOn: '2026-11-20',
-  gauge: { stitches: 22, rows: 30, needleMm: 4 },
+  gauge: { stitches: 22, rows: 30 },
+  needleSizesMm: [4, 3.25],
   packs: [
     {
       yarnName: 'Felted Tweed',
@@ -21,7 +22,7 @@ const upload: RavelryProjectUpload = {
   notes: 'Went down a needle size for the ribbing',
 };
 
-const lookups = { needleSizeId: 9, finishedStatusId: 2 };
+const lookups = { needleSizeIds: [9, 6], finishedStatusId: 2 };
 
 describe('createRavelryProjectData', () => {
   it('fills in the project fields Ravelry expects', () => {
@@ -32,7 +33,7 @@ describe('createRavelryProjectData', () => {
         started: '2026-09-01',
         completed: '2026-11-20',
         project_status_id: 2,
-        needle_sizes: [9],
+        needle_sizes: [9, 6],
         notes: 'Went down a needle size for the ribbing',
       }),
     );

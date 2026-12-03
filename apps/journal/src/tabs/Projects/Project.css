@@ -3,6 +3,8 @@
   --card-colour: var(--project-colour);
   --card-border-colour: var(--project-colour-solid);
   --card-border-width: 2px;
+  --current-list-colour: color(from var(--project-colour) srgb r g b / 0.42);
+  --current-list-bar-colour: color(from var(--project-colour) srgb r g b / 0.9);
   --radius: 7px;
   --drawer-inset: calc(var(--radius) - var(--card-border-width));
   --card-max: min(840px, 80vw);

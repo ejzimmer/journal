@@ -25,10 +25,18 @@ const seed = {
               position: 1,
             },
           },
+          gauges: {
+            stocking: {
+              id: 'stocking',
+              stitches: 22,
+              rows: 30,
+              needleMm: 4,
+              position: 1,
+            },
+          },
           position: 1,
         },
       },
-      gauge: { stitches: 22, rows: 30, needleMm: 4 },
       subtasks: {
         swatch: {
           id: 'swatch',
@@ -106,7 +114,7 @@ describe('the project drawer', () => {
           name: 'Gauge: 22 stitches and 30 rows per 10 cm',
         }),
       ).toBeInTheDocument();
-      expect(card.getByText('4 mm')).toBeInTheDocument();
+      expect(card.getByText('4mm')).toBeInTheDocument();
     });
   });
 

@@ -9,10 +9,7 @@ import {
 import { FormControl } from 'shared/controls/FormControl';
 import { XIcon } from 'shared/icons/X';
 import { SymptomPicker } from './SymptomPicker';
-import { EmojiCheckbox } from 'shared/controls/EmojiCheckbox';
-import { Tooltip } from 'shared/controls/Tooltip';
-import { SymptomIcon } from './SymptomIcon';
-import { isWatchCharged, setWatchCharged, WATCH } from './watchCharging';
+import { WatchChargedToggle } from './WatchChargedToggle';
 
 type CalorieFormProps = {
   date: { day: number; month: string };
@@ -40,6 +37,9 @@ export function CalorieForm({
   onSubmit,
 }: CalorieFormProps) {
   const popoverRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const isCancellingRef = useRef(false);
+  const isReopeningRef = useRef(false);
   const dateHeadingId = useId();
   const [trackers, setTrackers] = useState<string[]>(initialTrackers ?? []);
 
@@ -49,15 +49,37 @@ export function CalorieForm({
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    const [consumedElement, expendedElement] = (event.target as HTMLFormElement)
-      .elements;
-
     onSubmit({
-      consumed: parseCalories(consumedElement as HTMLInputElement),
-      expended: parseCalories(expendedElement as HTMLInputElement),
+      ...readCalories(event.target as HTMLFormElement),
       trackers,
     });
     onClose();
+  };
+
+  const hasUnsavedChanges = (form: HTMLFormElement) => {
+    const entered = readCalories(form);
+    return (
+      entered.consumed !== consumed ||
+      entered.expended !== expended ||
+      trackers.join() !== (initialTrackers ?? []).join()
+    );
+  };
+
+  const saveOnLightDismiss = () => {
+    const form = formRef.current;
+    if (isCancellingRef.current || !form || !hasUnsavedChanges(form)) {
+      onClose();
+    } else if (form.checkValidity()) {
+      form.requestSubmit();
+    } else {
+      isReopeningRef.current = true;
+    }
+  };
+
+  const reopenToShowErrors = () => {
+    isReopeningRef.current = false;
+    popoverRef.current?.showPopover();
+    formRef.current?.reportValidity();
   };
 
   const submitOnEnter = (event: KeyboardEvent<HTMLFormElement>) => {
@@ -73,12 +95,24 @@ export function CalorieForm({
       className="calorie-form-card"
       role="dialog"
       aria-labelledby={dateHeadingId}
-      onToggle={(event) => {
+      onKeyDown={(event) => {
+        isCancellingRef.current = event.key === 'Escape';
+      }}
+      onBeforeToggle={(event) => {
         if (
           event.target === event.currentTarget &&
           event.newState === 'closed'
         ) {
-          onClose();
+          saveOnLightDismiss();
+        }
+      }}
+      onToggle={(event) => {
+        if (
+          event.target === event.currentTarget &&
+          event.newState === 'closed' &&
+          isReopeningRef.current
+        ) {
+          reopenToShowErrors();
         }
       }}
     >
@@ -89,11 +123,15 @@ export function CalorieForm({
       >
         <XIcon width="16px" />
       </button>
-      <h2 id={dateHeadingId}>
-        {date.day} {date.month}
-      </h2>
-      <form onSubmit={handleSubmit} onKeyDown={submitOnEnter}>
+      <form ref={formRef} onSubmit={handleSubmit} onKeyDown={submitOnEnter}>
+        <div className="calorie-form-heading">
+          <WatchChargedToggle trackers={trackers} onChange={setTrackers} />
+          <h2 id={dateHeadingId}>
+            {date.day} {date.month}
+          </h2>
+        </div>
         <FormControl
+          name="consumed"
           hideLabel
           pattern="[0-9]{1,4}"
           label="In"
@@ -101,34 +139,29 @@ export function CalorieForm({
           size={4}
         />
         <FormControl
+          name="expended"
           hideLabel
           pattern="[0-9]{1,4}"
           label="Out"
           defaultValue={`${expended ?? ''}`}
           size={4}
         />
-        <div className="day-trackers">
-          <Tooltip label={WATCH.label}>
-            {(triggerProps) => (
-              <EmojiCheckbox
-                emoji={
-                  <SymptomIcon symptom={WATCH} magnitude={1} width="24px" />
-                }
-                label={WATCH.label}
-                isChecked={isWatchCharged(trackers)}
-                onChange={(event) =>
-                  setTrackers(setWatchCharged(trackers, event.target.checked))
-                }
-                tooltipTriggerProps={triggerProps}
-              />
-            )}
-          </Tooltip>
-          <SymptomPicker trackers={trackers} onChange={setTrackers} />
-        </div>
+        <SymptomPicker trackers={trackers} onChange={setTrackers} />
         <button type="submit" />
       </form>
     </div>
   );
+}
+
+function readCalories(form: HTMLFormElement) {
+  return {
+    consumed: parseCalories(
+      form.elements.namedItem('consumed') as HTMLInputElement,
+    ),
+    expended: parseCalories(
+      form.elements.namedItem('expended') as HTMLInputElement,
+    ),
+  };
 }
 
 function parseCalories(input: HTMLInputElement) {

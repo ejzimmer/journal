@@ -1,28 +1,26 @@
 import './GaugeSummary.css';
 import { Gauge } from '../projects/types';
-import gaugeIcon from './icons/gauge.svg';
+import { GaugeSwatch } from './GaugeSwatch';
 
 type GaugeSummaryProps = {
   gauge: Gauge;
 };
 
 export function GaugeSummary({ gauge }: GaugeSummaryProps) {
-  const { stitches, rows, needleMm } = gauge;
+  const { stitches, rows, needleMm, stitchPattern } = gauge;
 
   return (
     <div className="gauge-summary">
       {Boolean(stitches || rows) && (
-        <div
-          className="gauge-swatch"
+        <GaugeSwatch
           role="img"
           aria-label={describeGauge(stitches, rows)}
-        >
-          <img src={gaugeIcon} alt="" />
-          {!!rows && <span className="gauge-rows">{rows}</span>}
-          {!!stitches && <span className="gauge-stitches">{stitches}</span>}
-        </div>
+          rows={rows}
+          stitches={stitches}
+        />
       )}
-      {!!needleMm && <span className="needle-size">{needleMm} mm</span>}
+      <span className="needle-size">{needleMm}mm</span>
+      {stitchPattern && <span className="stitch-pattern">{stitchPattern}</span>}
     </div>
   );
 }
