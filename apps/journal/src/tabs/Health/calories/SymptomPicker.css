@@ -1,16 +1,23 @@
 .symptom-trigger {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 2px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
   min-height: 24px;
-  padding: 2px 8px;
+  padding: 2px 0;
   border: none;
   border-radius: 12px;
   background: white;
   box-shadow: none;
   cursor: pointer;
+
+  svg {
+    vertical-align: middle;
+  }
+
+  svg + svg {
+    margin-left: 2px;
+  }
 }
 
 .symptom-list[popover] {

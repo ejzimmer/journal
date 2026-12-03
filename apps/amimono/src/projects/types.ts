@@ -38,18 +38,23 @@ export type Colourway = {
   position: number;
 };
 
+// A gauge without a stitch pattern was measured in stocking stitch.
+export type Gauge = {
+  id: string;
+  stitches?: number;
+  rows?: number;
+  needleMm: number;
+  stitchPattern?: string;
+  position: number;
+};
+
 export type Yarn = {
   id: string;
   name: string;
   ravelryId?: number;
   colourways?: Record<string, Colourway>;
+  gauges?: Record<string, Gauge>;
   position: number;
-};
-
-export type Gauge = {
-  stitches?: number;
-  rows?: number;
-  needleMm?: number;
 };
 
 export type Project = BaseProject & {
@@ -58,7 +63,6 @@ export type Project = BaseProject & {
   craft?: Craft;
   pattern?: { name?: string; url?: string };
   yarns?: Record<string, Yarn>;
-  gauge?: Gauge;
   subtasks?: Record<string, Subtask>;
   socks?: SockProgress;
   recipientId?: string;

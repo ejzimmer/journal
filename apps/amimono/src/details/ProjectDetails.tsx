@@ -1,7 +1,6 @@
 import './ProjectDetails.css';
 import { Project } from '../projects/types';
 import { sortByPosition } from 'shared/drag-and-drop/utils';
-import { GaugeSummary } from './GaugeSummary';
 import { YarnSummary } from './YarnSummary';
 
 type ProjectDetailsProps = {
@@ -9,7 +8,7 @@ type ProjectDetailsProps = {
 };
 
 export function ProjectDetails({ project }: ProjectDetailsProps) {
-  const { pattern, yarns, gauge } = project;
+  const { pattern, yarns } = project;
   const patternName = pattern?.name || pattern?.url;
 
   return (
@@ -29,7 +28,6 @@ export function ProjectDetails({ project }: ProjectDetailsProps) {
           ))}
         </div>
       )}
-      {gauge && <GaugeSummary gauge={gauge} />}
     </div>
   );
 }

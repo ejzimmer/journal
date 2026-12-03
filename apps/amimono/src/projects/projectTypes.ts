@@ -8,7 +8,8 @@ import jumperIcon from './icons/jumper.svg';
 import shawlIcon from './icons/shawl.svg';
 import socksIcon from './icons/socks.svg';
 import vestIcon from './icons/vest.svg';
-import { ProjectType } from './types';
+import { ProjectListOption } from 'shared/projects/types';
+import { ListKey, ProjectType } from './types';
 
 type ProjectTypeDetails = {
   label: string;
@@ -80,9 +81,13 @@ export const PROJECT_TYPES: Record<ProjectType, ProjectTypeDetails> = {
   },
 };
 
-export const LIST_LABELS = {
+export const LIST_LABELS: Record<ListKey, string> = {
   priority: 'Priority',
   portable: 'Portable',
   future: 'Future',
   done: 'Done',
 };
+
+export const LIST_OPTIONS = Object.fromEntries(
+  Object.entries(LIST_LABELS).map(([key, label]) => [key, { key, label }]),
+) as { [K in ListKey]: ProjectListOption<K> };

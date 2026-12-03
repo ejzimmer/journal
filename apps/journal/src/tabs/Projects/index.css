@@ -1,45 +1,68 @@
 .projects-container {
-  --shelf-gap: 9px;
-  --small-h: 47px;
-  --grid-unit: 8px;
   display: flex;
   flex-direction: column;
+  gap: 24px;
 
-  ul.projects {
-    list-style: none;
+  .project-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
   }
 
-  .projects {
+  .project-list {
+    list-style: none;
+    margin: 0;
     padding: 0;
-    display: grid;
-    grid-auto-flow: dense;
-    grid-auto-rows: var(--small-h);
-    grid-template-columns: repeat(auto-fill, var(--grid-unit));
-    justify-content: center;
-    gap: var(--shelf-gap);
+    display: flex;
+    gap: 8px;
+  }
 
-    @media (width < 640px) {
-      display: flex;
-      flex-direction: column;
+  .project-queue {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: 16px;
 
-      .project {
-        min-width: 0;
-      }
-
-      .project-name {
-        white-space: normal;
-      }
-
-      .project-skeleton {
-        height: calc(var(--small-h) * var(--row-span, 1));
-      }
+    > li {
+      flex: 0 1 380px;
     }
   }
 
-  .project-item {
-    grid-column: span var(--col-span, 1);
-    grid-row: span var(--row-span, 1);
+  @media (width < 640px) {
+    .project-list {
+      flex-direction: column;
+      align-items: stretch;
 
+      > li {
+        flex: none;
+      }
+    }
+
+    .project {
+      min-width: 0;
+    }
+
+    .project-name {
+      white-space: normal;
+    }
+  }
+
+  :is(.ready-projects, .done-projects) {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .done-projects:not(:empty) {
+    border-top: 1px dashed var(--border-colour);
+    padding-top: 24px;
+  }
+
+  .future-projects {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .project-item {
     &.filtered-out {
       display: none;
     }

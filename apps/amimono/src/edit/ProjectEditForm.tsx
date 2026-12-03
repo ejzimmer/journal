@@ -6,7 +6,6 @@ import { ListKey, Project } from '../projects/types';
 import { useProjectActions } from '../projects/useProjectActions';
 import { CraftPicker } from './CraftPicker';
 import { EditFormActions } from './EditFormActions';
-import { GaugeFields } from './GaugeFields';
 import {
   convertDraftToFields,
   createProjectDraft,
@@ -69,10 +68,6 @@ export function ProjectEditForm({
       <YarnFieldList
         yarns={draft.yarns}
         onChange={(yarns) => updateDraft({ yarns })}
-      />
-      <GaugeFields
-        gauge={draft.gauge}
-        onChange={(gauge) => updateDraft({ gauge })}
       />
       <EditFormActions
         onCancel={onClose}

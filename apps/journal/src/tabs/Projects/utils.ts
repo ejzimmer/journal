@@ -1,4 +1,4 @@
-import { ProjectDetails, PROJECTS_KEY } from '../../types';
+import { ProjectDetails, PROJECTS_KEY, ProjectStatus } from '../../types';
 import { renumberPositions } from 'shared/drag-and-drop/utils';
 
 export const getSubtasksKey = (projectId: string, subtaskId?: string) => {
@@ -14,71 +14,44 @@ export function reorderProjects(
   return renumberPositions(projects.toSpliced(indexToRemove, 1));
 }
 
-const getStatus = (project: ProjectDetails) => project.status ?? 'ready';
+export const getStatus = (project: ProjectDetails) => project.status ?? 'ready';
 
-function getDestination(
+const findFirstWithStatus = (
+  projects: ProjectDetails[],
+  status: ProjectStatus,
+) => projects.findIndex((project) => getStatus(project) === status);
+
+const findLastWithStatus = (
+  projects: ProjectDetails[],
+  status: ProjectStatus,
+) => projects.findLastIndex((project) => getStatus(project) === status);
+
+export function moveProjectToTop(
   projects: ProjectDetails[],
   indexToMove: number,
-  findDestination: (remainingProjects: ProjectDetails[]) => number,
+) {
+  const project = projects[indexToMove];
+  const remainingProjects = projects.toSpliced(indexToMove, 1);
+  const destination = Math.max(
+    0,
+    findFirstWithStatus(remainingProjects, getStatus(project)),
+  );
+
+  return renumberPositions(
+    remainingProjects.toSpliced(destination, 0, project),
+  );
+}
+
+export function moveProjectToEndOfList(
+  projects: ProjectDetails[],
+  indexToMove: number,
+  updatedProject: ProjectDetails,
 ) {
   const remainingProjects = projects.toSpliced(indexToMove, 1);
-  const destination = findDestination(remainingProjects);
+  const destination =
+    findLastWithStatus(remainingProjects, getStatus(updatedProject)) + 1;
 
-  return destination === -1 ? remainingProjects.length : destination;
-}
-
-const getStartDestination = (projects: ProjectDetails[], indexToMove: number) =>
-  Math.min(
-    getDestination(projects, indexToMove, (remainingProjects) =>
-      remainingProjects.findIndex(
-        (project) => getStatus(project) !== 'in_progress',
-      ),
-    ),
-    indexToMove,
-  );
-
-const getEndDestination = (projects: ProjectDetails[], indexToMove: number) =>
-  Math.max(
-    getDestination(projects, indexToMove, (remainingProjects) =>
-      remainingProjects.findIndex((project) => getStatus(project) === 'done'),
-    ),
-    indexToMove,
-  );
-
-function moveProject(
-  projects: ProjectDetails[],
-  indexToMove: number,
-  destination: number,
-) {
   return renumberPositions(
-    projects
-      .toSpliced(indexToMove, 1)
-      .toSpliced(destination, 0, projects[indexToMove]),
+    remainingProjects.toSpliced(destination, 0, updatedProject),
   );
 }
-
-export const moveProjectToStart = (
-  projects: ProjectDetails[],
-  indexToMove: number,
-) =>
-  moveProject(
-    projects,
-    indexToMove,
-    getStartDestination(projects, indexToMove),
-  );
-
-export const moveProjectToEnd = (
-  projects: ProjectDetails[],
-  indexToMove: number,
-) =>
-  moveProject(projects, indexToMove, getEndDestination(projects, indexToMove));
-
-export const isProjectAtStart = (
-  projects: ProjectDetails[],
-  indexToMove: number,
-) => getStartDestination(projects, indexToMove) === indexToMove;
-
-export const isProjectAtEnd = (
-  projects: ProjectDetails[],
-  indexToMove: number,
-) => getEndDestination(projects, indexToMove) === indexToMove;

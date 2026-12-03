@@ -29,7 +29,7 @@ function createGaugeFields({
 
 export function createRavelryProjectData(
   upload: RavelryProjectUpload,
-  { patternId, needleSizeId, finishedStatusId }: RavelryProjectLookups,
+  { patternId, needleSizeIds, finishedStatusId }: RavelryProjectLookups,
 ) {
   return {
     name: upload.name,
@@ -39,7 +39,7 @@ export function createRavelryProjectData(
     completed: upload.finishedOn,
     project_status_id: finishedStatusId,
     ...createGaugeFields(upload.gauge),
-    needle_sizes: needleSizeId ? [needleSizeId] : undefined,
+    needle_sizes: needleSizeIds.length ? needleSizeIds : undefined,
     notes: upload.notes,
     packs: upload.packs.map((pack) => ({
       ...(pack.yarnId

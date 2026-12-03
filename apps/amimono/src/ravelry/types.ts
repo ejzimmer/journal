@@ -39,14 +39,15 @@ export type RavelryProjectUpload = {
   pattern?: { name?: string; url?: string; ravelryId?: number };
   startedOn?: string;
   finishedOn?: string;
-  gauge?: Gauge;
+  gauge?: Pick<Gauge, 'stitches' | 'rows'>;
+  needleSizesMm: number[];
   packs: RavelryPack[];
   notes?: string;
 };
 
 export type RavelryProjectLookups = {
   patternId?: number;
-  needleSizeId?: number;
+  needleSizeIds: number[];
   finishedStatusId?: number;
 };
 
