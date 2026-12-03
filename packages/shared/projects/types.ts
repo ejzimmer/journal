@@ -11,3 +11,8 @@ export type BaseProject = {
   category: string;
   subtasks?: Record<string, BaseSubtask>;
 };
+
+export type ProjectListOption<K extends string> = {
+  key: K;
+  label: string;
+};

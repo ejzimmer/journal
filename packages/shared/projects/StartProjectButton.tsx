@@ -1,4 +1,4 @@
-import { PlayButtonIcon } from 'shared/icons/PlayButton';
+import { PlayButtonIcon } from '../icons/PlayButton';
 
 import './StartProjectButton.css';
 

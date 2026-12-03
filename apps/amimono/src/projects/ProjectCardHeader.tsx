@@ -1,10 +1,10 @@
 import { EditableText } from 'shared/controls/EditableText';
 import { IconButton } from 'shared/controls/IconButton';
 import { ChevronDownIcon } from 'shared/icons/ChevronDown';
+import { MoveProjectMenu } from 'shared/projects/MoveProjectMenu';
 
 import { CraftIcon } from './CraftIcon';
-import { MoveProjectMenu } from './MoveProjectMenu';
-import { PROJECT_TYPES } from './projectTypes';
+import { LIST_OPTIONS, PROJECT_TYPES } from './projectTypes';
 import { ListKey, Project } from './types';
 import { useProjectActions } from './useProjectActions';
 
@@ -48,7 +48,15 @@ export function ProjectCardHeader({
         onChange={saveName}
       />
       {project.craft && <CraftIcon craft={project.craft} />}
-      {onMove && <MoveProjectMenu currentList={listKey} onMove={onMove} />}
+      {onMove && (
+        <MoveProjectMenu
+          queues={[LIST_OPTIONS.priority, LIST_OPTIONS.portable]}
+          future={LIST_OPTIONS.future}
+          currentList={listKey}
+          onMove={onMove}
+          triggerClassName="card-control"
+        />
+      )}
       <IconButton
         className="card-control expand-toggle"
         label={expandLabel}

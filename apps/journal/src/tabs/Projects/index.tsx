@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useStorageContext } from 'shared/FirebaseContext';
 
 import './index.css';
@@ -9,37 +9,42 @@ import {
   PROJECT_COLOURS,
   ProjectDetails,
   PROJECTS_KEY,
+  ProjectStatus,
 } from '../../types';
 import { EmojiCheckbox } from 'shared/controls/EmojiCheckbox';
 import { XIcon } from 'shared/icons/X';
-import { renumberPositions, sortByPosition } from 'shared/drag-and-drop/utils';
+import { sortByPosition } from 'shared/drag-and-drop/utils';
 import {
-  isProjectAtEnd,
-  isProjectAtStart,
-  moveProjectToEnd,
-  moveProjectToStart,
+  getStatus,
+  moveProjectToEndOfList,
+  moveProjectToTop,
   reorderProjects,
 } from './utils';
-import { FilteredProject } from './FilteredProject';
+import { useProjectProgress } from './useProjectProgress';
+import { ProjectList } from './ProjectList';
 import { ProjectsSkeleton } from './ProjectsSkeleton';
 import { YearTabs } from 'shared/controls/YearTabs';
-import { getCompletionYear, useItemYears } from 'shared/years';
-import { useGridColumnSpans } from './useGridColumnSpans';
+import {
+  getCompletionYear,
+  updateCompletionDate,
+  useItemYears,
+} from 'shared/years';
 
 const isProjectDone = (project: ProjectDetails) =>
-  (project.status ?? 'ready') === 'done';
+  getStatus(project) === 'done';
 
 export function Projects() {
   const [filterCategories, setFilterCategories] = useState<Category[]>([]);
 
   const { useValue, updateList, deleteItem } = useStorageContext();
 
-  const { value, loading, synced } =
+  const { value, loading } =
     useValue<Record<string, ProjectDetails>>(PROJECTS_KEY);
   const sortedProjects = useMemo(
     () => sortByPosition(value ? Object.values(value) : []),
     [value],
   );
+  useProjectProgress(sortedProjects, loading);
 
   const {
     years,
@@ -49,41 +54,10 @@ export function Projects() {
     isInSelectedYear,
   } = useItemYears(sortedProjects, isProjectDone, getCompletionYear);
 
-  const { itemRef, resizableContentRef } = useGridColumnSpans({
-    projects: sortedProjects,
-    filter: filterCategories,
-    year: selectedYear,
-  });
-
-  const hasUnsortedDoneProjects = sortedProjects.some(
-    (project, index) =>
-      index > 0 &&
-      (project.status ?? 'ready') !== 'done' &&
-      (sortedProjects[index - 1].status ?? 'ready') === 'done',
-  );
-
-  const onSortDoneProjectsToEnd = useCallback(() => {
-    const reordered = renumberPositions(
-      sortedProjects.toSorted(
-        (a, b) =>
-          Number((a.status ?? 'ready') === 'done') -
-          Number((b.status ?? 'ready') === 'done'),
-      ),
+  const findShownProjects = (status: ProjectStatus) =>
+    sortedProjects.filter(
+      (project) => isInSelectedYear(project) && getStatus(project) === status,
     );
-
-    updateList<ProjectDetails>(PROJECTS_KEY, reordered);
-  }, [sortedProjects, updateList]);
-
-  const hasSortedDoneProjectsOnLoad = useRef(false);
-
-  useEffect(() => {
-    if (hasSortedDoneProjectsOnLoad.current || !synced) return;
-    hasSortedDoneProjectsOnLoad.current = true;
-
-    if (hasUnsortedDoneProjects) {
-      onSortDoneProjectsToEnd();
-    }
-  }, [synced, hasUnsortedDoneProjects, onSortDoneProjectsToEnd]);
 
   const updateFilterCategories = (
     category: Category,
@@ -94,6 +68,38 @@ export function Projects() {
     } else {
       setFilterCategories((prev) => prev.filter((f) => f !== category));
     }
+  };
+
+  const renderProject = (project: ProjectDetails) => {
+    const index = sortedProjects.indexOf(project);
+    const moveToEndOfList = (updatedProject: ProjectDetails) =>
+      updateList(
+        PROJECTS_KEY,
+        moveProjectToEndOfList(sortedProjects, index, updatedProject),
+      );
+
+    return (
+      <Project
+        project={project}
+        onDelete={() => {
+          updateList(PROJECTS_KEY, reorderProjects(sortedProjects, index));
+          deleteItem(PROJECTS_KEY, project);
+        }}
+        onMove={(status) =>
+          status === getStatus(project)
+            ? updateList(PROJECTS_KEY, moveProjectToTop(sortedProjects, index))
+            : moveToEndOfList({ ...project, status })
+        }
+        onChangeDone={(isDone) =>
+          moveToEndOfList(
+            updateCompletionDate(
+              { ...project, status: isDone ? 'done' : 'ready' },
+              isDone,
+            ),
+          )
+        }
+      />
+    );
   };
 
   return (
@@ -126,57 +132,34 @@ export function Projects() {
         selectedYear={selectedYear}
         onSelectYear={selectYear}
       >
-        <ul className="projects">
-          {loading ? (
-            <ProjectsSkeleton />
-          ) : (
-            sortedProjects.map(
-              (project, index) =>
-                isInSelectedYear(project) && (
-                  <FilteredProject
-                    key={project.id}
-                    project={project}
-                    filter={filterCategories}
-                    itemRef={itemRef}
-                  >
-                    <Project
-                      project={project}
-                      nameRef={resizableContentRef}
-                      onDelete={() => {
-                        updateList(
-                          PROJECTS_KEY,
-                          reorderProjects(sortedProjects, index),
-                        );
-                        deleteItem(PROJECTS_KEY, project);
-                      }}
-                      onMoveToStart={
-                        (project.status ?? 'ready') !== 'in_progress' ||
-                        isProjectAtStart(sortedProjects, index)
-                          ? undefined
-                          : () =>
-                              updateList(
-                                PROJECTS_KEY,
-                                moveProjectToStart(sortedProjects, index),
-                              )
-                      }
-                      onMoveToEnd={
-                        (project.status ?? 'ready') !== 'ready' ||
-                        isProjectAtEnd(sortedProjects, index)
-                          ? undefined
-                          : () =>
-                              updateList(
-                                PROJECTS_KEY,
-                                moveProjectToEnd(sortedProjects, index),
-                              )
-                      }
-                    />
-                  </FilteredProject>
-                ),
-            )
-          )}
-        </ul>
+        {loading ? (
+          <ProjectsSkeleton />
+        ) : (
+          <div className="project-sections">
+            <ProjectList
+              className="project-queue"
+              projects={findShownProjects('in_progress')}
+              filter={filterCategories}
+              renderProject={renderProject}
+            />
+            <div className="future-projects">
+              <ProjectList
+                className="ready-projects"
+                projects={findShownProjects('ready')}
+                filter={filterCategories}
+                renderProject={renderProject}
+              />
+              {isThisYearSelected && <AddProjectForm />}
+            </div>
+            <ProjectList
+              className="done-projects"
+              projects={findShownProjects('done')}
+              filter={filterCategories}
+              renderProject={renderProject}
+            />
+          </div>
+        )}
       </YearTabs>
-      {isThisYearSelected && <AddProjectForm />}
     </div>
   );
 }
