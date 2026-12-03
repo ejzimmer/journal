@@ -98,11 +98,6 @@ describe('Projects', () => {
       await user.click(within(listItem).getByRole('button', { name: target }));
     }
 
-    const findSavedOrder = (updateList: jest.Mock) =>
-      (updateList.mock.lastCall[1] as ProjectDetails[]).map(
-        (project) => `${project.id}:${project.status}`,
-      );
-
     describe('a future project', () => {
       describe('when moved to the doing queue', () => {
         it('goes to the end of the queue', async () => {
@@ -110,7 +105,11 @@ describe('Projects', () => {
 
           await moveProject('weaving', 'Move to Doing');
 
-          expect(findSavedOrder(updateList)).toEqual([
+          expect(
+            (updateList.mock.lastCall[1] as ProjectDetails[]).map(
+              ({ id, status }) => `${id}:${status}`,
+            ),
+          ).toEqual([
             'knitting:in_progress',
             'sewing:in_progress',
             'weaving:in_progress',
@@ -128,7 +127,11 @@ describe('Projects', () => {
 
           await moveProject('sewing', 'Move to top of Doing');
 
-          expect(findSavedOrder(updateList)).toEqual([
+          expect(
+            (updateList.mock.lastCall[1] as ProjectDetails[]).map(
+              ({ id, status }) => `${id}:${status}`,
+            ),
+          ).toEqual([
             'sewing:in_progress',
             'knitting:in_progress',
             'quilting:ready',
@@ -144,7 +147,11 @@ describe('Projects', () => {
 
           await moveProject('knitting', 'Move to Future');
 
-          expect(findSavedOrder(updateList)).toEqual([
+          expect(
+            (updateList.mock.lastCall[1] as ProjectDetails[]).map(
+              ({ id, status }) => `${id}:${status}`,
+            ),
+          ).toEqual([
             'sewing:in_progress',
             'quilting:ready',
             'weaving:ready',
@@ -255,18 +262,12 @@ describe('Projects', () => {
       jest.useRealTimers();
     });
 
-    const setUpUser = () =>
-      userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
-
-    const findSavedProject = (updateList: jest.Mock, id: string) =>
-      (updateList.mock.lastCall[1] as ProjectDetails[]).find(
-        (project) => project.id === id,
-      );
-
     describe('starting a project', () => {
       describe('when an unstarted project in the doing queue is started', () => {
         it('records today as the date it was started', async () => {
-          const user = setUpUser();
+          const user = userEvent.setup({
+            advanceTimers: jest.advanceTimersByTime,
+          });
           const knitting = createProject('knitting', 0, 'in_progress');
           const { updateItem } = renderProjects([knitting]);
 
@@ -287,9 +288,11 @@ describe('Projects', () => {
             }),
           ]);
 
-          expect(findSavedProject(updateList, 'knitting')?.startedOn).toBe(
-            '2027-02-10',
-          );
+          expect(
+            (updateList.mock.lastCall[1] as ProjectDetails[]).find(
+              ({ id }) => id === 'knitting',
+            )?.startedOn,
+          ).toBe('2027-02-10');
         });
       });
 
@@ -299,9 +302,11 @@ describe('Projects', () => {
             createProject('knitting', 0, 'ready', { startedOn: '2027-02-01' }),
           ]);
 
-          expect(findSavedProject(updateList, 'knitting')).toEqual(
-            createProject('knitting', 0, 'ready'),
-          );
+          expect(
+            (updateList.mock.lastCall[1] as ProjectDetails[]).find(
+              ({ id }) => id === 'knitting',
+            ),
+          ).toEqual(createProject('knitting', 0, 'ready'));
         });
       });
     });
@@ -310,7 +315,9 @@ describe('Projects', () => {
       describe('by hand', () => {
         describe('when it is ticked off', () => {
           it('moves it to done with today as the date it was finished', async () => {
-            const user = setUpUser();
+            const user = userEvent.setup({
+              advanceTimers: jest.advanceTimersByTime,
+            });
             const { updateList } = renderProjects([
               createProject('knitting', 0, 'in_progress'),
             ]);
@@ -319,7 +326,11 @@ describe('Projects', () => {
               within(screen.getByRole('listitem')).getByRole('checkbox'),
             );
 
-            expect(findSavedProject(updateList, 'knitting')).toEqual(
+            expect(
+              (updateList.mock.lastCall[1] as ProjectDetails[]).find(
+                ({ id }) => id === 'knitting',
+              ),
+            ).toEqual(
               createProject('knitting', 0, 'done', {
                 completedAt: '2027-02-10',
               }),
@@ -329,7 +340,9 @@ describe('Projects', () => {
 
         describe('when a finished project is unticked', () => {
           it('moves it to the future projects and drops the finish date', async () => {
-            const user = setUpUser();
+            const user = userEvent.setup({
+              advanceTimers: jest.advanceTimersByTime,
+            });
             const { updateList } = renderProjects([
               createProject('knitting', 0, 'done', {
                 completedAt: '2027-02-01',
@@ -340,9 +353,11 @@ describe('Projects', () => {
               within(screen.getByRole('listitem')).getByRole('checkbox'),
             );
 
-            expect(findSavedProject(updateList, 'knitting')).toEqual(
-              createProject('knitting', 0, 'ready'),
-            );
+            expect(
+              (updateList.mock.lastCall[1] as ProjectDetails[]).find(
+                ({ id }) => id === 'knitting',
+              ),
+            ).toEqual(createProject('knitting', 0, 'ready'));
           });
         });
       });
@@ -393,7 +408,11 @@ describe('Projects', () => {
                 (project) => project.id,
               ),
             ).toEqual(['sewing', 'knitting']);
-            expect(findSavedProject(updateList, 'knitting')).toMatchObject({
+            expect(
+              (updateList.mock.lastCall[1] as ProjectDetails[]).find(
+                ({ id }) => id === 'knitting',
+              ),
+            ).toMatchObject({
               status: 'done',
               completedAt: '2027-02-10',
               allSubtasksDone: true,
@@ -412,7 +431,11 @@ describe('Projects', () => {
               }),
             ]);
 
-            expect(findSavedProject(updateList, 'knitting')).toEqual(
+            expect(
+              (updateList.mock.lastCall[1] as ProjectDetails[]).find(
+                ({ id }) => id === 'knitting',
+              ),
+            ).toEqual(
               createProject('knitting', 0, 'in_progress', {
                 startedOn: '2027-01-01',
                 subtasks: createSubtasks(['done', 'ready']),
