@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { Calories } from './Calories';
 import { FirebaseContext } from 'shared/FirebaseContext';
@@ -154,6 +154,98 @@ describe('Calories', () => {
       ).toBeInTheDocument();
       expect(firstHeading).not.toBeVisible();
       expect(screen.getByRole('textbox', { name: 'In' })).toHaveValue('');
+    });
+  });
+
+  describe('clicking outside the form', () => {
+    const openDayForm = async () => {
+      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+      const updateDay = jest.fn();
+      renderWithHealthStorage(<Calories />, {
+        days: {
+          '2026-01-03': { id: '2026-01-03', consumed: 1500, expended: 2000 },
+          '2026-01-06': { id: '2026-01-06', consumed: 1800, expended: 2200 },
+        },
+        updateDay,
+      });
+      await user.click(screen.getByRole('radio', { name: 'by day' }));
+      await user.click(screen.getByRole('button', { name: 'update 3 Jan' }));
+      return { user, updateDay, form: screen.getByRole('dialog') };
+    };
+
+    // jsdom has no popover light dismiss, so this does what the browser does
+    // when a click lands outside an open popover="auto"
+    const clickOutside = (form: HTMLElement) => {
+      const closingState = { oldState: 'open', newState: 'closed' };
+      act(() => {
+        form.dispatchEvent(
+          Object.assign(new Event('beforetoggle'), closingState),
+        );
+        form.hidePopover();
+        form.dispatchEvent(Object.assign(new Event('toggle'), closingState));
+      });
+    };
+
+    const changeIn = async (
+      user: ReturnType<typeof userEvent.setup>,
+      value: string,
+    ) => {
+      const input = screen.getByRole('textbox', { name: 'In' });
+      await user.clear(input);
+      await user.type(input, value);
+    };
+
+    describe('after changing the day', () => {
+      it('saves the change and closes the form', async () => {
+        const { user, updateDay, form } = await openDayForm();
+        await changeIn(user, '1600');
+
+        clickOutside(form);
+
+        expect(updateDay).toHaveBeenCalledWith({
+          id: '2026-01-03',
+          consumed: 1600,
+          expended: 2000,
+          trackers: [],
+        });
+        expect(form).not.toBeInTheDocument();
+      });
+
+      describe('to an invalid value', () => {
+        it('keeps the form open', async () => {
+          const { user, updateDay, form } = await openDayForm();
+          await changeIn(user, 'lots');
+
+          clickOutside(form);
+
+          expect(form).toBeVisible();
+          expect(updateDay).not.toHaveBeenCalled();
+        });
+      });
+
+      describe('then pressing escape', () => {
+        it('closes the form without saving', async () => {
+          const { user, updateDay, form } = await openDayForm();
+          await changeIn(user, '1600');
+
+          await user.keyboard('{Escape}');
+          clickOutside(form);
+
+          expect(form).not.toBeInTheDocument();
+          expect(updateDay).not.toHaveBeenCalled();
+        });
+      });
+    });
+
+    describe('without changing anything', () => {
+      it('closes the form without saving', async () => {
+        const { updateDay, form } = await openDayForm();
+
+        clickOutside(form);
+
+        expect(form).not.toBeInTheDocument();
+        expect(updateDay).not.toHaveBeenCalled();
+      });
     });
   });
 

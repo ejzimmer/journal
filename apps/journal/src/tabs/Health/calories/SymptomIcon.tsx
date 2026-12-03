@@ -6,8 +6,8 @@ const OUTLINE_WIDTH = 2.25;
 const STROKE_WIDTH = 2.5;
 const VIEWBOX_SIZE = 20;
 // Glyphs are drawn within 1..19 of their own 20-unit box, so this is how far
-// a glyph's outline can reach from its centre in the icon's viewBox.
-const GLYPH_REACH = (9 + STROKE_WIDTH / 2 + OUTLINE_WIDTH) * GLYPH_SCALE;
+// a glyph's stroke can reach from its centre in the icon's viewBox.
+const GLYPH_REACH = (9 + STROKE_WIDTH / 2) * GLYPH_SCALE;
 
 const CLUSTERS: Record<Magnitude, [number, number][]> = {
   1: [[10, 10]],
@@ -27,6 +27,7 @@ type SymptomIconProps = {
   magnitude: Magnitude;
   width: string;
   onDot?: boolean;
+  isTrimmed?: boolean;
 };
 
 export function SymptomIcon({
@@ -34,6 +35,7 @@ export function SymptomIcon({
   magnitude,
   width,
   onDot,
+  isTrimmed,
 }: SymptomIconProps) {
   const { Glyph } = symptom;
   if (Glyph && !onDot) {
@@ -57,7 +59,14 @@ export function SymptomIcon({
     key: `${x}-${y}`,
     transform: `translate(${x - 10 * GLYPH_SCALE} ${y - 10 * GLYPH_SCALE}) scale(${GLYPH_SCALE})`,
   }));
-  const size = onDot ? getDotIconSize(magnitude, parseFloat(width)) : undefined;
+  const size =
+    onDot || isTrimmed
+      ? getTrimmedIconSize(
+          magnitude,
+          parseFloat(width),
+          onDot ? OUTLINE_WIDTH : 0,
+        )
+      : undefined;
 
   return (
     <svg
@@ -98,13 +107,18 @@ export function SymptomIcon({
   );
 }
 
-function getDotIconSize(magnitude: Magnitude, iconSize: number) {
+function getTrimmedIconSize(
+  magnitude: Magnitude,
+  iconSize: number,
+  outlineWidth: number,
+) {
+  const reach = GLYPH_REACH + outlineWidth * GLYPH_SCALE;
   const xs = CLUSTERS[magnitude].map(([x]) => x);
   const ys = CLUSTERS[magnitude].map(([, y]) => y);
-  const left = Math.min(...xs) - GLYPH_REACH;
-  const top = Math.min(...ys) - GLYPH_REACH;
-  const width = Math.max(...xs) + GLYPH_REACH - left;
-  const height = Math.max(...ys) + GLYPH_REACH - top;
+  const left = Math.min(...xs) - reach;
+  const top = Math.min(...ys) - reach;
+  const width = Math.max(...xs) + reach - left;
+  const height = Math.max(...ys) + reach - top;
   const scale = iconSize / VIEWBOX_SIZE;
 
   return {
