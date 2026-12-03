@@ -34,14 +34,16 @@ export function DueDateTaskEditor({
     }
 
     const { endDate: previousEndDate, ...taskWithoutEndDate } = task;
-    const updatedDueDate = dueDate || task.dueDate;
-    const updatedEndDate = isEndDateValid(
+    const isEndDateChangeValid = isEndDateValid(
       task.category,
-      updatedDueDate,
+      dueDate || task.dueDate,
       endDate,
-    )
-      ? endDate
-      : previousEndDate;
+    );
+    const updatedEndDate = isEndDateChangeValid ? endDate : previousEndDate;
+    const updatedDueDate =
+      isEndDateChangeValid || !previousEndDate
+        ? dueDate || task.dueDate
+        : task.dueDate;
     const updatedTask: CalendarTask = {
       ...taskWithoutEndDate,
       description,

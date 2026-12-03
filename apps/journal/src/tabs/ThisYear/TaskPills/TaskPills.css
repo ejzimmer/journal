@@ -275,5 +275,19 @@
     .today-task-description.has-end-control {
       padding-right: 14px;
     }
+
+    .today-task-description.is-away {
+      --stays-home-hue: 30;
+
+      > .description-button {
+        font-style: italic;
+        color: hsl(219 10% 50%);
+      }
+
+      .glowing-emoji {
+        opacity: 0.45;
+        filter: grayscale(1);
+      }
+    }
   }
 }

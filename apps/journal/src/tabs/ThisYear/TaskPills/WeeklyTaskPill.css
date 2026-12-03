@@ -98,3 +98,11 @@
     }
   }
 }
+
+.today-task-description.weekly-task-pill.is-away {
+  .weekly-add-done,
+  .bubble-meter {
+    opacity: 0.45;
+    filter: grayscale(1);
+  }
+}

@@ -1,21 +1,3 @@
 .latch-button.stays-home-latch {
-  --latch-hue: 205;
-}
-
-.task-pill .today-task-description.is-away {
-  > .latch-button.stays-home-latch {
-    --latch-hue: 30;
-  }
-
-  > .description-button {
-    font-style: italic;
-    color: hsl(219 10% 50%);
-  }
-
-  .glowing-emoji,
-  .weekly-add-done,
-  .bubble-meter {
-    opacity: 0.45;
-    filter: grayscale(1);
-  }
+  --latch-hue: var(--stays-home-hue, 205);
 }

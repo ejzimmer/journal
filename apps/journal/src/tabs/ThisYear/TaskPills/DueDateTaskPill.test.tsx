@@ -343,6 +343,29 @@ describe('DueDateTaskPill', () => {
       });
     });
 
+    describe('when the user moves the due date past the end date', () => {
+      it('keeps the dates it had', async () => {
+        const user = userEvent.setup();
+        const multiDayTask = { ...task, endDate: '2026-08-12' };
+        const { updateItem } = renderPill(multiDayTask);
+
+        await user.click(screen.getByRole('button', { name: 'Pay rent' }));
+        await user.type(
+          screen.getByRole('textbox', { name: 'Description' }),
+          ' and bills',
+        );
+        const dueDate = screen.getByLabelText('Due date');
+        await user.clear(dueDate);
+        await user.type(dueDate, '2026-08-20');
+        await user.keyboard('{Enter}');
+
+        expect(updateItem).toHaveBeenCalledWith(CALENDAR_KEY, {
+          ...multiDayTask,
+          description: 'Pay rent and bills',
+        });
+      });
+    });
+
     describe('when the task is travel', () => {
       describe('and the user clears its end date and presses Enter', () => {
         it('keeps the end date it had', async () => {
