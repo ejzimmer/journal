@@ -125,7 +125,6 @@
       align-self: start;
       justify-self: stretch;
       contain: inline-size;
-      padding-inline: 0;
     }
 
     button[type='submit'] {
