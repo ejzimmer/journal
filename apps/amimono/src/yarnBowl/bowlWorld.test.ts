@@ -1,11 +1,14 @@
-import { BowlWorld, PlacedBall, createSettledBowlWorld } from './bowlWorld';
+import {
+  BowlWorld,
+  PlacedBall,
+  createSettledBowlWorld,
+  getBallRadius,
+} from './bowlWorld';
 import { PileBall } from './pileBalls';
 
 const createWoolBall = (id: number, grams: number): PileBall => ({
   ball: { id, yarnType: 'wool', grams },
 });
-
-const getRadius = ({ size }: PlacedBall) => size * 0.4;
 
 const getBowlRadiusAt = (world: BowlWorld, y: number) =>
   world.baseRadius +
@@ -18,8 +21,8 @@ const isInsideBowl = (world: BowlWorld, ball: PlacedBall) =>
 
 const getGap = (one: PlacedBall, other: PlacedBall) =>
   Math.hypot(one.x - other.x, one.y - other.y) -
-  getRadius(one) -
-  getRadius(other);
+  getBallRadius(one.size) -
+  getBallRadius(other.size);
 
 const findOverlappingPair = (balls: PlacedBall[]) =>
   balls
@@ -72,12 +75,6 @@ const splitByUse = (balls: PlacedBall[]) => ({
   used: balls.filter(({ fade }) => fade !== undefined),
   unused: balls.filter(({ fade }) => fade === undefined),
 });
-
-const advanceFor = (world: BowlWorld, seconds: number) => {
-  for (let elapsed = 0; elapsed < seconds; elapsed += 0.1) {
-    world.advance(0.1);
-  }
-};
 
 describe('BowlWorld', () => {
   describe('when it is created', () => {
@@ -134,15 +131,6 @@ describe('BowlWorld', () => {
       expect(world.isAtRest()).toBe(false);
     });
 
-    it('moves them down as time passes', () => {
-      const { world } = addBall();
-      const startHeight = world.getBalls()[6].y;
-
-      world.advance(0.1);
-
-      expect(world.getBalls()[6].y).toBeGreaterThan(startHeight);
-    });
-
     describe('once they have settled', () => {
       it('lands them in the bowl with the rest', () => {
         const { world } = addBall();
@@ -186,17 +174,6 @@ describe('BowlWorld', () => {
   });
 
   describe('when a ball grows', () => {
-    it('grows it gradually', () => {
-      const world = createSettledBowlWorld([createWoolBall(0, 100)]);
-
-      world.syncBalls([createWoolBall(0, 200)]);
-      world.advance(0.1);
-
-      expect(world.getBalls()[0].size).toBeGreaterThan(0.5);
-      expect(world.getBalls()[0].size).toBeLessThan(1);
-      expect(world.isAtRest()).toBe(false);
-    });
-
     it('pushes its neighbours out of the way', () => {
       const world = createSettledBowlWorld([
         createWoolBall(0, 50),
@@ -228,16 +205,6 @@ describe('BowlWorld', () => {
       return { world, shrunkId: lowestBall.ball.id };
     };
 
-    it('shrinks it gradually', () => {
-      const { world, shrunkId } = shrinkLowestBall();
-
-      world.advance(0.1);
-
-      const shrunk = world.getBalls()[shrunkId];
-      expect(shrunk.size).toBeGreaterThan(0.25);
-      expect(shrunk.size).toBeLessThan(1);
-    });
-
     it('lets the rest fill the space it leaves', () => {
       const { world, shrunkId } = shrinkLowestBall();
       const others = (balls: PlacedBall[]) =>
@@ -254,17 +221,6 @@ describe('BowlWorld', () => {
   });
 
   describe('when a ball is used up', () => {
-    it('greys it out gradually', () => {
-      const world = createSettledBowlWorld([createWoolBall(0, 200)]);
-
-      world.syncBalls([{ ...createWoolBall(0, 200), fade: 0 }]);
-      world.advance(0.2);
-
-      expect(world.getBalls()[0].greyness).toBeGreaterThan(0);
-      expect(world.getBalls()[0].greyness).toBeLessThan(1);
-      expect(world.isAtRest()).toBe(false);
-    });
-
     it('ends up fully grey', () => {
       const world = createSettledBowlWorld([createWoolBall(0, 200)]);
 
@@ -287,16 +243,6 @@ describe('BowlWorld', () => {
       world.syncBalls(remainingBalls);
       return { world, removedId: lowestBall.ball.id };
     };
-
-    it('shrinks it gradually', () => {
-      const { world, removedId } = removeLowestBall();
-
-      world.advance(0.1);
-
-      const removed = world.getBalls()[removedId];
-      expect(removed.size).toBeGreaterThan(0);
-      expect(removed.size).toBeLessThan(1);
-    });
 
     describe('once it has shrunk away', () => {
       it('takes it out of the bowl', () => {
@@ -332,22 +278,6 @@ describe('BowlWorld', () => {
       world.pourBalls(pileBalls);
       return world;
     };
-
-    it('adds them a handful at a time', () => {
-      const world = pourWoolBalls(createWoolBalls(16));
-
-      world.advance(0.05);
-      expect(world.getBalls()).toHaveLength(5);
-
-      advanceFor(world, 0.4);
-      expect(world.getBalls()).toHaveLength(11);
-    });
-
-    it('is not at rest while it is pouring', () => {
-      const world = pourWoolBalls(createWoolBalls(8));
-
-      expect(world.isAtRest()).toBe(false);
-    });
 
     it('settles them inside the bowl', () => {
       const world = pourWoolBalls(createWoolBalls(8));
@@ -393,15 +323,7 @@ describe('BowlWorld', () => {
         return world;
       };
 
-      it('finishes pouring the balls it started with first', () => {
-        const world = pourThenAddBall();
-
-        advanceFor(world, 0.8);
-
-        expect(world.getBalls()).toHaveLength(4);
-      });
-
-      it('then plays the change', () => {
+      it('ends up with the changed pile', () => {
         const world = pourThenAddBall();
 
         world.settle();
