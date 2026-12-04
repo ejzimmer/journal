@@ -14,17 +14,17 @@ type PatternOption = {
 
 type PatternPickerProps = {
   pattern: PatternDraft;
-  canLinkJumperPattern: boolean;
+  canLinkCustomPattern: boolean;
   onChange: (pattern: PatternDraft) => void;
 };
 
 export function PatternPicker({
   pattern,
-  canLinkJumperPattern,
+  canLinkCustomPattern,
   onChange,
 }: PatternPickerProps) {
   const savedPatterns = useSavedPatterns();
-  const options: PatternOption[] = canLinkJumperPattern
+  const options: PatternOption[] = canLinkCustomPattern
     ? savedPatterns.map(({ id, name }) => ({
         id,
         label: name,

@@ -1,5 +1,5 @@
 import { sortByPosition } from 'shared/drag-and-drop/utils';
-import { canLinkJumperPattern } from '../projects/canLinkJumperPattern';
+import { canLinkCustomPattern } from '../projects/canLinkCustomPattern';
 import {
   Colourway,
   Gauge,
@@ -119,7 +119,7 @@ export function convertDraftToFields(draft: ProjectDraft): ProjectFields {
     craft: draft.craft ?? null,
     pattern: convertPattern(
       draft.pattern,
-      canLinkJumperPattern(draft.type, draft.craft),
+      canLinkCustomPattern(draft.type, draft.craft),
     ),
     yarns: convertYarns(draft.yarns),
     recipientId: (draft.type === 'socks' && draft.recipientId) || null,
@@ -137,11 +137,11 @@ function createPatternDraft(pattern: ProjectPattern | undefined) {
 
 function convertPattern(
   draft: PatternDraft,
-  canLinkJumper: boolean,
+  isLinkAllowed: boolean,
 ): ProjectPattern | null {
   const pattern = draft.text.trim();
   if (!pattern) return null;
-  if (draft.jumperPatternId && canLinkJumper) {
+  if (draft.jumperPatternId && isLinkAllowed) {
     return { name: pattern, jumperPatternId: draft.jumperPatternId };
   }
   if (/^https?:\/\//.test(pattern)) {

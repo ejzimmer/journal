@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react';
 
 import './ProjectEditForm.css';
-import { canLinkJumperPattern } from '../projects/canLinkJumperPattern';
+import { canLinkCustomPattern } from '../projects/canLinkCustomPattern';
 import { ListKey, Project } from '../projects/types';
 import { useProjectActions } from '../projects/useProjectActions';
 import { CraftPicker } from './CraftPicker';
@@ -63,7 +63,7 @@ export function ProjectEditForm({
       )}
       <PatternPicker
         pattern={draft.pattern}
-        canLinkJumperPattern={canLinkJumperPattern(draft.type, draft.craft)}
+        canLinkCustomPattern={canLinkCustomPattern(draft.type, draft.craft)}
         onChange={(pattern) => updateDraft({ pattern })}
       />
       <YarnFieldList
