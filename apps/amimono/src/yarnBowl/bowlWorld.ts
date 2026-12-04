@@ -67,7 +67,7 @@ const sortUnusedBallsFirst = (pileBalls: PileBall[]) =>
     (one, other) => Number(isUsed(one)) - Number(isUsed(other)),
   );
 
-const getBallRadius = (size: number) => size * BALL_RADIUS_TO_SIZE;
+export const getBallRadius = (size: number) => size * BALL_RADIUS_TO_SIZE;
 
 function calculateBowlRadius(pileBalls: PileBall[]) {
   const ballArea = pileBalls.reduce(
