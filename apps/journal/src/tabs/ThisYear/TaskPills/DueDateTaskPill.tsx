@@ -2,11 +2,13 @@ import { useFormToggle } from 'shared/controls/useFormToggle';
 import { useStorageContext } from 'shared/FirebaseContext';
 import { PauseButtonIcon } from 'shared/icons/PauseButton';
 import { CalendarTask, CALENDAR_KEY } from '../../../types';
+import { TRAVEL_CATEGORY } from '../../Todo/todoTypes';
 import { TodayTaskView } from '../../Todo/Today/TodayTaskView';
 import { useDueDateStatusChange } from '../../Todo/DueDate/useDueDateStatusChange';
 import { DueDateChip } from './DueDateChip';
 import { DueDateTaskEditor } from './DueDateTaskEditor';
 import { LatchButton } from './LatchButton';
+import { PackingListLatch } from '../PackingList/PackingListLatch';
 
 import './DueDateTaskPill.css';
 
@@ -53,6 +55,7 @@ export function DueDateTaskPill({ task }: DueDateTaskPillProps) {
         endDate={task.endDate}
         isFinished={isFinished}
       />
+      {task.category === TRAVEL_CATEGORY && <PackingListLatch trip={task} />}
       <LatchButton
         label={`Pause ${task.description}`}
         isPressed={isPaused}
