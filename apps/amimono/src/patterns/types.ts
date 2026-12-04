@@ -55,7 +55,10 @@ export type PatternBase = { type: 'block' | 'pattern'; id: string };
 
 export type PatternMeasurements = Partial<Record<MeasurementKey, number>>;
 
+// A gauge without a stitch pattern was measured in stocking stitch.
 export type PatternGauge = {
+  id: string;
+  position: number;
   stitches: number;
   rows: number;
   needleMm: number;
@@ -63,22 +66,66 @@ export type PatternGauge = {
   yarn?: string;
 };
 
+export type BodyStepKey =
+  | 'castOn'
+  | 'ribbing'
+  | 'straight'
+  | 'waistDecreases'
+  | 'bustShaping'
+  | 'firstArmholeBindOff'
+  | 'secondArmholeBindOff'
+  | 'armholeBindOffs'
+  | 'armholeDecreases'
+  | 'knitToNeck'
+  | 'neckBindOff'
+  | 'neckDecreases'
+  | 'knitToShoulders'
+  | 'shoulders';
+
+export type SleeveStepKey =
+  | 'castOn'
+  | 'ribbing'
+  | 'increases'
+  | 'underarmBindOff'
+  | 'capDecreases'
+  | 'slowCapDecreases'
+  | 'capBindOff';
+
+export type HoodStepKey = 'pickUp' | 'increases' | 'shortRows' | 'decreases';
+
+export type PatternStepKey = BodyStepKey | SleeveStepKey | HoodStepKey;
+
+export type PatternPieceKey =
+  'back' | 'rightFront' | 'leftFront' | 'sleeves' | 'hood';
+
+// Steps without a chosen gauge use the pattern's first gauge.
+export type StepGaugeIds = Partial<
+  Record<PatternPieceKey, Partial<Record<PatternStepKey, string>>>
+>;
+
 // A pattern stores only the measurements it changes from its base.
 export type CustomPattern = {
   id: string;
   name: string;
   basedOn: PatternBase;
   measurements?: PatternMeasurements;
-  gauge?: PatternGauge;
-  sleeveGauge?: PatternGauge;
+  gauges?: Record<string, PatternGauge>;
+  stepGauges?: StepGaugeIds;
 };
 
 export type PatternInputs = Record<MeasurementKey, number> & {
-  gauge: PatternGauge;
-  sleeveGauge: PatternGauge;
+  gauges: PatternGauge[];
+  stepGauges: StepGaugeIds;
+};
+
+export type PatternStep = {
+  key: PatternStepKey | 'leaveNeckLive';
+  text: string;
+  gaugeId?: string;
 };
 
 export type PatternPiece = {
+  key: PatternPieceKey;
   name: string;
-  steps: string[];
+  steps: PatternStep[];
 };

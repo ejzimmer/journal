@@ -32,8 +32,9 @@ const customPatterns: Record<string, CustomPattern> = {
       wristToUnderarm: 50,
       neckToBackOfHead: 7,
     },
-    gauge: { stitches: 22, rows: 29, needleMm: 4.5 },
-    sleeveGauge: { stitches: 24, rows: 31, needleMm: 4 },
+    gauges: {
+      body: { id: 'body', position: 1, stitches: 22, rows: 29, needleMm: 4.5 },
+    },
   },
 };
 
