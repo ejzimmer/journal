@@ -1,10 +1,10 @@
 import {
   resolveBlockBaseMeasurements,
   resolvePatternBaseMeasurements,
-  SavedJumperSets,
-} from './resolveJumperMeasurements';
+  SavedPatternSets,
+} from './resolvePatternMeasurements';
 
-const sets: SavedJumperSets = {
+const sets: SavedPatternSets = {
   bodyMeasurements: {
     erin: { id: 'erin', name: 'erin', measurements: { bust: 100, wrist: 16 } },
   },

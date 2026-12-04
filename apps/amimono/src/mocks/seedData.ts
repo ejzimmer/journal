@@ -6,7 +6,13 @@ import {
   Subtask,
   PROJECT_CATEGORY,
 } from '../projects/types';
-import { BodyMeasurements, JumperBlock, JumperPattern } from '../jumpers/types';
+import {
+  BodyMeasurements,
+  CUSTOM_PATTERNS_KEY,
+  CustomPattern,
+  PATTERN_BLOCKS_KEY,
+  PatternBlock,
+} from '../patterns/types';
 import { Recipient } from '../sockPlanner/types';
 import { StoredYarn } from '../yarnBowl/types';
 
@@ -221,7 +227,7 @@ const bodyMeasurements: Record<string, BodyMeasurements> = {
   },
 };
 
-const jumperBlocks: Record<string, JumperBlock> = {
+const patternBlocks: Record<string, PatternBlock> = {
   'basic-pullover': {
     id: 'basic-pullover',
     name: 'Basic pullover',
@@ -249,7 +255,7 @@ const jumperBlocks: Record<string, JumperBlock> = {
   },
 };
 
-const jumperPatterns: Record<string, JumperPattern> = {
+const customPatterns: Record<string, CustomPattern> = {
   'hooded-cardigan': {
     id: 'hooded-cardigan',
     name: 'Hooded cardigan',
@@ -264,8 +270,8 @@ export const seedData: Record<string, unknown> = {
   projects,
   socks,
   bodyMeasurements,
-  jumperBlocks,
-  jumperPatterns,
+  [PATTERN_BLOCKS_KEY]: patternBlocks,
+  [CUSTOM_PATTERNS_KEY]: customPatterns,
   lists,
   yarn: { '2026': yarn },
 };

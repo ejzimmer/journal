@@ -10,7 +10,7 @@ import {
   BlockMeasurements,
   BodyMeasurementKey,
   BodyMeasurements,
-  JumperGauge,
+  PatternGauge,
   MeasurementKey,
   PatternMeasurements,
 } from './types';
@@ -24,7 +24,7 @@ export type BlockDraft = Partial<Record<MeasurementKey, BlockMeasurementDraft>>;
 
 export type PatternMeasurementsDraft = Partial<Record<MeasurementKey, string>>;
 
-export type JumperGaugeDraft = GaugeDraft & { yarn: string };
+export type PatternGaugeDraft = GaugeDraft & { yarn: string };
 
 function convertNumberToDraft(value: number | undefined) {
   return value === undefined ? '' : String(value);
@@ -133,7 +133,9 @@ export function convertPatternMeasurementsDraft(
   );
 }
 
-export function createJumperGaugeDraft(gauge?: JumperGauge): JumperGaugeDraft {
+export function createPatternGaugeDraft(
+  gauge?: PatternGauge,
+): PatternGaugeDraft {
   return {
     ...createGaugeDraft(),
     stitches: convertNumberToDraft(gauge?.stitches),
@@ -144,10 +146,10 @@ export function createJumperGaugeDraft(gauge?: JumperGauge): JumperGaugeDraft {
   };
 }
 
-export function convertJumperGaugeDraft({
+export function convertPatternGaugeDraft({
   yarn,
   ...gaugeDraft
-}: JumperGaugeDraft): JumperGauge | undefined {
+}: PatternGaugeDraft): PatternGauge | undefined {
   const gauge = convertGauge(gaugeDraft);
   if (gauge?.stitches === undefined || gauge.rows === undefined) {
     return undefined;

@@ -1,4 +1,4 @@
-import { BodyMeasurementsDraft } from './jumperDrafts';
+import { BodyMeasurementsDraft } from './patternDrafts';
 import { BODY_MEASUREMENT_KEYS, MEASUREMENTS } from './measurements';
 import { MeasurementInput } from './MeasurementInput';
 import { MeasurementKey } from './types';

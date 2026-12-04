@@ -60,7 +60,7 @@ export type Yarn = {
 export type ProjectPattern = {
   name?: string;
   url?: string;
-  jumperPatternId?: string;
+  customPatternId?: string;
 };
 
 export type Project = BaseProject & {

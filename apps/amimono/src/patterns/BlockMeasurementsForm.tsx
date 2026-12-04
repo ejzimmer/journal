@@ -1,4 +1,4 @@
-import { BlockMeasurementDraft } from './jumperDrafts';
+import { BlockMeasurementDraft } from './patternDrafts';
 import { isBodyMeasurement, MEASUREMENT_GROUPS } from './measurements';
 import { BlockMeasurementRow } from './BlockMeasurementRow';
 import { BodyMeasurements, MeasurementKey } from './types';

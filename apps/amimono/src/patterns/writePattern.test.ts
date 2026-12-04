@@ -1,7 +1,7 @@
-import { writeJumperPattern } from './jumperPattern';
-import { JumperInputs } from './types';
+import { writePattern } from './writePattern';
+import { PatternInputs } from './types';
 
-const EXAMPLE_INPUTS: JumperInputs = {
+const EXAMPLE_INPUTS: PatternInputs = {
   neckWidth: 21,
   crossChest: 43,
   armholeDepth: 23,
@@ -22,15 +22,13 @@ const EXAMPLE_INPUTS: JumperInputs = {
   capTopPercent: 30,
 };
 
-function findSteps(inputs: JumperInputs, pieceName: string) {
-  const piece = writeJumperPattern(inputs).find(
-    ({ name }) => name === pieceName,
-  );
+function findSteps(inputs: PatternInputs, pieceName: string) {
+  const piece = writePattern(inputs).find(({ name }) => name === pieceName);
   if (!piece) throw new Error(`No ${pieceName} piece`);
   return piece.steps;
 }
 
-describe('writeJumperPattern', () => {
+describe('writePattern', () => {
   describe('for the example cardigan', () => {
     it('writes the back', () => {
       expect(findSteps(EXAMPLE_INPUTS, 'Back')).toEqual([
@@ -110,7 +108,7 @@ describe('writeJumperPattern', () => {
 
   describe('when there is no yarn name', () => {
     it('casts on without naming one', () => {
-      const inputs: JumperInputs = {
+      const inputs: PatternInputs = {
         ...EXAMPLE_INPUTS,
         gauge: { stitches: 22, rows: 29, needleMm: 4.5 },
       };
@@ -123,7 +121,7 @@ describe('writeJumperPattern', () => {
 
   describe('when the waist is as wide as the bust', () => {
     it('knits straight up to the armholes', () => {
-      const inputs: JumperInputs = {
+      const inputs: PatternInputs = {
         ...EXAMPLE_INPUTS,
         waist: 107.2,
       };

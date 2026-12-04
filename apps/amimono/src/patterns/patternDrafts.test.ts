@@ -1,7 +1,7 @@
 import {
   convertBlockDraft,
   convertPatternMeasurementsDraft,
-} from './jumperDrafts';
+} from './patternDrafts';
 
 describe('convertBlockDraft', () => {
   describe('when a measurement matches the base', () => {

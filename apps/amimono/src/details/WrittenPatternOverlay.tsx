@@ -2,17 +2,17 @@ import { useState } from 'react';
 import { IconButton } from 'shared/controls/IconButton';
 import { ModalDialog } from 'shared/controls/ModalDialog';
 import { ChecklistIcon } from 'shared/icons/Checklist';
-import { createSavedPatternInputs } from '../jumpers/createSavedPatternInputs';
-import { writeJumperPattern } from '../jumpers/jumperPattern';
-import { PatternPieces } from '../jumpers/PatternPieces';
-import { SavedJumperSets } from '../jumpers/resolveJumperMeasurements';
-import { JumperPattern } from '../jumpers/types';
+import { createSavedPatternInputs } from '../patterns/createSavedPatternInputs';
+import { writePattern } from '../patterns/writePattern';
+import { PatternPieces } from '../patterns/PatternPieces';
+import { SavedPatternSets } from '../patterns/resolvePatternMeasurements';
+import { CustomPattern } from '../patterns/types';
 
 import './WrittenPatternOverlay.css';
 
 type WrittenPatternOverlayProps = {
-  pattern: JumperPattern;
-  sets: SavedJumperSets;
+  pattern: CustomPattern;
+  sets: SavedPatternSets;
 };
 
 export function WrittenPatternOverlay({
@@ -40,7 +40,7 @@ export function WrittenPatternOverlay({
           className="written-pattern-overlay"
         >
           <h2>{pattern.name}</h2>
-          <PatternPieces pieces={writeJumperPattern(inputs)} />
+          <PatternPieces pieces={writePattern(inputs)} />
         </ModalDialog>
       )}
     </>

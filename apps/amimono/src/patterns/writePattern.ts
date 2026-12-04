@@ -1,8 +1,8 @@
 import { calculateHoodNumbers } from './hoodNumbers';
-import { calculateJumperNumbers, RIBBING_CM } from './jumperNumbers';
+import { calculatePatternNumbers, RIBBING_CM } from './patternNumbers';
 import { ShapingRate } from './shaping';
 import { calculateSleeveNumbers, SLEEVE_RIBBING_CM } from './sleeveNumbers';
-import { JumperInputs, PatternPiece } from './types';
+import { PatternInputs, PatternPiece } from './types';
 
 const ORDINAL_SUFFIXES: Record<Intl.LDMLPluralRule, string> = {
   zero: 'th',
@@ -59,10 +59,10 @@ type PieceShape = {
 const BACK: PieceShape = { sideEdges: BOTH_EDGES, divide: (sts) => sts };
 
 function writeBodySteps(
-  inputs: JumperInputs,
+  inputs: PatternInputs,
   { sideEdges, divide }: PieceShape,
 ) {
-  const numbers = calculateJumperNumbers(inputs);
+  const numbers = calculatePatternNumbers(inputs);
   const { gauge } = inputs;
   const yarn = gauge.yarn ? ` and the ${gauge.yarn} yarn` : '';
 
@@ -87,7 +87,7 @@ function writeBodySteps(
   return { numbers, steps };
 }
 
-function writeBackSteps(inputs: JumperInputs) {
+function writeBackSteps(inputs: PatternInputs) {
   const { numbers, steps } = writeBodySteps(inputs, BACK);
   const [firstBindOff, secondBindOff] = numbers.armholeBindOffs;
   const afterFirstBindOff = numbers.bustStitches - 2 * firstBindOff;
@@ -120,7 +120,7 @@ function findRowsStartingAt(edge: Edge) {
 }
 
 function writeFrontSteps(
-  inputs: JumperInputs,
+  inputs: PatternInputs,
   { sideEdge, neckEdge }: FrontSide,
 ) {
   const { numbers, steps } = writeBodySteps(inputs, {
@@ -155,10 +155,10 @@ function writeFrontSteps(
   return steps;
 }
 
-function writeSleeveSteps(inputs: JumperInputs) {
+function writeSleeveSteps(inputs: PatternInputs) {
   const numbers = calculateSleeveNumbers(
     inputs,
-    calculateJumperNumbers(inputs),
+    calculatePatternNumbers(inputs),
   );
   const { sleeveGauge } = inputs;
   const yarn = sleeveGauge.yarn ? ` and the ${sleeveGauge.yarn} yarn` : '';
@@ -187,8 +187,8 @@ function writeSleeveSteps(inputs: JumperInputs) {
   return steps;
 }
 
-function writeHoodSteps(inputs: JumperInputs) {
-  const numbers = calculateHoodNumbers(inputs, calculateJumperNumbers(inputs));
+function writeHoodSteps(inputs: PatternInputs) {
+  const numbers = calculateHoodNumbers(inputs, calculatePatternNumbers(inputs));
   const { pickUpStitchesPerSide, centreStitches, sideStitchesAtBackOfHead } =
     numbers;
   const pickedUpStitches = 2 * pickUpStitchesPerSide + centreStitches;
@@ -212,7 +212,7 @@ function writeHoodSteps(inputs: JumperInputs) {
   return steps;
 }
 
-export function writeJumperPattern(inputs: JumperInputs): PatternPiece[] {
+export function writePattern(inputs: PatternInputs): PatternPiece[] {
   return [
     { name: 'Back', steps: writeBackSteps(inputs) },
     { name: 'Right front', steps: writeFrontSteps(inputs, RIGHT_FRONT) },

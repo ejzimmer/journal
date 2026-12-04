@@ -1,25 +1,25 @@
 import { useStorageContext } from 'shared/FirebaseContext';
-import { SavedJumperSets } from './resolveJumperMeasurements';
+import { SavedPatternSets } from './resolvePatternMeasurements';
 import {
   BODY_MEASUREMENTS_KEY,
   BodyMeasurements,
-  JUMPER_BLOCKS_KEY,
-  JUMPER_PATTERNS_KEY,
-  JumperBlock,
-  JumperPattern,
+  PATTERN_BLOCKS_KEY,
+  CUSTOM_PATTERNS_KEY,
+  PatternBlock,
+  CustomPattern,
 } from './types';
 
-export function useSavedJumperSets() {
+export function useSavedPatternSets() {
   const { useValue, setValue } = useStorageContext();
   const { value: bodyMeasurements } = useValue<
     Record<string, BodyMeasurements>
   >(BODY_MEASUREMENTS_KEY);
   const { value: blocks } =
-    useValue<Record<string, JumperBlock>>(JUMPER_BLOCKS_KEY);
+    useValue<Record<string, PatternBlock>>(PATTERN_BLOCKS_KEY);
   const { value: patterns } =
-    useValue<Record<string, JumperPattern>>(JUMPER_PATTERNS_KEY);
+    useValue<Record<string, CustomPattern>>(CUSTOM_PATTERNS_KEY);
 
-  const sets: SavedJumperSets = {
+  const sets: SavedPatternSets = {
     bodyMeasurements: bodyMeasurements ?? {},
     blocks: blocks ?? {},
     patterns: patterns ?? {},
@@ -29,9 +29,9 @@ export function useSavedJumperSets() {
     sets,
     saveBodyMeasurements: (saved: BodyMeasurements) =>
       setValue(`${BODY_MEASUREMENTS_KEY}/${saved.id}`, saved),
-    saveBlock: (block: JumperBlock) =>
-      setValue(`${JUMPER_BLOCKS_KEY}/${block.id}`, block),
-    savePattern: (pattern: JumperPattern) =>
-      setValue(`${JUMPER_PATTERNS_KEY}/${pattern.id}`, pattern),
+    saveBlock: (block: PatternBlock) =>
+      setValue(`${PATTERN_BLOCKS_KEY}/${block.id}`, block),
+    savePattern: (pattern: CustomPattern) =>
+      setValue(`${CUSTOM_PATTERNS_KEY}/${pattern.id}`, pattern),
   };
 }

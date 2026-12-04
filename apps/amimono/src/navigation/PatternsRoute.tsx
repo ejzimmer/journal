@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { JumpersTab } from '../jumpers/JumpersTab';
+import { PatternsTab } from '../patterns/PatternsTab';
 
 export function PatternsRoute() {
   const { patternId } = useParams();
@@ -9,5 +9,5 @@ export function PatternsRoute() {
     if (patternId) window.scrollTo({ top: 0 });
   }, [patternId]);
 
-  return <JumpersTab key={patternId} openedPatternId={patternId} />;
+  return <PatternsTab key={patternId} openedPatternId={patternId} />;
 }

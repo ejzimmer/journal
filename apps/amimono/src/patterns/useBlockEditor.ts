@@ -7,15 +7,15 @@ import {
   convertBlockDraft,
   createBlockDraft,
   createBlockMeasurementDraft,
-} from './jumperDrafts';
+} from './patternDrafts';
 import { MEASUREMENT_KEYS } from './measurements';
 import {
   calculateEasedTotal,
   findBodyMeasurementsForBlock,
   resolveBlockBaseMeasurements,
-  SavedJumperSets,
-} from './resolveJumperMeasurements';
-import { BlockBase, JumperBlock, MeasurementKey } from './types';
+  SavedPatternSets,
+} from './resolvePatternMeasurements';
+import { BlockBase, PatternBlock, MeasurementKey } from './types';
 import { useSavedSetSelection } from './useSavedSetSelection';
 
 export type BlockRowState = {
@@ -27,8 +27,8 @@ export type BlockRowState = {
 };
 
 export function useBlockEditor(
-  sets: SavedJumperSets,
-  saveBlock: (block: JumperBlock) => void,
+  sets: SavedPatternSets,
+  saveBlock: (block: PatternBlock) => void,
 ) {
   const { savedSets, selectedId, selected, selectSet } = useSavedSetSelection(
     sets.blocks,
@@ -138,7 +138,7 @@ export function useBlockEditor(
   };
 }
 
-function listBlockBaseOptions(sets: SavedJumperSets) {
+function listBlockBaseOptions(sets: SavedPatternSets) {
   return [
     ...Object.values(sets.bodyMeasurements).map(({ id, name }) => ({
       base: { type: 'bodyMeasurements', id } as BlockBase,

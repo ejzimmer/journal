@@ -1,6 +1,6 @@
-import { JumperNumbers, roundToNearestMultiple } from './jumperNumbers';
+import { PatternNumbers, roundToNearestMultiple } from './patternNumbers';
 import { planTwoRateShaping, ShapingRate } from './shaping';
-import { JumperInputs } from './types';
+import { PatternInputs } from './types';
 
 export const SLEEVE_RIBBING_CM = 5;
 const EXTRA_ROWS_PER_SLOW_CAP_DECREASE = 4;
@@ -18,8 +18,8 @@ export type SleeveNumbers = {
 };
 
 function calculateArmholeEdgeCm(
-  inputs: JumperInputs,
-  bodyNumbers: JumperNumbers,
+  inputs: PatternInputs,
+  bodyNumbers: PatternNumbers,
 ) {
   const stitchesPerCm = inputs.gauge.stitches / 10;
   const rowsPerCm = inputs.gauge.rows / 10;
@@ -53,8 +53,8 @@ function planCapDecreases(rows: number, decreasesPerSide: number) {
 }
 
 export function calculateSleeveNumbers(
-  inputs: JumperInputs,
-  bodyNumbers: JumperNumbers,
+  inputs: PatternInputs,
+  bodyNumbers: PatternNumbers,
 ): SleeveNumbers {
   const stitchesPerCm = inputs.sleeveGauge.stitches / 10;
   const rowsPerCm = inputs.sleeveGauge.rows / 10;
