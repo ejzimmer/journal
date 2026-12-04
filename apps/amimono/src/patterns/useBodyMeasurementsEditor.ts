@@ -3,14 +3,14 @@ import {
   BodyMeasurementsDraft,
   convertBodyMeasurementsDraft,
   createBodyMeasurementsDraft,
-} from './jumperDrafts';
+} from './patternDrafts';
 import { BODY_MEASUREMENT_KEYS } from './measurements';
-import { SavedJumperSets } from './resolveJumperMeasurements';
+import { SavedPatternSets } from './resolvePatternMeasurements';
 import { BodyMeasurements } from './types';
 import { useSavedSetSelection } from './useSavedSetSelection';
 
 export function useBodyMeasurementsEditor(
-  sets: SavedJumperSets,
+  sets: SavedPatternSets,
   saveBodyMeasurements: (bodyMeasurements: BodyMeasurements) => void,
 ) {
   const { savedSets, selectedId, selected, selectSet } = useSavedSetSelection(

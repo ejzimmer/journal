@@ -1,5 +1,5 @@
 import { Combobox } from 'shared/controls/combobox/Combobox';
-import { useSavedPatterns } from '../jumpers/useSavedPatterns';
+import { useSavedPatterns } from '../patterns/useSavedPatterns';
 import { PatternDraft } from './projectDraft';
 
 import './PatternPicker.css';
@@ -9,7 +9,7 @@ const TYPED_PATTERN_ID = 'typed';
 type PatternOption = {
   id: string;
   label: string;
-  jumperPatternId?: string;
+  customPatternId?: string;
 };
 
 type PatternPickerProps = {
@@ -28,11 +28,11 @@ export function PatternPicker({
     ? savedPatterns.map(({ id, name }) => ({
         id,
         label: name,
-        jumperPatternId: id,
+        customPatternId: id,
       }))
     : [];
   const linkedOption = options.find(
-    (option) => option.jumperPatternId === pattern.jumperPatternId,
+    (option) => option.customPatternId === pattern.customPatternId,
   );
   const value: PatternOption | undefined =
     linkedOption ??
@@ -51,7 +51,7 @@ export function PatternPicker({
         onChange={(option) =>
           onChange({
             text: option.label,
-            jumperPatternId: option.jumperPatternId,
+            customPatternId: option.customPatternId,
           })
         }
         onClear={() => onChange({ text: '' })}

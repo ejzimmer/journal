@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BlockMeasurementDraft } from './jumperDrafts';
+import { BlockMeasurementDraft } from './patternDrafts';
 import { isEasedMeasurement, MEASUREMENTS } from './measurements';
 import { MeasurementInput } from './MeasurementInput';
 import { ResetMeasurementButton } from './ResetMeasurementButton';

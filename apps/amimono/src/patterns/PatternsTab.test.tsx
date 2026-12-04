@@ -3,8 +3,14 @@ import userEvent, { UserEvent } from '@testing-library/user-event';
 import { FirebaseContext } from 'shared/FirebaseContext';
 import { createMockFirebaseContext } from 'shared/mockFirebase';
 
-import { JumpersTab } from './JumpersTab';
-import { BodyMeasurements, JumperBlock, JumperPattern } from './types';
+import { PatternsTab } from './PatternsTab';
+import {
+  BodyMeasurements,
+  CUSTOM_PATTERNS_KEY,
+  CustomPattern,
+  PATTERN_BLOCKS_KEY,
+  PatternBlock,
+} from './types';
 
 const bodyMeasurements: Record<string, BodyMeasurements> = {
   erin: {
@@ -26,7 +32,7 @@ const bodyMeasurements: Record<string, BodyMeasurements> = {
   },
 };
 
-const jumperBlocks: Record<string, JumperBlock> = {
+const patternBlocks: Record<string, PatternBlock> = {
   pullover: {
     id: 'pullover',
     name: 'Pullover',
@@ -60,7 +66,7 @@ const jumperBlocks: Record<string, JumperBlock> = {
   },
 };
 
-const jumperPatterns: Record<string, JumperPattern> = {
+const customPatterns: Record<string, CustomPattern> = {
   hooded: {
     id: 'hooded',
     name: 'Hooded pullover',
@@ -70,17 +76,17 @@ const jumperPatterns: Record<string, JumperPattern> = {
   },
 };
 
-function renderJumpersTab() {
+function renderPatternsTab() {
   const user = userEvent.setup();
   render(
     <FirebaseContext.Provider
       value={createMockFirebaseContext({
         bodyMeasurements,
-        jumperBlocks,
-        jumperPatterns,
+        [PATTERN_BLOCKS_KEY]: patternBlocks,
+        [CUSTOM_PATTERNS_KEY]: customPatterns,
       })}
     >
-      <JumpersTab />
+      <PatternsTab />
     </FirebaseContext.Provider>,
   );
   return { user };
@@ -107,10 +113,10 @@ function getFirstStep(pieceName: string) {
   return within(piece).getAllByRole('listitem')[0];
 }
 
-describe('JumpersTab', () => {
+describe('PatternsTab', () => {
   describe('body measurements', () => {
     it('shows the first saved person', () => {
-      renderJumpersTab();
+      renderPatternsTab();
 
       expect(
         screen.getByRole('combobox', { name: 'Body measurements' }),
@@ -120,7 +126,7 @@ describe('JumpersTab', () => {
 
     describe('when a new person is saved with a name', () => {
       it('selects them', async () => {
-        const { user } = renderJumpersTab();
+        const { user } = renderPatternsTab();
         await user.selectOptions(
           screen.getByRole('combobox', { name: 'Body measurements' }),
           'New person',
@@ -138,7 +144,7 @@ describe('JumpersTab', () => {
 
     describe('when a saved person is updated', () => {
       it('changes the body measurements their blocks start from', async () => {
-        const { user } = renderJumpersTab();
+        const { user } = renderPatternsTab();
 
         await replaceMeasurement(user, 'Bust', '110');
         await user.click(screen.getByRole('button', { name: 'Update' }));
@@ -164,7 +170,7 @@ describe('JumpersTab', () => {
 
     describe('based on body measurements', () => {
       it('totals the body measurement and the ease', async () => {
-        const { user } = renderJumpersTab();
+        const { user } = renderPatternsTab();
         await openBlock(user, 'Pullover');
 
         expect(getMeasurement('Bust')).toHaveValue(106.5);
@@ -172,7 +178,7 @@ describe('JumpersTab', () => {
 
       describe('when the ease changes', () => {
         it('moves the total with it', async () => {
-          const { user } = renderJumpersTab();
+          const { user } = renderPatternsTab();
           await openBlock(user, 'Pullover');
 
           await replaceMeasurement(user, 'Bust ease', '8');
@@ -183,7 +189,7 @@ describe('JumpersTab', () => {
 
       describe('when the total is typed over', () => {
         it('keeps the typed total', async () => {
-          const { user } = renderJumpersTab();
+          const { user } = renderPatternsTab();
           await openBlock(user, 'Pullover');
 
           await replaceMeasurement(user, 'Bust', '120');
@@ -193,7 +199,7 @@ describe('JumpersTab', () => {
         });
 
         it('marks it as changed', async () => {
-          const { user } = renderJumpersTab();
+          const { user } = renderPatternsTab();
           await openBlock(user, 'Pullover');
 
           await replaceMeasurement(user, 'Bust', '120');
@@ -204,7 +210,7 @@ describe('JumpersTab', () => {
 
       describe('when a measurement with no body measurement is typed in', () => {
         it('doesn’t mark it as changed', async () => {
-          const { user } = renderJumpersTab();
+          const { user } = renderPatternsTab();
           await openBlock(user, 'Pullover');
 
           await replaceMeasurement(user, 'Cross chest', '45');
@@ -217,7 +223,7 @@ describe('JumpersTab', () => {
 
     describe('based on another block', () => {
       it('shows the base block’s measurements', async () => {
-        const { user } = renderJumpersTab();
+        const { user } = renderPatternsTab();
         await openBlock(user, 'Cardigan');
 
         expect(getMeasurement('Cross chest')).toHaveValue(43);
@@ -225,7 +231,7 @@ describe('JumpersTab', () => {
 
       describe('when a measurement is changed', () => {
         it('marks it as changed', async () => {
-          const { user } = renderJumpersTab();
+          const { user } = renderPatternsTab();
           await openBlock(user, 'Cardigan');
 
           await replaceMeasurement(user, 'Cross chest', '45');
@@ -235,7 +241,7 @@ describe('JumpersTab', () => {
 
         describe('and then reset', () => {
           it('goes back to the base block’s measurement', async () => {
-            const { user } = renderJumpersTab();
+            const { user } = renderPatternsTab();
             await openBlock(user, 'Cardigan');
             await replaceMeasurement(user, 'Cross chest', '45');
 
@@ -251,7 +257,7 @@ describe('JumpersTab', () => {
 
       describe('when the base block is updated', () => {
         it('follows the update', async () => {
-          const { user } = renderJumpersTab();
+          const { user } = renderPatternsTab();
           await openBlock(user, 'Pullover');
 
           await replaceMeasurement(user, 'Cross chest', '46');
@@ -265,7 +271,7 @@ describe('JumpersTab', () => {
 
     describe('when a block is saved as new', () => {
       it('bases the new block on the one it was saved from', async () => {
-        const { user } = renderJumpersTab();
+        const { user } = renderPatternsTab();
         await openBlock(user, 'Pullover');
 
         await saveAsNew(user, 'Save as new block', 'Fitted pullover');
@@ -285,7 +291,7 @@ describe('JumpersTab', () => {
 
     describe('when every measurement and gauge is filled in', () => {
       it('writes the pattern', async () => {
-        const { user } = renderJumpersTab();
+        const { user } = renderPatternsTab();
 
         await openPatterns(user);
 
@@ -302,7 +308,7 @@ describe('JumpersTab', () => {
 
       describe('and a measurement is changed', () => {
         it('rewrites the pattern', async () => {
-          const { user } = renderJumpersTab();
+          const { user } = renderPatternsTab();
           await openPatterns(user);
 
           await replaceMeasurement(user, 'Hips', '125');
@@ -314,7 +320,7 @@ describe('JumpersTab', () => {
 
     describe('when a new pattern is saved', () => {
       it('starts from its base block', async () => {
-        const { user } = renderJumpersTab();
+        const { user } = renderPatternsTab();
         await openPatterns(user);
         await user.selectOptions(
           screen.getByRole('combobox', { name: 'Patterns' }),
@@ -337,7 +343,7 @@ describe('JumpersTab', () => {
     describe('when its base block has no value for a measurement', () => {
       describe('and one is typed in', () => {
         it('doesn’t mark it as changed', async () => {
-          const { user } = renderJumpersTab();
+          const { user } = renderPatternsTab();
           await openPatterns(user);
           await user.selectOptions(
             screen.getByRole('combobox', { name: 'Patterns' }),

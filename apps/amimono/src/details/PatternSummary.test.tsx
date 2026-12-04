@@ -2,9 +2,9 @@ import { screen, within } from '@testing-library/react';
 import { UserEvent } from '@testing-library/user-event';
 
 import { findCard, renderHomePage } from '../homePageTestUtils';
-import { JumperPattern } from '../jumpers/types';
+import { CUSTOM_PATTERNS_KEY, CustomPattern } from '../patterns/types';
 
-const jumperPatterns: Record<string, JumperPattern> = {
+const customPatterns: Record<string, CustomPattern> = {
   aran: {
     id: 'aran',
     name: 'Aran pullover',
@@ -38,7 +38,7 @@ const jumperPatterns: Record<string, JumperPattern> = {
 };
 
 const seed = {
-  jumperPatterns,
+  [CUSTOM_PATTERNS_KEY]: customPatterns,
   projects: {
     jumper: {
       id: 'jumper',
@@ -74,7 +74,7 @@ async function openDetails(user: UserEvent) {
   );
 }
 
-describe('a project linked to a saved jumper pattern', () => {
+describe('a project linked to a saved custom pattern', () => {
   describe('in the project details', () => {
     it('opens the pattern on the Patterns tab', async () => {
       const { user } = renderHomePage(seed);

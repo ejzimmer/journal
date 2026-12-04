@@ -1,6 +1,6 @@
-import { FRONT_NECK_DEPTH_CM, JumperNumbers } from './jumperNumbers';
+import { FRONT_NECK_DEPTH_CM, PatternNumbers } from './patternNumbers';
 import { planTwoRateShaping, ShapingRate } from './shaping';
-import { JumperInputs } from './types';
+import { PatternInputs } from './types';
 
 export type HoodNumbers = {
   pickUpStitchesPerSide: number;
@@ -14,8 +14,8 @@ export type HoodNumbers = {
 };
 
 function calculateFrontNeckEdgeCm(
-  inputs: JumperInputs,
-  bodyNumbers: JumperNumbers,
+  inputs: PatternInputs,
+  bodyNumbers: PatternNumbers,
 ) {
   const stitchesPerCm = inputs.gauge.stitches / 10;
   const rowsPerCm = inputs.gauge.rows / 10;
@@ -43,8 +43,8 @@ function planShaping(rows: number, shapingRows: number) {
 }
 
 export function calculateHoodNumbers(
-  inputs: JumperInputs,
-  bodyNumbers: JumperNumbers,
+  inputs: PatternInputs,
+  bodyNumbers: PatternNumbers,
 ): HoodNumbers {
   const stitchesPerCm = inputs.gauge.stitches / 10;
   const rowsPerCm = inputs.gauge.rows / 10;

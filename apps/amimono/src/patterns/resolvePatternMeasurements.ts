@@ -8,24 +8,24 @@ import {
   BlockMeasurement,
   BlockMeasurements,
   BodyMeasurements,
-  JumperBlock,
-  JumperGauge,
-  JumperInputs,
-  JumperPattern,
+  PatternBlock,
+  PatternGauge,
+  PatternInputs,
+  CustomPattern,
   MeasurementKey,
   PatternBase,
   PatternMeasurements,
 } from './types';
 
-export type SavedJumperSets = {
+export type SavedPatternSets = {
   bodyMeasurements: Record<string, BodyMeasurements>;
-  blocks: Record<string, JumperBlock>;
-  patterns: Record<string, JumperPattern>;
+  blocks: Record<string, PatternBlock>;
+  patterns: Record<string, CustomPattern>;
 };
 
 export function findBodyMeasurementsForBlock(
   basedOn: BlockBase,
-  sets: SavedJumperSets,
+  sets: SavedPatternSets,
 ): BodyMeasurements | undefined {
   if (basedOn.type === 'bodyMeasurements') {
     return sets.bodyMeasurements[basedOn.id];
@@ -36,7 +36,7 @@ export function findBodyMeasurementsForBlock(
 
 export function resolveBlockBaseMeasurements(
   basedOn: BlockBase,
-  sets: SavedJumperSets,
+  sets: SavedPatternSets,
 ): BlockMeasurements {
   if (basedOn.type === 'bodyMeasurements') return {};
   const block = sets.blocks[basedOn.id];
@@ -44,8 +44,8 @@ export function resolveBlockBaseMeasurements(
 }
 
 function resolveBlockMeasurements(
-  block: JumperBlock,
-  sets: SavedJumperSets,
+  block: PatternBlock,
+  sets: SavedPatternSets,
 ): BlockMeasurements {
   return {
     ...resolveBlockBaseMeasurements(block.basedOn, sets),
@@ -76,8 +76,8 @@ export function calculateBlockTotal(
 }
 
 function calculateBlockTotals(
-  block: JumperBlock,
-  sets: SavedJumperSets,
+  block: PatternBlock,
+  sets: SavedPatternSets,
 ): PatternMeasurements {
   const bodyMeasurements = findBodyMeasurementsForBlock(block.basedOn, sets);
   const measurements = resolveBlockMeasurements(block, sets);
@@ -91,7 +91,7 @@ function calculateBlockTotals(
 
 export function resolvePatternBaseMeasurements(
   basedOn: PatternBase,
-  sets: SavedJumperSets,
+  sets: SavedPatternSets,
 ): PatternMeasurements {
   if (basedOn.type === 'block') {
     const block = sets.blocks[basedOn.id];
@@ -108,9 +108,9 @@ export function resolvePatternBaseMeasurements(
 
 export function convertMeasurementsToInputs(
   measurements: PatternMeasurements,
-  gauge: JumperGauge | undefined,
-  sleeveGauge: JumperGauge | undefined,
-): JumperInputs | undefined {
+  gauge: PatternGauge | undefined,
+  sleeveGauge: PatternGauge | undefined,
+): PatternInputs | undefined {
   const hasEveryMeasurement = MEASUREMENT_KEYS.every(
     (key) => measurements[key] !== undefined,
   );

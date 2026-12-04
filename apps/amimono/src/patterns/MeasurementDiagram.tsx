@@ -3,15 +3,15 @@ import { MeasurementKey } from './types';
 
 import './MeasurementDiagram.css';
 
-const JUMPER_OUTLINE =
+const GARMENT_OUTLINE =
   'M12.6 4.6 9 6C7.6 6.5 6.6 7.4 6 8.8L1.2 26.4 5.2 27.6 9 15.2V28H23V15.2L26.8 27.6 30.8 26.4 26 8.8C25.4 7.4 24.4 6.5 23 6L19.4 4.6C18 5.6 14 5.6 12.6 4.6Z';
-const JUMPER_NECKLINE = 'M12.6 4.6C13.2 6.4 14.4 7.4 16 7.4S18.8 6.4 19.4 4.6';
+const GARMENT_NECKLINE = 'M12.6 4.6C13.2 6.4 14.4 7.4 16 7.4S18.8 6.4 19.4 4.6';
 const HOOD_OUTLINE =
   'M40 195 C 30 140 30 70 70 35 C 110 5 175 15 198 70 C 212 105 200 150 178 195 Z';
 
 type Line = [x1: number, y1: number, x2: number, y2: number];
 
-const JUMPER_LINES: Partial<Record<MeasurementKey, Line>> = {
+const GARMENT_LINES: Partial<Record<MeasurementKey, Line>> = {
   neckWidth: [12.6, 3.7, 19.4, 3.7],
   crossChest: [9.2, 10.5, 22.8, 10.5],
   bust: [9.2, 15.6, 22.8, 15.6],
@@ -40,15 +40,15 @@ export function MeasurementDiagram({
   focusedMeasurement,
 }: MeasurementDiagramProps) {
   const { label, description, guide } = MEASUREMENTS[focusedMeasurement];
-  const jumperLine = JUMPER_LINES[focusedMeasurement];
+  const garmentLine = GARMENT_LINES[focusedMeasurement];
   const hoodLine = HOOD_LINES[focusedMeasurement];
 
   return (
     <figure className="measurement-diagram">
-      <svg viewBox="0 3 32 26" className="jumper-diagram" aria-hidden="true">
-        <path className="garment-outline" d={JUMPER_OUTLINE} />
-        <path className="garment-outline neckline" d={JUMPER_NECKLINE} />
-        {jumperLine && <MeasurementLine line={jumperLine} />}
+      <svg viewBox="0 3 32 26" className="garment-diagram" aria-hidden="true">
+        <path className="garment-outline" d={GARMENT_OUTLINE} />
+        <path className="garment-outline neckline" d={GARMENT_NECKLINE} />
+        {garmentLine && <MeasurementLine line={garmentLine} />}
       </svg>
       <svg viewBox="0 0 240 210" className="hood-diagram" aria-hidden="true">
         <path className="garment-outline" d={HOOD_OUTLINE} />

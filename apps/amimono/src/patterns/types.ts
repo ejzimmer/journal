@@ -1,6 +1,6 @@
 export const BODY_MEASUREMENTS_KEY = 'bodyMeasurements';
-export const JUMPER_BLOCKS_KEY = 'jumperBlocks';
-export const JUMPER_PATTERNS_KEY = 'jumperPatterns';
+export const PATTERN_BLOCKS_KEY = 'jumperBlocks';
+export const CUSTOM_PATTERNS_KEY = 'jumperPatterns';
 
 export type EasedMeasurementKey =
   'bust' | 'waist' | 'hips' | 'biceps' | 'wrist' | 'hoodHeight' | 'hoodDepth';
@@ -44,7 +44,7 @@ export type BlockBase = { type: 'bodyMeasurements' | 'block'; id: string };
 
 // A block based on another block stores only the measurements it changes, so
 // it follows any later update to the block it was based on.
-export type JumperBlock = {
+export type PatternBlock = {
   id: string;
   name: string;
   basedOn: BlockBase;
@@ -55,7 +55,7 @@ export type PatternBase = { type: 'block' | 'pattern'; id: string };
 
 export type PatternMeasurements = Partial<Record<MeasurementKey, number>>;
 
-export type JumperGauge = {
+export type PatternGauge = {
   stitches: number;
   rows: number;
   needleMm: number;
@@ -64,18 +64,18 @@ export type JumperGauge = {
 };
 
 // A pattern stores only the measurements it changes from its base.
-export type JumperPattern = {
+export type CustomPattern = {
   id: string;
   name: string;
   basedOn: PatternBase;
   measurements?: PatternMeasurements;
-  gauge?: JumperGauge;
-  sleeveGauge?: JumperGauge;
+  gauge?: PatternGauge;
+  sleeveGauge?: PatternGauge;
 };
 
-export type JumperInputs = Record<MeasurementKey, number> & {
-  gauge: JumperGauge;
-  sleeveGauge: JumperGauge;
+export type PatternInputs = Record<MeasurementKey, number> & {
+  gauge: PatternGauge;
+  sleeveGauge: PatternGauge;
 };
 
 export type PatternPiece = {

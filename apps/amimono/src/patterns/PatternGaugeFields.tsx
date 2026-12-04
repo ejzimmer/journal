@@ -1,13 +1,13 @@
 import { FormControl } from 'shared/controls/FormControl';
 import { GaugeFields } from '../edit/GaugeFields';
-import { JumperGaugeDraft } from './jumperDrafts';
+import { PatternGaugeDraft } from './patternDrafts';
 
 import './PatternGaugeFields.css';
 
 type PatternGaugeFieldsProps = {
   label: string;
-  gauge: JumperGaugeDraft;
-  onChange: (gauge: JumperGaugeDraft) => void;
+  gauge: PatternGaugeDraft;
+  onChange: (gauge: PatternGaugeDraft) => void;
 };
 
 export function PatternGaugeFields({

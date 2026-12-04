@@ -29,7 +29,7 @@ export type YarnDraft = Omit<Yarn, 'colourways' | 'gauges' | 'position'> & {
 
 export type PatternDraft = {
   text: string;
-  jumperPatternId?: string;
+  customPatternId?: string;
 };
 
 export type ProjectDraft = Omit<
@@ -129,8 +129,8 @@ export function convertDraftToFields(draft: ProjectDraft): ProjectFields {
 function createPatternDraft(pattern: ProjectPattern | undefined) {
   return {
     text: pattern?.url || pattern?.name || '',
-    ...(pattern?.jumperPatternId && {
-      jumperPatternId: pattern.jumperPatternId,
+    ...(pattern?.customPatternId && {
+      customPatternId: pattern.customPatternId,
     }),
   };
 }
@@ -141,8 +141,8 @@ function convertPattern(
 ): ProjectPattern | null {
   const pattern = draft.text.trim();
   if (!pattern) return null;
-  if (draft.jumperPatternId && isLinkAllowed) {
-    return { name: pattern, jumperPatternId: draft.jumperPatternId };
+  if (draft.customPatternId && isLinkAllowed) {
+    return { name: pattern, customPatternId: draft.customPatternId };
   }
   if (/^https?:\/\//.test(pattern)) {
     return parseRavelryName(pattern) ?? { url: pattern };

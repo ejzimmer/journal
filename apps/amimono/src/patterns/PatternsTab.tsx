@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Tabs } from 'shared/controls/Tabs';
 import { BodyMeasurementsPanel } from './BodyMeasurementsPanel';
 import { BlocksPanel } from './BlocksPanel';
-import { writeJumperPattern } from './jumperPattern';
+import { writePattern } from './writePattern';
 import { MeasurementDiagram } from './MeasurementDiagram';
 import { PatternPieces } from './PatternPieces';
 import { PatternsPanel } from './PatternsPanel';
@@ -10,9 +10,9 @@ import { MeasurementKey } from './types';
 import { useBlockEditor } from './useBlockEditor';
 import { useBodyMeasurementsEditor } from './useBodyMeasurementsEditor';
 import { usePatternEditor } from './usePatternEditor';
-import { useSavedJumperSets } from './useSavedJumperSets';
+import { useSavedPatternSets } from './useSavedPatternSets';
 
-import './JumpersTab.css';
+import './PatternsTab.css';
 
 type Level = 'bodyMeasurements' | 'blocks' | 'patterns';
 
@@ -22,13 +22,13 @@ const LEVEL_TABS: { id: Level; label: string }[] = [
   { id: 'patterns', label: 'Patterns' },
 ];
 
-type JumpersTabProps = {
+type PatternsTabProps = {
   openedPatternId?: string;
 };
 
-export function JumpersTab({ openedPatternId }: JumpersTabProps) {
+export function PatternsTab({ openedPatternId }: PatternsTabProps) {
   const { sets, saveBodyMeasurements, saveBlock, savePattern } =
-    useSavedJumperSets();
+    useSavedPatternSets();
   const bodyMeasurementsEditor = useBodyMeasurementsEditor(
     sets,
     saveBodyMeasurements,
@@ -43,13 +43,13 @@ export function JumpersTab({ openedPatternId }: JumpersTabProps) {
   const inputs = level === 'patterns' ? patternEditor.inputs : undefined;
 
   return (
-    <div className="jumpers-tab">
-      <section className="jumper-drafter" aria-label="Jumper drafter">
+    <div className="patterns-tab">
+      <section className="pattern-drafter" aria-label="Pattern drafter">
         <Tabs
           tabs={LEVEL_TABS}
           selectedTab={level}
           onSelectTab={setLevel}
-          label="Jumper drafter"
+          label="Pattern drafter"
           className="drafter-levels"
         >
           <div className="drafter-layout">
@@ -77,7 +77,7 @@ export function JumpersTab({ openedPatternId }: JumpersTabProps) {
           </div>
         </Tabs>
       </section>
-      {inputs && <PatternPieces pieces={writeJumperPattern(inputs)} />}
+      {inputs && <PatternPieces pieces={writePattern(inputs)} />}
     </div>
   );
 }

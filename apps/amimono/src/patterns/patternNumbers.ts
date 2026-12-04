@@ -4,7 +4,7 @@ import {
   planTwoRateShaping,
   ShapingRate,
 } from './shaping';
-import { JumperInputs } from './types';
+import { PatternInputs } from './types';
 
 export const RIBBING_CM = 5;
 export const FRONT_NECK_DEPTH_CM = 9;
@@ -13,7 +13,7 @@ const FIRST_ARMHOLE_BIND_OFF_CM = 2.5;
 const SECOND_ARMHOLE_BIND_OFF_CM = 1.25;
 const SHOULDER_ROWS_ON_NECK_SIDE = 2;
 
-export type JumperNumbers = {
+export type PatternNumbers = {
   castOnStitches: number;
   straightCm: number;
   waistStitches: number;
@@ -42,7 +42,7 @@ function roundUpToMultiple(value: number, multiple: number) {
   return Math.ceil(value / multiple) * multiple;
 }
 
-export function calculateJumperNumbers(inputs: JumperInputs): JumperNumbers {
+export function calculatePatternNumbers(inputs: PatternInputs): PatternNumbers {
   const stitchesPerCm = inputs.gauge.stitches / 10;
   const rowsPerCm = inputs.gauge.rows / 10;
   const convertCmToStitches = (cm: number) => cm * stitchesPerCm;

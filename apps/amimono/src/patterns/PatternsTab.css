@@ -1,4 +1,4 @@
-.jumpers-tab {
+.patterns-tab {
   --muted-colour: hsl(0 0% 38%);
   --changed-colour: color-mix(in oklch, var(--wool-colour) 85%, black);
   --changed-text-colour: color-mix(in oklch, var(--wool-colour) 60%, black);
@@ -8,7 +8,7 @@
   gap: 24px;
   max-width: 1120px;
 
-  .jumper-drafter {
+  .pattern-drafter {
     padding: 16px 24px 20px;
     border-radius: 16px;
     background: white;
