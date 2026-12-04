@@ -6,7 +6,7 @@ import { SingleValueInput } from './SingleValueInput';
 import { MultiValueInput } from './MultiValueInput';
 
 import './Combobox.css';
-import { isSelected } from './utils';
+import { createOptionElementId, isSelected } from './utils';
 import { Popover } from './Popover';
 import { useClickOutside } from './useClickOutside';
 import { useKeyboardNavigation } from './useKeyboardNavigation';
@@ -149,6 +149,14 @@ export function Combobox<T extends OptionType>({
     if (option) updateValue(option);
   };
 
+  const highlightedIndex = highlightedOption
+    ? displayedOptions.indexOf(highlightedOption)
+    : -1;
+  const activeOptionId =
+    popoverState === 'open' && highlightedIndex !== -1
+      ? createOptionElementId(popoverId, highlightedIndex)
+      : undefined;
+
   return (
     <div className="combobox-field">
       {label && (
@@ -171,6 +179,7 @@ export function Combobox<T extends OptionType>({
             id={inputId}
             popoverId={popoverId}
             isPopoverOpen={popoverState === 'open'}
+            activeOptionId={activeOptionId}
             onKeyDown={handleKeyDown}
             onClick={togglePopover}
             Value={Value}
@@ -197,6 +206,7 @@ export function Combobox<T extends OptionType>({
             id={inputId}
             popoverId={popoverId}
             isPopoverOpen={popoverState === 'open'}
+            activeOptionId={activeOptionId}
             onKeyDown={handleKeyDown}
             onClick={togglePopover}
             size={inputSize}

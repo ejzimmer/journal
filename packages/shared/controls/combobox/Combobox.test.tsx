@@ -140,8 +140,9 @@ describe('Combobox', () => {
           expect(
             screen.getAllByRole('option').map((option) => option.textContent),
           ).toEqual(['apple', 'orange', 'grape', 'grapefruit']);
-          expect(screen.getByRole('option', { name: 'grape' })).toHaveClass(
-            'highlighted',
+          expect(screen.getByRole('combobox')).toHaveAttribute(
+            'aria-activedescendant',
+            screen.getByRole('option', { name: 'grape' }).id,
           );
         });
 
@@ -498,12 +499,10 @@ describe('Combobox', () => {
 
         await user.type(input, 'gr');
 
-        expect(screen.getByRole('option', { name: 'grape' })).toHaveClass(
-          'highlighted',
+        expect(screen.getByRole('combobox')).toHaveAttribute(
+          'aria-activedescendant',
+          screen.getByRole('option', { name: 'grape' }).id,
         );
-        expect(
-          screen.getByRole('option', { name: 'grapefruit' }),
-        ).not.toHaveClass('highlighted');
 
         await user.type(input, '{Enter}');
 
@@ -537,12 +536,9 @@ describe('Combobox', () => {
         );
 
         await user.type(screen.getByRole('combobox'), 'gr');
-
-        expect(screen.getByRole('option', { name: 'grape' })).not.toHaveClass(
-          'highlighted',
-        );
-        expect(screen.getByRole('option', { name: 'grapefruit' })).toHaveClass(
-          'highlighted',
+        expect(screen.getByRole('combobox')).toHaveAttribute(
+          'aria-activedescendant',
+          screen.getByRole('option', { name: 'grapefruit' }).id,
         );
       });
 
@@ -555,9 +551,10 @@ describe('Combobox', () => {
 
           await user.type(input, 'gr{ArrowDown}');
 
-          expect(
-            screen.getByRole('option', { name: 'grapefruit' }),
-          ).toHaveClass('highlighted');
+          expect(screen.getByRole('combobox')).toHaveAttribute(
+            'aria-activedescendant',
+            screen.getByRole('option', { name: 'grapefruit' }).id,
+          );
 
           await user.type(input, '{Enter}');
 

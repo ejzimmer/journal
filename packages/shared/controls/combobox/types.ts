@@ -62,6 +62,7 @@ export type SearchInputProps = {
   value: string;
   popoverId: string;
   isPopoverOpen: boolean;
+  activeOptionId?: string;
   onKeyDown: (event: React.KeyboardEvent) => void;
   onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
   onClick: (event: React.MouseEvent) => void;

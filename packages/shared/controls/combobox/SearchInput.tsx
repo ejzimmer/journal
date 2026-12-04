@@ -8,6 +8,7 @@ export function SearchInput({
   onClick,
   popoverId,
   isPopoverOpen,
+  activeOptionId,
   size,
   ariaLabel,
   autoFocus,
@@ -18,6 +19,7 @@ export function SearchInput({
       role="combobox"
       aria-controls={popoverId}
       aria-expanded={isPopoverOpen}
+      aria-activedescendant={activeOptionId}
       onKeyDown={onKeyDown}
       value={value}
       onChange={onChange}

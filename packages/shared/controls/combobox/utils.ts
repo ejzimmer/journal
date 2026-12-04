@@ -1,5 +1,8 @@
 import { OptionType } from './types';
 
+export const createOptionElementId = (popoverId: string, index: number) =>
+  `${popoverId}-option-${index}`;
+
 export const isSelected = <T extends OptionType>({
   value,
   option,

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { OptionType } from './types';
-import { isSelected } from './utils';
+import { createOptionElementId, isSelected } from './utils';
 import { PopoverPlacement } from './usePopoverPlacement';
 
 type PopoverProps<T> = {
@@ -61,11 +61,12 @@ export function Popover<T extends OptionType>({
     >
       {options.length ? (
         <ul className="options">
-          {options.map((option) => {
+          {options.map((option, index) => {
             const isHighlighted = option === highlightedOption;
             return (
               <li
                 key={option.id}
+                id={createOptionElementId(popoverId, index)}
                 ref={isHighlighted ? highlightedRef : undefined}
                 role="option"
                 aria-selected={
