@@ -1,0 +1,12 @@
+dialog.modal.written-pattern-overlay {
+  width: min(760px, 100vw);
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 20px;
+  }
+
+  .pattern-pieces {
+    padding: 0;
+  }
+}

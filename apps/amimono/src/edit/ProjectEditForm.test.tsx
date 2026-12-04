@@ -87,7 +87,7 @@ describe('editing a project', () => {
           { name: 'Knitting' },
         ),
       ).toBeChecked();
-      expect(screen.getByRole('textbox', { name: 'Pattern' })).toHaveValue(
+      expect(screen.getByRole('combobox', { name: 'Pattern' })).toHaveValue(
         'https://www.ravelry.com/patterns/library/telja-cardigan',
       );
       expect(screen.getByRole('combobox', { name: 'Yarn name' })).toHaveValue(
@@ -260,7 +260,7 @@ describe('editing a project', () => {
       await openEditForm(user, 'Hat');
 
       await user.type(
-        screen.getByRole('textbox', { name: 'Pattern' }),
+        screen.getByRole('combobox', { name: 'Pattern' }),
         'Fair Isle tam',
       );
       await user.click(screen.getByRole('button', { name: 'Add yarn' }));
@@ -282,7 +282,7 @@ describe('editing a project', () => {
         await openEditForm(user, 'Hat');
 
         await user.type(
-          screen.getByRole('textbox', { name: 'Pattern' }),
+          screen.getByRole('combobox', { name: 'Pattern' }),
           'https://www.ravelry.com/patterns/library/lucca-hat',
         );
         await user.click(screen.getByRole('button', { name: 'Save changes' }));
@@ -302,7 +302,7 @@ describe('editing a project', () => {
         await openEditForm(user, 'Hat');
 
         await user.type(
-          screen.getByRole('textbox', { name: 'Pattern' }),
+          screen.getByRole('combobox', { name: 'Pattern' }),
           'https://example.com/tam',
         );
         await user.click(screen.getByRole('button', { name: 'Save changes' }));

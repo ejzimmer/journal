@@ -33,9 +33,11 @@ export type PatternGaugeKey = 'gauge' | 'sleeveGauge';
 export function usePatternEditor(
   sets: SavedJumperSets,
   savePattern: (pattern: JumperPattern) => void,
+  initialPatternId?: string,
 ) {
   const { savedSets, selectedId, selected, selectSet } = useSavedSetSelection(
     sets.patterns,
+    initialPatternId,
   );
   const [chosenNewBase, setChosenNewBase] = useState<PatternBase>();
   const [editedDraft, setDraft] = useState<PatternDraft>();

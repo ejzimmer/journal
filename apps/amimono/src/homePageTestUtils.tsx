@@ -6,6 +6,7 @@ import { FirebaseContext } from 'shared/FirebaseContext';
 import { createMockFirebaseContext } from 'shared/mockFirebase';
 
 export function renderHomePage(seed: Record<string, unknown>) {
+  window.history.replaceState(null, '', '/');
   const user = userEvent.setup();
   render(
     <FirebaseContext.Provider value={createMockFirebaseContext(seed)}>

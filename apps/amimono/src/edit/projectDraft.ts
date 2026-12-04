@@ -1,5 +1,12 @@
 import { sortByPosition } from 'shared/drag-and-drop/utils';
-import { Colourway, Gauge, Project, Yarn } from '../projects/types';
+import { canLinkCustomPattern } from '../projects/canLinkCustomPattern';
+import {
+  Colourway,
+  Gauge,
+  Project,
+  ProjectPattern,
+  Yarn,
+} from '../projects/types';
 import { parseRavelryName } from '../projects/parseRavelryName';
 
 // Number inputs hold strings so a half-typed value stays as typed, optional
@@ -20,11 +27,16 @@ export type YarnDraft = Omit<Yarn, 'colourways' | 'gauges' | 'position'> & {
   gauges: GaugeDraft[];
 };
 
+export type PatternDraft = {
+  text: string;
+  jumperPatternId?: string;
+};
+
 export type ProjectDraft = Omit<
   Project,
   'description' | 'pattern' | 'yarns'
 > & {
-  pattern: string;
+  pattern: PatternDraft;
   yarns: YarnDraft[];
 };
 
@@ -80,7 +92,7 @@ export function createYarnDraft(): YarnDraft {
 export function createProjectDraft(project: Project): ProjectDraft {
   return {
     ...project,
-    pattern: project.pattern?.url || project.pattern?.name || '',
+    pattern: createPatternDraft(project.pattern),
     yarns: sortByPosition(Object.values(project.yarns ?? {})).map((yarn) => ({
       ...yarn,
       colourways: sortByPosition(Object.values(yarn.colourways ?? {})).map(
@@ -105,15 +117,33 @@ export function convertDraftToFields(draft: ProjectDraft): ProjectFields {
   return {
     type: draft.type,
     craft: draft.craft ?? null,
-    pattern: convertPattern(draft.pattern),
+    pattern: convertPattern(
+      draft.pattern,
+      canLinkCustomPattern(draft.type, draft.craft),
+    ),
     yarns: convertYarns(draft.yarns),
     recipientId: (draft.type === 'socks' && draft.recipientId) || null,
   };
 }
 
-function convertPattern(draft: string) {
-  const pattern = draft.trim();
+function createPatternDraft(pattern: ProjectPattern | undefined) {
+  return {
+    text: pattern?.url || pattern?.name || '',
+    ...(pattern?.jumperPatternId && {
+      jumperPatternId: pattern.jumperPatternId,
+    }),
+  };
+}
+
+function convertPattern(
+  draft: PatternDraft,
+  isLinkAllowed: boolean,
+): ProjectPattern | null {
+  const pattern = draft.text.trim();
   if (!pattern) return null;
+  if (draft.jumperPatternId && isLinkAllowed) {
+    return { name: pattern, jumperPatternId: draft.jumperPatternId };
+  }
   if (/^https?:\/\//.test(pattern)) {
     return parseRavelryName(pattern) ?? { url: pattern };
   }

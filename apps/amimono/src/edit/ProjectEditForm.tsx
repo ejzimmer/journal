@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react';
-import { FormControl } from 'shared/controls/FormControl';
 
 import './ProjectEditForm.css';
+import { canLinkCustomPattern } from '../projects/canLinkCustomPattern';
 import { ListKey, Project } from '../projects/types';
 import { useProjectActions } from '../projects/useProjectActions';
 import { CraftPicker } from './CraftPicker';
@@ -11,6 +11,7 @@ import {
   createProjectDraft,
   ProjectDraft,
 } from './projectDraft';
+import { PatternPicker } from './PatternPicker';
 import { RecipientPicker } from './RecipientPicker';
 import { TypePicker } from './TypePicker';
 import { YarnFieldList } from './YarnFieldList';
@@ -60,9 +61,9 @@ export function ProjectEditForm({
           onChange={(recipientId) => updateDraft({ recipientId })}
         />
       )}
-      <FormControl
-        label="Pattern"
-        value={draft.pattern}
+      <PatternPicker
+        pattern={draft.pattern}
+        canLinkCustomPattern={canLinkCustomPattern(draft.type, draft.craft)}
         onChange={(pattern) => updateDraft({ pattern })}
       />
       <YarnFieldList

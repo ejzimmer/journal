@@ -1,31 +1,35 @@
-import { useState } from 'react';
+import { useEffect } from 'react';
 import { AppUpdateButton } from 'shared/AppUpdateButton';
 import { Tab, Tabs } from 'shared/controls/Tabs';
 import { DrawerPage } from 'shared/drawer/DrawerPage';
 
 import './HomePage.css';
 import { JumpersTab } from './jumpers/JumpersTab';
+import { createTabHref, TabId } from './navigation/routes';
+import { useRoute } from './navigation/useRoute';
 import { ProjectsTab } from './ProjectsTab';
 import { SockPlanner } from './sockPlanner/SockPlanner';
 import { YARN_COLOUR_PROPERTIES } from './yarnBowl/utils';
 
-type TabId = 'projects' | 'socks' | 'jumpers';
-
 const TAB_CONTENTS: Record<TabId, () => React.ReactElement> = {
   projects: ProjectsTab,
   socks: SockPlanner,
-  jumpers: JumpersTab,
+  patterns: JumpersTab,
 };
 
 const TABS: Tab<TabId>[] = [
   { id: 'projects', label: 'Projects' },
   { id: 'socks', label: 'Socks' },
-  { id: 'jumpers', label: 'Jumpers' },
+  { id: 'patterns', label: 'Patterns' },
 ];
 
 export function HomePage() {
-  const [selectedTab, setSelectedTab] = useState<TabId>('projects');
+  const { tab: selectedTab, patternId } = useRoute();
   const SelectedTab = TAB_CONTENTS[selectedTab];
+
+  useEffect(() => {
+    if (patternId) window.scrollTo({ top: 0 });
+  }, [patternId]);
 
   return (
     <DrawerPage>
@@ -35,10 +39,10 @@ export function HomePage() {
         <Tabs
           tabs={TABS}
           selectedTab={selectedTab}
-          onSelectTab={setSelectedTab}
+          onSelectTab={(tab) => (window.location.hash = createTabHref(tab))}
           label="Amimono"
         >
-          <SelectedTab />
+          <SelectedTab key={patternId} />
         </Tabs>
       </main>
     </DrawerPage>
