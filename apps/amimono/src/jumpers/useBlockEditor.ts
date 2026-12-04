@@ -74,6 +74,7 @@ export function useBlockEditor(
     const rowDraft = rowDrafts[key];
     const resetTarget = findResetTarget(key);
     const totalCm = calculateDisplayedTotal(key, rowDraft);
+    const resetTotalCm = calculateDisplayedTotal(key, resetTarget);
     return {
       draft: rowDraft,
       automaticTotalCm: calculateEasedTotal(
@@ -84,7 +85,7 @@ export function useBlockEditor(
       displayedTotal: totalCm === undefined ? '' : String(totalCm),
       isEaseChanged:
         parseNumber(rowDraft.easeCm) !== parseNumber(resetTarget.easeCm),
-      isTotalChanged: totalCm !== calculateDisplayedTotal(key, resetTarget),
+      isTotalChanged: resetTotalCm !== undefined && totalCm !== resetTotalCm,
     };
   };
 

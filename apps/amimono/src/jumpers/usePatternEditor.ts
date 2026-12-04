@@ -107,6 +107,7 @@ export function usePatternEditor(
     },
     values,
     isMeasurementChanged: (key: MeasurementKey) =>
+      baseMeasurements[key] !== undefined &&
       parseNumber(values[key]) !== baseMeasurements[key],
     setMeasurement: (key: MeasurementKey, value: string) =>
       setMeasurementsDraft({ ...draft.measurements, [key]: value }),
