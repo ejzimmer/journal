@@ -1,12 +1,10 @@
+import { createPatternHref } from '../navigation/routes';
+
 type CustomPatternLinkProps = {
+  id: string;
   name: string;
-  onClick: () => void;
 };
 
-export function CustomPatternLink({ name, onClick }: CustomPatternLinkProps) {
-  return (
-    <button className="custom-pattern-link" onClick={onClick}>
-      {name}
-    </button>
-  );
+export function CustomPatternLink({ id, name }: CustomPatternLinkProps) {
+  return <a href={createPatternHref(id)}>{name}</a>;
 }

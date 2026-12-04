@@ -81,17 +81,17 @@ describe('a project linked to a saved jumper pattern', () => {
       await linkPattern(user, 'Hooded pullover');
       await openDetails(user);
 
-      await user.click(screen.getByRole('button', { name: 'Hooded pullover' }));
+      await user.click(screen.getByRole('link', { name: 'Hooded pullover' }));
 
+      expect(
+        await screen.findByRole('combobox', { name: 'Patterns' }),
+      ).toHaveValue('hooded');
       expect(
         within(screen.getByRole('tablist', { name: 'Amimono' })).getByRole(
           'tab',
           { name: 'Patterns' },
         ),
       ).toHaveAttribute('aria-selected', 'true');
-      expect(screen.getByRole('combobox', { name: 'Patterns' })).toHaveValue(
-        'hooded',
-      );
     });
 
     it('shows the written pattern in an overlay', async () => {

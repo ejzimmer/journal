@@ -2,14 +2,4 @@
   display: flex;
   align-items: center;
   gap: 6px;
-
-  .custom-pattern-link {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--link-colour);
-    font: inherit;
-    text-decoration: underline;
-    cursor: pointer;
-  }
 }
