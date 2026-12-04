@@ -52,6 +52,12 @@ const jumperBlocks: Record<string, JumperBlock> = {
     basedOn: { type: 'block', id: 'pullover' },
     measurements: { hemToArmhole: { totalCm: 38 } },
   },
+  sketch: {
+    id: 'sketch',
+    name: 'Sketch',
+    basedOn: { type: 'bodyMeasurements', id: 'erin' },
+    measurements: { bust: { easeCm: 5 } },
+  },
 };
 
 const jumperPatterns: Record<string, JumperPattern> = {
@@ -185,6 +191,27 @@ describe('JumpersTab', () => {
 
           expect(getMeasurement('Bust')).toHaveValue(120);
         });
+
+        it('marks it as changed', async () => {
+          const { user } = renderJumpersTab();
+          await openBlock(user, 'Pullover');
+
+          await replaceMeasurement(user, 'Bust', '120');
+
+          expect(getMeasurement('Bust')).toHaveClass('changed');
+        });
+      });
+
+      describe('when a measurement with no body measurement is typed in', () => {
+        it('doesn’t mark it as changed', async () => {
+          const { user } = renderJumpersTab();
+          await openBlock(user, 'Pullover');
+
+          await replaceMeasurement(user, 'Cross chest', '45');
+
+          expect(getMeasurement('Cross chest')).toHaveValue(45);
+          expect(getMeasurement('Cross chest')).not.toHaveClass('changed');
+        });
       });
     });
 
@@ -304,6 +331,28 @@ describe('JumpersTab', () => {
           screen.getByRole('combobox', { name: 'Patterns' }),
         ).toHaveDisplayValue('Striped cardigan');
         expect(getMeasurement('Hem to armhole')).toHaveValue(38);
+      });
+    });
+
+    describe('when its base block has no value for a measurement', () => {
+      describe('and one is typed in', () => {
+        it('doesn’t mark it as changed', async () => {
+          const { user } = renderJumpersTab();
+          await openPatterns(user);
+          await user.selectOptions(
+            screen.getByRole('combobox', { name: 'Patterns' }),
+            'New pattern',
+          );
+          await user.selectOptions(
+            screen.getByRole('combobox', { name: 'Based on' }),
+            'Sketch',
+          );
+
+          await replaceMeasurement(user, 'Cross chest', '45');
+
+          expect(getMeasurement('Cross chest')).toHaveValue(45);
+          expect(getMeasurement('Cross chest')).not.toHaveClass('changed');
+        });
       });
     });
   });

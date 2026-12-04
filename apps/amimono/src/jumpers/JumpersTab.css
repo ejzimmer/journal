@@ -1,7 +1,7 @@
 .jumpers-tab {
   --muted-colour: hsl(0 0% 38%);
-  --changed-colour: hsl(335 80% 62%);
-  --changed-text-colour: hsl(335 70% 45%);
+  --changed-colour: color-mix(in oklch, var(--wool-colour) 85%, black);
+  --changed-text-colour: color-mix(in oklch, var(--wool-colour) 60%, black);
 
   display: flex;
   flex-direction: column;
