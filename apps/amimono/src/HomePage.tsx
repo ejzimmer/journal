@@ -21,7 +21,7 @@ const TAB_CONTENTS: Record<TabId, () => React.ReactElement> = {
 const TABS: Tab<TabId>[] = [
   { id: 'projects', label: 'Projects' },
   { id: 'socks', label: 'Socks' },
-  { id: 'jumpers', label: 'Jumpers' },
+  { id: 'jumpers', label: 'Patterns' },
 ];
 
 export function HomePage() {

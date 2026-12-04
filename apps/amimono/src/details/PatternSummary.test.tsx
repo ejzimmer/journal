@@ -76,17 +76,19 @@ async function openDetails(user: UserEvent) {
 
 describe('a project linked to a saved jumper pattern', () => {
   describe('in the project details', () => {
-    it('opens the pattern on the Jumpers tab', async () => {
+    it('opens the pattern on the Patterns tab', async () => {
       const { user } = renderHomePage(seed);
       await linkPattern(user, 'Hooded pullover');
       await openDetails(user);
 
       await user.click(screen.getByRole('button', { name: 'Hooded pullover' }));
 
-      expect(screen.getByRole('tab', { name: 'Jumpers' })).toHaveAttribute(
-        'aria-selected',
-        'true',
-      );
+      expect(
+        within(screen.getByRole('tablist', { name: 'Amimono' })).getByRole(
+          'tab',
+          { name: 'Patterns' },
+        ),
+      ).toHaveAttribute('aria-selected', 'true');
       expect(screen.getByRole('combobox', { name: 'Patterns' })).toHaveValue(
         'hooded',
       );
