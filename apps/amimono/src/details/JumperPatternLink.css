@@ -1,0 +1,15 @@
+.jumper-pattern-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  .link-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--link-colour);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}

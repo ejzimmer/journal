@@ -5,6 +5,7 @@ import { DrawerPage } from 'shared/drawer/DrawerPage';
 
 import './HomePage.css';
 import { JumpersTab } from './jumpers/JumpersTab';
+import { JumperPatternNavigationContext } from './navigation/JumperPatternNavigation';
 import { ProjectsTab } from './ProjectsTab';
 import { SockPlanner } from './sockPlanner/SockPlanner';
 import { YARN_COLOUR_PROPERTIES } from './yarnBowl/utils';
@@ -25,7 +26,18 @@ const TABS: Tab<TabId>[] = [
 
 export function HomePage() {
   const [selectedTab, setSelectedTab] = useState<TabId>('projects');
+  const [openedJumperPatternId, setOpenedJumperPatternId] = useState<string>();
   const SelectedTab = TAB_CONTENTS[selectedTab];
+
+  const selectTab = (tab: TabId) => {
+    setSelectedTab(tab);
+    setOpenedJumperPatternId(undefined);
+  };
+  const openJumperPattern = (id: string) => {
+    setSelectedTab('jumpers');
+    setOpenedJumperPatternId(id);
+    window.scrollTo({ top: 0 });
+  };
 
   return (
     <DrawerPage>
@@ -35,10 +47,14 @@ export function HomePage() {
         <Tabs
           tabs={TABS}
           selectedTab={selectedTab}
-          onSelectTab={setSelectedTab}
+          onSelectTab={selectTab}
           label="Amimono"
         >
-          <SelectedTab />
+          <JumperPatternNavigationContext.Provider
+            value={{ openedJumperPatternId, openJumperPattern }}
+          >
+            <SelectedTab />
+          </JumperPatternNavigationContext.Provider>
         </Tabs>
       </main>
     </DrawerPage>

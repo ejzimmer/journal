@@ -57,11 +57,17 @@ export type Yarn = {
   position: number;
 };
 
+export type ProjectPattern = {
+  name?: string;
+  url?: string;
+  jumperPatternId?: string;
+};
+
 export type Project = BaseProject & {
   category: typeof PROJECT_CATEGORY;
   type: ProjectType;
   craft?: Craft;
-  pattern?: { name?: string; url?: string };
+  pattern?: ProjectPattern;
   yarns?: Record<string, Yarn>;
   subtasks?: Record<string, Subtask>;
   socks?: SockProgress;

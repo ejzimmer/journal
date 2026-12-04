@@ -1,6 +1,7 @@
 import './ProjectDetails.css';
 import { Project } from '../projects/types';
 import { sortByPosition } from 'shared/drag-and-drop/utils';
+import { PatternLink } from './PatternLink';
 import { YarnSummary } from './YarnSummary';
 
 type ProjectDetailsProps = {
@@ -9,18 +10,10 @@ type ProjectDetailsProps = {
 
 export function ProjectDetails({ project }: ProjectDetailsProps) {
   const { pattern, yarns } = project;
-  const patternName = pattern?.name || pattern?.url;
 
   return (
     <div className="project-details">
-      {patternName &&
-        (pattern?.url ? (
-          <a href={pattern.url} target="_blank" rel="noreferrer">
-            {patternName}
-          </a>
-        ) : (
-          <span>{patternName}</span>
-        ))}
+      {(pattern?.name || pattern?.url) && <PatternLink pattern={pattern} />}
       {yarns && (
         <div className="yarns">
           {sortByPosition(Object.values(yarns)).map((yarn) => (

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Tabs } from 'shared/controls/Tabs';
+import { useJumperPatternNavigation } from '../navigation/JumperPatternNavigation';
 import { BodyMeasurementsPanel } from './BodyMeasurementsPanel';
 import { BlocksPanel } from './BlocksPanel';
 import { writeJumperPattern } from './jumperPattern';
@@ -25,13 +26,20 @@ const LEVEL_TABS: { id: Level; label: string }[] = [
 export function JumpersTab() {
   const { sets, saveBodyMeasurements, saveBlock, savePattern } =
     useSavedJumperSets();
+  const { openedJumperPatternId } = useJumperPatternNavigation();
   const bodyMeasurementsEditor = useBodyMeasurementsEditor(
     sets,
     saveBodyMeasurements,
   );
   const blockEditor = useBlockEditor(sets, saveBlock);
-  const patternEditor = usePatternEditor(sets, savePattern);
-  const [level, setLevel] = useState<Level>('bodyMeasurements');
+  const patternEditor = usePatternEditor(
+    sets,
+    savePattern,
+    openedJumperPatternId,
+  );
+  const [level, setLevel] = useState<Level>(
+    openedJumperPatternId ? 'patterns' : 'bodyMeasurements',
+  );
   const [focusedMeasurement, setFocusedMeasurement] =
     useState<MeasurementKey>('bust');
   const inputs = level === 'patterns' ? patternEditor.inputs : undefined;
