@@ -1,9 +1,9 @@
-.saved-pattern {
+.custom-pattern {
   display: flex;
   align-items: center;
   gap: 6px;
 
-  .pattern-link {
+  .custom-pattern-link {
     padding: 0;
     border: 0;
     background: none;

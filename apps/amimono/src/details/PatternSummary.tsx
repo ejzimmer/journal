@@ -1,5 +1,5 @@
 import { ProjectPattern } from '../projects/types';
-import { SavedPattern } from './SavedPattern';
+import { CustomPattern } from './CustomPattern';
 
 type PatternSummaryProps = {
   pattern: ProjectPattern;
@@ -9,7 +9,7 @@ export function PatternSummary({ pattern }: PatternSummaryProps) {
   const name = pattern.name || pattern.url;
 
   if (pattern.jumperPatternId) {
-    return <SavedPattern id={pattern.jumperPatternId} name={name} />;
+    return <CustomPattern id={pattern.jumperPatternId} name={name} />;
   }
   if (pattern.url) {
     return (

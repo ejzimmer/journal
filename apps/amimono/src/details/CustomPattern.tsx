@@ -1,16 +1,16 @@
 import { useSavedJumperSets } from '../jumpers/useSavedJumperSets';
 import { useJumperPatternNavigation } from '../navigation/JumperPatternNavigation';
-import { PatternLink } from './PatternLink';
+import { CustomPatternLink } from './CustomPatternLink';
 import { WrittenPatternOverlay } from './WrittenPatternOverlay';
 
-import './SavedPattern.css';
+import './CustomPattern.css';
 
-type SavedPatternProps = {
+type CustomPatternProps = {
   id: string;
   name?: string;
 };
 
-export function SavedPattern({ id, name }: SavedPatternProps) {
+export function CustomPattern({ id, name }: CustomPatternProps) {
   const { sets } = useSavedJumperSets();
   const { openJumperPattern } = useJumperPatternNavigation();
   const pattern = sets.patterns[id];
@@ -18,8 +18,11 @@ export function SavedPattern({ id, name }: SavedPatternProps) {
   if (!pattern) return <span>{name}</span>;
 
   return (
-    <div className="saved-pattern">
-      <PatternLink name={pattern.name} onClick={() => openJumperPattern(id)} />
+    <div className="custom-pattern">
+      <CustomPatternLink
+        name={pattern.name}
+        onClick={() => openJumperPattern(id)}
+      />
       <WrittenPatternOverlay pattern={pattern} sets={sets} />
     </div>
   );
