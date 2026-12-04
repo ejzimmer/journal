@@ -63,6 +63,10 @@ export function MeasurementDiagram({
   );
 }
 
-function MeasurementLine({ line: [x1, y1, x2, y2] }: { line: Line }) {
+type MeasurementLineProps = {
+  line: Line;
+};
+
+function MeasurementLine({ line: [x1, y1, x2, y2] }: MeasurementLineProps) {
   return <line className="measurement-line" x1={x1} y1={y1} x2={x2} y2={y2} />;
 }
