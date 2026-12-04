@@ -6,8 +6,7 @@ import {
   Subtask,
   PROJECT_CATEGORY,
 } from '../projects/types';
-import { writeJumperPattern } from '../jumpers/jumperPattern';
-import { JumperInputs, JumperPattern } from '../jumpers/types';
+import { BodyMeasurements, JumperBlock, JumperPattern } from '../jumpers/types';
 import { Recipient } from '../sockPlanner/types';
 import { StoredYarn } from '../yarnBowl/types';
 
@@ -202,40 +201,71 @@ const socks = Object.fromEntries(
   ),
 );
 
-const exampleJumperInputs: JumperInputs = {
-  neckWidth: 21,
-  crossChest: 43,
-  armholeDepth: 23,
-  hemToArmhole: 41,
-  waistToHip: 28,
-  bust: { cm: 101.5, source: 'body', easeCm: 5 },
-  waist: { cm: 86, source: 'body', easeCm: 12.5 },
-  hips: { cm: 105, source: 'body', easeCm: 10 },
-  biceps: { cm: 29, source: 'body', easeCm: 5 },
-  wrist: { cm: 16, source: 'body', easeCm: 7.5 },
-  wristToUnderarm: 50,
-  neckToBackOfHead: 7,
-  hoodWidth: 33,
-  hoodHeight: { cm: 32, source: 'body', easeCm: 5 },
-  hoodDepth: { cm: 47, source: 'body', easeCm: 10 },
-  gauge: { stitches: 22, rows: 29, needleMm: 4.5, yarn: 'grey' },
-  sleeveGauge: { stitches: 24, rows: 31, needleMm: 4 },
-  capTopPercent: 30,
+const bodyMeasurements: Record<string, BodyMeasurements> = {
+  erin: {
+    id: 'erin',
+    name: 'erin',
+    measurements: {
+      bust: 101.5,
+      waist: 86,
+      hips: 105,
+      waistToHip: 28,
+      biceps: 29,
+      wrist: 16,
+      wristToUnderarm: 50,
+      hoodHeight: 32,
+      hoodDepth: 47,
+      neckToBackOfHead: 7,
+      neckWidth: 21,
+    },
+  },
 };
 
-const jumpers: Record<string, JumperPattern> = {
+const jumperBlocks: Record<string, JumperBlock> = {
+  'basic-pullover': {
+    id: 'basic-pullover',
+    name: 'Basic pullover',
+    basedOn: { type: 'bodyMeasurements', id: 'erin' },
+    measurements: {
+      bust: { easeCm: 5 },
+      waist: { easeCm: 12.5 },
+      hips: { easeCm: 10 },
+      biceps: { easeCm: 5 },
+      wrist: { easeCm: 7.5 },
+      hoodHeight: { easeCm: 5 },
+      hoodDepth: { easeCm: 10 },
+      crossChest: { totalCm: 43 },
+      armholeDepth: { totalCm: 23 },
+      hemToArmhole: { totalCm: 41 },
+      hoodWidth: { totalCm: 33 },
+      capTopPercent: { totalCm: 30 },
+    },
+  },
+  'basic-cardigan': {
+    id: 'basic-cardigan',
+    name: 'Basic cardigan',
+    basedOn: { type: 'block', id: 'basic-pullover' },
+    measurements: { bust: { easeCm: 8, totalCm: 109.5 } },
+  },
+};
+
+const jumperPatterns: Record<string, JumperPattern> = {
   'hooded-cardigan': {
     id: 'hooded-cardigan',
     name: 'Hooded cardigan',
-    inputs: exampleJumperInputs,
-    pieces: writeJumperPattern(exampleJumperInputs),
+    basedOn: { type: 'block', id: 'basic-cardigan' },
+    measurements: { hemToArmhole: 38 },
+    gauge: { stitches: 22, rows: 29, needleMm: 4.5, yarn: 'grey' },
+    sleeveGauge: { stitches: 24, rows: 31, needleMm: 4 },
   },
 };
 
 export const seedData: Record<string, unknown> = {
   projects,
   socks,
-  jumpers,
+  bodyMeasurements,
+  jumperBlocks,
+  jumperPatterns,
   lists,
   yarn: { '2026': yarn },
 };

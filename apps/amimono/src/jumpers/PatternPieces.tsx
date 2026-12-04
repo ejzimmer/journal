@@ -1,12 +1,14 @@
 import { PatternPiece } from './types';
 
+import './PatternPieces.css';
+
 type PatternPiecesProps = {
   pieces: PatternPiece[];
 };
 
 export function PatternPieces({ pieces }: PatternPiecesProps) {
   return (
-    <div className="pattern-pieces">
+    <section className="pattern-pieces" aria-label="Written pattern">
       {pieces.map(({ name, steps }) => (
         <section key={name} className="pattern-piece" aria-label={name}>
           <h3>{name}</h3>
@@ -17,6 +19,6 @@ export function PatternPieces({ pieces }: PatternPiecesProps) {
           </ol>
         </section>
       ))}
-    </div>
+    </section>
   );
 }

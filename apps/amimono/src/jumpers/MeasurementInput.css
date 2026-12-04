@@ -1,0 +1,19 @@
+.form-control input.measurement-input {
+  width: 72px;
+  padding: 4px 6px;
+  border-color: var(--border-colour);
+  border-radius: 8px;
+  font-size: 15px;
+  text-align: right;
+  appearance: textfield;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+
+  &.changed {
+    border-color: var(--changed-colour);
+  }
+}
