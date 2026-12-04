@@ -1,0 +1,9 @@
+.round-button.reset-measurement-button {
+  --button-size: 30px;
+  color: var(--changed-text-colour);
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in oklch, var(--changed-colour) 20%, transparent);
+  }
+}

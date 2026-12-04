@@ -1,7 +1,7 @@
 import { formatDayAndMonth } from 'shared/dates';
 import { CalendarTask } from '../../types';
 import { DueDateStatusControl } from '../Todo/DueDate/DueDateStatusControl';
-import { getDueDateClass } from '../Todo/DueDate/getDueDateClass';
+import { getDueDateUrgency } from '../Todo/DueDate/getDueDateUrgency';
 
 type TodayDueDateTaskProps = { task: CalendarTask };
 
@@ -9,7 +9,7 @@ export function TodayDueDateTask({ task }: TodayDueDateTaskProps) {
   return (
     <>
       <div
-        className={`due-date ${getDueDateClass(task.dueDate, task.endDate)}`}
+        className={`due-date ${getDueDateUrgency(task.dueDate, task.endDate)}`}
       >
         {formatDayAndMonth(task.dueDate)}
       </div>

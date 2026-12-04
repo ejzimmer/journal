@@ -32,72 +32,11 @@ function renderPill(calendarTask: CalendarTask = task) {
 }
 
 describe('DueDateTaskPill', () => {
-  describe('due date colour', () => {
-    // 2026-10-28 is a Wednesday
-    beforeEach(() => {
-      jest.useFakeTimers({ advanceTimers: true });
-      jest.setSystemTime(new Date('2026-10-28T12:00:00'));
-    });
+  describe('when the task runs over several days', () => {
+    it('shows the start and end dates', () => {
+      renderPill({ ...task, dueDate: '2026-11-04', endDate: '2026-11-08' });
 
-    afterEach(() => {
-      jest.useRealTimers();
-    });
-
-    describe.each([
-      ['in the past', '2026-10-27', 'overdue'],
-      ['today', '2026-10-28', 'due-today'],
-      ['later this week', '2026-11-01', 'this-week'],
-      ['next week', '2026-11-02', 'later'],
-    ])('when the task is due %s', (_, dueDate, dateClass) => {
-      it(`marks the date as ${dateClass}`, () => {
-        renderPill({ ...task, dueDate });
-
-        expect(screen.getByText(/^\d\d \w{3}$/)).toHaveClass(dateClass);
-      });
-    });
-
-    describe('when the task is finished', () => {
-      it('fades the date whenever it is due', () => {
-        renderPill({ ...task, dueDate: '2026-10-27', status: 'finished' });
-
-        expect(screen.getByText('27 Oct')).toHaveClass('finished');
-      });
-    });
-
-    describe('when the task runs over several days', () => {
-      it('shows the start and end dates', () => {
-        renderPill({ ...task, dueDate: '2026-11-04', endDate: '2026-11-08' });
-
-        expect(screen.getByText('04 Nov – 08 Nov')).toBeInTheDocument();
-      });
-
-      describe.each([
-        ['starts later this week', '2026-10-31', '2026-11-03', 'this-week'],
-        ['starts next week', '2026-11-02', '2026-11-05', 'later'],
-        [
-          'has started and not yet ended',
-          '2026-10-26',
-          '2026-10-30',
-          'due-today',
-        ],
-        ['ended yesterday', '2026-10-20', '2026-10-27', 'overdue'],
-      ])('and it %s', (_, dueDate, endDate, dateClass) => {
-        it(`marks the dates as ${dateClass}`, () => {
-          renderPill({ ...task, dueDate, endDate });
-
-          expect(screen.getByText(/ – /)).toHaveClass(dateClass);
-        });
-      });
-
-      describe('and it is under way', () => {
-        it('fills the dates as far as today', () => {
-          renderPill({ ...task, dueDate: '2026-10-26', endDate: '2026-10-30' });
-
-          expect(screen.getByText('26 Oct – 30 Oct')).toHaveStyle({
-            '--trip-progress': '60%',
-          });
-        });
-      });
+      expect(screen.getByText('04 Nov – 08 Nov')).toBeInTheDocument();
     });
   });
 

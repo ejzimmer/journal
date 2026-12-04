@@ -8,6 +8,7 @@ import { isWatchCharged, listDayIcons } from './watchCharging';
 import { parseSymptoms } from './symptoms';
 import { getRestingIconSize } from './restingIconSize';
 import { getHoverSize } from './hoverSize';
+import { getDayIntensity } from './dayIntensity';
 
 const MAX_RESTING_ICONS = 7;
 
@@ -81,11 +82,8 @@ export function Days({ days, onSelectDay }: DaysProps) {
   );
 }
 
-const DARKEST_DEFICIT = 370;
-
 function getDayColour(diff: number, maxDiff: number) {
-  const scale = diff > 0 ? DARKEST_DEFICIT : maxDiff;
-  const intensity = scale === 0 ? 1 : Math.min(Math.abs(diff) / scale, 1);
+  const intensity = getDayIntensity(diff, maxDiff);
   const hue = diff < 0 ? 77 : 104;
 
   const lightness = intensity * 78 + (1 - intensity) * 100;

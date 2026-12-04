@@ -29,24 +29,30 @@ describe('Calories', () => {
       expect(screen.getByRole('textbox', { name: 'Out' })).toBeInTheDocument();
     });
 
-    it("doesn't show the form while daily data is still loading", () => {
-      renderWithHealthStorage(<Calories />, { isLoading: true });
+    describe('while daily data is loading', () => {
+      it('hides the form', () => {
+        const { rerenderWithStorage } = renderWithHealthStorage(<Calories />);
+        const input = screen.getByRole('textbox', { name: 'In' });
 
-      expect(
-        screen.queryByRole('textbox', { name: 'In' }),
-      ).not.toBeInTheDocument();
+        rerenderWithStorage({ isLoading: true });
+
+        expect(input).not.toBeInTheDocument();
+      });
     });
 
-    it("doesn't show the form when yesterday's calories are already recorded", () => {
-      renderWithHealthStorage(<Calories />, {
-        days: {
-          '2026-01-06': { id: '2026-01-06', consumed: 1800, expended: 2200 },
-        },
-      });
+    describe("when yesterday's calories are recorded", () => {
+      it('hides the form', () => {
+        const { rerenderWithStorage } = renderWithHealthStorage(<Calories />);
+        const input = screen.getByRole('textbox', { name: 'In' });
 
-      expect(
-        screen.queryByRole('textbox', { name: 'In' }),
-      ).not.toBeInTheDocument();
+        rerenderWithStorage({
+          days: {
+            '2026-01-06': { id: '2026-01-06', consumed: 1800, expended: 2200 },
+          },
+        });
+
+        expect(input).not.toBeInTheDocument();
+      });
     });
 
     it("shows the form when yesterday has an entry but calories haven't been recorded yet", () => {

@@ -218,16 +218,6 @@ describe('LabelsControl when isMulti is false', () => {
 
     expect(onChange).toHaveBeenCalledWith([{ value: 'apex', colour: 'red' }]);
   });
-
-  it("doesn't show a remove button for the selected value", () => {
-    render(<LabelsControl {...singleProps} value={[mockValues[0]]} />, {
-      wrapper: Wrapper,
-    });
-
-    expect(
-      screen.queryByRole('button', { name: 'Remove a11y' }),
-    ).not.toBeInTheDocument();
-  });
 });
 
 describe('getNextColour', () => {

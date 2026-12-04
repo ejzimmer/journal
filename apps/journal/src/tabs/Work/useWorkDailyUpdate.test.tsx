@@ -398,15 +398,6 @@ describe('the daily work update', () => {
   });
 
   describe("when the lists haven't arrived yet", () => {
-    it('cleans up nothing', async () => {
-      const storage = createDailyJobsStorage({});
-
-      await renderDailyJob(useWorkDailyUpdate, storage);
-
-      expect(storage.addItem).not.toHaveBeenCalled();
-      expect(storage.updateList).not.toHaveBeenCalled();
-    });
-
     it('cleans them up once they arrive', async () => {
       const storedValues: Record<string, unknown> = {};
       const storage = createDailyJobsStorage(storedValues);

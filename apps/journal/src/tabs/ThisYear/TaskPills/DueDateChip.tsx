@@ -1,6 +1,6 @@
 import { CSSProperties } from 'react';
 import { formatDayAndMonth } from 'shared/dates';
-import { getDueDateClass } from '../../Todo/DueDate/getDueDateClass';
+import { getDueDateUrgency } from '../../Todo/DueDate/getDueDateUrgency';
 import { calculateTripProgress } from '../../Todo/DueDate/calculateTripProgress';
 
 import './DueDateChip.css';
@@ -18,7 +18,7 @@ export function DueDateChip({
 }: DueDateChipProps) {
   const urgencyClass = isFinished
     ? 'finished'
-    : getDueDateClass(dueDate, endDate);
+    : getDueDateUrgency(dueDate, endDate);
   const progress =
     endDate && !isFinished
       ? calculateTripProgress(dueDate, endDate)

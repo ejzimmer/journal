@@ -1,0 +1,48 @@
+.saved-set-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+
+  select {
+    min-width: 200px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--body-colour);
+    padding: 5px 8px;
+    border: 2px solid var(--border-colour);
+    border-radius: 8px;
+    background: white;
+  }
+
+  .toolbar-button {
+    font: inherit;
+    font-size: 14px;
+    padding: 6px 14px;
+    border: 1px solid var(--border-colour);
+    border-radius: 999px;
+    background: white;
+    color: var(--body-colour);
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      background: hsl(214 30% 96%);
+    }
+  }
+
+  .save-name-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    input {
+      width: 180px;
+      font: inherit;
+      font-size: 15px;
+      padding: 5px 8px;
+      border: 2px solid var(--border-colour);
+      border-radius: 8px;
+    }
+  }
+}

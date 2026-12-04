@@ -4,131 +4,307 @@ import { FirebaseContext } from 'shared/FirebaseContext';
 import { createMockFirebaseContext } from 'shared/mockFirebase';
 
 import { JumpersTab } from './JumpersTab';
+import { BodyMeasurements, JumperBlock, JumperPattern } from './types';
+
+const bodyMeasurements: Record<string, BodyMeasurements> = {
+  erin: {
+    id: 'erin',
+    name: 'erin',
+    measurements: {
+      bust: 101.5,
+      waist: 86,
+      hips: 105,
+      waistToHip: 28,
+      biceps: 29,
+      wrist: 16,
+      wristToUnderarm: 50,
+      hoodHeight: 32,
+      hoodDepth: 47,
+      neckToBackOfHead: 7,
+      neckWidth: 21,
+    },
+  },
+};
+
+const jumperBlocks: Record<string, JumperBlock> = {
+  pullover: {
+    id: 'pullover',
+    name: 'Pullover',
+    basedOn: { type: 'bodyMeasurements', id: 'erin' },
+    measurements: {
+      bust: { easeCm: 5 },
+      waist: { easeCm: 12.5 },
+      hips: { easeCm: 10 },
+      biceps: { easeCm: 5 },
+      wrist: { easeCm: 7.5 },
+      hoodHeight: { easeCm: 5 },
+      hoodDepth: { easeCm: 10 },
+      crossChest: { totalCm: 43 },
+      armholeDepth: { totalCm: 23 },
+      hemToArmhole: { totalCm: 41 },
+      hoodWidth: { totalCm: 33 },
+      capTopPercent: { totalCm: 30 },
+    },
+  },
+  cardigan: {
+    id: 'cardigan',
+    name: 'Cardigan',
+    basedOn: { type: 'block', id: 'pullover' },
+    measurements: { hemToArmhole: { totalCm: 38 } },
+  },
+};
+
+const jumperPatterns: Record<string, JumperPattern> = {
+  hooded: {
+    id: 'hooded',
+    name: 'Hooded pullover',
+    basedOn: { type: 'block', id: 'pullover' },
+    gauge: { stitches: 22, rows: 29, needleMm: 4.5, yarn: 'grey' },
+    sleeveGauge: { stitches: 24, rows: 31, needleMm: 4 },
+  },
+};
 
 function renderJumpersTab() {
   const user = userEvent.setup();
   render(
-    <FirebaseContext.Provider value={createMockFirebaseContext({})}>
+    <FirebaseContext.Provider
+      value={createMockFirebaseContext({
+        bodyMeasurements,
+        jumperBlocks,
+        jumperPatterns,
+      })}
+    >
       <JumpersTab />
     </FirebaseContext.Provider>,
   );
   return { user };
 }
 
-async function typeNumber(
-  user: UserEvent,
-  container: HTMLElement,
-  label: string,
-  value: string,
-) {
-  await user.type(
-    within(container).getByRole('spinbutton', { name: label }),
-    value,
-  );
+function getMeasurement(label: string) {
+  return screen.getByRole<HTMLInputElement>('spinbutton', { name: label });
 }
 
-async function enterEasedMeasurement(
-  user: UserEvent,
-  label: string,
-  cm: string,
-  easeCm: string,
-) {
-  const fieldset = screen.getByRole('group', { name: label });
-  await typeNumber(user, fieldset, label, cm);
-  await typeNumber(user, fieldset, 'Ease', easeCm);
+async function replaceMeasurement(user: UserEvent, label: string, cm: string) {
+  await user.clear(getMeasurement(label));
+  await user.type(getMeasurement(label), cm);
 }
 
-async function enterGauge(
-  user: UserEvent,
-  legend: string,
-  [stitches, rows, needleMm]: string[],
-) {
-  const fieldset = screen.getByRole('group', { name: legend });
-  await typeNumber(user, fieldset, 'Stitches', stitches);
-  await typeNumber(user, fieldset, 'Rows', rows);
-  await typeNumber(user, fieldset, 'Needle', needleMm);
+async function saveAsNew(user: UserEvent, buttonLabel: string, name: string) {
+  await user.click(screen.getByRole('button', { name: buttonLabel }));
+  await user.type(screen.getByRole('textbox', { name: 'Name' }), name);
+  await user.click(screen.getByRole('button', { name: buttonLabel }));
 }
 
-async function enterExampleMeasurements(user: UserEvent) {
-  const form = screen.getByRole('region', { name: 'New pattern' });
-  await typeNumber(user, form, 'Neck width', '21');
-  await typeNumber(user, form, 'Cross chest', '43');
-  await typeNumber(user, form, 'Armhole depth', '23');
-  await typeNumber(user, form, 'Hem to armhole', '41');
-  await typeNumber(user, form, 'Waist to hip', '28');
-  await typeNumber(user, form, 'Wrist to underarm', '50');
-  await typeNumber(user, form, 'Neck to back of head', '7');
-  await typeNumber(user, form, 'Hood width', '33');
-  await enterEasedMeasurement(user, 'Bust', '101.5', '5');
-  await enterEasedMeasurement(user, 'Waist', '86', '12.5');
-  await enterEasedMeasurement(user, 'Hips', '105', '10');
-  await enterEasedMeasurement(user, 'Biceps', '29', '5');
-  await enterEasedMeasurement(user, 'Wrist', '16', '7.5');
-  await enterEasedMeasurement(user, 'Hood height', '32', '5');
-  await enterEasedMeasurement(user, 'Hood depth', '47', '10');
-  await enterGauge(user, 'Body gauge per 10cm', ['22', '29', '4.5']);
-  await user.type(
-    within(
-      screen.getByRole('group', { name: 'Body gauge per 10cm' }),
-    ).getByRole('textbox', { name: 'Yarn' }),
-    'grey',
-  );
-  await enterGauge(user, 'Sleeve gauge per 10cm', ['24', '31', '4']);
-  await typeNumber(user, form, 'Sleeve cap top', '30');
+function getFirstStep(pieceName: string) {
+  const pattern = screen.getByRole('region', { name: 'Written pattern' });
+  const piece = within(pattern).getByRole('region', { name: pieceName });
+  return within(piece).getAllByRole('listitem')[0];
 }
 
 describe('JumpersTab', () => {
-  describe('when every measurement is filled in', () => {
-    it('shows the generated pattern', async () => {
-      const { user } = renderJumpersTab();
+  describe('body measurements', () => {
+    it('shows the first saved person', () => {
+      renderJumpersTab();
 
-      await enterExampleMeasurements(user);
-
-      const back = screen.getByRole('region', { name: 'Back' });
-      expect(within(back).getAllByRole('listitem')[0]).toHaveTextContent(
-        'With smaller needles and the grey yarn, cast on 128 sts.',
-      );
-      const sleeves = screen.getByRole('region', { name: 'Sleeves (make 2)' });
-      expect(within(sleeves).getAllByRole('listitem')[0]).toHaveTextContent(
-        'With smaller needles, cast on 56 sts.',
-      );
-      const hood = screen.getByRole('region', { name: 'Hood' });
-      expect(within(hood).getAllByRole('listitem')[0]).toHaveTextContent(
-        'pick up and knit 36 sts along the right front neck edge',
-      );
+      expect(
+        screen.getByRole('combobox', { name: 'Body measurements' }),
+      ).toHaveDisplayValue('erin');
+      expect(getMeasurement('Bust')).toHaveValue(101.5);
     });
 
-    describe('and the pattern is saved with a name', () => {
-      it('lists it under that name', async () => {
+    describe('when a new person is saved with a name', () => {
+      it('selects them', async () => {
         const { user } = renderJumpersTab();
-        await enterExampleMeasurements(user);
-
-        await user.type(
-          screen.getByRole('textbox', { name: 'Pattern name' }),
-          'Hooded cardigan',
+        await user.selectOptions(
+          screen.getByRole('combobox', { name: 'Body measurements' }),
+          'New person',
         );
-        await user.click(screen.getByRole('button', { name: 'Save pattern' }));
 
-        const saved = screen.getByRole('region', { name: 'Saved patterns' });
-        await user.click(within(saved).getByText('Hooded cardigan'));
+        await user.type(getMeasurement('Bust'), '90');
+        await saveAsNew(user, 'Save person', 'Kelly');
+
         expect(
-          within(
-            within(saved).getByRole('region', { name: 'Back' }),
-          ).getAllByRole('listitem')[0],
-        ).toHaveTextContent('cast on 128 sts');
+          screen.getByRole('combobox', { name: 'Body measurements' }),
+        ).toHaveDisplayValue('Kelly');
+        expect(getMeasurement('Bust')).toHaveValue(90);
+      });
+    });
+
+    describe('when a saved person is updated', () => {
+      it('changes the body measurements their blocks start from', async () => {
+        const { user } = renderJumpersTab();
+
+        await replaceMeasurement(user, 'Bust', '110');
+        await user.click(screen.getByRole('button', { name: 'Update' }));
+        await user.click(screen.getByRole('tab', { name: 'Blocks' }));
+        await user.selectOptions(
+          screen.getByRole('combobox', { name: 'Blocks' }),
+          'Pullover',
+        );
+
+        expect(getMeasurement('Bust')).toHaveValue(115);
       });
     });
   });
 
-  describe('when a measurement comes from a garment', () => {
-    it('stops asking for its ease', async () => {
-      const { user } = renderJumpersTab();
-      const hips = screen.getByRole('group', { name: 'Hips' });
-      const ease = within(hips).getByRole('spinbutton', { name: 'Ease' });
+  describe('blocks', () => {
+    async function openBlock(user: UserEvent, name: string) {
+      await user.click(screen.getByRole('tab', { name: 'Blocks' }));
+      await user.selectOptions(
+        screen.getByRole('combobox', { name: 'Blocks' }),
+        name,
+      );
+    }
 
-      await user.click(within(hips).getByRole('radio', { name: 'Garment' }));
+    describe('based on body measurements', () => {
+      it('totals the body measurement and the ease', async () => {
+        const { user } = renderJumpersTab();
+        await openBlock(user, 'Pullover');
 
-      expect(ease).not.toBeInTheDocument();
+        expect(getMeasurement('Bust')).toHaveValue(106.5);
+      });
+
+      describe('when the ease changes', () => {
+        it('moves the total with it', async () => {
+          const { user } = renderJumpersTab();
+          await openBlock(user, 'Pullover');
+
+          await replaceMeasurement(user, 'Bust ease', '8');
+
+          expect(getMeasurement('Bust')).toHaveValue(109.5);
+        });
+      });
+
+      describe('when the total is typed over', () => {
+        it('keeps the typed total', async () => {
+          const { user } = renderJumpersTab();
+          await openBlock(user, 'Pullover');
+
+          await replaceMeasurement(user, 'Bust', '120');
+          await replaceMeasurement(user, 'Bust ease', '8');
+
+          expect(getMeasurement('Bust')).toHaveValue(120);
+        });
+      });
+    });
+
+    describe('based on another block', () => {
+      it('shows the base block’s measurements', async () => {
+        const { user } = renderJumpersTab();
+        await openBlock(user, 'Cardigan');
+
+        expect(getMeasurement('Cross chest')).toHaveValue(43);
+      });
+
+      describe('when a measurement is changed', () => {
+        it('marks it as changed', async () => {
+          const { user } = renderJumpersTab();
+          await openBlock(user, 'Cardigan');
+
+          await replaceMeasurement(user, 'Cross chest', '45');
+
+          expect(getMeasurement('Cross chest')).toHaveClass('changed');
+        });
+
+        describe('and then reset', () => {
+          it('goes back to the base block’s measurement', async () => {
+            const { user } = renderJumpersTab();
+            await openBlock(user, 'Cardigan');
+            await replaceMeasurement(user, 'Cross chest', '45');
+
+            await user.click(
+              screen.getByRole('button', { name: 'Reset cross chest' }),
+            );
+
+            expect(getMeasurement('Cross chest')).toHaveValue(43);
+            expect(getMeasurement('Cross chest')).not.toHaveClass('changed');
+          });
+        });
+      });
+
+      describe('when the base block is updated', () => {
+        it('follows the update', async () => {
+          const { user } = renderJumpersTab();
+          await openBlock(user, 'Pullover');
+
+          await replaceMeasurement(user, 'Cross chest', '46');
+          await user.click(screen.getByRole('button', { name: 'Update' }));
+          await openBlock(user, 'Cardigan');
+
+          expect(getMeasurement('Cross chest')).toHaveValue(46);
+        });
+      });
+    });
+
+    describe('when a block is saved as new', () => {
+      it('bases the new block on the one it was saved from', async () => {
+        const { user } = renderJumpersTab();
+        await openBlock(user, 'Pullover');
+
+        await saveAsNew(user, 'Save as new block', 'Fitted pullover');
+
+        expect(
+          screen.getByRole('combobox', { name: 'Blocks' }),
+        ).toHaveDisplayValue('Fitted pullover');
+        expect(screen.getByText('Based on Pullover')).toBeInTheDocument();
+      });
+    });
+  });
+
+  describe('patterns', () => {
+    async function openPatterns(user: UserEvent) {
+      await user.click(screen.getByRole('tab', { name: 'Patterns' }));
+    }
+
+    describe('when every measurement and gauge is filled in', () => {
+      it('writes the pattern', async () => {
+        const { user } = renderJumpersTab();
+
+        await openPatterns(user);
+
+        expect(getFirstStep('Back')).toHaveTextContent(
+          'With smaller needles and the grey yarn, cast on 128 sts.',
+        );
+        expect(getFirstStep('Sleeves (make 2)')).toHaveTextContent(
+          'With smaller needles, cast on 56 sts.',
+        );
+        expect(getFirstStep('Hood')).toHaveTextContent(
+          'pick up and knit 36 sts along the right front neck edge',
+        );
+      });
+
+      describe('and a measurement is changed', () => {
+        it('rewrites the pattern', async () => {
+          const { user } = renderJumpersTab();
+          await openPatterns(user);
+
+          await replaceMeasurement(user, 'Hips', '125');
+
+          expect(getFirstStep('Back')).toHaveTextContent('cast on 136 sts');
+        });
+      });
+    });
+
+    describe('when a new pattern is saved', () => {
+      it('starts from its base block', async () => {
+        const { user } = renderJumpersTab();
+        await openPatterns(user);
+        await user.selectOptions(
+          screen.getByRole('combobox', { name: 'Patterns' }),
+          'New pattern',
+        );
+        await user.selectOptions(
+          screen.getByRole('combobox', { name: 'Based on' }),
+          'Cardigan',
+        );
+
+        await saveAsNew(user, 'Save pattern', 'Striped cardigan');
+
+        expect(
+          screen.getByRole('combobox', { name: 'Patterns' }),
+        ).toHaveDisplayValue('Striped cardigan');
+        expect(getMeasurement('Hem to armhole')).toHaveValue(38);
+      });
     });
   });
 });
