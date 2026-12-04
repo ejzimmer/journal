@@ -1,6 +1,5 @@
 import { Combobox } from 'shared/controls/combobox/Combobox';
-import { sortByName } from '../jumpers/sortByName';
-import { useSavedJumperSets } from '../jumpers/useSavedJumperSets';
+import { useSavedPatterns } from '../jumpers/useSavedPatterns';
 import { PatternDraft } from './projectDraft';
 
 import './PatternPicker.css';
@@ -24,9 +23,9 @@ export function PatternPicker({
   canLinkJumperPattern,
   onChange,
 }: PatternPickerProps) {
-  const { sets } = useSavedJumperSets();
+  const savedPatterns = useSavedPatterns();
   const options: PatternOption[] = canLinkJumperPattern
-    ? sortByName(Object.values(sets.patterns)).map(({ id, name }) => ({
+    ? savedPatterns.map(({ id, name }) => ({
         id,
         label: name,
         jumperPatternId: id,
