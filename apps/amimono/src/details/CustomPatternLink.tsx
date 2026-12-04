@@ -1,4 +1,5 @@
-import { createPatternHref } from '../navigation/routes';
+import { Link } from 'react-router-dom';
+import { createPatternPath } from '../navigation/paths';
 
 type CustomPatternLinkProps = {
   id: string;
@@ -6,5 +7,5 @@ type CustomPatternLinkProps = {
 };
 
 export function CustomPatternLink({ id, name }: CustomPatternLinkProps) {
-  return <a href={createPatternHref(id)}>{name}</a>;
+  return <Link to={createPatternPath(id)}>{name}</Link>;
 }

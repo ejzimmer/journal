@@ -1,5 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
 import { initializeApp } from 'firebase/app';
 import { getDatabase } from 'firebase/database';
 
@@ -35,7 +36,9 @@ hydrate().then(() => {
   root.render(
     <React.StrictMode>
       <FirebaseContext.Provider value={contextValue}>
-        <App />
+        <BrowserRouter>
+          <App />
+        </BrowserRouter>
       </FirebaseContext.Provider>
       <SaveStatusBanner saveStatus={saveStatus} />
       <ConflictBanner conflictStatus={conflictStatus} />

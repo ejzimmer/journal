@@ -1,5 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
 
 import '../index.css';
 import { HomePage } from '../HomePage';
@@ -12,7 +13,9 @@ const root = createRoot(document.getElementById('root')!);
 root.render(
   <React.StrictMode>
     <FirebaseContext.Provider value={createMockFirebaseContext(seedData)}>
-      <HomePage />
+      <BrowserRouter>
+        <HomePage />
+      </BrowserRouter>
     </FirebaseContext.Provider>
   </React.StrictMode>,
 );

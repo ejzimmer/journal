@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Tabs } from 'shared/controls/Tabs';
-import { useRoute } from '../navigation/useRoute';
 import { BodyMeasurementsPanel } from './BodyMeasurementsPanel';
 import { BlocksPanel } from './BlocksPanel';
 import { writeJumperPattern } from './jumperPattern';
@@ -23,10 +22,13 @@ const LEVEL_TABS: { id: Level; label: string }[] = [
   { id: 'patterns', label: 'Patterns' },
 ];
 
-export function JumpersTab() {
+type JumpersTabProps = {
+  openedPatternId?: string;
+};
+
+export function JumpersTab({ openedPatternId }: JumpersTabProps) {
   const { sets, saveBodyMeasurements, saveBlock, savePattern } =
     useSavedJumperSets();
-  const { patternId: openedPatternId } = useRoute();
   const bodyMeasurementsEditor = useBodyMeasurementsEditor(
     sets,
     saveBodyMeasurements,
