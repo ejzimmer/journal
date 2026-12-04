@@ -1,35 +1,36 @@
-import { useEffect } from 'react';
+import {
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom';
 import { AppUpdateButton } from 'shared/AppUpdateButton';
 import { Tab, Tabs } from 'shared/controls/Tabs';
 import { DrawerPage } from 'shared/drawer/DrawerPage';
 
 import './HomePage.css';
-import { JumpersTab } from './jumpers/JumpersTab';
-import { createTabHref, TabId } from './navigation/routes';
-import { useRoute } from './navigation/useRoute';
+import {
+  findTabPath,
+  PATTERNS_PATH,
+  PROJECTS_PATH,
+  SOCKS_PATH,
+  TabPath,
+} from './navigation/paths';
+import { PatternsRoute } from './navigation/PatternsRoute';
 import { ProjectsTab } from './ProjectsTab';
 import { SockPlanner } from './sockPlanner/SockPlanner';
 import { YARN_COLOUR_PROPERTIES } from './yarnBowl/utils';
 
-const TAB_CONTENTS: Record<TabId, () => React.ReactElement> = {
-  projects: ProjectsTab,
-  socks: SockPlanner,
-  patterns: JumpersTab,
-};
-
-const TABS: Tab<TabId>[] = [
-  { id: 'projects', label: 'Projects' },
-  { id: 'socks', label: 'Socks' },
-  { id: 'patterns', label: 'Patterns' },
+const TABS: Tab<TabPath>[] = [
+  { id: PROJECTS_PATH, label: 'Projects' },
+  { id: SOCKS_PATH, label: 'Socks' },
+  { id: PATTERNS_PATH, label: 'Patterns' },
 ];
 
 export function HomePage() {
-  const { tab: selectedTab, patternId } = useRoute();
-  const SelectedTab = TAB_CONTENTS[selectedTab];
-
-  useEffect(() => {
-    if (patternId) window.scrollTo({ top: 0 });
-  }, [patternId]);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
 
   return (
     <DrawerPage>
@@ -38,11 +39,19 @@ export function HomePage() {
         <AppUpdateButton />
         <Tabs
           tabs={TABS}
-          selectedTab={selectedTab}
-          onSelectTab={(tab) => (window.location.hash = createTabHref(tab))}
+          selectedTab={findTabPath(pathname)}
+          onSelectTab={(path) => navigate(path)}
           label="Amimono"
         >
-          <SelectedTab key={patternId} />
+          <Routes>
+            <Route path={PROJECTS_PATH} element={<ProjectsTab />} />
+            <Route path={SOCKS_PATH} element={<SockPlanner />} />
+            <Route
+              path={`${PATTERNS_PATH}/:patternId?`}
+              element={<PatternsRoute />}
+            />
+            <Route path="*" element={<Navigate to={PROJECTS_PATH} replace />} />
+          </Routes>
         </Tabs>
       </main>
     </DrawerPage>

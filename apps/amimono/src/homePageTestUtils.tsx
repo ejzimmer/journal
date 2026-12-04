@@ -1,16 +1,18 @@
 import userEvent from '@testing-library/user-event';
 import { render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 
 import { HomePage } from './HomePage';
 import { FirebaseContext } from 'shared/FirebaseContext';
 import { createMockFirebaseContext } from 'shared/mockFirebase';
 
 export function renderHomePage(seed: Record<string, unknown>) {
-  window.history.replaceState(null, '', '/');
   const user = userEvent.setup();
   render(
     <FirebaseContext.Provider value={createMockFirebaseContext(seed)}>
-      <HomePage />
+      <MemoryRouter>
+        <HomePage />
+      </MemoryRouter>
     </FirebaseContext.Provider>,
   );
   return { user };
