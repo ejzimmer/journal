@@ -56,8 +56,8 @@
     border-image: linear-gradient(
         90deg,
         transparent,
-        hsl(200 90% 92%) 25%,
-        hsl(200 90% 92%) 75%,
+        var(--table-edge-colour) 25%,
+        var(--table-edge-colour) 75%,
         transparent
       )
       1;

@@ -14,8 +14,6 @@ const GLASS = {
   highlight: 'rgb(255 255 255 / 0.45)',
 };
 
-const TABLE_EDGE = 'hsl(200 90% 92%)';
-
 export type Bowl = {
   x: number;
   y: number;
@@ -90,7 +88,9 @@ function drawTable(
   context.beginPath();
   context.moveTo(x - tableHalfWidth, y + depth);
   context.lineTo(x + tableHalfWidth, y + depth);
-  context.strokeStyle = TABLE_EDGE;
+  context.strokeStyle = getComputedStyle(context.canvas).getPropertyValue(
+    '--table-edge-colour',
+  );
   context.lineWidth = 2;
   context.lineCap = 'round';
   context.stroke();
