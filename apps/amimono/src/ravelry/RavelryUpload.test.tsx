@@ -106,7 +106,7 @@ describe('uploading a finished project to Ravelry', () => {
       await uploadTelja();
 
       expect(screen.getByRole('alert')).toHaveTextContent(
-        "The project is on Ravelry, but 2 of the photos didn't upload.",
+        "Your project is on Ravelry, but 2 photos didn't upload.",
       );
     });
   });
@@ -118,7 +118,7 @@ describe('uploading a finished project to Ravelry', () => {
       await uploadTelja();
 
       expect(screen.getByRole('alert')).toHaveTextContent(
-        "Ravelry didn't take the project.",
+        "Couldn't upload to Ravelry.",
       );
       expect(
         within(findCard('Telja')).getByRole('button', {

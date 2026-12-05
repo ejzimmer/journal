@@ -1,0 +1,9 @@
+.upload-error {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  background: color-mix(in srgb, var(--delete-colour) 14%, white);
+  color: hsl(355 45% 35%);
+  text-wrap: pretty;
+}

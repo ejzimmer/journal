@@ -1,28 +1,30 @@
-import { createRemoteJWKSet, jwtVerify } from 'jose';
-import { FIREBASE_CONFIG } from 'shared/firebaseConfig';
+// Netlify leaves package imports as runtime requires and doesn't deploy the
+// workspace's shared package, so this has to be a relative import.
+import { FIREBASE_CONFIG } from '../../../packages/shared/firebaseConfig';
 
-const FIREBASE_SIGNING_KEYS = createRemoteJWKSet(
-  new URL(
-    'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com',
-  ),
-);
+const ACCOUNT_LOOKUP_URL = `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${FIREBASE_CONFIG.apiKey}`;
 
-// The same account database.rules.json lets write to the database.
-const OWNER_EMAIL = 'ejzimmer@gmail.com';
+type AccountLookupResponse = {
+  users?: { email?: string; emailVerified?: boolean }[];
+};
 
 export async function isAmimonoOwner(request: Request) {
+  const ownerEmail = process.env.AMIMONO_OWNER_EMAIL;
+  if (!ownerEmail) return false;
+
   const idToken = request.headers
     .get('Authorization')
     ?.match(/^Bearer (.+)$/)?.[1];
   if (!idToken) return false;
 
-  try {
-    const { payload } = await jwtVerify(idToken, FIREBASE_SIGNING_KEYS, {
-      issuer: `https://securetoken.google.com/${FIREBASE_CONFIG.projectId}`,
-      audience: FIREBASE_CONFIG.projectId,
-    });
-    return payload.email === OWNER_EMAIL && payload.email_verified === true;
-  } catch {
-    return false;
-  }
+  const response = await fetch(ACCOUNT_LOOKUP_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ idToken }),
+  });
+  if (!response.ok) return false;
+
+  const { users } = (await response.json()) as AccountLookupResponse;
+  const user = users?.[0];
+  return user?.email === ownerEmail && user.emailVerified === true;
 }
