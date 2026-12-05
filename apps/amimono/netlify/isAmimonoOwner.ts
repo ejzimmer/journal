@@ -1,4 +1,6 @@
-import { FIREBASE_CONFIG } from 'shared/firebaseConfig';
+// Netlify leaves package imports as runtime requires and doesn't deploy the
+// workspace's shared package, so this has to be a relative import.
+import { FIREBASE_CONFIG } from '../../../packages/shared/firebaseConfig';
 
 const ACCOUNT_LOOKUP_URL = `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${FIREBASE_CONFIG.apiKey}`;
 
