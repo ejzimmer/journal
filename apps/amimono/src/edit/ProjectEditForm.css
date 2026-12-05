@@ -69,6 +69,16 @@
     border-radius: 8px;
   }
 
+  .yarn-name-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    .combobox-field {
+      flex: 1;
+    }
+  }
+
   .colourway-table {
     table-layout: fixed;
     border-spacing: 8px 4px;

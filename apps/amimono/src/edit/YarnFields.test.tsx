@@ -25,13 +25,16 @@ function createYarn(ravelryId?: number): YarnDraft {
 }
 
 function mockRavelryColourways() {
-  return jest
-    .spyOn(global, 'fetch')
-    .mockImplementation(async (url) =>
-      String(url).startsWith('/api/ravelry/colourway-colour')
-        ? new Response(JSON.stringify({ colour: '#8a7a5c' }))
-        : new Response(JSON.stringify({ colourways: RAVELRY_COLOURWAYS })),
-    );
+  return jest.spyOn(global, 'fetch').mockImplementation(async (url) =>
+    String(url).startsWith('/api/ravelry/colourway-colour')
+      ? new Response(JSON.stringify({ colour: '#8a7a5c' }))
+      : new Response(
+          JSON.stringify({
+            permalink: 'rowan-felted-tweed',
+            colourways: RAVELRY_COLOURWAYS,
+          }),
+        ),
+  );
 }
 
 describe('YarnFields', () => {
@@ -53,8 +56,26 @@ describe('YarnFields', () => {
       await screen.findByRole('combobox', { name: 'Colourway' });
 
       expect(fetchMock).toHaveBeenCalledWith(
-        '/api/ravelry/colourways?yarnId=42',
+        '/api/ravelry/yarn?id=42',
         expect.anything(),
+      );
+    });
+
+    it('links to the yarn’s Ravelry page', async () => {
+      mockRavelryColourways();
+      render(
+        <YarnFields
+          yarn={createYarn(42)}
+          stitchPatterns={[]}
+          onChange={jest.fn()}
+        />,
+      );
+
+      expect(
+        await screen.findByRole('link', { name: 'Open on Ravelry' }),
+      ).toHaveAttribute(
+        'href',
+        'https://www.ravelry.com/yarns/library/rowan-felted-tweed',
       );
     });
 
