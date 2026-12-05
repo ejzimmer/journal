@@ -80,7 +80,8 @@ export type BodyStepKey =
   | 'neckBindOff'
   | 'neckDecreases'
   | 'knitToShoulders'
-  | 'shoulders';
+  | 'shoulders'
+  | 'leaveNeckLive';
 
 export type SleeveStepKey =
   | 'castOn'
@@ -119,7 +120,7 @@ export type PatternInputs = Record<MeasurementKey, number> & {
 };
 
 export type PatternStep = {
-  key: PatternStepKey | 'leaveNeckLive';
+  key: PatternStepKey;
   text: string;
   gaugeId?: string;
 };

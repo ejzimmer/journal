@@ -79,7 +79,7 @@ export function createPieceStepWriter(
       addStep(key, gauge, `${describeGaugeChange(gauge)}${text}`);
       hasWorkedRows = true;
     },
-    addWithoutGauge(key: PatternStep['key'], text: string) {
+    addWithoutGauge(key: PatternStepKey, text: string) {
       steps.push({ key, text });
     },
   };

@@ -15,7 +15,6 @@ export function PatternStepItem({
   stepGaugeChoice,
 }: PatternStepItemProps) {
   const canChooseGauge =
-    key !== 'leaveNeckLive' &&
     gaugeId !== undefined &&
     stepGaugeChoice !== undefined &&
     stepGaugeChoice.gauges.length > 1;
