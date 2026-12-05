@@ -18,7 +18,7 @@ import {
   TRAVEL_CATEGORY,
   TypeFieldValues,
 } from '../../Todo/todoTypes';
-import { EndDateField } from './EndDateField';
+import { DateRangeField } from './DateRangeField';
 import { LatchButton } from './LatchButton';
 
 import './AddTodoForm.css';
@@ -134,21 +134,10 @@ export function AddTodoForm() {
           )}
           {type === '期日' && (
             <>
-              <input
-                className="add-todo-input add-todo-due-date"
-                type="date"
-                aria-label="Due date"
-                value={typeFields.dueDate}
-                onChange={(event) =>
-                  changeTypeFields({ dueDate: event.target.value })
-                }
-              />
-              <EndDateField
-                value={typeFields.endDate}
-                min={typeFields.dueDate}
-                isRequired={category?.label === TRAVEL_CATEGORY}
-                inputClassName="add-todo-input add-todo-due-date"
-                onChange={(endDate) => changeTypeFields({ endDate })}
+              <DateRangeField
+                range={typeFields}
+                isEndDateRequired={category?.label === TRAVEL_CATEGORY}
+                onChange={changeTypeFields}
               />
               <LatchButton
                 label="Repeats"
