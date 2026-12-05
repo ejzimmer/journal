@@ -78,15 +78,6 @@
     text-align: end;
   }
 
-  .add-todo-due-date {
-    flex: none;
-    padding-inline: 10px;
-    font:
-      600 13px system-ui,
-      sans-serif;
-    color: hsl(219 10% 45%);
-  }
-
   .add-todo-submit {
     display: grid;
     place-items: center;
