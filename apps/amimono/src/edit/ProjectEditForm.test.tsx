@@ -103,13 +103,50 @@ describe('editing a project', () => {
   });
 
   describe('choosing a stitch pattern', () => {
-    it('starts at stocking stitch', async () => {
-      const { user } = renderHomePage(seed);
-      await openEditForm(user, 'Cardigan');
+    describe('for a knitting project', () => {
+      it('starts at stocking stitch', async () => {
+        const { user } = renderHomePage(seed);
+        await openEditForm(user, 'Cardigan');
 
-      expect(
-        screen.getByRole('combobox', { name: 'Stitch pattern' }),
-      ).toHaveValue('stocking stitch');
+        expect(
+          screen.getByRole('combobox', { name: 'Stitch pattern' }),
+        ).toHaveValue('stocking stitch');
+      });
+    });
+
+    describe('for a crochet project', () => {
+      it('starts at double crochet', async () => {
+        const { user } = renderHomePage({
+          ...seed,
+          projects: {
+            ...seed.projects,
+            cardigan: { ...seed.projects.cardigan, craft: 'crochet' },
+          },
+        });
+        await openEditForm(user, 'Cardigan');
+
+        expect(
+          screen.getByRole('combobox', { name: 'Stitch pattern' }),
+        ).toHaveValue('double crochet');
+      });
+    });
+
+    describe('when the craft changes to crochet', () => {
+      it('switches the default to double crochet', async () => {
+        const { user } = renderHomePage(seed);
+        await openEditForm(user, 'Cardigan');
+
+        await user.click(
+          within(screen.getByRole('form', { name: 'Edit project' })).getByRole(
+            'radio',
+            { name: 'Crochet' },
+          ),
+        );
+
+        expect(
+          screen.getByRole('combobox', { name: 'Stitch pattern' }),
+        ).toHaveValue('double crochet');
+      });
     });
 
     it('offers the stitch patterns of the other gauges', async () => {

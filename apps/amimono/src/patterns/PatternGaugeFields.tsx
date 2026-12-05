@@ -25,6 +25,7 @@ export function PatternGaugeFields({
       <GaugeFields
         gauge={gauge}
         stitchPatterns={stitchPatterns}
+        craft="knitting"
         onChange={(gaugeDraft) => onChange({ ...gauge, ...gaugeDraft })}
       />
       {hasYarn && (

@@ -68,6 +68,7 @@ export function ProjectEditForm({
       />
       <YarnFieldList
         yarns={draft.yarns}
+        craft={draft.craft}
         onChange={(yarns) => updateDraft({ yarns })}
       />
       <EditFormActions

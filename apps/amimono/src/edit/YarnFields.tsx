@@ -5,6 +5,7 @@ import { ColourwayFields } from './ColourwayFields';
 import { GaugeFieldList } from './GaugeFieldList';
 import { RavelryYarnLink } from './RavelryYarnLink';
 import { YarnName, YarnNamePicker } from './YarnNamePicker';
+import { Craft } from '../projects/types';
 import {
   ColourwayDraft,
   createColourwayDraft,
@@ -15,12 +16,14 @@ import {
 type YarnFieldsProps = {
   yarn: YarnDraft;
   stitchPatterns: string[];
+  craft?: Craft;
   onChange: (yarn: YarnDraft) => void;
 };
 
 export function YarnFields({
   yarn,
   stitchPatterns,
+  craft,
   onChange,
 }: YarnFieldsProps) {
   const { permalink, colourways: ravelryColourways } = useRavelryYarnDetails(
@@ -90,6 +93,7 @@ export function YarnFields({
       <GaugeFieldList
         gauges={yarn.gauges}
         stitchPatterns={stitchPatterns}
+        craft={craft}
         onChange={(gauges) => onChange({ ...yarn, gauges })}
       />
     </div>

@@ -3,16 +3,19 @@ import { GaugeSwatch } from '../details/GaugeSwatch';
 import { GaugeNumberInput } from './GaugeNumberInput';
 import { GaugeDraft, isGaugeDraftEmpty } from './projectDraft';
 import { StitchPatternPicker } from './StitchPatternPicker';
+import { Craft } from '../projects/types';
 
 type GaugeFieldsProps = {
   gauge: GaugeDraft;
   stitchPatterns: string[];
+  craft?: Craft;
   onChange: (gauge: GaugeDraft) => void;
 };
 
 export function GaugeFields({
   gauge,
   stitchPatterns,
+  craft,
   onChange,
 }: GaugeFieldsProps) {
   return (
@@ -47,6 +50,7 @@ export function GaugeFields({
         <StitchPatternPicker
           stitchPattern={gauge.stitchPattern}
           stitchPatterns={stitchPatterns}
+          craft={craft}
           onChange={(stitchPattern) => onChange({ ...gauge, stitchPattern })}
         />
       </div>
