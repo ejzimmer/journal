@@ -16,7 +16,7 @@ export function RavelryYarnLink({ permalink }: RavelryYarnLinkProps) {
       label="Open on Ravelry"
       href={`${RAVELRY_YARN_URL}${permalink}`}
     >
-      <ExternalLinkIcon width="32" />
+      <ExternalLinkIcon width="26" />
     </IconLink>
   );
 }
