@@ -141,6 +141,29 @@ describe('YarnFields', () => {
       });
     });
 
+    describe('and the user types a colourway code', () => {
+      it('lists the colourways with that code', async () => {
+        const user = userEvent.setup();
+        mockRavelryColourways();
+        render(
+          <YarnFields
+            yarn={createYarn(42)}
+            stitchPatterns={[]}
+            onChange={jest.fn()}
+          />,
+        );
+
+        await user.type(
+          await screen.findByRole('combobox', { name: 'Colourway' }),
+          '17',
+        );
+
+        expect(
+          screen.getAllByRole('option').map((option) => option.textContent),
+        ).toEqual(['Ancient172']);
+      });
+    });
+
     describe('and a colourway has a Ravelry photo but no colour yet', () => {
       it('finds the main colour of the photo', async () => {
         const fetchMock = mockRavelryColourways();

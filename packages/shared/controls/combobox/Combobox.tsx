@@ -6,7 +6,7 @@ import { SingleValueInput } from './SingleValueInput';
 import { MultiValueInput } from './MultiValueInput';
 
 import './Combobox.css';
-import { createOptionElementId, isSelected } from './utils';
+import { createOptionElementId, isSelected, matchesLabelStart } from './utils';
 import { Popover } from './Popover';
 import { useClickOutside } from './useClickOutside';
 import { useKeyboardNavigation } from './useKeyboardNavigation';
@@ -29,6 +29,7 @@ export function Combobox<T extends OptionType>({
   onDismiss,
   onSearch,
   filterOptions = true,
+  matchesSearch = matchesLabelStart,
 }: ComboboxProps<T>) {
   const inputId = useId();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -53,7 +54,7 @@ export function Combobox<T extends OptionType>({
   const search = searchTerm?.trimStart().toLowerCase();
   const displayedOptions = (
     search && filterOptions
-      ? options.filter((o) => o.label.toLowerCase().startsWith(search))
+      ? options.filter((option) => matchesSearch(option, search))
       : options
   ).filter((option) => !hideSelectedOptions || !isSelected({ value, option }));
 

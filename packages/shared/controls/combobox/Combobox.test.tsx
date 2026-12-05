@@ -310,6 +310,24 @@ describe('Combobox', () => {
         });
       });
 
+      describe('and the caller decides what matches', () => {
+        it('shows the options it matches', async () => {
+          const user = userEvent.setup();
+          render(
+            <Combobox
+              {...commonProps}
+              matchesSearch={(option, search) => option.label.includes(search)}
+            />,
+          );
+
+          await user.type(screen.getByRole('combobox'), 'ape');
+
+          expect(
+            screen.getAllByRole('option').map((option) => option.textContent),
+          ).toEqual(['grape', 'grapefruit']);
+        });
+      });
+
       describe('and there is no createOption', () => {
         it("doesn't make up an option from the text", async () => {
           const user = userEvent.setup();
