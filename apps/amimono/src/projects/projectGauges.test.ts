@@ -43,5 +43,16 @@ describe('project gauges', () => {
     it('lists each needle size once, in gauge order', () => {
       expect(listNeedleSizes(project)).toEqual([4, 3.25]);
     });
+
+    describe('when a gauge has no needle size', () => {
+      it('lists only the gauges that have one', () => {
+        const tweed = createYarn('tweed', 1, [
+          { id: 'swatch', stitches: 22, position: 1 },
+          createGauge('rib', 3.25, 2),
+        ]);
+
+        expect(listNeedleSizes({ yarns: { tweed } })).toEqual([3.25]);
+      });
+    });
   });
 });

@@ -43,7 +43,7 @@ export type Gauge = {
   id: string;
   stitches?: number;
   rows?: number;
-  needleMm: number;
+  needleMm?: number;
   stitchPattern?: string;
   position: number;
 };

@@ -13,7 +13,8 @@ export function findFirstGauge(project: Pick<Project, 'yarns'>) {
 }
 
 export function listNeedleSizes(project: Pick<Project, 'yarns'>) {
-  return [
-    ...new Set(listProjectGauges(project).map(({ needleMm }) => needleMm)),
-  ];
+  const needleSizes = listProjectGauges(project)
+    .map(({ needleMm }) => needleMm)
+    .filter((needleMm) => needleMm !== undefined);
+  return [...new Set(needleSizes)];
 }

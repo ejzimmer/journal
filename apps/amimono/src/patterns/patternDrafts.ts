@@ -162,7 +162,11 @@ function convertPatternGaugeDraft({
   ...gaugeDraft
 }: PatternGaugeDraft): Omit<PatternGauge, 'position'> | undefined {
   const gauge = convertGauge(gaugeDraft);
-  if (gauge?.stitches === undefined || gauge.rows === undefined) {
+  if (
+    gauge?.stitches === undefined ||
+    gauge.rows === undefined ||
+    gauge.needleMm === undefined
+  ) {
     return undefined;
   }
   const trimmedYarn = yarn.trim();
