@@ -15,8 +15,8 @@ export function ExternalLinkIcon({
       fill="none"
       {...props}
     >
-      <path d="M9,4 L4,4 4,16 16,16 16,11" />
-      <path d="M12,3 L17,3 17,8 M17,3 L9,11" />
+      <path d="M8,4 H5 Q2,4 2,7 V15 Q2,18 5,18 H13 Q16,18 16,15 V12" />
+      <path d="M12,2 H18 V8 M18,2 L9,11" />
     </svg>
   );
 }
