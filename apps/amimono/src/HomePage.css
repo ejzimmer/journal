@@ -43,7 +43,7 @@
   }
 
   .projects-tab {
-    --section-gap: 36px;
+    --section-gap: 54px;
 
     display: flex;
     flex-direction: column;
