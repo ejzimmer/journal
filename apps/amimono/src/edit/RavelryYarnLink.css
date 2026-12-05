@@ -1,0 +1,12 @@
+.ravelry-yarn-link {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: hsl(211 70% 62%);
+
+  &:hover,
+  &:focus-visible {
+    color: hsl(211 81% 36%);
+  }
+}
