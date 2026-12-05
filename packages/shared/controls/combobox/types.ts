@@ -17,8 +17,6 @@ type BaseProps<T> = {
   autoFocus?: boolean;
   onDismiss?: () => void;
   onSearch?: (searchTerm: string) => void;
-  // false when the caller does the searching and `options` already holds
-  // the matches.
   filterOptions?: boolean;
   matchesSearch?: (option: T, search: string) => boolean;
 };
