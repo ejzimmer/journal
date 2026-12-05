@@ -1,3 +1,4 @@
+import { isToday } from 'shared/dates';
 import { TodoCategoriesProvider } from '../Todo/TodoCategoriesProvider';
 import { TodayDailyTask } from './TodayDailyTask';
 import { TodayWeeklyTask } from './TodayWeeklyTask';
@@ -44,7 +45,10 @@ export function Today() {
           <div className="todo-task-list weekly">
             <ol>
               {weekly.map((task) => (
-                <li key={task.id} className="item">
+                <li
+                  key={task.id}
+                  className={`item ${task.completed?.some(isToday) ? 'done-today' : ''}`}
+                >
                   <TodayWeeklyTask task={task} />
                 </li>
               ))}

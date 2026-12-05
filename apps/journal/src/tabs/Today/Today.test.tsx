@@ -151,6 +151,20 @@ describe('Today tab', () => {
           readValue<WeeklyTask>(storage, `${WEEKLY_KEY}/piano`)?.completed,
         ).toEqual([...piano.completed!, getToday()]);
       });
+
+      it('dims it', async () => {
+        const { user } = renderToday({
+          today: { 暦: { tax }, 週: { piano } },
+          今日: { snapshot: { piano: { id: 'piano', listId: WEEKLY_KEY } } },
+        });
+        await screen.findByText('piano');
+
+        await user.click(screen.getByRole('button', { name: 'Mark done' }));
+
+        expect(screen.getByText('piano').closest('li')).toHaveClass(
+          'done-today',
+        );
+      });
     });
   });
 
