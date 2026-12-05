@@ -4,4 +4,3 @@
 
 [functions]
   directory = "apps/amimono/netlify/functions"
-  node_bundler = "esbuild"
