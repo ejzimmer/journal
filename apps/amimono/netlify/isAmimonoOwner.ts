@@ -8,8 +8,6 @@ type AccountLookupResponse = {
   users?: { email?: string; emailVerified?: boolean }[];
 };
 
-// accounts:lookup rejects ID tokens that are forged, expired or from another
-// Firebase project, so getting an account back proves the token is genuine.
 export async function isAmimonoOwner(request: Request) {
   const ownerEmail = process.env.AMIMONO_OWNER_EMAIL;
   if (!ownerEmail) return false;
