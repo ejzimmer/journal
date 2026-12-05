@@ -123,8 +123,8 @@
   }
 
   &.dimmed {
-    opacity: 0.55;
-    filter: saturate(0.5);
+    opacity: 0.7;
+    filter: saturate(0.6);
     --dim-duration: 0.8s;
     /* lets the drawer finish closing before the card starts to fade */
     --dim-delay: 0.2s;
