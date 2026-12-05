@@ -6,8 +6,6 @@ export type DateRange = {
 const DATE_PATTERN = /^(\d{1,2})\/(\d{1,2})(?:\/(\d{2}|\d{4}))?$/;
 const RANGE_SEPARATOR = /\s*[-–]\s*/;
 
-const padTwoDigits = (value: number) => value.toString().padStart(2, '0');
-
 function createPlainDate(year: number, month: number, day: number) {
   try {
     return Temporal.PlainDate.from(
@@ -99,11 +97,21 @@ export function parseDateRange(
   return { dueDate: start.toString(), endDate: end.toString() };
 }
 
+const dayAndMonthFormatter = new Intl.DateTimeFormat('en-AU', {
+  day: '2-digit',
+  month: '2-digit',
+});
+const dayMonthAndYearFormatter = new Intl.DateTimeFormat('en-AU', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+});
+
 const formatDayAndMonth = (date: Temporal.PlainDate) =>
-  `${padTwoDigits(date.day)}/${padTwoDigits(date.month)}`;
+  dayAndMonthFormatter.format(date);
 
 const formatDayMonthAndYear = (date: Temporal.PlainDate) =>
-  `${formatDayAndMonth(date)}/${date.year}`;
+  dayMonthAndYearFormatter.format(date);
 
 const canDropYear = (
   date: Temporal.PlainDate,
