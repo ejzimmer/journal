@@ -1,3 +1,4 @@
+import { decode } from 'html-entities';
 import { RavelryColourway } from '../../src/ravelry/types';
 import { createRavelryAuthHeader } from '../ravelryCredentials';
 
@@ -30,7 +31,7 @@ export default async function getRavelryColourways(
     (await ravelryResponse.json()) as RavelryYarnResponse;
   const colourways: RavelryColourway[] = colorways.map((colorway) => ({
     id: colorway.id,
-    name: colorway.name,
+    name: decode(colorway.name),
     ...(colorway.code && { code: colorway.code }),
     ...(colorway.photo_url && { photoUrl: colorway.photo_url }),
   }));

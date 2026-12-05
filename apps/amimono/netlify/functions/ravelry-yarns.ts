@@ -1,3 +1,4 @@
+import { decode } from 'html-entities';
 import { RavelryYarn } from '../../src/ravelry/types';
 import { createRavelryAuthHeader } from '../ravelryCredentials';
 
@@ -28,7 +29,7 @@ export default async function searchRavelryYarns(
   const { yarns } = (await ravelryResponse.json()) as RavelrySearchResponse;
   const results: RavelryYarn[] = yarns.map((yarn) => ({
     id: yarn.id,
-    name: [yarn.yarn_company_name, yarn.name].filter(Boolean).join(' '),
+    name: decode([yarn.yarn_company_name, yarn.name].filter(Boolean).join(' ')),
   }));
   return Response.json(
     { yarns: results },
