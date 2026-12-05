@@ -45,7 +45,7 @@ describe('project gauges', () => {
     });
 
     describe('when a gauge has no needle size', () => {
-      it('lists only the gauges that have one', () => {
+      it('lists the needle sizes of the other gauges', () => {
         const tweed = createYarn('tweed', 1, [
           { id: 'swatch', stitches: 22, position: 1 },
           createGauge('rib', 3.25, 2),
