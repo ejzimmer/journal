@@ -1,6 +1,5 @@
+import { STOCKING_STITCH } from '../projects/stitchPatterns';
 import { PatternGauge } from './types';
-
-const STOCKING_STITCH = 'stocking stitch';
 
 export function formatStitchPattern(gauge: PatternGauge) {
   return gauge.stitchPattern || STOCKING_STITCH;

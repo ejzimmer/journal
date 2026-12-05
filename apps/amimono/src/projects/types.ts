@@ -38,7 +38,8 @@ export type Colourway = {
   position: number;
 };
 
-// A gauge without a stitch pattern was measured in stocking stitch.
+// A gauge without a stitch pattern was measured in its project's default
+// stitch: double crochet for crochet, stocking stitch otherwise.
 export type Gauge = {
   id: string;
   stitches?: number;

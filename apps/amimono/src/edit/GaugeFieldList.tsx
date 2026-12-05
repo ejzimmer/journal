@@ -5,16 +5,17 @@ import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
 import { GaugeFields } from './GaugeFields';
 import { createGaugeDraft, GaugeDraft } from './projectDraft';
+import { StitchPatternChoices } from '../projects/stitchPatterns';
 
 type GaugeFieldListProps = {
   gauges: GaugeDraft[];
-  stitchPatterns: string[];
+  stitchPatternChoices: StitchPatternChoices;
   onChange: (gauges: GaugeDraft[]) => void;
 };
 
 export function GaugeFieldList({
   gauges,
-  stitchPatterns,
+  stitchPatternChoices,
   onChange,
 }: GaugeFieldListProps) {
   const labelId = useId();
@@ -35,7 +36,7 @@ export function GaugeFieldList({
         <GaugeFields
           key={gauge.id}
           gauge={gauge}
-          stitchPatterns={stitchPatterns}
+          stitchPatternChoices={stitchPatternChoices}
           onChange={updateGauge}
         />
       ))}

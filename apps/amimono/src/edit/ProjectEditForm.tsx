@@ -15,6 +15,7 @@ import { PatternPicker } from './PatternPicker';
 import { RecipientPicker } from './RecipientPicker';
 import { TypePicker } from './TypePicker';
 import { YarnFieldList } from './YarnFieldList';
+import { findDefaultStitchPattern } from '../projects/stitchPatterns';
 
 type ProjectEditFormProps = {
   project: Project;
@@ -68,6 +69,7 @@ export function ProjectEditForm({
       />
       <YarnFieldList
         yarns={draft.yarns}
+        defaultStitchPattern={findDefaultStitchPattern(draft.craft)}
         onChange={(yarns) => updateDraft({ yarns })}
       />
       <EditFormActions
