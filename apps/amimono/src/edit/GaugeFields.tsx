@@ -1,7 +1,7 @@
 import './GaugeFields.css';
 import { GaugeSwatch } from '../details/GaugeSwatch';
 import { GaugeNumberInput } from './GaugeNumberInput';
-import { GaugeDraft, isGaugeDraftEmpty } from './projectDraft';
+import { GaugeDraft } from './projectDraft';
 import { StitchPatternPicker } from './StitchPatternPicker';
 import { Craft } from '../projects/types';
 
@@ -41,7 +41,6 @@ export function GaugeFields({
           <GaugeNumberInput
             label="Needle size in mm"
             step="0.25"
-            required={!isGaugeDraftEmpty(gauge)}
             value={gauge.needleMm}
             onChange={(needleMm) => onChange({ ...gauge, needleMm })}
           />

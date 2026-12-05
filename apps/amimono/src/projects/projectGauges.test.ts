@@ -1,4 +1,4 @@
-import { findFirstGauge, listNeedleSizes } from './projectGauges';
+import { findFirstGauge, getNeedleSizes } from './projectGauges';
 import { Gauge, Yarn } from './types';
 
 const createGauge = (id: string, needleMm: number, position = 1): Gauge => ({
@@ -20,6 +20,7 @@ const project = {
     tweed: createYarn('tweed', 1, [
       createGauge('rib', 3.25, 2),
       createGauge('stocking', 4, 1),
+      { id: 'swatch', stitches: 22, position: 3 },
     ]),
   },
 };
@@ -39,9 +40,9 @@ describe('project gauges', () => {
     });
   });
 
-  describe('listNeedleSizes', () => {
+  describe('getNeedleSizes', () => {
     it('lists each needle size once, in gauge order', () => {
-      expect(listNeedleSizes(project)).toEqual([4, 3.25]);
+      expect(getNeedleSizes(project)).toEqual([4, 3.25]);
     });
   });
 });

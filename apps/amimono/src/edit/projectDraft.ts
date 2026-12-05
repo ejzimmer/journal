@@ -73,7 +73,7 @@ export function isGaugeDraftEmpty({ id, ...fields }: GaugeDraft) {
   return Object.values(fields).every((value) => !value.trim());
 }
 
-export function listStitchPatterns(yarns: YarnDraft[]) {
+export function getStitchPatterns(yarns: YarnDraft[]) {
   const stitchPatterns = yarns.flatMap(({ gauges }) =>
     gauges.map(({ stitchPattern }) => stitchPattern.trim()),
   );
@@ -210,16 +210,15 @@ function convertColourway(
 export function convertGauge(
   draft: GaugeDraft,
 ): Omit<Gauge, 'position'> | null {
-  const needleMm = parseNumber(draft.needleMm);
-  if (needleMm === undefined) return null;
+  if (isGaugeDraftEmpty(draft)) return null;
 
   const stitchPattern = draft.stitchPattern.trim();
   return {
     id: draft.id,
-    needleMm,
     ...withoutEmptyValues({
       stitches: parseNumber(draft.stitches),
       rows: parseNumber(draft.rows),
+      needleMm: parseNumber(draft.needleMm),
     }),
     ...(stitchPattern && { stitchPattern }),
   };

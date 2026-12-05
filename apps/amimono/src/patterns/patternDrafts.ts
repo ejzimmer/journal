@@ -170,7 +170,7 @@ function convertPatternGaugeDraft({
     id: gauge.id,
     stitches: gauge.stitches,
     rows: gauge.rows,
-    needleMm: gauge.needleMm,
+    ...(gauge.needleMm !== undefined && { needleMm: gauge.needleMm }),
     ...(gauge.stitchPattern && { stitchPattern: gauge.stitchPattern }),
     ...(trimmedYarn && { yarn: trimmedYarn }),
   };

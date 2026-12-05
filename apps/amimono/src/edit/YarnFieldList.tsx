@@ -2,7 +2,7 @@ import { useId } from 'react';
 
 import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
-import { createYarnDraft, listStitchPatterns, YarnDraft } from './projectDraft';
+import { createYarnDraft, getStitchPatterns, YarnDraft } from './projectDraft';
 import { YarnFields } from './YarnFields';
 import { Craft } from '../projects/types';
 
@@ -15,7 +15,7 @@ type YarnFieldListProps = {
 export function YarnFieldList({ yarns, craft, onChange }: YarnFieldListProps) {
   const labelId = useId();
 
-  const stitchPatterns = listStitchPatterns(yarns);
+  const stitchPatterns = getStitchPatterns(yarns);
 
   const updateYarn = (updatedYarn: YarnDraft) =>
     onChange(

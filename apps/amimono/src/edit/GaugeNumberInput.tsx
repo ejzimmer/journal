@@ -13,7 +13,7 @@ type GaugeNumberInputProps = {
 export function GaugeNumberInput({
   label,
   value,
-  step,
+  step = 'any',
   required,
   onChange,
 }: GaugeNumberInputProps) {

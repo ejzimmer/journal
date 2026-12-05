@@ -194,6 +194,33 @@ describe('writePattern', () => {
     });
   });
 
+  describe('when there is no needle size', () => {
+    const inputs: PatternInputs = {
+      ...EXAMPLE_INPUTS,
+      gauges: [{ ...BODY_GAUGE, needleMm: undefined }, SLEEVE_GAUGE],
+    };
+
+    it('casts on with just the yarn', () => {
+      expect(findSteps(inputs, 'Back')[0]).toBe(
+        'With the grey yarn, cast on 128 sts.',
+      );
+    });
+
+    describe('and no yarn name either', () => {
+      it('casts on without naming either', () => {
+        const unnamedInputs: PatternInputs = {
+          ...inputs,
+          gauges: [
+            { ...BODY_GAUGE, needleMm: undefined, yarn: undefined },
+            SLEEVE_GAUGE,
+          ],
+        };
+
+        expect(findSteps(unnamedInputs, 'Back')[0]).toBe('Cast on 128 sts.');
+      });
+    });
+  });
+
   describe('when the waist is as wide as the bust', () => {
     it('knits straight up to the armholes', () => {
       const inputs: PatternInputs = {

@@ -19,7 +19,7 @@ export function GaugeSummary({ gauge }: GaugeSummaryProps) {
           stitches={stitches}
         />
       )}
-      <span className="needle-size">{needleMm}mm</span>
+      {needleMm && <span className="needle-size">{needleMm}mm</span>}
       {stitchPattern && <span className="stitch-pattern">{stitchPattern}</span>}
     </div>
   );

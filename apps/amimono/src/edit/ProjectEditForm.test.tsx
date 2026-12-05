@@ -376,8 +376,8 @@ describe('editing a project', () => {
       });
     });
 
-    describe('when a gauge has stitches but no needle size', () => {
-      it('asks for the needle size', async () => {
+    describe('when a gauge has no needle size', () => {
+      it('keeps the stitches and rows', async () => {
         const { user } = renderHomePage(seed);
         await openEditForm(user, 'Cardigan');
 
@@ -385,10 +385,14 @@ describe('editing a project', () => {
           screen.getByRole('spinbutton', { name: 'Needle size in mm' }),
         );
         await user.click(screen.getByRole('button', { name: 'Save changes' }));
+        const card = within(findCard('Cardigan'));
+        await user.click(card.getByRole('button', { name: 'Details' }));
 
         expect(
-          screen.getByRole('spinbutton', { name: 'Needle size in mm' }),
-        ).toBeInvalid();
+          card.getByRole('img', {
+            name: 'Gauge: 22 stitches and 30 rows per 10 cm',
+          }),
+        ).toBeInTheDocument();
       });
     });
   });

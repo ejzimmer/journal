@@ -61,7 +61,7 @@ export type PatternGauge = {
   position: number;
   stitches: number;
   rows: number;
-  needleMm: number;
+  needleMm?: number;
   stitchPattern?: string;
   yarn?: string;
 };

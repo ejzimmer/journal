@@ -5,16 +5,25 @@ export function formatStitchPattern(gauge: PatternGauge) {
   return gauge.stitchPattern || STOCKING_STITCH;
 }
 
-export function describeNeedlesAndYarn(gauge: PatternGauge) {
-  const needles = `${gauge.needleMm}mm needles`;
-  return gauge.yarn ? `${needles} and the ${gauge.yarn} yarn` : needles;
+function describeNeedles({ needleMm }: PatternGauge) {
+  return needleMm !== undefined && `${needleMm}mm needles`;
 }
 
-export function listNeedleAndYarnChanges(from: PatternGauge, to: PatternGauge) {
+function describeYarn({ yarn }: PatternGauge) {
+  return yarn && `the ${yarn} yarn`;
+}
+
+export function describeNeedlesAndYarn(gauge: PatternGauge) {
+  return [describeNeedles(gauge), describeYarn(gauge)]
+    .filter(Boolean)
+    .join(' and ');
+}
+
+export function getNeedleAndYarnChanges(from: PatternGauge, to: PatternGauge) {
   return [
-    from.needleMm !== to.needleMm && `${to.needleMm}mm needles`,
-    to.yarn && from.yarn !== to.yarn && `the ${to.yarn} yarn`,
-  ].filter((change) => typeof change === 'string');
+    from.needleMm !== to.needleMm && describeNeedles(to),
+    from.yarn !== to.yarn && describeYarn(to),
+  ].filter((change): change is string => Boolean(change));
 }
 
 export function describeGaugeOption(gauge: PatternGauge) {

@@ -1,6 +1,6 @@
 import { sortByPosition } from 'shared/drag-and-drop/utils';
 
-import { findFirstGauge, listNeedleSizes } from '../projects/projectGauges';
+import { findFirstGauge, getNeedleSizes } from '../projects/projectGauges';
 import { Project } from '../projects/types';
 import { RavelryCraft, RavelryPack, RavelryProjectUpload } from './types';
 
@@ -46,7 +46,7 @@ export function createRavelryProjectUpload(
     startedOn: draft.startedOn || undefined,
     finishedOn: draft.finishedOn || undefined,
     gauge: findFirstGauge(project),
-    needleSizesMm: listNeedleSizes(project),
+    needleSizesMm: getNeedleSizes(project),
     packs: createPacks(project),
     notes: draft.notes || undefined,
   };

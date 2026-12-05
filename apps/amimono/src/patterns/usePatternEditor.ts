@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { parseNumber } from '../edit/projectDraft';
-import { listPatternGauges } from './listPatternGauges';
+import { getPatternGauges } from './getPatternGauges';
 import {
   addPatternGaugeDraft,
   convertPatternGaugeDrafts,
@@ -60,7 +60,7 @@ export function usePatternEditor(
     (basedOn?.type === 'pattern' ? sets.patterns[basedOn.id] : undefined);
   const draft = editedDraft ?? {
     measurements: createPatternMeasurementsDraft(selected?.measurements),
-    gauges: createPatternGaugeDrafts(listPatternGauges(gaugeSource?.gauges)),
+    gauges: createPatternGaugeDrafts(getPatternGauges(gaugeSource?.gauges)),
     stepGauges: gaugeSource?.stepGauges ?? {},
   };
 
@@ -82,7 +82,7 @@ export function usePatternEditor(
     MEASUREMENT_KEYS.some(
       (key) => measurements[key] !== selected?.measurements?.[key],
     ) ||
-    !areGaugeListsEqual(gauges, listPatternGauges(selected?.gauges)) ||
+    !areGaugeListsEqual(gauges, getPatternGauges(selected?.gauges)) ||
     !areStepGaugeIdsEqual(stepGauges, selected?.stepGauges);
 
   const selectPattern = (id: string) => {
