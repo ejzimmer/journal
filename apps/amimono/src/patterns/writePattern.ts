@@ -30,7 +30,9 @@ function writeCastOn(stitches: number) {
     const stitchPattern = gauge.stitchPattern
       ? ` in ${gauge.stitchPattern}`
       : '';
-    return `With ${needlesAndYarn}, cast on ${stitches} sts${stitchPattern}.`;
+    return needlesAndYarn
+      ? `With ${needlesAndYarn}, cast on ${stitches} sts${stitchPattern}.`
+      : `Cast on ${stitches} sts${stitchPattern}.`;
   };
 }
 
@@ -283,7 +285,10 @@ function writeHood(
     const stitchPattern = gauge.stitchPattern
       ? ` Work in ${gauge.stitchPattern}.`
       : '';
-    return `With the right side facing, using ${needlesAndYarn}, pick up and knit ${pickUpStitchesPerSide} sts along the right front neck edge, knit across the ${centreStitches} live back neck sts, then pick up and knit ${pickUpStitchesPerSide} sts along the left front neck edge (${pickedUpStitches} sts). Place a marker either side of the back sts.${stitchPattern}`;
+    const usingNeedlesAndYarn = needlesAndYarn
+      ? ` using ${needlesAndYarn},`
+      : '';
+    return `With the right side facing,${usingNeedlesAndYarn} pick up and knit ${pickUpStitchesPerSide} sts along the right front neck edge, knit across the ${centreStitches} live back neck sts, then pick up and knit ${pickUpStitchesPerSide} sts along the left front neck edge (${pickedUpStitches} sts). Place a marker either side of the back sts.${stitchPattern}`;
   });
   if (numbers.increases.length > 0) {
     writer.work(
