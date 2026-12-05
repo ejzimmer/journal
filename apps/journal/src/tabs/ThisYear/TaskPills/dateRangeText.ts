@@ -24,7 +24,7 @@ type YearlessDateResolver = (
   day: number,
 ) => Temporal.PlainDate | undefined;
 
-const listCandidateDates = (
+const getCandidateDates = (
   years: number[],
   month: number,
   day: number,
@@ -36,7 +36,7 @@ const listCandidateDates = (
 const findDateClosestTo =
   (target: Temporal.PlainDate): YearlessDateResolver =>
   (month, day) =>
-    listCandidateDates(
+    getCandidateDates(
       [target.year - 1, target.year, target.year + 1],
       month,
       day,
@@ -49,7 +49,7 @@ const findDateClosestTo =
 const findFirstDateFrom =
   (start: Temporal.PlainDate): YearlessDateResolver =>
   (month, day) =>
-    listCandidateDates(
+    getCandidateDates(
       [0, 1, 2, 3, 4].map((offset) => start.year + offset),
       month,
       day,

@@ -17,7 +17,7 @@ type RangeCalendarProps = {
   onComplete: () => void;
 };
 
-function listDaysInMonth(month: Temporal.PlainYearMonth) {
+function getDaysInMonth(month: Temporal.PlainYearMonth) {
   return Array.from({ length: month.daysInMonth }, (_, index) =>
     month.toPlainDate({ day: index + 1 }).toString(),
   );
@@ -113,7 +113,7 @@ export function RangeCalendar({
         {leadingBlankDays > 0 && (
           <span style={{ gridColumn: `span ${leadingBlankDays}` }} />
         )}
-        {listDaysInMonth(visibleMonth).map((date) => (
+        {getDaysInMonth(visibleMonth).map((date) => (
           <button
             key={date}
             type="button"
