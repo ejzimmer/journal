@@ -29,6 +29,7 @@ export function DateRangeField({
     createRangeKey(range),
   );
   const inputRef = useRef<HTMLInputElement>(null);
+  const [calendarOpenCount, setCalendarOpenCount] = useState(0);
   const { triggerProps, popoverProps, closePopover } = useAnchoredPopover();
 
   if (createRangeKey(range) !== displayedRangeKey) {
@@ -69,8 +70,17 @@ export function DateRangeField({
       >
         <CalendarIcon width="16px" />
       </button>
-      <div {...popoverProps} className="date-range-popover">
+      <div
+        {...popoverProps}
+        className="date-range-popover"
+        onToggle={(event) => {
+          if (event.newState === 'open') {
+            setCalendarOpenCount((count) => count + 1);
+          }
+        }}
+      >
         <RangeCalendar
+          key={calendarOpenCount}
           range={parsedRange ?? EMPTY_RANGE}
           onChange={(newRange) =>
             changeText(formatDateRange(newRange, getToday()))

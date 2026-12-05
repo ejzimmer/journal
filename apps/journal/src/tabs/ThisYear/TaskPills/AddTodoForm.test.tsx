@@ -195,6 +195,20 @@ describe('AddTodoForm', () => {
       });
     });
 
+    describe('and opens the calendar after typing a date in another month', () => {
+      it('shows the month of the typed date', async () => {
+        const { user } = renderForm();
+
+        await user.click(screen.getByRole('radio', { name: '期日' }));
+        await typeDates(user, '14/3/2027');
+        await user.click(screen.getByRole('button', { name: 'Pick dates' }));
+
+        expect(
+          screen.getByRole('button', { name: '14 Mar 2027' }),
+        ).toBeInTheDocument();
+      });
+    });
+
     describe('and picks a range from the calendar', () => {
       it('shows the range in the dates field', async () => {
         const { user } = renderForm();

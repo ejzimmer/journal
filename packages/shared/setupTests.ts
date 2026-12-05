@@ -35,11 +35,25 @@ HTMLDialogElement.prototype.close = function mock(this: HTMLDialogElement) {
   this.dispatchEvent(new Event('close'));
 };
 
+const dispatchPopoverToggle = (
+  popover: HTMLElement,
+  newState: 'open' | 'closed',
+) => {
+  popover.dispatchEvent(
+    Object.assign(new Event('toggle'), {
+      oldState: newState === 'open' ? 'closed' : 'open',
+      newState,
+    }),
+  );
+};
+
 HTMLElement.prototype.hidePopover = function mock(this: HTMLElement) {
   this.style.display = 'none';
+  dispatchPopoverToggle(this, 'closed');
 };
 HTMLElement.prototype.showPopover = function mock(this: HTMLElement) {
   this.style.removeProperty('display');
+  dispatchPopoverToggle(this, 'open');
 };
 
 const originalMatches = Element.prototype.matches;
