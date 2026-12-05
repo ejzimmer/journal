@@ -37,6 +37,7 @@ export function GaugeFields({
         <span className="needle-size">
           <GaugeNumberInput
             label="Needle size in mm"
+            step="0.25"
             value={gauge.needleMm}
             onChange={(needleMm) => onChange({ ...gauge, needleMm })}
           />
