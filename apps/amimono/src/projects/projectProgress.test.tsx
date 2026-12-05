@@ -88,3 +88,56 @@ describe('project notes', () => {
     });
   });
 });
+
+describe('finishing a project', () => {
+  describe('when the last subtask is ticked', () => {
+    it('leaves the card bright while it is expanded', async () => {
+      const { user } = renderHomePage(createSeed('priority'));
+      const cardElement = findCard('Hat');
+      const card = within(cardElement);
+      await user.click(card.getByRole('button', { name: 'Expand project' }));
+
+      await user.click(card.getByRole('checkbox', { name: /^Brim/ }));
+
+      expect(cardElement).not.toHaveClass('dimmed');
+    });
+
+    it('dims the card once it is collapsed', async () => {
+      const { user } = renderHomePage(createSeed('priority'));
+      const cardElement = findCard('Hat');
+      const card = within(cardElement);
+      await user.click(card.getByRole('button', { name: 'Expand project' }));
+      await user.click(card.getByRole('checkbox', { name: /^Brim/ }));
+
+      await user.click(card.getByRole('button', { name: 'Collapse project' }));
+
+      expect(cardElement).toHaveClass('dimmed');
+    });
+  });
+
+  describe('when a subtask of a finished project is unticked', () => {
+    it('brightens the card', async () => {
+      const { user } = renderHomePage(
+        createSeed('done', {
+          subtasks: {
+            brim: {
+              id: 'brim',
+              description: 'Brim',
+              status: 'done',
+              position: 1,
+            },
+          },
+        }),
+      );
+      const cardElement = findCard('Hat');
+      const card = within(cardElement);
+      expect(cardElement).toHaveClass('dimmed');
+      await user.click(card.getByRole('button', { name: 'Expand project' }));
+
+      await user.click(card.getByRole('checkbox', { name: /^Brim/ }));
+      await user.click(card.getByRole('button', { name: 'Collapse project' }));
+
+      expect(cardElement).not.toHaveClass('dimmed');
+    });
+  });
+});
