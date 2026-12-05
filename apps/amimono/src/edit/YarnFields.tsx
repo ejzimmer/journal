@@ -1,8 +1,9 @@
 import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
-import { useRavelryColourways } from '../ravelry/useRavelryColourways';
+import { useRavelryYarnDetails } from '../ravelry/useRavelryYarnDetails';
 import { ColourwayFields } from './ColourwayFields';
 import { GaugeFieldList } from './GaugeFieldList';
+import { RavelryYarnLink } from './RavelryYarnLink';
 import { YarnName, YarnNamePicker } from './YarnNamePicker';
 import {
   ColourwayDraft,
@@ -22,7 +23,9 @@ export function YarnFields({
   stitchPatterns,
   onChange,
 }: YarnFieldsProps) {
-  const ravelryColourways = useRavelryColourways(yarn.ravelryId);
+  const { permalink, colourways: ravelryColourways } = useRavelryYarnDetails(
+    yarn.ravelryId,
+  );
   const updateColourway = (updatedColourway: ColourwayDraft) =>
     onChange({
       ...yarn,
@@ -45,11 +48,14 @@ export function YarnFields({
 
   return (
     <div className="yarn-fields">
-      <YarnNamePicker
-        name={yarn.name}
-        ravelryId={yarn.ravelryId}
-        onChange={changeYarnName}
-      />
+      <div className="yarn-name-row">
+        <YarnNamePicker
+          name={yarn.name}
+          ravelryId={yarn.ravelryId}
+          onChange={changeYarnName}
+        />
+        {permalink && <RavelryYarnLink permalink={permalink} />}
+      </div>
       <table className="colourway-table">
         <thead>
           <tr>

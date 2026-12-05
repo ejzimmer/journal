@@ -1,3 +1,4 @@
+import { listPatternGauges } from './listPatternGauges';
 import {
   convertMeasurementsToInputs,
   resolvePatternBaseMeasurements,
@@ -11,7 +12,7 @@ export function createSavedPatternInputs(
 ) {
   return convertMeasurementsToInputs(
     resolvePatternBaseMeasurements({ type: 'pattern', id: pattern.id }, sets),
-    pattern.gauge,
-    pattern.sleeveGauge,
+    listPatternGauges(pattern.gauges),
+    pattern.stepGauges,
   );
 }

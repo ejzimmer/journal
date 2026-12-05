@@ -1,5 +1,5 @@
 import { BasedOnPicker } from './BasedOnPicker';
-import { PatternGaugeFields } from './PatternGaugeFields';
+import { PatternGaugeList } from './PatternGaugeList';
 import { PatternMeasurementsForm } from './PatternMeasurementsForm';
 import { SavedSetToolbar } from './SavedSetToolbar';
 import { MeasurementKey } from './types';
@@ -37,23 +37,17 @@ export function PatternsPanel({
         canChoose={isNew}
         onChoose={editor.chooseNewBase}
       />
+      <PatternGaugeList
+        gauges={editor.gaugeDrafts}
+        onChange={editor.setGaugeDraft}
+        onAdd={editor.addGauge}
+      />
       <PatternMeasurementsForm
         values={editor.values}
         isChanged={editor.isMeasurementChanged}
         onChange={editor.setMeasurement}
         onReset={editor.resetMeasurement}
         onFocusMeasurement={onFocusMeasurement}
-      />
-      <h3 className="measurement-group-title">Gauge per 10cm</h3>
-      <PatternGaugeFields
-        label="Body"
-        gauge={editor.gaugeDrafts.gauge}
-        onChange={(gauge) => editor.setGaugeDraft('gauge', gauge)}
-      />
-      <PatternGaugeFields
-        label="Sleeves"
-        gauge={editor.gaugeDrafts.sleeveGauge}
-        onChange={(gauge) => editor.setGaugeDraft('sleeveGauge', gauge)}
       />
     </>
   );

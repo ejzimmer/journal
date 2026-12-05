@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { parseNumber } from '../edit/projectDraft';
+import { listPatternGauges } from './listPatternGauges';
 import {
-  convertPatternGaugeDraft,
+  addPatternGaugeDraft,
+  convertPatternGaugeDrafts,
   convertPatternMeasurementsDraft,
-  createPatternGaugeDraft,
+  createPatternGaugeDrafts,
   createPatternMeasurementsDraft,
   PatternGaugeDraft,
   PatternMeasurementsDraft,
@@ -15,20 +17,26 @@ import {
   SavedPatternSets,
 } from './resolvePatternMeasurements';
 import {
-  PatternGauge,
+  areStepGaugeIdsEqual,
+  chooseStepGauge,
+  removeUnknownGaugeIds,
+} from './stepGaugeIds';
+import {
   CustomPattern,
   MeasurementKey,
   PatternBase,
+  PatternGauge,
+  PatternPieceKey,
+  PatternStepKey,
+  StepGaugeIds,
 } from './types';
 import { useSavedSetSelection } from './useSavedSetSelection';
 
 type PatternDraft = {
   measurements: PatternMeasurementsDraft;
-  gauge: PatternGaugeDraft;
-  sleeveGauge: PatternGaugeDraft;
+  gauges: PatternGaugeDraft[];
+  stepGauges: StepGaugeIds;
 };
-
-export type PatternGaugeKey = 'gauge' | 'sleeveGauge';
 
 export function usePatternEditor(
   sets: SavedPatternSets,
@@ -52,8 +60,8 @@ export function usePatternEditor(
     (basedOn?.type === 'pattern' ? sets.patterns[basedOn.id] : undefined);
   const draft = editedDraft ?? {
     measurements: createPatternMeasurementsDraft(selected?.measurements),
-    gauge: createPatternGaugeDraft(gaugeSource?.gauge),
-    sleeveGauge: createPatternGaugeDraft(gaugeSource?.sleeveGauge),
+    gauges: createPatternGaugeDrafts(listPatternGauges(gaugeSource?.gauges)),
+    stepGauges: gaugeSource?.stepGauges ?? {},
   };
 
   const findBaseValue = (key: MeasurementKey) =>
@@ -68,14 +76,14 @@ export function usePatternEditor(
     values,
     baseMeasurements,
   );
-  const gauge = convertPatternGaugeDraft(draft.gauge);
-  const sleeveGauge = convertPatternGaugeDraft(draft.sleeveGauge);
+  const gauges = convertPatternGaugeDrafts(draft.gauges);
+  const stepGauges = removeUnknownGaugeIds(draft.stepGauges, gauges);
   const isChanged =
     MEASUREMENT_KEYS.some(
       (key) => measurements[key] !== selected?.measurements?.[key],
     ) ||
-    !areGaugesEqual(gauge, selected?.gauge) ||
-    !areGaugesEqual(sleeveGauge, selected?.sleeveGauge);
+    !areGaugeListsEqual(gauges, listPatternGauges(selected?.gauges)) ||
+    !areStepGaugeIdsEqual(stepGauges, selected?.stepGauges);
 
   const selectPattern = (id: string) => {
     selectSet(id);
@@ -84,7 +92,11 @@ export function usePatternEditor(
   const setMeasurementsDraft = (measurementsDraft: PatternMeasurementsDraft) =>
     setDraft({ ...draft, measurements: measurementsDraft });
 
-  const createPattern = (id: string, name: string, base: PatternBase) => ({
+  const createPattern = (
+    id: string,
+    name: string,
+    base: PatternBase,
+  ): CustomPattern => ({
     id,
     name,
     basedOn: base,
@@ -92,8 +104,8 @@ export function usePatternEditor(
       values,
       resolvePatternBaseMeasurements(base, sets),
     ),
-    ...(gauge && { gauge }),
-    ...(sleeveGauge && { sleeveGauge }),
+    gauges: Object.fromEntries(gauges.map((gauge) => [gauge.id, gauge])),
+    stepGauges,
   });
 
   return {
@@ -115,13 +127,30 @@ export function usePatternEditor(
       setMeasurementsDraft({ ...draft.measurements, [key]: value }),
     resetMeasurement: (key: MeasurementKey) =>
       setMeasurementsDraft({ ...draft.measurements, [key]: undefined }),
-    gaugeDrafts: { gauge: draft.gauge, sleeveGauge: draft.sleeveGauge },
-    setGaugeDraft: (key: PatternGaugeKey, gaugeDraft: PatternGaugeDraft) =>
-      setDraft({ ...draft, [key]: gaugeDraft }),
+    gaugeDrafts: draft.gauges,
+    setGaugeDraft: (gaugeDraft: PatternGaugeDraft) =>
+      setDraft({
+        ...draft,
+        gauges: draft.gauges.map((existing) =>
+          existing.id === gaugeDraft.id ? gaugeDraft : existing,
+        ),
+      }),
+    addGauge: () =>
+      setDraft({ ...draft, gauges: addPatternGaugeDraft(draft.gauges) }),
+    gauges,
+    chooseStepGauge: (
+      piece: PatternPieceKey,
+      step: PatternStepKey,
+      gaugeId: string,
+    ) =>
+      setDraft({
+        ...draft,
+        stepGauges: chooseStepGauge(stepGauges, gauges, piece, step, gaugeId),
+      }),
     inputs: convertMeasurementsToInputs(
       { ...baseMeasurements, ...measurements },
-      gauge,
-      sleeveGauge,
+      gauges,
+      stepGauges,
     ),
     isChanged,
     updateSelected: () => {
@@ -141,13 +170,21 @@ export function usePatternEditor(
   };
 }
 
-function areGaugesEqual(first?: PatternGauge, second?: PatternGauge) {
+function areGaugesEqual(first: PatternGauge, second?: PatternGauge) {
   return (
-    first?.stitches === second?.stitches &&
-    first?.rows === second?.rows &&
-    first?.needleMm === second?.needleMm &&
-    first?.stitchPattern === second?.stitchPattern &&
-    first?.yarn === second?.yarn
+    first.id === second?.id &&
+    first.stitches === second.stitches &&
+    first.rows === second.rows &&
+    first.needleMm === second.needleMm &&
+    first.stitchPattern === second.stitchPattern &&
+    first.yarn === second.yarn
+  );
+}
+
+function areGaugeListsEqual(first: PatternGauge[], second: PatternGauge[]) {
+  return (
+    first.length === second.length &&
+    first.every((gauge, index) => areGaugesEqual(gauge, second[index]))
   );
 }
 

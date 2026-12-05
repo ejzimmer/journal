@@ -1,0 +1,6 @@
+/* Menu wraps its trigger in a div, which would otherwise start a new line. */
+.pattern-step > div {
+  display: inline-block;
+  margin-inline-start: 6px;
+  vertical-align: middle;
+}

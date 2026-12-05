@@ -261,8 +261,44 @@ const customPatterns: Record<string, CustomPattern> = {
     name: 'Hooded cardigan',
     basedOn: { type: 'block', id: 'basic-cardigan' },
     measurements: { hemToArmhole: 38 },
-    gauge: { stitches: 22, rows: 29, needleMm: 4.5, yarn: 'grey' },
-    sleeveGauge: { stitches: 24, rows: 31, needleMm: 4 },
+    gauges: {
+      body: {
+        id: 'body',
+        position: 1,
+        stitches: 22,
+        rows: 29,
+        needleMm: 4.5,
+        yarn: 'grey',
+      },
+      ribbing: {
+        id: 'ribbing',
+        position: 2,
+        stitches: 22,
+        rows: 30,
+        needleMm: 3.5,
+        stitchPattern: '2x2 ribbing',
+        yarn: 'grey',
+      },
+      sleeves: {
+        id: 'sleeves',
+        position: 3,
+        stitches: 24,
+        rows: 31,
+        needleMm: 4,
+      },
+    },
+    stepGauges: {
+      back: { castOn: 'ribbing', ribbing: 'ribbing' },
+      sleeves: {
+        castOn: 'sleeves',
+        ribbing: 'sleeves',
+        increases: 'sleeves',
+        underarmBindOff: 'sleeves',
+        capDecreases: 'sleeves',
+        slowCapDecreases: 'sleeves',
+        capBindOff: 'sleeves',
+      },
+    },
   },
 };
 

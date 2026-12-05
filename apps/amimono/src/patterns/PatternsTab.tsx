@@ -77,7 +77,15 @@ export function PatternsTab({ openedPatternId }: PatternsTabProps) {
           </div>
         </Tabs>
       </section>
-      {inputs && <PatternPieces pieces={writePattern(inputs)} />}
+      {inputs && (
+        <PatternPieces
+          pieces={writePattern(inputs)}
+          stepGaugeChoice={{
+            gauges: patternEditor.gauges,
+            onChoose: patternEditor.chooseStepGauge,
+          }}
+        />
+      )}
     </div>
   );
 }

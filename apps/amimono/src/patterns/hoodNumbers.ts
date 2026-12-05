@@ -1,6 +1,27 @@
-import { FRONT_NECK_DEPTH_CM, PatternNumbers } from './patternNumbers';
+import {
+  convertCmToRows,
+  convertCmToStitches,
+  convertRowsToCm,
+  convertStitchesToCm,
+} from './gaugeConversions';
+import {
+  BodyNumbers,
+  FRONT_NECK_DEPTH_CM,
+  MeasurementValues,
+} from './patternNumbers';
 import { planTwoRateShaping, ShapingRate } from './shaping';
-import { PatternInputs } from './types';
+import { PatternGauge } from './types';
+
+// The increases, short rows and decreases are planned together over the
+// hood's height, so they share one gauge.
+export type HoodGauges = Record<'pickUp' | 'shaping', PatternGauge>;
+
+export type FrontNeck = {
+  numbers: BodyNumbers;
+  gauges: Record<'neckBindOff' | 'neckDecreases', PatternGauge>;
+};
+
+export type BackNeck = { stitches: number; gauge: PatternGauge };
 
 export type HoodNumbers = {
   pickUpStitchesPerSide: number;
@@ -13,29 +34,24 @@ export type HoodNumbers = {
   decreaseRows: number;
 };
 
-function calculateFrontNeckEdgeCm(
-  inputs: PatternInputs,
-  bodyNumbers: PatternNumbers,
-) {
-  const stitchesPerCm = inputs.gauge.stitches / 10;
-  const rowsPerCm = inputs.gauge.rows / 10;
+function calculateFrontNeckEdgeCm({ numbers, gauges }: FrontNeck) {
   const {
     frontNeckBindOff,
     frontNeckDecreasesEveryRow,
     frontNeckDecreasesEverySecondRow,
-  } = bodyNumbers;
+  } = numbers;
   const decreases =
     frontNeckDecreasesEveryRow + frontNeckDecreasesEverySecondRow;
   const decreaseRows =
     frontNeckDecreasesEveryRow + 2 * frontNeckDecreasesEverySecondRow;
+  const decreaseRowsCm = convertRowsToCm(gauges.neckDecreases, decreaseRows);
 
-  const boundOffCm = frontNeckBindOff / stitchesPerCm;
+  const boundOffCm = convertStitchesToCm(gauges.neckBindOff, frontNeckBindOff);
   const decreaseSlopeCm = Math.hypot(
-    decreases / stitchesPerCm,
-    decreaseRows / rowsPerCm,
+    convertStitchesToCm(gauges.neckDecreases, decreases),
+    decreaseRowsCm,
   );
-  const straightCm = FRONT_NECK_DEPTH_CM - decreaseRows / rowsPerCm;
-  return boundOffCm + decreaseSlopeCm + straightCm;
+  return boundOffCm + decreaseSlopeCm + FRONT_NECK_DEPTH_CM - decreaseRowsCm;
 }
 
 function planShaping(rows: number, shapingRows: number) {
@@ -43,28 +59,34 @@ function planShaping(rows: number, shapingRows: number) {
 }
 
 export function calculateHoodNumbers(
-  inputs: PatternInputs,
-  bodyNumbers: PatternNumbers,
+  measurements: MeasurementValues,
+  gauges: HoodGauges,
+  frontNeck: FrontNeck,
+  backNeck: BackNeck,
 ): HoodNumbers {
-  const stitchesPerCm = inputs.gauge.stitches / 10;
-  const rowsPerCm = inputs.gauge.rows / 10;
-  const convertCmToRows = (cm: number) => Math.round(cm * rowsPerCm);
-
-  const centreStitches = bodyNumbers.neckStitches;
-  const halfCentreCm = centreStitches / stitchesPerCm / 2;
+  const centreStitches = backNeck.stitches;
+  const halfCentreCm = convertStitchesToCm(backNeck.gauge, centreStitches) / 2;
   const pickUpStitchesPerSide = Math.round(
-    calculateFrontNeckEdgeCm(inputs, bodyNumbers) * stitchesPerCm,
+    convertCmToStitches(gauges.pickUp, calculateFrontNeckEdgeCm(frontNeck)),
   );
   const sideStitchesAtBackOfHead = Math.max(
     pickUpStitchesPerSide,
-    Math.round((inputs.hoodWidth - halfCentreCm) * stitchesPerCm),
+    Math.round(
+      convertCmToStitches(
+        gauges.shaping,
+        measurements.hoodWidth - halfCentreCm,
+      ),
+    ),
   );
 
-  const sideRows = convertCmToRows(inputs.hoodHeight - halfCentreCm);
-  const centreRows = convertCmToRows(inputs.hoodDepth);
+  const sideRows = convertCmToRows(
+    gauges.shaping,
+    measurements.hoodHeight - halfCentreCm,
+  );
+  const centreRows = convertCmToRows(gauges.shaping, measurements.hoodDepth);
   const increaseRows = Math.min(
     sideRows,
-    convertCmToRows(inputs.neckToBackOfHead),
+    convertCmToRows(gauges.shaping, measurements.neckToBackOfHead),
   );
   const decreaseRows = sideRows - increaseRows;
 
