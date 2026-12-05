@@ -46,7 +46,7 @@ const findDateClosestTo =
         Math.abs(b.since(target).total('days')),
     )[0];
 
-const findFirstDateFrom =
+const findFirstDateOnOrAfter =
   (start: Temporal.PlainDate): YearlessDateResolver =>
   (month, day) =>
     getCandidateDates(
@@ -92,7 +92,7 @@ export function parseDateRange(
     return { dueDate: start.toString(), endDate: '' };
   }
 
-  const end = parseDate(endText, findFirstDateFrom(start));
+  const end = parseDate(endText, findFirstDateOnOrAfter(start));
   if (!end || Temporal.PlainDate.compare(end, start) < 0) {
     return undefined;
   }
@@ -132,7 +132,7 @@ export function formatDateRange(
 
   const end = Temporal.PlainDate.from(endDate);
   const formatRangeDate =
-    isStartYearless && canDropYear(end, findFirstDateFrom(start))
+    isStartYearless && canDropYear(end, findFirstDateOnOrAfter(start))
       ? formatDayAndMonth
       : formatDayMonthAndYear;
   return `${formatRangeDate(start)} - ${formatRangeDate(end)}`;
