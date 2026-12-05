@@ -211,16 +211,22 @@ describe('DueDateTaskPill', () => {
       });
     });
 
-    describe('when the user changes the due date and presses Enter', () => {
+    const typeDates = async (
+      user: ReturnType<typeof userEvent.setup>,
+      text: string,
+    ) => {
+      const dates = screen.getByRole('textbox', { name: 'Dates' });
+      await user.clear(dates);
+      await user.type(dates, text);
+    };
+
+    describe('when the user types a new due date and presses Enter', () => {
       it('saves the new due date', async () => {
         const user = userEvent.setup();
         const { updateItem } = renderPill();
 
         await user.click(screen.getByRole('button', { name: 'Pay rent' }));
-        const dateInput = screen.getByLabelText('Due date');
-        await user.clear(dateInput);
-        await user.type(dateInput, '2026-08-15');
-        await user.keyboard('{Enter}');
+        await typeDates(user, '15/08/2026{Enter}');
 
         expect(updateItem).toHaveBeenCalledWith(CALENDAR_KEY, {
           ...task,
@@ -229,15 +235,13 @@ describe('DueDateTaskPill', () => {
       });
     });
 
-    describe('when the user adds an end date and presses Enter', () => {
+    describe('when the user types a date range and presses Enter', () => {
       it('saves the end date', async () => {
         const user = userEvent.setup();
         const { updateItem } = renderPill();
 
         await user.click(screen.getByRole('button', { name: 'Pay rent' }));
-        await user.click(screen.getByRole('button', { name: 'Add end date' }));
-        await user.type(screen.getByLabelText('End date'), '2026-08-12');
-        await user.keyboard('{Enter}');
+        await typeDates(user, '10/08/2026 - 12/08/2026{Enter}');
 
         expect(updateItem).toHaveBeenCalledWith(CALENDAR_KEY, {
           ...task,
@@ -246,67 +250,43 @@ describe('DueDateTaskPill', () => {
       });
     });
 
-    describe('when the user clears the end date and presses Enter', () => {
+    describe('when the user removes the end date and presses Enter', () => {
       it('makes it a one-day task', async () => {
         const user = userEvent.setup();
         const { updateItem } = renderPill({ ...task, endDate: '2026-08-12' });
 
         await user.click(screen.getByRole('button', { name: 'Pay rent' }));
-        await user.clear(screen.getByLabelText('End date'));
-        await user.keyboard('{Enter}');
+        await typeDates(user, '10/08/2026{Enter}');
 
         expect(updateItem).toHaveBeenCalledWith(CALENDAR_KEY, task);
       });
     });
 
-    describe('when the user sets the end date before the due date', () => {
-      it('keeps the end date it had', async () => {
-        const user = userEvent.setup();
-        const multiDayTask = { ...task, endDate: '2026-08-12' };
-        const { updateItem } = renderPill(multiDayTask);
+    describe('when the user types dates that are not a valid range', () => {
+      it.each(['12/08/2026 - 01/08/2026', 'next week'])(
+        'keeps the dates it had for "%s"',
+        async (text) => {
+          const user = userEvent.setup();
+          const multiDayTask = { ...task, endDate: '2026-08-12' };
+          const { updateItem } = renderPill(multiDayTask);
 
-        await user.click(screen.getByRole('button', { name: 'Pay rent' }));
-        const description = screen.getByRole('textbox', {
-          name: 'Description',
-        });
-        await user.type(description, ' and bills');
-        const endDate = screen.getByLabelText('End date');
-        await user.clear(endDate);
-        await user.type(endDate, '2026-08-01');
-        await user.keyboard('{Enter}');
+          await user.click(screen.getByRole('button', { name: 'Pay rent' }));
+          await user.type(
+            screen.getByRole('textbox', { name: 'Description' }),
+            ' and bills',
+          );
+          await typeDates(user, `${text}{Enter}`);
 
-        expect(updateItem).toHaveBeenCalledWith(CALENDAR_KEY, {
-          ...multiDayTask,
-          description: 'Pay rent and bills',
-        });
-      });
-    });
-
-    describe('when the user moves the due date past the end date', () => {
-      it('keeps the dates it had', async () => {
-        const user = userEvent.setup();
-        const multiDayTask = { ...task, endDate: '2026-08-12' };
-        const { updateItem } = renderPill(multiDayTask);
-
-        await user.click(screen.getByRole('button', { name: 'Pay rent' }));
-        await user.type(
-          screen.getByRole('textbox', { name: 'Description' }),
-          ' and bills',
-        );
-        const dueDate = screen.getByLabelText('Due date');
-        await user.clear(dueDate);
-        await user.type(dueDate, '2026-08-20');
-        await user.keyboard('{Enter}');
-
-        expect(updateItem).toHaveBeenCalledWith(CALENDAR_KEY, {
-          ...multiDayTask,
-          description: 'Pay rent and bills',
-        });
-      });
+          expect(updateItem).toHaveBeenCalledWith(CALENDAR_KEY, {
+            ...multiDayTask,
+            description: 'Pay rent and bills',
+          });
+        },
+      );
     });
 
     describe('when the task is travel', () => {
-      describe('and the user clears its end date and presses Enter', () => {
+      describe('and the user removes its end date and presses Enter', () => {
         it('keeps the end date it had', async () => {
           const user = userEvent.setup();
           const trip = {
@@ -322,8 +302,7 @@ describe('DueDateTaskPill', () => {
             screen.getByRole('textbox', { name: 'Description' }),
             ' and Kyoto',
           );
-          await user.clear(screen.getByLabelText('End date'));
-          await user.keyboard('{Enter}');
+          await typeDates(user, '10/08/2026{Enter}');
 
           expect(updateItem).toHaveBeenCalledWith(CALENDAR_KEY, {
             ...trip,

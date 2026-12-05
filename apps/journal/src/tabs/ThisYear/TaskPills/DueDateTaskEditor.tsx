@@ -3,7 +3,8 @@ import { InlineEditor } from 'shared/controls/InlineEditor';
 import { CalendarTask } from '../../../types';
 import { CategoryCombobox } from '../../Todo/CategoryCombobox';
 import { isEndDateValid, TRAVEL_CATEGORY } from '../../Todo/todoTypes';
-import { EndDateField } from './EndDateField';
+import { DateRangeField } from './DateRangeField';
+import { DateRange } from './dateRangeText';
 
 type DueDateTaskEditorProps = {
   task: CalendarTask;
@@ -20,8 +21,10 @@ export function DueDateTaskEditor({
 }: DueDateTaskEditorProps) {
   const descriptionRef = useRef<HTMLInputElement>(null);
   const [description, setDescription] = useState(task.description);
-  const [dueDate, setDueDate] = useState(task.dueDate);
-  const [endDate, setEndDate] = useState(task.endDate ?? '');
+  const [range, setRange] = useState<DateRange>({
+    dueDate: task.dueDate,
+    endDate: task.endDate ?? '',
+  });
 
   useEffect(() => {
     descriptionRef.current?.focus();
@@ -34,16 +37,11 @@ export function DueDateTaskEditor({
     }
 
     const { endDate: previousEndDate, ...taskWithoutEndDate } = task;
-    const isEndDateChangeValid = isEndDateValid(
-      task.category,
-      dueDate || task.dueDate,
-      endDate,
-    );
-    const updatedEndDate = isEndDateChangeValid ? endDate : previousEndDate;
-    const updatedDueDate =
-      isEndDateChangeValid || !previousEndDate
-        ? dueDate || task.dueDate
-        : task.dueDate;
+    const isRangeValid =
+      range.dueDate !== '' &&
+      isEndDateValid(task.category, range.dueDate, range.endDate);
+    const updatedDueDate = isRangeValid ? range.dueDate : task.dueDate;
+    const updatedEndDate = isRangeValid ? range.endDate : previousEndDate;
     const updatedTask: CalendarTask = {
       ...taskWithoutEndDate,
       description,
@@ -80,19 +78,10 @@ export function DueDateTaskEditor({
         onChange={(event) => setDescription(event.target.value)}
         size={description.length}
       />
-      <input
-        className="subtle due-date-input"
-        type="date"
-        aria-label="Due date"
-        value={dueDate}
-        onChange={(event) => setDueDate(event.target.value)}
-      />
-      <EndDateField
-        value={endDate}
-        min={dueDate}
-        isRequired={task.category === TRAVEL_CATEGORY}
-        inputClassName="subtle due-date-input"
-        onChange={setEndDate}
+      <DateRangeField
+        range={range}
+        isEndDateRequired={task.category === TRAVEL_CATEGORY}
+        onChange={setRange}
       />
     </InlineEditor>
   );

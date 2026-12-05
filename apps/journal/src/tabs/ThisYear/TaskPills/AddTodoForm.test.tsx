@@ -127,13 +127,21 @@ describe('AddTodoForm', () => {
   });
 
   describe('when the user switches to 期日', () => {
+    const typeDates = async (
+      user: ReturnType<typeof userEvent.setup>,
+      text: string,
+    ) => {
+      const dates = screen.getByRole('textbox', { name: 'Dates' });
+      await user.clear(dates);
+      await user.type(dates, text);
+    };
+
     const fillInDueDateTask = async (
       user: ReturnType<typeof userEvent.setup>,
+      dates = '14/12/2026',
     ) => {
       await user.click(screen.getByRole('radio', { name: '期日' }));
-      const dueDate = screen.getByLabelText('Due date');
-      await user.clear(dueDate);
-      await user.type(dueDate, '2026-12-14');
+      await typeDates(user, dates);
       await user.type(
         screen.getByRole('textbox', { name: 'Description' }),
         'Renew passport',
@@ -159,13 +167,11 @@ describe('AddTodoForm', () => {
       });
     });
 
-    describe('and adds an end date', () => {
-      it('adds a task that runs from the due date to the end date', async () => {
+    describe('and types a date range', () => {
+      it('adds a task that runs from the first date to the second', async () => {
         const { addItem, user } = renderForm();
 
-        await fillInDueDateTask(user);
-        await user.click(screen.getByRole('button', { name: 'Add end date' }));
-        await user.type(screen.getByLabelText('End date'), '2026-12-16');
+        await fillInDueDateTask(user, '14/12/2026 - 16/12/2026');
         await user.click(screen.getByRole('button', { name: 'Create' }));
 
         expect(addItem).toHaveBeenCalledWith(
@@ -173,6 +179,65 @@ describe('AddTodoForm', () => {
           expect.objectContaining({
             dueDate: '2026-12-14',
             endDate: '2026-12-16',
+          }),
+        );
+      });
+    });
+
+    describe('and types something that is not a date', () => {
+      it('adds nothing', async () => {
+        const { addItem, user } = renderForm();
+
+        await fillInDueDateTask(user, 'next week');
+        await user.click(screen.getByRole('button', { name: 'Create' }));
+
+        expect(addItem).not.toHaveBeenCalled();
+      });
+    });
+
+    describe('and opens the calendar after typing a date in another month', () => {
+      it('shows the month of the typed date', async () => {
+        const { user } = renderForm();
+
+        await user.click(screen.getByRole('radio', { name: '期日' }));
+        await typeDates(user, '14/3/2027');
+        await user.click(screen.getByRole('button', { name: 'Pick dates' }));
+
+        expect(
+          screen.getByRole('button', { name: '14 Mar 2027' }),
+        ).toBeInTheDocument();
+      });
+    });
+
+    describe('and picks a range from the calendar', () => {
+      it('shows the range in the dates field', async () => {
+        const { user } = renderForm();
+
+        await fillInDueDateTask(user);
+        await user.click(screen.getByRole('button', { name: 'Pick dates' }));
+        await user.click(screen.getByRole('button', { name: '20 Dec 2026' }));
+        await user.click(screen.getByRole('button', { name: '24 Dec 2026' }));
+
+        expect(
+          screen.getByRole<HTMLInputElement>('textbox', { name: 'Dates' })
+            .value,
+        ).toMatch(/^20\/12(\/2026)? - 24\/12$/);
+      });
+
+      it('adds a task that runs across the picked range', async () => {
+        const { addItem, user } = renderForm();
+
+        await fillInDueDateTask(user);
+        await user.click(screen.getByRole('button', { name: 'Pick dates' }));
+        await user.click(screen.getByRole('button', { name: '20 Dec 2026' }));
+        await user.click(screen.getByRole('button', { name: '24 Dec 2026' }));
+        await user.click(screen.getByRole('button', { name: 'Create' }));
+
+        expect(addItem).toHaveBeenCalledWith(
+          CALENDAR_KEY,
+          expect.objectContaining({
+            dueDate: '2026-12-20',
+            endDate: '2026-12-24',
           }),
         );
       });
@@ -201,9 +266,8 @@ describe('AddTodoForm', () => {
         it('adds a task that runs from the due date to the end date', async () => {
           const { addItem, user } = renderForm();
 
-          await fillInDueDateTask(user);
+          await fillInDueDateTask(user, '14/12/2026 - 20/12/2026');
           await pickTravel(user);
-          await user.type(screen.getByLabelText('End date'), '2026-12-20');
           await user.click(screen.getByRole('button', { name: 'Create' }));
 
           expect(addItem).toHaveBeenCalledWith(

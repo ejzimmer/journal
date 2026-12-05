@@ -52,11 +52,17 @@
   }
 
   .add-todo-input {
+    box-sizing: border-box;
     min-width: 0;
+    height: 36px;
     margin: 0;
-    padding: 0;
+    padding: 0 14px;
     border: 0;
-    background: none;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    box-shadow:
+      inset 2px 2px 4px var(--pill-shade),
+      inset -2px -2px 4px hsl(0 0% 100%);
     outline: none;
     font: var(--pill-font);
     color: var(--pill-ink);
@@ -64,28 +70,12 @@
 
   .add-todo-description {
     flex: 1;
-    box-sizing: border-box;
-    height: 36px;
-    padding-inline: 14px;
-    border-radius: 999px;
-    background: var(--pill-bg);
-    box-shadow:
-      inset 2px 2px 4px var(--pill-shade),
-      inset -2px -2px 4px hsl(0 0% 100%);
   }
 
   .add-todo-frequency {
     flex: none;
-    width: 4ch;
+    width: calc(4ch + 28px);
     text-align: end;
-  }
-
-  .add-todo-due-date {
-    flex: none;
-    font:
-      600 13px system-ui,
-      sans-serif;
-    color: hsl(219 10% 45%);
   }
 
   .add-todo-submit {
