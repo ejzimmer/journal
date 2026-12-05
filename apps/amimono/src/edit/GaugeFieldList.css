@@ -9,8 +9,6 @@
     color: hsl(0 0% 45%);
   }
 
-  /* 4.2em fits "5.75mm", so needle sizes up to two decimal places take the
-     same width and the stitch pattern boxes line up. */
   .needle-size {
     min-width: 4.2em;
     justify-content: flex-end;
