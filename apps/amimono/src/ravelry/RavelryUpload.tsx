@@ -15,7 +15,10 @@ import {
 } from './createRavelryProjectUpload';
 import { RavelryUploadFields } from './RavelryUploadFields';
 import { RavelryCraft } from './types';
+import { describeFailedPhotos } from './describeFailedPhotos';
+import { UploadError } from './UploadError';
 import { uploadProjectToRavelry } from './uploadProjectToRavelry';
+import { UploadProgress } from './UploadProgress';
 
 type RavelryUploadProps = {
   project: Project;
@@ -56,13 +59,11 @@ export function RavelryUpload({ project, craft }: RavelryUploadProps) {
         );
       saveRavelryUpload(project.id, draft, ravelryProject.url);
       if (failedPhotoCount > 0) {
-        setErrorMessage(
-          `The project is on Ravelry, but ${failedPhotoCount} of the photos didn't upload. Add them on Ravelry.`,
-        );
+        setErrorMessage(describeFailedPhotos(failedPhotoCount));
       }
       return failedPhotoCount === 0;
     } catch {
-      setErrorMessage("Ravelry didn't take the project. Try again later.");
+      setErrorMessage("Couldn't upload to Ravelry. Please try again.");
       return false;
     } finally {
       setIsUploading(false);
@@ -96,8 +97,8 @@ export function RavelryUpload({ project, craft }: RavelryUploadProps) {
         photos={photos}
         onChangePhotos={setPhotos}
       />
-      {isUploading && <p role="status">Uploading…</p>}
-      {errorMessage && <p role="alert">{errorMessage}</p>}
+      {isUploading && <UploadProgress />}
+      {errorMessage && <UploadError message={errorMessage} />}
     </FormModal>
   );
 }

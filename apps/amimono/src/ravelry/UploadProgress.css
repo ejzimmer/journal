@@ -1,0 +1,46 @@
+.upload-progress {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding-block: 12px;
+  color: hsl(0 0% 35%);
+}
+
+.upload-progress-balls {
+  display: flex;
+  gap: 6px;
+
+  svg {
+    width: 20px;
+    animation: upload-progress-bounce 1.2s ease-in-out infinite;
+  }
+
+  svg:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  svg:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+
+  svg:nth-child(4) {
+    animation-delay: 0.45s;
+  }
+}
+
+@keyframes upload-progress-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  30% {
+    transform: translateY(-8px) rotate(-20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .upload-progress-balls svg {
+    animation: none;
+  }
+}
