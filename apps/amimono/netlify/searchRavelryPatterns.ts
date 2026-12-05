@@ -1,3 +1,4 @@
+import { decode } from 'html-entities';
 import { RavelryPattern } from '../src/ravelry/types';
 import { createRavelryAuthHeader } from './ravelryCredentials';
 
@@ -24,5 +25,9 @@ export async function searchRavelryPatterns(
   }
 
   const { patterns } = (await response.json()) as RavelryPatternSearchResponse;
-  return patterns.map(({ id, name, permalink }) => ({ id, name, permalink }));
+  return patterns.map(({ id, name, permalink }) => ({
+    id,
+    name: decode(name),
+    permalink,
+  }));
 }

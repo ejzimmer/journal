@@ -1,3 +1,4 @@
+import { decode } from 'html-entities';
 import { RavelryYarnDetails } from '../../src/ravelry/types';
 import { createRavelryAuthHeader } from '../ravelryCredentials';
 
@@ -33,7 +34,7 @@ export default async function getRavelryYarnDetails(
     permalink: yarn.permalink,
     colourways: colorways.map((colorway) => ({
       id: colorway.id,
-      name: colorway.name,
+      name: decode(colorway.name),
       ...(colorway.code && { code: colorway.code }),
       ...(colorway.photo_url && { photoUrl: colorway.photo_url }),
     })),
