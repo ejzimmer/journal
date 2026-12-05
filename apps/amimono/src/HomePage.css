@@ -52,7 +52,15 @@
 
   .future-projects,
   .project-list.done:not(:empty) {
-    border-top: 2px dashed rgb(255 255 255 / 0.75);
+    border-top: 2px solid;
+    border-image: linear-gradient(
+        90deg,
+        transparent,
+        hsl(200 90% 92%) 25%,
+        hsl(200 90% 92%) 75%,
+        transparent
+      )
+      1;
     padding-top: var(--section-gap);
   }
 
