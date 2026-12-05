@@ -4,25 +4,18 @@ import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
 import { createYarnDraft, listStitchPatterns, YarnDraft } from './projectDraft';
 import { YarnFields } from './YarnFields';
-import { StitchPatternChoices } from '../projects/stitchPatterns';
+import { Craft } from '../projects/types';
 
 type YarnFieldListProps = {
   yarns: YarnDraft[];
-  defaultStitchPattern: string;
+  craft?: Craft;
   onChange: (yarns: YarnDraft[]) => void;
 };
 
-export function YarnFieldList({
-  yarns,
-  defaultStitchPattern,
-  onChange,
-}: YarnFieldListProps) {
+export function YarnFieldList({ yarns, craft, onChange }: YarnFieldListProps) {
   const labelId = useId();
 
-  const stitchPatternChoices: StitchPatternChoices = {
-    defaultPattern: defaultStitchPattern,
-    otherPatterns: listStitchPatterns(yarns),
-  };
+  const stitchPatterns = listStitchPatterns(yarns);
 
   const updateYarn = (updatedYarn: YarnDraft) =>
     onChange(
@@ -42,7 +35,8 @@ export function YarnFieldList({
         <YarnFields
           key={yarn.id}
           yarn={yarn}
-          stitchPatternChoices={stitchPatternChoices}
+          stitchPatterns={stitchPatterns}
+          craft={craft}
           onChange={updateYarn}
         />
       ))}

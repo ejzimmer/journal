@@ -1,14 +1,8 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import { STOCKING_STITCH } from '../projects/stitchPatterns';
 import { YarnDraft } from './projectDraft';
 import { YarnFields } from './YarnFields';
-
-const NO_STITCH_PATTERNS = {
-  defaultPattern: STOCKING_STITCH,
-  otherPatterns: [],
-};
 
 const RAVELRY_COLOURWAYS = [
   {
@@ -54,7 +48,7 @@ describe('YarnFields', () => {
       render(
         <YarnFields
           yarn={createYarn(42)}
-          stitchPatternChoices={NO_STITCH_PATTERNS}
+          stitchPatterns={[]}
           onChange={jest.fn()}
         />,
       );
@@ -72,7 +66,7 @@ describe('YarnFields', () => {
       render(
         <YarnFields
           yarn={createYarn(42)}
-          stitchPatternChoices={NO_STITCH_PATTERNS}
+          stitchPatterns={[]}
           onChange={jest.fn()}
         />,
       );
@@ -92,7 +86,7 @@ describe('YarnFields', () => {
         render(
           <YarnFields
             yarn={createYarn(42)}
-            stitchPatternChoices={NO_STITCH_PATTERNS}
+            stitchPatterns={[]}
             onChange={jest.fn()}
           />,
         );
@@ -121,7 +115,7 @@ describe('YarnFields', () => {
           render(
             <YarnFields
               yarn={createYarn(42)}
-              stitchPatternChoices={NO_STITCH_PATTERNS}
+              stitchPatterns={[]}
               onChange={onChange}
             />,
           );
@@ -158,11 +152,7 @@ describe('YarnFields', () => {
           photoUrl: 'https://images.example/ancient.jpg',
         };
         render(
-          <YarnFields
-            yarn={yarn}
-            stitchPatternChoices={NO_STITCH_PATTERNS}
-            onChange={onChange}
-          />,
+          <YarnFields yarn={yarn} stitchPatterns={[]} onChange={onChange} />,
         );
 
         await waitFor(() =>
@@ -192,7 +182,7 @@ describe('YarnFields', () => {
         render(
           <YarnFields
             yarn={createYarn(42)}
-            stitchPatternChoices={NO_STITCH_PATTERNS}
+            stitchPatterns={[]}
             onChange={onChange}
           />,
         );
@@ -226,11 +216,7 @@ describe('YarnFields', () => {
         colour: '#8a7a5c',
       };
       render(
-        <YarnFields
-          yarn={yarn}
-          stitchPatternChoices={NO_STITCH_PATTERNS}
-          onChange={onChange}
-        />,
+        <YarnFields yarn={yarn} stitchPatterns={[]} onChange={onChange} />,
       );
 
       await user.type(screen.getByRole('combobox', { name: 'Yarn name' }), 's');
@@ -250,7 +236,7 @@ describe('YarnFields', () => {
       render(
         <YarnFields
           yarn={createYarn()}
-          stitchPatternChoices={NO_STITCH_PATTERNS}
+          stitchPatterns={[]}
           onChange={jest.fn()}
         />,
       );

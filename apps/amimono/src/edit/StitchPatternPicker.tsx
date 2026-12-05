@@ -1,5 +1,6 @@
 import { Combobox } from 'shared/controls/combobox/Combobox';
-import { StitchPatternChoices } from '../projects/stitchPatterns';
+import { findDefaultStitchPattern } from '../projects/stitchPatterns';
+import { Craft } from '../projects/types';
 
 import './StitchPatternPicker.css';
 
@@ -10,7 +11,8 @@ type StitchPatternOption = {
 
 type StitchPatternPickerProps = {
   stitchPattern: string;
-  stitchPatternChoices: StitchPatternChoices;
+  stitchPatterns: string[];
+  craft?: Craft;
   onChange: (stitchPattern: string) => void;
 };
 
@@ -20,10 +22,12 @@ function createStitchPatternOption(label: string): StitchPatternOption {
 
 export function StitchPatternPicker({
   stitchPattern,
-  stitchPatternChoices: { defaultPattern, otherPatterns },
+  stitchPatterns,
+  craft,
   onChange,
 }: StitchPatternPickerProps) {
-  const options = [...new Set([defaultPattern, ...otherPatterns])].map(
+  const defaultPattern = findDefaultStitchPattern(craft);
+  const options = [...new Set([defaultPattern, ...stitchPatterns])].map(
     createStitchPatternOption,
   );
 

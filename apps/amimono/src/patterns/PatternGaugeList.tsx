@@ -2,10 +2,6 @@ import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
 import { PatternGaugeDraft } from './patternDrafts';
 import { PatternGaugeFields } from './PatternGaugeFields';
-import {
-  STOCKING_STITCH,
-  StitchPatternChoices,
-} from '../projects/stitchPatterns';
 
 import './PatternGaugeList.css';
 
@@ -20,10 +16,7 @@ export function PatternGaugeList({
   onChange,
   onAdd,
 }: PatternGaugeListProps) {
-  const stitchPatternChoices: StitchPatternChoices = {
-    defaultPattern: STOCKING_STITCH,
-    otherPatterns: listStitchPatterns(gauges),
-  };
+  const stitchPatterns = listStitchPatterns(gauges);
 
   return (
     <section className="pattern-gauge-list" aria-label="Gauges">
@@ -32,7 +25,7 @@ export function PatternGaugeList({
         <PatternGaugeFields
           key={gauge.id}
           gauge={gauge}
-          stitchPatternChoices={stitchPatternChoices}
+          stitchPatterns={stitchPatterns}
           hasYarn={index > 0}
           onChange={onChange}
         >
