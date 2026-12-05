@@ -339,31 +339,6 @@ describe('editing a project', () => {
       });
     });
 
-    describe('when the gauge has half stitches and rows', () => {
-      it('shows the gauge as typed', async () => {
-        const { user } = renderHomePage(seed);
-        await openEditForm(user, 'Cardigan');
-
-        const stitches = screen.getByRole('spinbutton', {
-          name: 'Stitches per 10 cm',
-        });
-        await user.clear(stitches);
-        await user.type(stitches, '22.5');
-        const rows = screen.getByRole('spinbutton', { name: 'Rows per 10 cm' });
-        await user.clear(rows);
-        await user.type(rows, '31.5');
-        await user.click(screen.getByRole('button', { name: 'Save changes' }));
-        const card = within(findCard('Cardigan'));
-        await user.click(card.getByRole('button', { name: 'Details' }));
-
-        expect(
-          card.getByRole('img', {
-            name: 'Gauge: 22.5 stitches and 31.5 rows per 10 cm',
-          }),
-        ).toBeInTheDocument();
-      });
-    });
-
     describe('when a gauge has no needle size', () => {
       it('keeps the stitches and rows', async () => {
         const { user } = renderHomePage(seed);

@@ -5,7 +5,6 @@ const UNFILLED_NUMBER = '??';
 type GaugeNumberInputProps = {
   label: string;
   value: string;
-  step?: string;
   required?: boolean;
   onChange: (value: string) => void;
 };
@@ -13,7 +12,6 @@ type GaugeNumberInputProps = {
 export function GaugeNumberInput({
   label,
   value,
-  step = 'any',
   required,
   onChange,
 }: GaugeNumberInputProps) {
@@ -23,7 +21,7 @@ export function GaugeNumberInput({
         className="gauge-number-input"
         type="number"
         min="0"
-        step={step}
+        step="any"
         required={required}
         aria-label={label}
         placeholder={UNFILLED_NUMBER}
