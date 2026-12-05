@@ -138,6 +138,11 @@
   gap: 4px;
 }
 
+.today-tab .weekly .done-today > .task-screen {
+  color: var(--crt-unlit);
+  text-shadow: none;
+}
+
 .today-tab .weekly-add-done {
   display: contents;
 
