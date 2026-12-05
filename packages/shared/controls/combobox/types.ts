@@ -20,7 +20,6 @@ type BaseProps<T> = {
   // false when the caller does the searching and `options` already holds
   // the matches.
   filterOptions?: boolean;
-  // Defaults to matching the start of the label.
   matchesSearch?: (option: T, search: string) => boolean;
 };
 type SingleValueProps<T> = BaseProps<T> & {
