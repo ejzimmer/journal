@@ -16,3 +16,6 @@ export const isSelected = <T extends OptionType>({
     return value?.id === option.id;
   }
 };
+
+export const matchesLabelStart = (option: OptionType, search: string) =>
+  option.label.toLowerCase().startsWith(search);

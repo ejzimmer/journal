@@ -49,8 +49,15 @@ export function ColourwayPicker({
       onChange={(option) =>
         onChange({ name: option.label, photoUrl: option.photoUrl })
       }
+      matchesSearch={matchesNameOrCode}
       Option={ColourwayOptionLabel}
       Value={ColourwayValueLabel}
     />
+  );
+}
+
+function matchesNameOrCode(option: ColourwayOption, search: string) {
+  return [option.label, option.code].some((text) =>
+    text?.toLowerCase().startsWith(search),
   );
 }
