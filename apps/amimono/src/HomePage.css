@@ -43,9 +43,25 @@
   }
 
   .projects-tab {
+    --section-gap: 54px;
+
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: var(--section-gap);
+  }
+
+  .future-projects,
+  .project-list.done:not(:empty) {
+    border-top: 2px solid;
+    border-image: linear-gradient(
+        90deg,
+        transparent,
+        var(--table-edge-colour) 25%,
+        var(--table-edge-colour) 75%,
+        transparent
+      )
+      1;
+    padding-top: var(--section-gap);
   }
 
   .queues {
@@ -112,11 +128,6 @@
     inset-inline-end: 12px;
     margin: 0;
     box-shadow: 0 1px 4px hsl(0 0% 0% / 0.3);
-  }
-
-  .project-list.done:not(:empty) {
-    border-top: 1px dashed var(--border-colour);
-    padding-top: 24px;
   }
 
   .start-project-button {
