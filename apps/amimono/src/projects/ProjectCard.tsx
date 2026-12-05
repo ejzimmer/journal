@@ -6,6 +6,7 @@ import './ProjectCard.css';
 import { ProjectDrawer } from '../details/ProjectDrawer';
 import { countProjectSubtasks } from './countProjectSubtasks';
 import { createCardStyle } from './createCardStyle';
+import { isProjectFinished } from './isProjectFinished';
 import { ProjectCardHeader } from './ProjectCardHeader';
 import { ListKey, Project } from './types';
 
@@ -18,7 +19,13 @@ type ProjectCardProps = {
 export function ProjectCard({ project, listKey, onMove }: ProjectCardProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const classNames = ['project-card', isExpanded && 'expanded'].filter(Boolean);
+  const isDimmed = isProjectFinished(project) && !isExpanded;
+
+  const classNames = [
+    'project-card',
+    isExpanded && 'expanded',
+    isDimmed && 'dimmed',
+  ].filter(Boolean);
 
   return (
     <li className={classNames.join(' ')} style={createCardStyle(project.type)}>

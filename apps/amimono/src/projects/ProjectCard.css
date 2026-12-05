@@ -25,9 +25,11 @@
   --card-padding-block: 6px;
   --card-padding-inline: 8px;
   padding: var(--card-padding-block) var(--card-padding-inline);
+  --dim-duration: 0.15s;
+  --dim-delay: 0s;
   transition:
-    opacity 0.15s,
-    filter 0.15s,
+    opacity var(--dim-duration) ease-in-out var(--dim-delay),
+    filter var(--dim-duration) ease-in-out var(--dim-delay),
     --card-pastel 1.5s ease-in-out,
     --card-dark 1.5s ease-in-out;
 
@@ -120,13 +122,12 @@
     }
   }
 
-  .project-list.done &:not(:has(.project-edit-form)) {
+  &.dimmed {
     opacity: 0.55;
     filter: saturate(0.5);
-
-    &:is(:hover, :focus-within, .expanded) {
-      opacity: 0.85;
-    }
+    --dim-duration: 0.8s;
+    /* lets the drawer finish closing before the card starts to fade */
+    --dim-delay: 0.2s;
   }
 
   .subtask-progress {
