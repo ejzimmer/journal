@@ -23,26 +23,34 @@ describe('parseDateRange', () => {
     });
 
     describe('with no year', () => {
-      describe('when that day is still to come this year', () => {
-        it('uses this year', () => {
+      describe('when that day is coming up soon', () => {
+        it('uses the coming one', () => {
           expect(parseDateRange('14/12', TODAY)?.dueDate).toBe('2026-12-14');
         });
       });
 
-      describe('when that day is today', () => {
-        it('uses today', () => {
-          expect(parseDateRange('05/12', TODAY)?.dueDate).toBe(TODAY);
+      describe('when that day was a few days ago', () => {
+        it('uses the one just gone', () => {
+          expect(parseDateRange('3/12', TODAY)?.dueDate).toBe('2026-12-03');
         });
       });
 
-      describe('when that day has already passed this year', () => {
+      describe('when that day is early next year', () => {
         it('uses next year', () => {
           expect(parseDateRange('3/1', TODAY)?.dueDate).toBe('2027-01-03');
         });
       });
 
-      describe('when that day only exists next year', () => {
-        it('uses next year', () => {
+      describe('when that day is closer in last year than in this one', () => {
+        it('uses last year', () => {
+          expect(parseDateRange('28/12', '2027-01-04')?.dueDate).toBe(
+            '2026-12-28',
+          );
+        });
+      });
+
+      describe('when that day only exists in a leap year', () => {
+        it('uses the nearest leap year', () => {
           expect(parseDateRange('29/2', '2027-12-05')?.dueDate).toBe(
             '2028-02-29',
           );
@@ -69,7 +77,7 @@ describe('parseDateRange', () => {
       expect(parseDateRange('5/12–12/12', TODAY)?.endDate).toBe('2026-12-12');
     });
 
-    describe('when the end date has no year and falls before the start in the calendar', () => {
+    describe('when the end date has no year and its day falls before the start day', () => {
       it('puts the end date in the year after the start', () => {
         expect(parseDateRange('28/12 - 3/1', TODAY)).toEqual({
           dueDate: '2026-12-28',
@@ -96,30 +104,55 @@ describe('parseDateRange', () => {
 });
 
 describe('formatDateRange', () => {
-  describe('given a date within the next year', () => {
-    it('leaves out the year', () => {
-      expect(
-        formatDateRange({ dueDate: '2027-01-03', endDate: '' }, TODAY),
-      ).toBe('03/01');
+  describe('given a date near today', () => {
+    it.each([
+      ['2027-01-03', '03/01'],
+      ['2026-11-30', '30/11'],
+    ])('leaves out the year of %s', (dueDate, text) => {
+      expect(formatDateRange({ dueDate, endDate: '' }, TODAY)).toBe(text);
     });
   });
 
-  describe('given a date before today', () => {
+  describe('given a date more than six months from today', () => {
     it('includes the year', () => {
       expect(
-        formatDateRange({ dueDate: '2026-11-30', endDate: '' }, TODAY),
-      ).toBe('30/11/2026');
+        formatDateRange({ dueDate: '2026-01-30', endDate: '' }, TODAY),
+      ).toBe('30/01/2026');
     });
   });
 
   describe('given a range', () => {
-    it('joins the dates with a dash', () => {
-      expect(
-        formatDateRange(
-          { dueDate: '2026-12-28', endDate: '2027-01-03' },
-          TODAY,
-        ),
-      ).toBe('28/12 - 03/01');
+    describe('near today', () => {
+      it('joins the dates with a dash', () => {
+        expect(
+          formatDateRange(
+            { dueDate: '2026-12-28', endDate: '2027-01-03' },
+            TODAY,
+          ),
+        ).toBe('28/12 - 03/01');
+      });
+    });
+
+    describe('whose end date needs its year', () => {
+      it('includes the year in both dates', () => {
+        expect(
+          formatDateRange(
+            { dueDate: '2026-12-28', endDate: '2028-01-03' },
+            TODAY,
+          ),
+        ).toBe('28/12/2026 - 03/01/2028');
+      });
+    });
+
+    describe('whose start date needs its year', () => {
+      it('includes the year in both dates', () => {
+        expect(
+          formatDateRange(
+            { dueDate: '2026-01-28', endDate: '2026-02-03' },
+            TODAY,
+          ),
+        ).toBe('28/01/2026 - 03/02/2026');
+      });
     });
   });
 

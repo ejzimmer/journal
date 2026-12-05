@@ -19,7 +19,43 @@ function createPlainDate(year: number, month: number, day: number) {
   }
 }
 
-function parseDate(text: string, notBefore: Temporal.PlainDate) {
+type YearlessDateResolver = (
+  month: number,
+  day: number,
+) => Temporal.PlainDate | undefined;
+
+const listCandidateDates = (
+  years: number[],
+  month: number,
+  day: number,
+): Temporal.PlainDate[] =>
+  years
+    .map((year) => createPlainDate(year, month, day))
+    .filter((date) => date !== undefined);
+
+const findDateClosestTo =
+  (target: Temporal.PlainDate): YearlessDateResolver =>
+  (month, day) =>
+    listCandidateDates(
+      [target.year - 1, target.year, target.year + 1],
+      month,
+      day,
+    ).sort(
+      (a, b) =>
+        Math.abs(a.since(target).total('days')) -
+        Math.abs(b.since(target).total('days')),
+    )[0];
+
+const findFirstDateFrom =
+  (start: Temporal.PlainDate): YearlessDateResolver =>
+  (month, day) =>
+    listCandidateDates(
+      [0, 1, 2, 3, 4].map((offset) => start.year + offset),
+      month,
+      day,
+    ).find((date) => Temporal.PlainDate.compare(date, start) >= 0);
+
+function parseDate(text: string, resolveYearlessDate: YearlessDateResolver) {
   const match = DATE_PATTERN.exec(text);
   if (!match) {
     return undefined;
@@ -28,18 +64,11 @@ function parseDate(text: string, notBefore: Temporal.PlainDate) {
   const day = Number(dayText);
   const month = Number(monthText);
 
-  if (yearText) {
-    const year = Number(yearText.length === 2 ? `20${yearText}` : yearText);
-    return createPlainDate(year, month, day);
+  if (!yearText) {
+    return resolveYearlessDate(month, day);
   }
-
-  const thisYearsDate = createPlainDate(notBefore.year, month, day);
-  if (!thisYearsDate) {
-    return createPlainDate(notBefore.year + 1, month, day);
-  }
-  return Temporal.PlainDate.compare(thisYearsDate, notBefore) < 0
-    ? createPlainDate(notBefore.year + 1, month, day)
-    : thisYearsDate;
+  const year = Number(yearText.length === 2 ? `20${yearText}` : yearText);
+  return createPlainDate(year, month, day);
 }
 
 export function parseDateRange(
@@ -52,7 +81,10 @@ export function parseDateRange(
   }
 
   const [startText, endText] = parts;
-  const start = parseDate(startText, Temporal.PlainDate.from(today));
+  const start = parseDate(
+    startText,
+    findDateClosestTo(Temporal.PlainDate.from(today)),
+  );
   if (!start) {
     return undefined;
   }
@@ -60,23 +92,25 @@ export function parseDateRange(
     return { dueDate: start.toString(), endDate: '' };
   }
 
-  const end = parseDate(endText, start);
+  const end = parseDate(endText, findFirstDateFrom(start));
   if (!end || Temporal.PlainDate.compare(end, start) < 0) {
     return undefined;
   }
   return { dueDate: start.toString(), endDate: end.toString() };
 }
 
-function formatDate(date: string, notBefore: string) {
-  const plainDate = Temporal.PlainDate.from(date);
-  const dayAndMonth = `${padTwoDigits(plainDate.day)}/${padTwoDigits(plainDate.month)}`;
+const formatDayAndMonth = (date: Temporal.PlainDate) =>
+  `${padTwoDigits(date.day)}/${padTwoDigits(date.month)}`;
 
-  return parseDate(dayAndMonth, Temporal.PlainDate.from(notBefore))?.equals(
-    plainDate,
-  )
-    ? dayAndMonth
-    : `${dayAndMonth}/${plainDate.year}`;
-}
+const formatDayMonthAndYear = (date: Temporal.PlainDate) =>
+  `${formatDayAndMonth(date)}/${date.year}`;
+
+const canDropYear = (
+  date: Temporal.PlainDate,
+  resolveYearlessDate: YearlessDateResolver,
+) =>
+  parseDate(formatDayAndMonth(date), resolveYearlessDate)?.equals(date) ??
+  false;
 
 export function formatDateRange(
   { dueDate, endDate }: DateRange,
@@ -85,7 +119,21 @@ export function formatDateRange(
   if (dueDate === '') {
     return '';
   }
-  const start = formatDate(dueDate, today);
+  const start = Temporal.PlainDate.from(dueDate);
+  const isStartYearless = canDropYear(
+    start,
+    findDateClosestTo(Temporal.PlainDate.from(today)),
+  );
+  if (endDate === '') {
+    return isStartYearless
+      ? formatDayAndMonth(start)
+      : formatDayMonthAndYear(start);
+  }
 
-  return endDate === '' ? start : `${start} - ${formatDate(endDate, dueDate)}`;
+  const end = Temporal.PlainDate.from(endDate);
+  const formatRangeDate =
+    isStartYearless && canDropYear(end, findFirstDateFrom(start))
+      ? formatDayAndMonth
+      : formatDayMonthAndYear;
+  return `${formatRangeDate(start)} - ${formatRangeDate(end)}`;
 }

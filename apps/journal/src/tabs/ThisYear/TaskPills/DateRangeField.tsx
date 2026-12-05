@@ -59,6 +59,7 @@ export function DateRangeField({
         ref={inputRef}
         aria-label="Dates"
         placeholder={FORMAT_HINT}
+        style={{ width: `${(text || FORMAT_HINT).length}ch` }}
         value={text}
         onChange={(event) => changeText(event.target.value)}
       />
