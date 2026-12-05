@@ -71,8 +71,25 @@ const customPatterns: Record<string, CustomPattern> = {
     id: 'hooded',
     name: 'Hooded pullover',
     basedOn: { type: 'block', id: 'pullover' },
-    gauge: { stitches: 22, rows: 29, needleMm: 4.5, yarn: 'grey' },
-    sleeveGauge: { stitches: 24, rows: 31, needleMm: 4 },
+    gauges: {
+      body: {
+        id: 'body',
+        position: 1,
+        stitches: 22,
+        rows: 29,
+        needleMm: 4.5,
+        yarn: 'grey',
+      },
+      sleeves: {
+        id: 'sleeves',
+        position: 2,
+        stitches: 24,
+        rows: 31,
+        needleMm: 4,
+        stitchPattern: 'moss stitch',
+      },
+    },
+    stepGauges: { sleeves: { castOn: 'sleeves' } },
   },
 };
 
@@ -296,10 +313,10 @@ describe('PatternsTab', () => {
         await openPatterns(user);
 
         expect(getFirstStep('Back')).toHaveTextContent(
-          'With smaller needles and the grey yarn, cast on 128 sts.',
+          'With 4.5mm needles and the grey yarn, cast on 128 sts.',
         );
         expect(getFirstStep('Sleeves (make 2)')).toHaveTextContent(
-          'With smaller needles, cast on 56 sts.',
+          'With 4mm needles, cast on 56 sts in moss stitch.',
         );
         expect(getFirstStep('Hood')).toHaveTextContent(
           'pick up and knit 36 sts along the right front neck edge',
@@ -314,6 +331,62 @@ describe('PatternsTab', () => {
           await replaceMeasurement(user, 'Hips', '125');
 
           expect(getFirstStep('Back')).toHaveTextContent('cast on 136 sts');
+        });
+      });
+    });
+
+    describe('gauges', () => {
+      describe('when a gauge is added', () => {
+        it('asks for its yarn', async () => {
+          const { user } = renderPatternsTab();
+          await openPatterns(user);
+          const gauges = screen.getByRole('region', { name: 'Gauges' });
+
+          await user.click(
+            within(gauges).getByRole('button', { name: 'Add gauge' }),
+          );
+
+          expect(
+            within(gauges).getAllByRole('textbox', { name: 'Yarn' }),
+          ).toHaveLength(2);
+        });
+      });
+
+      describe('when a step’s gauge is changed', () => {
+        it('rewrites the step in that gauge', async () => {
+          const { user } = renderPatternsTab();
+          await openPatterns(user);
+
+          await user.click(
+            within(getFirstStep('Back')).getByRole('button', {
+              name: 'Gauge: stocking stitch, grey',
+            }),
+          );
+          await user.click(
+            screen.getByRole('menuitem', { name: 'moss stitch' }),
+          );
+
+          expect(getFirstStep('Back')).toHaveTextContent(
+            'With 4mm needles, cast on 140 sts in moss stitch.',
+          );
+        });
+
+        it('offers to update the pattern', async () => {
+          const { user } = renderPatternsTab();
+          await openPatterns(user);
+
+          await user.click(
+            within(getFirstStep('Back')).getByRole('button', {
+              name: 'Gauge: stocking stitch, grey',
+            }),
+          );
+          await user.click(
+            screen.getByRole('menuitem', { name: 'moss stitch' }),
+          );
+
+          expect(
+            screen.getByRole('button', { name: 'Update' }),
+          ).toBeInTheDocument();
         });
       });
     });

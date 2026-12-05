@@ -11,6 +11,7 @@ import {
   PatternBlock,
   PatternGauge,
   PatternInputs,
+  StepGaugeIds,
   CustomPattern,
   MeasurementKey,
   PatternBase,
@@ -108,16 +109,16 @@ export function resolvePatternBaseMeasurements(
 
 export function convertMeasurementsToInputs(
   measurements: PatternMeasurements,
-  gauge: PatternGauge | undefined,
-  sleeveGauge: PatternGauge | undefined,
+  gauges: PatternGauge[],
+  stepGauges: StepGaugeIds = {},
 ): PatternInputs | undefined {
   const hasEveryMeasurement = MEASUREMENT_KEYS.every(
     (key) => measurements[key] !== undefined,
   );
-  if (!hasEveryMeasurement || !gauge || !sleeveGauge) return undefined;
+  if (!hasEveryMeasurement || gauges.length === 0) return undefined;
   return {
     ...(measurements as Record<MeasurementKey, number>),
-    gauge,
-    sleeveGauge,
+    gauges,
+    stepGauges,
   };
 }

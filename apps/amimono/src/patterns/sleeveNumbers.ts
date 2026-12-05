@@ -1,9 +1,28 @@
-import { PatternNumbers, roundToNearestMultiple } from './patternNumbers';
+import {
+  convertCmToRows,
+  convertCmToStitches,
+  convertRowsToCm,
+  convertStitchesToCm,
+} from './gaugeConversions';
+import {
+  BodyGauges,
+  BodyNumbers,
+  MeasurementValues,
+  roundToNearestMultiple,
+} from './patternNumbers';
 import { planTwoRateShaping, ShapingRate } from './shaping';
-import { PatternInputs } from './types';
+import { PatternGauge } from './types';
 
 export const SLEEVE_RIBBING_CM = 5;
 const EXTRA_ROWS_PER_SLOW_CAP_DECREASE = 4;
+
+// The cap's decreases are planned together, so they share one gauge.
+export type SleeveGauges = Record<
+  'castOn' | 'increases' | 'underarmBindOff' | 'capShaping',
+  PatternGauge
+>;
+
+export type BackArmhole = { numbers: BodyNumbers; gauges: BodyGauges };
 
 export type SleeveNumbers = {
   castOnStitches: number;
@@ -17,23 +36,35 @@ export type SleeveNumbers = {
   capDecreasesEveryThirdRightSideRow: number;
 };
 
-function calculateArmholeEdgeCm(
-  inputs: PatternInputs,
-  bodyNumbers: PatternNumbers,
-) {
-  const stitchesPerCm = inputs.gauge.stitches / 10;
-  const rowsPerCm = inputs.gauge.rows / 10;
-  const [firstBindOff, secondBindOff] = bodyNumbers.armholeBindOffs;
-  const decreaseRows = 2 * bodyNumbers.armholeDecreaseRows;
-  const shapingRows = 4 + decreaseRows;
-
-  const boundOffCm = (firstBindOff + secondBindOff) / stitchesPerCm;
-  const decreaseSlopeCm = Math.hypot(
-    bodyNumbers.armholeDecreaseRows / stitchesPerCm,
-    decreaseRows / rowsPerCm,
+function calculateArmholeBindOffCm({ numbers, gauges }: BackArmhole) {
+  const [firstBindOff, secondBindOff] = numbers.armholeBindOffs;
+  return (
+    convertStitchesToCm(gauges.firstArmholeBindOff, firstBindOff) +
+    convertStitchesToCm(gauges.secondArmholeBindOff, secondBindOff)
   );
-  const straightCm = inputs.armholeDepth - shapingRows / rowsPerCm;
-  return boundOffCm + decreaseSlopeCm + straightCm;
+}
+
+function calculateArmholeEdgeCm(
+  armholeDepth: number,
+  backArmhole: BackArmhole,
+) {
+  const { numbers, gauges } = backArmhole;
+  const decreaseRows = 2 * numbers.armholeDecreaseRows;
+  const shapingCm =
+    convertRowsToCm(gauges.firstArmholeBindOff, 2) +
+    convertRowsToCm(gauges.secondArmholeBindOff, 2) +
+    convertRowsToCm(gauges.armholeDecreases, decreaseRows);
+
+  const decreaseSlopeCm = Math.hypot(
+    convertStitchesToCm(gauges.armholeDecreases, numbers.armholeDecreaseRows),
+    convertRowsToCm(gauges.armholeDecreases, decreaseRows),
+  );
+  return (
+    calculateArmholeBindOffCm(backArmhole) +
+    decreaseSlopeCm +
+    armholeDepth -
+    shapingCm
+  );
 }
 
 function planCapDecreases(rows: number, decreasesPerSide: number) {
@@ -53,44 +84,45 @@ function planCapDecreases(rows: number, decreasesPerSide: number) {
 }
 
 export function calculateSleeveNumbers(
-  inputs: PatternInputs,
-  bodyNumbers: PatternNumbers,
+  measurements: MeasurementValues,
+  gauges: SleeveGauges,
+  backArmhole: BackArmhole,
 ): SleeveNumbers {
-  const stitchesPerCm = inputs.sleeveGauge.stitches / 10;
-  const rowsPerCm = inputs.sleeveGauge.rows / 10;
-  const convertCmToStitches = (cm: number) => cm * stitchesPerCm;
-
   const castOnStitches = roundToNearestMultiple(
-    convertCmToStitches(inputs.wrist),
+    convertCmToStitches(gauges.castOn, measurements.wrist),
     2,
   );
   const bicepsStitches = roundToNearestMultiple(
-    convertCmToStitches(inputs.biceps),
+    convertCmToStitches(gauges.increases, measurements.biceps),
     2,
   );
-  const increaseRows = Math.round(
-    (inputs.wristToUnderarm - SLEEVE_RIBBING_CM) * rowsPerCm,
+  const increaseRows = convertCmToRows(
+    gauges.increases,
+    measurements.wristToUnderarm - SLEEVE_RIBBING_CM,
   );
   const increasePairs = (bicepsStitches - castOnStitches) / 2;
 
-  const [firstBindOff, secondBindOff] = bodyNumbers.armholeBindOffs;
-  const bodyBindOffCm =
-    (firstBindOff + secondBindOff) / (inputs.gauge.stitches / 10);
-  const underarmBindOff = Math.round(convertCmToStitches(bodyBindOffCm));
+  const underarmBindOff = Math.round(
+    convertCmToStitches(
+      gauges.underarmBindOff,
+      calculateArmholeBindOffCm(backArmhole),
+    ),
+  );
   const capStitches = bicepsStitches - 2 * underarmBindOff;
   const capTopStitches = roundToNearestMultiple(
-    (bicepsStitches * inputs.capTopPercent) / 100,
+    (bicepsStitches * measurements.capTopPercent) / 100,
     2,
   );
   const decreasesPerSide = (capStitches - capTopStitches) / 2;
 
-  const armholeCm = 2 * calculateArmholeEdgeCm(inputs, bodyNumbers);
+  const armholeCm =
+    2 * calculateArmholeEdgeCm(measurements.armholeDepth, backArmhole);
   const slopeCm =
     (armholeCm -
-      (2 * underarmBindOff) / stitchesPerCm -
-      capTopStitches / stitchesPerCm) /
+      2 * convertStitchesToCm(gauges.underarmBindOff, underarmBindOff) -
+      convertStitchesToCm(gauges.capShaping, capTopStitches)) /
     2;
-  const slopeBaseCm = decreasesPerSide / stitchesPerCm;
+  const slopeBaseCm = convertStitchesToCm(gauges.capShaping, decreasesPerSide);
   const capHeightCm = Math.sqrt(Math.max(0, slopeCm ** 2 - slopeBaseCm ** 2));
 
   return {
@@ -102,6 +134,9 @@ export function calculateSleeveNumbers(
     underarmBindOff,
     capStitches,
     capTopStitches,
-    ...planCapDecreases(Math.round(capHeightCm * rowsPerCm), decreasesPerSide),
+    ...planCapDecreases(
+      convertCmToRows(gauges.capShaping, capHeightCm),
+      decreasesPerSide,
+    ),
   };
 }

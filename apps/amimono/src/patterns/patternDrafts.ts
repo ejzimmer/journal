@@ -133,11 +133,10 @@ export function convertPatternMeasurementsDraft(
   );
 }
 
-export function createPatternGaugeDraft(
-  gauge?: PatternGauge,
-): PatternGaugeDraft {
+function createPatternGaugeDraft(gauge?: PatternGauge): PatternGaugeDraft {
   return {
     ...createGaugeDraft(),
+    ...(gauge && { id: gauge.id }),
     stitches: convertNumberToDraft(gauge?.stitches),
     rows: convertNumberToDraft(gauge?.rows),
     needleMm: convertNumberToDraft(gauge?.needleMm),
@@ -146,20 +145,42 @@ export function createPatternGaugeDraft(
   };
 }
 
-export function convertPatternGaugeDraft({
+export function createPatternGaugeDrafts(
+  gauges: PatternGauge[],
+): PatternGaugeDraft[] {
+  return gauges.length > 0
+    ? gauges.map(createPatternGaugeDraft)
+    : [createPatternGaugeDraft()];
+}
+
+export function addPatternGaugeDraft(drafts: PatternGaugeDraft[]) {
+  return [...drafts, createPatternGaugeDraft()];
+}
+
+function convertPatternGaugeDraft({
   yarn,
   ...gaugeDraft
-}: PatternGaugeDraft): PatternGauge | undefined {
+}: PatternGaugeDraft): Omit<PatternGauge, 'position'> | undefined {
   const gauge = convertGauge(gaugeDraft);
   if (gauge?.stitches === undefined || gauge.rows === undefined) {
     return undefined;
   }
   const trimmedYarn = yarn.trim();
   return {
+    id: gauge.id,
     stitches: gauge.stitches,
     rows: gauge.rows,
     needleMm: gauge.needleMm,
     ...(gauge.stitchPattern && { stitchPattern: gauge.stitchPattern }),
     ...(trimmedYarn && { yarn: trimmedYarn }),
   };
+}
+
+export function convertPatternGaugeDrafts(
+  drafts: PatternGaugeDraft[],
+): PatternGauge[] {
+  return drafts
+    .map(convertPatternGaugeDraft)
+    .filter((gauge) => gauge !== undefined)
+    .map((gauge, index) => ({ ...gauge, position: index + 1 }));
 }

@@ -1,55 +1,22 @@
+import { createPieceStepWriter } from './createPieceStepWriter';
 import { calculateHoodNumbers } from './hoodNumbers';
-import { calculatePatternNumbers, RIBBING_CM } from './patternNumbers';
-import { ShapingRate } from './shaping';
+import {
+  BodyGauges,
+  BodyNumbers,
+  calculateBodyNumbers,
+  RIBBING_CM,
+} from './patternNumbers';
+import {
+  BOTH_EDGES,
+  describeEdgeShaping,
+  describeShapingRates,
+  Edge,
+  formatTimes,
+} from './shapingWording';
 import { calculateSleeveNumbers, SLEEVE_RIBBING_CM } from './sleeveNumbers';
-import { PatternInputs, PatternPiece } from './types';
+import { PatternGauge, PatternInputs, PatternPiece } from './types';
 
-const ORDINAL_SUFFIXES: Record<Intl.LDMLPluralRule, string> = {
-  zero: 'th',
-  one: 'st',
-  two: 'nd',
-  few: 'rd',
-  many: 'th',
-  other: 'th',
-};
-const ordinalRules = new Intl.PluralRules('en', { type: 'ordinal' });
-
-function formatRowInterval(interval: number) {
-  if (interval === 1) return 'every row';
-  return `every ${interval}${ORDINAL_SUFFIXES[ordinalRules.select(interval)]} row`;
-}
-
-function formatTimes(count: number) {
-  return count === 1 ? 'once' : `${count} times`;
-}
-
-function describeShapingRates(rates: ShapingRate[]) {
-  return rates
-    .map(
-      ({ interval, count }) =>
-        `${formatRowInterval(interval)} ${formatTimes(count)}`,
-    )
-    .join(', then ');
-}
-
-type Edge = 'right' | 'left';
-type Shaping = 'increase' | 'decrease';
-
-const LEANS: Record<Shaping, Record<Edge, string>> = {
-  decrease: { right: 'left-leaning', left: 'right-leaning' },
-  increase: { right: 'right-leaning', left: 'left-leaning' },
-};
-
-const BOTH_EDGES: Edge[] = ['right', 'left'];
-
-function describeEdgeShaping(shaping: Shaping, edges: Edge[]) {
-  return edges
-    .map(
-      (edge) =>
-        `a ${LEANS[shaping][edge]} ${shaping} 1 st in from the ${edge} edge`,
-    )
-    .join(' and ');
-}
+type PieceStepWriter = ReturnType<typeof createPieceStepWriter>;
 
 type PieceShape = {
   sideEdges: Edge[];
@@ -58,166 +25,303 @@ type PieceShape = {
 
 const BACK: PieceShape = { sideEdges: BOTH_EDGES, divide: (sts) => sts };
 
-function writeBodySteps(
-  inputs: PatternInputs,
+function writeCastOn(stitches: number) {
+  return (needlesAndYarn: string, gauge: PatternGauge) => {
+    const stitchPattern = gauge.stitchPattern
+      ? ` in ${gauge.stitchPattern}`
+      : '';
+    return `With ${needlesAndYarn}, cast on ${stitches} sts${stitchPattern}.`;
+  };
+}
+
+function writeBodyStepsToArmholes(
+  writer: PieceStepWriter,
+  numbers: BodyNumbers,
   { sideEdges, divide }: PieceShape,
 ) {
-  const numbers = calculatePatternNumbers(inputs);
-  const { gauge } = inputs;
-  const yarn = gauge.yarn ? ` and the ${gauge.yarn} yarn` : '';
-
-  const steps = [
-    `With smaller needles${yarn}, cast on ${divide(numbers.castOnStitches)} sts.`,
-    `Work ${RIBBING_CM}cm of ribbing.`,
-    `Change to ${gauge.needleMm}mm needles and knit straight for ${numbers.straightCm}cm.`,
-  ];
+  writer.startWith('castOn', writeCastOn(divide(numbers.castOnStitches)));
+  writer.workLength('ribbing', `for ${RIBBING_CM}cm`);
+  writer.workLength('straight', `for ${numbers.straightCm}cm`);
 
   if (numbers.waistShaping) {
-    steps.push(
+    writer.work(
+      'waistDecreases',
       `Work ${describeEdgeShaping('decrease', sideEdges)} ${describeShapingRates([numbers.waistShaping.rate])} (${divide(numbers.waistStitches)} sts).`,
     );
   }
 
-  steps.push(
-    numbers.bustShaping.length > 0
-      ? `Work ${describeEdgeShaping('increase', sideEdges)} ${describeShapingRates(numbers.bustShaping)} (${divide(numbers.bustStitches)} sts).`
-      : `Knit straight for ${numbers.bustRows} rows.`,
-  );
-
-  return { numbers, steps };
+  if (numbers.bustShaping.length > 0) {
+    writer.work(
+      'bustShaping',
+      `Work ${describeEdgeShaping('increase', sideEdges)} ${describeShapingRates(numbers.bustShaping)} (${divide(numbers.bustStitches)} sts).`,
+    );
+  } else {
+    writer.workLength('bustShaping', `for ${numbers.bustRows} rows`);
+  }
 }
 
-function writeBackSteps(inputs: PatternInputs) {
-  const { numbers, steps } = writeBodySteps(inputs, BACK);
+function findBackGauges(writer: PieceStepWriter): BodyGauges {
+  return {
+    castOn: writer.findGauge('castOn'),
+    waistShaping: writer.findGauge('waistDecreases'),
+    bustShaping: writer.findGauge('bustShaping'),
+    firstArmholeBindOff: writer.findGauge('firstArmholeBindOff'),
+    secondArmholeBindOff: writer.findGauge('secondArmholeBindOff'),
+    armholeDecreases: writer.findGauge('armholeDecreases'),
+    neckBindOff: writer.findGauge('shoulders'),
+    shoulders: writer.findGauge('shoulders'),
+  };
+}
+
+function writeBack(inputs: PatternInputs) {
+  const writer = createPieceStepWriter(inputs, 'back');
+  const gauges = findBackGauges(writer);
+  const numbers = calculateBodyNumbers(inputs, gauges);
   const [firstBindOff, secondBindOff] = numbers.armholeBindOffs;
   const afterFirstBindOff = numbers.bustStitches - 2 * firstBindOff;
   const afterSecondBindOff = afterFirstBindOff - 2 * secondBindOff;
 
-  steps.push(
+  writeBodyStepsToArmholes(writer, numbers, BACK);
+  writer.work(
+    'firstArmholeBindOff',
     `Bind off ${firstBindOff} sts at the start of the next 2 rows (${afterFirstBindOff} sts).`,
+  );
+  writer.work(
+    'secondArmholeBindOff',
     `Bind off ${secondBindOff} sts at the start of the next 2 rows (${afterSecondBindOff} sts).`,
   );
   if (numbers.armholeDecreaseRows > 0) {
-    steps.push(
+    writer.work(
+      'armholeDecreases',
       `Work ${describeEdgeShaping('decrease', BOTH_EDGES)} every right side row ${formatTimes(numbers.armholeDecreaseRows)} (${afterSecondBindOff - 2 * numbers.armholeDecreaseRows} sts).`,
     );
   }
-  steps.push(
-    `Knit until the back measures ${numbers.lengthToShouldersCm}cm.`,
+  writer.workLength(
+    'knitToShoulders',
+    `until the back measures ${numbers.lengthToShouldersCm}cm`,
+  );
+  writer.work(
+    'shoulders',
     `On each side, short row across the ${numbers.shoulderShortRowStitches} sts on the neck side, then bind off all ${numbers.shoulderStitches} shoulder sts.`,
+  );
+  writer.addWithoutGauge(
+    'leaveNeckLive',
     `Leave the ${numbers.neckStitches} back neck sts live for the hood.`,
   );
-  return steps;
+
+  return { steps: writer.steps, numbers, gauges };
 }
 
-type FrontSide = { sideEdge: Edge; neckEdge: Edge };
+type FrontSide = {
+  piece: 'rightFront' | 'leftFront';
+  sideEdge: Edge;
+  neckEdge: Edge;
+};
 
-const RIGHT_FRONT: FrontSide = { sideEdge: 'left', neckEdge: 'right' };
-const LEFT_FRONT: FrontSide = { sideEdge: 'right', neckEdge: 'left' };
+const RIGHT_FRONT: FrontSide = {
+  piece: 'rightFront',
+  sideEdge: 'left',
+  neckEdge: 'right',
+};
+const LEFT_FRONT: FrontSide = {
+  piece: 'leftFront',
+  sideEdge: 'right',
+  neckEdge: 'left',
+};
 
 function findRowsStartingAt(edge: Edge) {
   return edge === 'right' ? 'right side' : 'wrong side';
 }
 
-function writeFrontSteps(
+function findFrontGauges(writer: PieceStepWriter): BodyGauges {
+  return {
+    castOn: writer.findGauge('castOn'),
+    waistShaping: writer.findGauge('waistDecreases'),
+    bustShaping: writer.findGauge('bustShaping'),
+    firstArmholeBindOff: writer.findGauge('armholeBindOffs'),
+    secondArmholeBindOff: writer.findGauge('armholeBindOffs'),
+    armholeDecreases: writer.findGauge('armholeDecreases'),
+    neckBindOff: writer.findGauge('neckBindOff'),
+    shoulders: writer.findGauge('shoulders'),
+  };
+}
+
+function writeFront(
   inputs: PatternInputs,
-  { sideEdge, neckEdge }: FrontSide,
+  { piece, sideEdge, neckEdge }: FrontSide,
 ) {
-  const { numbers, steps } = writeBodySteps(inputs, {
-    sideEdges: [sideEdge],
-    divide: (sts) => sts / 2,
-  });
+  const writer = createPieceStepWriter(inputs, piece);
+  const numbers = calculateBodyNumbers(inputs, findFrontGauges(writer));
   const [firstBindOff, secondBindOff] = numbers.armholeBindOffs;
   const afterBindOffs = numbers.bustStitches / 2 - firstBindOff - secondBindOff;
   const afterArmhole = afterBindOffs - numbers.armholeDecreaseRows;
   const afterNeckBindOff = afterArmhole - numbers.frontNeckBindOff;
 
-  steps.push(
+  writeBodyStepsToArmholes(writer, numbers, {
+    sideEdges: [sideEdge],
+    divide: (sts) => sts / 2,
+  });
+  writer.work(
+    'armholeBindOffs',
     `Bind off ${firstBindOff} sts, then ${secondBindOff} sts at the start of the next 2 ${findRowsStartingAt(sideEdge)} rows (${afterBindOffs} sts).`,
   );
   if (numbers.armholeDecreaseRows > 0) {
-    steps.push(
+    writer.work(
+      'armholeDecreases',
       `Work ${describeEdgeShaping('decrease', [sideEdge])} every right side row ${formatTimes(numbers.armholeDecreaseRows)} (${afterArmhole} sts).`,
     );
   }
-  steps.push(
-    `Knit until the front measures ${numbers.frontNeckStartCm}cm.`,
+  writer.workLength(
+    'knitToNeck',
+    `until the front measures ${numbers.frontNeckStartCm}cm`,
+  );
+  writer.work(
+    'neckBindOff',
     `Bind off ${numbers.frontNeckBindOff} sts at the start of the next ${findRowsStartingAt(neckEdge)} row (${afterNeckBindOff} sts).`,
+  );
+  writer.work(
+    'neckDecreases',
     `Work ${describeEdgeShaping('decrease', [neckEdge])} ${describeShapingRates(
       [
         { interval: 1, count: numbers.frontNeckDecreasesEveryRow },
         { interval: 2, count: numbers.frontNeckDecreasesEverySecondRow },
       ].filter(({ count }) => count > 0),
     )} (${numbers.shoulderStitches} sts).`,
-    `Knit straight until the front measures ${numbers.lengthToShouldersCm}cm.`,
+  );
+  writer.workLength(
+    'knitToShoulders',
+    `until the front measures ${numbers.lengthToShouldersCm}cm`,
+  );
+  writer.work(
+    'shoulders',
     `Short row across the ${numbers.shoulderShortRowStitches} sts on the neck side, then bind off all ${numbers.shoulderStitches} shoulder sts.`,
   );
-  return steps;
+
+  return {
+    steps: writer.steps,
+    neck: {
+      numbers,
+      gauges: {
+        neckBindOff: writer.findGauge('neckBindOff'),
+        neckDecreases: writer.findGauge('neckDecreases'),
+      },
+    },
+  };
 }
 
-function writeSleeveSteps(inputs: PatternInputs) {
+function writeSleeves(
+  inputs: PatternInputs,
+  back: ReturnType<typeof writeBack>,
+) {
+  const writer = createPieceStepWriter(inputs, 'sleeves');
   const numbers = calculateSleeveNumbers(
     inputs,
-    calculatePatternNumbers(inputs),
+    {
+      castOn: writer.findGauge('castOn'),
+      increases: writer.findGauge('increases'),
+      underarmBindOff: writer.findGauge('underarmBindOff'),
+      capShaping: writer.findGauge('capDecreases'),
+    },
+    back,
   );
-  const { sleeveGauge } = inputs;
-  const yarn = sleeveGauge.yarn ? ` and the ${sleeveGauge.yarn} yarn` : '';
   const afterRightSideDecreases =
     numbers.capStitches - 2 * numbers.capDecreasesEveryRightSideRow;
 
-  const steps = [
-    `With smaller needles${yarn}, cast on ${numbers.castOnStitches} sts.`,
-    `Work ${SLEEVE_RIBBING_CM}cm of ribbing.`,
-    numbers.increases.length > 0
-      ? `Change to ${sleeveGauge.needleMm}mm needles. Work ${describeEdgeShaping('increase', BOTH_EDGES)} ${describeShapingRates(numbers.increases)} (${numbers.bicepsStitches} sts).`
-      : `Change to ${sleeveGauge.needleMm}mm needles and knit straight for ${numbers.increaseRows} rows.`,
+  writer.startWith('castOn', writeCastOn(numbers.castOnStitches));
+  writer.workLength('ribbing', `for ${SLEEVE_RIBBING_CM}cm`);
+  if (numbers.increases.length > 0) {
+    writer.work(
+      'increases',
+      `Work ${describeEdgeShaping('increase', BOTH_EDGES)} ${describeShapingRates(numbers.increases)} (${numbers.bicepsStitches} sts).`,
+    );
+  } else {
+    writer.workLength('increases', `for ${numbers.increaseRows} rows`);
+  }
+  writer.work(
+    'underarmBindOff',
     `Bind off ${numbers.underarmBindOff} sts at the start of the next 2 rows (${numbers.capStitches} sts).`,
-  ];
+  );
   if (numbers.capDecreasesEveryRightSideRow > 0) {
-    steps.push(
+    writer.work(
+      'capDecreases',
       `Work ${describeEdgeShaping('decrease', BOTH_EDGES)} every right side row ${formatTimes(numbers.capDecreasesEveryRightSideRow)} (${afterRightSideDecreases} sts).`,
     );
   }
   if (numbers.capDecreasesEveryThirdRightSideRow > 0) {
-    steps.push(
+    writer.work(
+      'slowCapDecreases',
       `Work ${describeEdgeShaping('decrease', BOTH_EDGES)} every 3rd right side row ${formatTimes(numbers.capDecreasesEveryThirdRightSideRow)} (${numbers.capTopStitches} sts).`,
     );
   }
-  steps.push(`Bind off the remaining ${numbers.capTopStitches} sts.`);
-  return steps;
+  writer.work(
+    'capBindOff',
+    `Bind off the remaining ${numbers.capTopStitches} sts.`,
+  );
+  return writer.steps;
 }
 
-function writeHoodSteps(inputs: PatternInputs) {
-  const numbers = calculateHoodNumbers(inputs, calculatePatternNumbers(inputs));
+function writeHood(
+  inputs: PatternInputs,
+  back: ReturnType<typeof writeBack>,
+  rightFront: ReturnType<typeof writeFront>,
+) {
+  const writer = createPieceStepWriter(inputs, 'hood');
+  const numbers = calculateHoodNumbers(
+    inputs,
+    {
+      pickUp: writer.findGauge('pickUp'),
+      shaping: writer.findGauge('increases'),
+    },
+    rightFront.neck,
+    { stitches: back.numbers.neckStitches, gauge: back.gauges.shoulders },
+  );
   const { pickUpStitchesPerSide, centreStitches, sideStitchesAtBackOfHead } =
     numbers;
   const pickedUpStitches = 2 * pickUpStitchesPerSide + centreStitches;
 
-  const steps = [
-    `With the right side facing, pick up and knit ${pickUpStitchesPerSide} sts along the right front neck edge, knit across the ${centreStitches} live back neck sts, then pick up and knit ${pickUpStitchesPerSide} sts along the left front neck edge (${pickedUpStitches} sts). Place a marker either side of the back sts.`,
-    numbers.increases.length > 0
-      ? `Increase 1 st outside each marker ${describeShapingRates(numbers.increases)} (${2 * sideStitchesAtBackOfHead + centreStitches} sts).`
-      : `Knit ${numbers.increaseRows} rows.`,
-  ];
+  writer.startWith('pickUp', (needlesAndYarn, gauge) => {
+    const stitchPattern = gauge.stitchPattern
+      ? ` Work in ${gauge.stitchPattern}.`
+      : '';
+    return `With the right side facing, using ${needlesAndYarn}, pick up and knit ${pickUpStitchesPerSide} sts along the right front neck edge, knit across the ${centreStitches} live back neck sts, then pick up and knit ${pickUpStitchesPerSide} sts along the left front neck edge (${pickedUpStitches} sts). Place a marker either side of the back sts.${stitchPattern}`;
+  });
+  if (numbers.increases.length > 0) {
+    writer.work(
+      'increases',
+      `Increase 1 st outside each marker ${describeShapingRates(numbers.increases)} (${2 * sideStitchesAtBackOfHead + centreStitches} sts).`,
+    );
+  } else {
+    writer.workLength('increases', `for ${numbers.increaseRows} rows`);
+  }
   if (numbers.shortRowPairs > 0) {
-    steps.push(
+    writer.work(
+      'shortRows',
       `Over the ${centreStitches} centre sts, work ${numbers.shortRowPairs} pairs of short rows around the back of the head.`,
     );
   }
   if (numbers.decreases.length > 0) {
-    steps.push(
+    writer.work(
+      'decreases',
       `Decrease 1 st outside each marker ${describeShapingRates(numbers.decreases)} (${centreStitches} sts).`,
     );
   }
-  return steps;
+  return writer.steps;
 }
 
 export function writePattern(inputs: PatternInputs): PatternPiece[] {
+  const back = writeBack(inputs);
+  const rightFront = writeFront(inputs, RIGHT_FRONT);
+  const leftFront = writeFront(inputs, LEFT_FRONT);
+
   return [
-    { name: 'Back', steps: writeBackSteps(inputs) },
-    { name: 'Right front', steps: writeFrontSteps(inputs, RIGHT_FRONT) },
-    { name: 'Left front', steps: writeFrontSteps(inputs, LEFT_FRONT) },
-    { name: 'Sleeves (make 2)', steps: writeSleeveSteps(inputs) },
-    { name: 'Hood', steps: writeHoodSteps(inputs) },
+    { key: 'back', name: 'Back', steps: back.steps },
+    { key: 'rightFront', name: 'Right front', steps: rightFront.steps },
+    { key: 'leftFront', name: 'Left front', steps: leftFront.steps },
+    {
+      key: 'sleeves',
+      name: 'Sleeves (make 2)',
+      steps: writeSleeves(inputs, back),
+    },
+    { key: 'hood', name: 'Hood', steps: writeHood(inputs, back, rightFront) },
   ];
 }

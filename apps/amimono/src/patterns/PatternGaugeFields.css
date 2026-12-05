@@ -1,27 +1,37 @@
+/* The first two columns add up to the measurement rows' label column, so the
+   stitch pattern lines up with the measurement inputs. */
 .pattern-gauge-fields {
   display: grid;
-  grid-template-columns: 70px minmax(0, 1fr);
+  grid-template-columns: 79px 85px 10em auto;
   align-items: center;
-  gap: 6px 12px;
-  margin: 0;
-  padding: 6px 0;
-  border: 0;
+  column-gap: 12px;
   font-size: 14px;
 
-  legend {
-    float: left;
-    padding: 0;
+  .gauge-fields,
+  .gauge-details {
+    display: contents;
   }
 
-  .form-control input {
-    width: 180px;
-    padding: 5px 8px;
-    border-color: var(--border-colour);
-    border-radius: 8px;
-    font-size: 15px;
+  .stitch-pattern-picker {
+    min-width: 0;
   }
 
-  .gauge-fields {
-    grid-column: 2;
+  .form-control {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+
+    label {
+      font-weight: normal;
+    }
+
+    input {
+      width: 140px;
+      padding: 5px 8px;
+      border-color: var(--border-colour);
+      border-radius: 8px;
+      font-size: 15px;
+    }
   }
 }

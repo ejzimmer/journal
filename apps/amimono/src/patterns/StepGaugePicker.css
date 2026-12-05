@@ -1,0 +1,25 @@
+.step-gauge-button {
+  display: inline-grid;
+  place-items: center;
+  padding: 2px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  opacity: 0.4;
+  cursor: pointer;
+
+  img {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover,
+  &:focus-visible,
+  &.customised {
+    opacity: 1;
+  }
+}
+
+.step-gauge-option[aria-current='true'] {
+  font-weight: 600;
+}

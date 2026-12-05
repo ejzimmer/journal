@@ -1,0 +1,9 @@
+.pattern-gauge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .add-gauge-button {
+    justify-self: start;
+  }
+}
