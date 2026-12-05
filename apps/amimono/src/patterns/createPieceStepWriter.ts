@@ -2,7 +2,7 @@ import { findStepGauge } from './findStepGauge';
 import {
   describeNeedlesAndYarn,
   formatStitchPattern,
-  listNeedleAndYarnChanges,
+  getNeedleAndYarnChanges,
 } from './gaugeWording';
 import {
   PatternGauge,
@@ -31,7 +31,7 @@ export function createPieceStepWriter(
 
   const describeGaugeChange = (gauge: PatternGauge) => {
     if (!currentGauge || currentGauge.id === gauge.id) return '';
-    const changes = listNeedleAndYarnChanges(currentGauge, gauge);
+    const changes = getNeedleAndYarnChanges(currentGauge, gauge);
     if (formatStitchPattern(currentGauge) !== formatStitchPattern(gauge)) {
       changes.push(formatStitchPattern(gauge));
     }
@@ -62,7 +62,7 @@ export function createPieceStepWriter(
         );
       } else {
         const changes = currentGauge
-          ? listNeedleAndYarnChanges(currentGauge, gauge)
+          ? getNeedleAndYarnChanges(currentGauge, gauge)
           : [];
         addStep(
           key,

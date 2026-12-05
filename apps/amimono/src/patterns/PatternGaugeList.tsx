@@ -16,7 +16,7 @@ export function PatternGaugeList({
   onChange,
   onAdd,
 }: PatternGaugeListProps) {
-  const stitchPatterns = listStitchPatterns(gauges);
+  const stitchPatterns = getStitchPatterns(gauges);
 
   return (
     <section className="pattern-gauge-list" aria-label="Gauges">
@@ -44,7 +44,7 @@ export function PatternGaugeList({
   );
 }
 
-function listStitchPatterns(gauges: PatternGaugeDraft[]) {
+function getStitchPatterns(gauges: PatternGaugeDraft[]) {
   const stitchPatterns = gauges.map(({ stitchPattern }) =>
     stitchPattern.trim(),
   );

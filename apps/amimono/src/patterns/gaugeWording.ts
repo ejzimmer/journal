@@ -20,7 +20,7 @@ export function describeNeedlesAndYarn(gauge: PatternGauge) {
     .join(' and ');
 }
 
-export function listNeedleAndYarnChanges(from: PatternGauge, to: PatternGauge) {
+export function getNeedleAndYarnChanges(from: PatternGauge, to: PatternGauge) {
   return [
     from.needleMm !== to.needleMm && describeNeedles(to),
     from.yarn !== to.yarn && describeYarn(to),

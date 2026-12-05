@@ -73,7 +73,7 @@ export function isGaugeDraftEmpty({ id, ...fields }: GaugeDraft) {
   return Object.values(fields).every((value) => !value.trim());
 }
 
-export function listStitchPatterns(yarns: YarnDraft[]) {
+export function getStitchPatterns(yarns: YarnDraft[]) {
   const stitchPatterns = yarns.flatMap(({ gauges }) =>
     gauges.map(({ stitchPattern }) => stitchPattern.trim()),
   );
