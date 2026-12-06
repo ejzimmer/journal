@@ -19,6 +19,7 @@ import { SubtaskList } from '../subtasks/SubtaskList';
 import { hasProjectDetails } from './hasProjectDetails';
 import { ProjectDetails } from './ProjectDetails';
 import { ProjectNotes } from './ProjectNotes';
+import { ProjectSummary } from './ProjectSummary';
 
 type ProjectDrawerProps = {
   project: Project;
@@ -75,7 +76,12 @@ export function ProjectDrawer({ project, listKey }: ProjectDrawerProps) {
           <PencilIcon width="17" />
         </IconButton>
       </div>
-      {hasDetails && areDetailsOpen && <ProjectDetails project={project} />}
+      {hasDetails &&
+        (areDetailsOpen ? (
+          <ProjectDetails project={project} />
+        ) : (
+          <ProjectSummary project={project} />
+        ))}
       {socks && <SockTracker project={project} socks={socks} />}
       <SubtaskList
         projectId={project.id}
