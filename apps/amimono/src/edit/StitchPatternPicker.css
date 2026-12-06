@@ -4,16 +4,19 @@
   min-width: 10em;
 }
 
+/* The start margin leaves room for the open pill's padding, which overhangs
+   the text so the text doesn't move when the list opens. */
 .stitch-pattern-picker.looks-like-text {
   flex: 0 1 auto;
   min-width: 0;
+  margin-inline-start: 3px;
 
   &:has([aria-expanded='true'])
     .combobox-field
     .combobox
     .single-value-container {
-    margin-block: -2px;
-    padding: 2px 6px;
+    margin: -2px -5px;
+    padding: 2px 5px;
     border-radius: 6px;
     background: color-mix(in oklch, var(--card-pastel) 35%, white);
     color: var(--body-colour);
