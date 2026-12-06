@@ -27,7 +27,6 @@ describe('starting a project', () => {
     it('hides the start button once it is clicked', async () => {
       const { user } = renderHomePage(createSeed('priority'));
       const card = within(findCard('Hat'));
-      await user.click(card.getByRole('button', { name: 'Expand project' }));
       const startButton = card.getByRole('button', { name: 'Start' });
 
       await user.click(startButton);

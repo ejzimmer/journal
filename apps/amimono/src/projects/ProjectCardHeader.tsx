@@ -2,7 +2,9 @@ import { EditableText } from 'shared/controls/EditableText';
 import { IconButton } from 'shared/controls/IconButton';
 import { ChevronDownIcon } from 'shared/icons/ChevronDown';
 import { MoveProjectMenu } from 'shared/projects/MoveProjectMenu';
+import { StartProjectButton } from 'shared/projects/StartProjectButton';
 
+import { canStartProject } from './canStartProject';
 import { CraftIcon } from './CraftIcon';
 import { LIST_OPTIONS, PROJECT_TYPES } from './projectTypes';
 import { ListKey, Project } from './types';
@@ -23,7 +25,7 @@ export function ProjectCardHeader({
   onToggleExpanded,
   onMove,
 }: ProjectCardHeaderProps) {
-  const { renameProject } = useProjectActions();
+  const { renameProject, startProject } = useProjectActions();
   const projectType = PROJECT_TYPES[project.type];
   const expandLabel = isExpanded ? 'Collapse project' : 'Expand project';
 
@@ -48,6 +50,12 @@ export function ProjectCardHeader({
         onChange={saveName}
       />
       {project.craft && <CraftIcon craft={project.craft} />}
+      {canStartProject(project, listKey) && (
+        <StartProjectButton
+          className="card-control"
+          onClick={() => startProject(project.id)}
+        />
+      )}
       {onMove && (
         <MoveProjectMenu
           queues={[LIST_OPTIONS.priority, LIST_OPTIONS.portable]}
