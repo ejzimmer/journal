@@ -4,12 +4,11 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 4px;
   font-size: 15px;
 
   .gauge-swatch {
     --icon-size: var(--gauge-icon-size);
-    --rows-width: 31px;
+    --rows-width: 27px;
     --stitches-height: 24px;
 
     .gauge-rows,
@@ -17,31 +16,6 @@
       justify-content: center;
       line-height: 20px;
     }
-  }
-
-  .gauge-details {
-    flex: 1 1 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px;
-    min-height: var(--gauge-icon-size);
-  }
-
-  .needle-size {
-    --gauge-number-end-padding: 0;
-
-    display: flex;
-    align-items: center;
-    color: hsl(0 0% 35%);
-  }
-}
-
-.gauge-fields.inline {
-  gap: 0;
-
-  .gauge-swatch {
-    --rows-width: 27px;
 
     .gauge-rows {
       box-sizing: border-box;
@@ -51,8 +25,20 @@
   }
 
   .gauge-details {
+    flex: 1 1 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 0 0.3em;
+    min-height: var(--gauge-icon-size);
     color: hsl(0 0% 35%);
+  }
+
+  .needle-size {
+    --gauge-number-end-padding: 0;
+
+    display: flex;
+    align-items: center;
   }
 
   .add-gauge-button {

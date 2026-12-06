@@ -1,10 +1,4 @@
-/* 10em fits "stocking stitch" beside the combobox's dropdown arrow. */
 .stitch-pattern-picker {
-  flex: 1 0 10em;
-  min-width: 10em;
-}
-
-.stitch-pattern-picker.inline {
   --pill-padding-block: 4px;
   --pill-padding-inline: 5px;
   --underline-room: 3px;

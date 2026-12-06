@@ -13,7 +13,6 @@ type StitchPatternPickerProps = {
   stitchPattern: string;
   stitchPatterns: string[];
   craft?: Craft;
-  variant?: 'inline';
   onChange: (stitchPattern: string) => void;
 };
 
@@ -25,7 +24,6 @@ export function StitchPatternPicker({
   stitchPattern,
   stitchPatterns,
   craft,
-  variant,
   onChange,
 }: StitchPatternPickerProps) {
   const defaultPattern = findDefaultStitchPattern(craft);
@@ -34,7 +32,7 @@ export function StitchPatternPicker({
   );
 
   return (
-    <div className={`stitch-pattern-picker${variant ? ` ${variant}` : ''}`}>
+    <div className="stitch-pattern-picker">
       <Combobox
         ariaLabel="Stitch pattern"
         value={createStitchPatternOption(stitchPattern || defaultPattern)}

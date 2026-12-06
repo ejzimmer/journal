@@ -1,26 +1,10 @@
-/* The first two columns add up to the measurement rows' label column, so the
-   stitch pattern lines up with the measurement inputs. */
-.pattern-gauge-fields {
-  display: grid;
-  grid-template-columns: 79px 85px 10em auto;
-  align-items: center;
-  column-gap: 12px;
-  font-size: 14px;
-
-  .gauge-fields,
-  .gauge-details {
-    display: contents;
-  }
-
-  .stitch-pattern-picker {
-    min-width: 0;
-  }
-
+.pattern-gauge-list .gauge-fields {
   .form-control {
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: 8px;
+    margin-inline-start: 12px;
 
     label {
       font-weight: normal;

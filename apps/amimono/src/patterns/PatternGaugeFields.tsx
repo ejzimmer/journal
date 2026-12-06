@@ -1,4 +1,3 @@
-import { ReactNode } from 'react';
 import { FormControl } from 'shared/controls/FormControl';
 import { GaugeFields } from '../edit/GaugeFields';
 import { PatternGaugeDraft } from './patternDrafts';
@@ -10,7 +9,7 @@ type PatternGaugeFieldsProps = {
   stitchPatterns: string[];
   hasYarn: boolean;
   onChange: (gauge: PatternGaugeDraft) => void;
-  children?: ReactNode;
+  onAdd?: () => void;
 };
 
 export function PatternGaugeFields({
@@ -18,16 +17,16 @@ export function PatternGaugeFields({
   stitchPatterns,
   hasYarn,
   onChange,
-  children,
+  onAdd,
 }: PatternGaugeFieldsProps) {
   return (
-    <div className="pattern-gauge-fields">
-      <GaugeFields
-        gauge={gauge}
-        stitchPatterns={stitchPatterns}
-        craft="knitting"
-        onChange={(gaugeDraft) => onChange({ ...gauge, ...gaugeDraft })}
-      />
+    <GaugeFields
+      gauge={gauge}
+      stitchPatterns={stitchPatterns}
+      craft="knitting"
+      onChange={(gaugeDraft) => onChange({ ...gauge, ...gaugeDraft })}
+      onAdd={onAdd}
+    >
       {hasYarn && (
         <FormControl
           label="Yarn"
@@ -35,7 +34,6 @@ export function PatternGaugeFields({
           onChange={(yarn) => onChange({ ...gauge, yarn })}
         />
       )}
-      {children}
-    </div>
+    </GaugeFields>
   );
 }

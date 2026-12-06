@@ -1,4 +1,5 @@
 import './GaugeFields.css';
+import { ReactNode } from 'react';
 import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
 import { GaugeSwatch } from '../details/GaugeSwatch';
@@ -12,8 +13,8 @@ type GaugeFieldsProps = {
   stitchPatterns: string[];
   craft?: Craft;
   onChange: (gauge: GaugeDraft) => void;
-  variant?: 'inline';
   onAdd?: () => void;
+  children?: ReactNode;
 };
 
 export function GaugeFields({
@@ -21,11 +22,11 @@ export function GaugeFields({
   stitchPatterns,
   craft,
   onChange,
-  variant,
   onAdd,
+  children,
 }: GaugeFieldsProps) {
   return (
-    <div className={`gauge-fields${variant ? ` ${variant}` : ''}`}>
+    <div className="gauge-fields">
       <GaugeSwatch
         rows={
           <GaugeNumberInput
@@ -52,14 +53,14 @@ export function GaugeFields({
           />
           <span aria-hidden="true">mm</span>
         </span>
-        {variant === 'inline' && <span>in</span>}
+        <span>in</span>
         <StitchPatternPicker
           stitchPattern={gauge.stitchPattern}
           stitchPatterns={stitchPatterns}
           craft={craft}
-          variant={variant}
           onChange={(stitchPattern) => onChange({ ...gauge, stitchPattern })}
         />
+        {children}
         {onAdd && (
           <IconButton
             className="round-button add-gauge-button"

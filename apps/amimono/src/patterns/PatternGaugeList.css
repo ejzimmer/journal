@@ -1,9 +1,8 @@
 .pattern-gauge-list {
+  --add-button-size: 26px;
+  --add-button-overhang: 0px;
+
   display: flex;
   flex-direction: column;
-  gap: 4px;
-
-  .add-gauge-button {
-    justify-self: start;
-  }
+  gap: 6px;
 }

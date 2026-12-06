@@ -34,7 +34,6 @@ export function GaugeFieldList({
           stitchPatterns={stitchPatterns}
           craft={craft}
           onChange={updateGauge}
-          variant="inline"
           onAdd={
             gauge === lastGauge
               ? () => onChange([...gauges, createGaugeDraft()])

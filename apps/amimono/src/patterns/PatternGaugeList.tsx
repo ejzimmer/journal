@@ -1,5 +1,3 @@
-import { IconButton } from 'shared/controls/IconButton';
-import { PlusIcon } from 'shared/icons/Plus';
 import { PatternGaugeDraft } from './patternDrafts';
 import { PatternGaugeFields } from './PatternGaugeFields';
 
@@ -28,17 +26,8 @@ export function PatternGaugeList({
           stitchPatterns={stitchPatterns}
           hasYarn={index > 0}
           onChange={onChange}
-        >
-          {index === 0 && (
-            <IconButton
-              className="round-button add-gauge-button"
-              label="Add gauge"
-              onClick={onAdd}
-            >
-              <PlusIcon width="18" />
-            </IconButton>
-          )}
-        </PatternGaugeFields>
+          onAdd={index === gauges.length - 1 ? onAdd : undefined}
+        />
       ))}
     </section>
   );
