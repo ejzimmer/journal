@@ -44,21 +44,12 @@ export function Switch<T extends string>({
 
       const labelBounds = checkedOptionLabel.getBoundingClientRect();
       const radioGroupBounds = radioGroup.getBoundingClientRect();
-      setIndicatorPosition(
-        orientation === 'vertical'
-          ? {
-              top:
-                labelBounds.top - radioGroupBounds.top - radioGroup.clientTop,
-              height: checkedOptionLabel.clientHeight,
-            }
-          : {
-              left:
-                labelBounds.left -
-                radioGroupBounds.left -
-                radioGroup.clientLeft,
-              width: checkedOptionLabel.clientWidth,
-            },
-      );
+      setIndicatorPosition({
+        top: labelBounds.top - radioGroupBounds.top - radioGroup.clientTop,
+        left: labelBounds.left - radioGroupBounds.left - radioGroup.clientLeft,
+        width: checkedOptionLabel.clientWidth,
+        height: checkedOptionLabel.clientHeight,
+      });
     };
 
     positionIndicator();
@@ -66,7 +57,7 @@ export function Switch<T extends string>({
     const observer = new ResizeObserver(positionIndicator);
     observer.observe(radioGroup);
     return () => observer.disconnect();
-  }, [value, orientation]);
+  }, [value]);
 
   return (
     <div

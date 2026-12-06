@@ -42,7 +42,6 @@
   }
 
   .indicator {
-    height: 100%;
     z-index: -1;
     position: absolute;
     --light: var(--action-colour);

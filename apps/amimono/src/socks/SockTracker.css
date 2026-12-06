@@ -137,8 +137,6 @@
     }
 
     .indicator {
-      top: 2px;
-      height: calc(100% - 4px);
       border-radius: 999px;
       background: color-mix(in srgb, var(--sock-knit) 42%, white);
       box-shadow: none;

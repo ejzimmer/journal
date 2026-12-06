@@ -2,7 +2,7 @@
   isolation: isolate;
   border: 2px solid var(--border-colour);
   border-radius: 999px;
-  padding: 1px;
+  padding: 2px;
   background: white;
 
   &:focus-within {
@@ -28,8 +28,6 @@
   }
 
   .indicator {
-    top: 2px;
-    height: calc(100% - 4px);
     border-radius: 999px;
     --indicator-fill: rgb(from var(--card-pastel) r g b / 0.55);
     background: linear-gradient(var(--indicator-fill), var(--indicator-fill))
