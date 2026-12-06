@@ -73,7 +73,8 @@
   }
 
   .measurement-group-title {
-    margin: var(--space-group) 0 var(--space-label);
+    margin-block: var(--space-group) var(--space-label);
+    margin-inline: 0;
     font-size: 13px;
     font-weight: 600;
     color: var(--muted-colour);

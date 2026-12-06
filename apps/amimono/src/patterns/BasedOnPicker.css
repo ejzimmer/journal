@@ -4,7 +4,8 @@
   align-items: center;
   row-gap: var(--space-label);
   column-gap: 8px;
-  margin: var(--space-item) 0 0;
+  margin: 0;
+  margin-top: var(--space-item);
   font-size: 13px;
   color: var(--muted-colour);
 

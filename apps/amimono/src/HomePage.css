@@ -5,7 +5,8 @@
 
   max-width: 1280px;
   margin: 0 auto;
-  padding: var(--space-group) 24px var(--space-block);
+  padding-block: var(--space-group) var(--space-block);
+  padding-inline: 24px;
 
   .tabs {
     [role='tablist'] {
