@@ -1,13 +1,16 @@
 import { IconProps } from './types';
 
+type PlayButtonIconProps = IconProps & { fill?: string };
+
 export function PlayButtonIcon({
   colour = 'currentColor',
+  fill = colour,
   ...props
-}: IconProps) {
+}: PlayButtonIconProps) {
   return (
     <svg
       stroke={colour}
-      fill={colour}
+      fill={fill}
       width="100%"
       strokeWidth="2"
       viewBox="0 0 20 20"
