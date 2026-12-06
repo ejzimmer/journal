@@ -50,6 +50,7 @@ describe('YarnFields', () => {
           yarn={createYarn(42)}
           stitchPatterns={[]}
           onChange={jest.fn()}
+          onRemove={jest.fn()}
         />,
       );
 
@@ -68,6 +69,7 @@ describe('YarnFields', () => {
           yarn={createYarn(42)}
           stitchPatterns={[]}
           onChange={jest.fn()}
+          onRemove={jest.fn()}
         />,
       );
 
@@ -88,6 +90,7 @@ describe('YarnFields', () => {
             yarn={createYarn(42)}
             stitchPatterns={[]}
             onChange={jest.fn()}
+            onRemove={jest.fn()}
           />,
         );
 
@@ -117,6 +120,7 @@ describe('YarnFields', () => {
               yarn={createYarn(42)}
               stitchPatterns={[]}
               onChange={onChange}
+              onRemove={jest.fn()}
             />,
           );
 
@@ -150,6 +154,7 @@ describe('YarnFields', () => {
             yarn={createYarn(42)}
             stitchPatterns={[]}
             onChange={jest.fn()}
+            onRemove={jest.fn()}
           />,
         );
 
@@ -175,7 +180,12 @@ describe('YarnFields', () => {
           photoUrl: 'https://images.example/ancient.jpg',
         };
         render(
-          <YarnFields yarn={yarn} stitchPatterns={[]} onChange={onChange} />,
+          <YarnFields
+            yarn={yarn}
+            stitchPatterns={[]}
+            onChange={onChange}
+            onRemove={jest.fn()}
+          />,
         );
 
         await waitFor(() =>
@@ -207,6 +217,7 @@ describe('YarnFields', () => {
             yarn={createYarn(42)}
             stitchPatterns={[]}
             onChange={onChange}
+            onRemove={jest.fn()}
           />,
         );
 
@@ -239,7 +250,12 @@ describe('YarnFields', () => {
         colour: '#8a7a5c',
       };
       render(
-        <YarnFields yarn={yarn} stitchPatterns={[]} onChange={onChange} />,
+        <YarnFields
+          yarn={yarn}
+          stitchPatterns={[]}
+          onChange={onChange}
+          onRemove={jest.fn()}
+        />,
       );
 
       await user.type(screen.getByRole('combobox', { name: 'Yarn name' }), 's');
@@ -261,6 +277,7 @@ describe('YarnFields', () => {
           yarn={createYarn()}
           stitchPatterns={[]}
           onChange={jest.fn()}
+          onRemove={jest.fn()}
         />,
       );
 

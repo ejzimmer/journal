@@ -38,6 +38,7 @@ export function YarnFieldList({ yarns, craft, onChange }: YarnFieldListProps) {
           stitchPatterns={stitchPatterns}
           craft={craft}
           onChange={updateYarn}
+          onRemove={() => onChange(yarns.filter(({ id }) => id !== yarn.id))}
         />
       ))}
       <IconButton

@@ -263,6 +263,23 @@ describe('editing a project', () => {
       ).toEqual(['Mineral', 'Ancient']);
     });
 
+    it('removes a yarn when its remove button is pressed', async () => {
+      const { user } = renderHomePage(seed);
+      await openEditForm(user, 'Cardigan');
+
+      await user.click(screen.getByRole('button', { name: 'Remove yarn' }));
+      await user.click(screen.getByRole('button', { name: 'Save changes' }));
+      await user.click(
+        within(findCard('Cardigan')).getByRole('button', {
+          name: 'Edit project',
+        }),
+      );
+
+      expect(
+        within(screen.getByRole('group', { name: 'Yarn' })).getByRole('button'),
+      ).toHaveAccessibleName('Add yarn');
+    });
+
     it('removes a yarn whose fields are all cleared', async () => {
       const { user } = renderHomePage(seed);
       await openEditForm(user, 'Cardigan');
