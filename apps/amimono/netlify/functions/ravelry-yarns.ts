@@ -1,7 +1,6 @@
 import { RavelryYarn } from '../../src/ravelry/types';
-import { createRavelryAuthHeader } from '../ravelryCredentials';
+import { callRavelry, createRavelryErrorResponse } from '../ravelryApi';
 
-const RAVELRY_YARN_SEARCH_URL = 'https://api.ravelry.com/yarns/search.json';
 const RESULT_COUNT = '10';
 
 type RavelrySearchResponse = {
@@ -14,18 +13,20 @@ export default async function searchRavelryYarns(
   const query = new URL(request.url).searchParams.get('query')?.trim();
   if (!query) return Response.json({ yarns: [] });
 
-  const searchUrl = new URL(RAVELRY_YARN_SEARCH_URL);
-  searchUrl.searchParams.set('query', query);
-  searchUrl.searchParams.set('page_size', RESULT_COUNT);
-
-  const ravelryResponse = await fetch(searchUrl, {
-    headers: createRavelryAuthHeader(),
+  const searchParams = new URLSearchParams({
+    query,
+    page_size: RESULT_COUNT,
   });
-  if (!ravelryResponse.ok) {
-    return new Response(null, { status: 502 });
+  let yarns: RavelrySearchResponse['yarns'];
+  try {
+    ({ yarns } = await callRavelry<RavelrySearchResponse>(
+      `/yarns/search.json?${searchParams}`,
+      { access: 'read-only' },
+    ));
+  } catch (error) {
+    return createRavelryErrorResponse(error);
   }
 
-  const { yarns } = (await ravelryResponse.json()) as RavelrySearchResponse;
   const results: RavelryYarn[] = yarns.map((yarn) => ({
     id: yarn.id,
     name: [yarn.yarn_company_name, yarn.name].filter(Boolean).join(' '),

@@ -1,6 +1,7 @@
 import { decode } from 'jpeg-js';
 
 import { findMainColour } from '../../src/ravelry/findMainColour';
+import { createRavelryErrorResponse } from '../ravelryApi';
 
 const RAVELRY_IMAGE_HOSTS = ['ravelrycache.com', 'ravelry.com'];
 
@@ -13,7 +14,13 @@ export default async function getRavelryColourwayColour(
   if (!photoUrl) return new Response(null, { status: 400 });
 
   const photoResponse = await fetch(photoUrl);
-  if (!photoResponse.ok) return new Response(null, { status: 502 });
+  if (!photoResponse.ok) {
+    return createRavelryErrorResponse(
+      new Error(
+        `Ravelry photo ${photoUrl} failed with ${photoResponse.status}`,
+      ),
+    );
+  }
 
   try {
     const image = decode(new Uint8Array(await photoResponse.arrayBuffer()), {
