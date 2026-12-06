@@ -102,7 +102,7 @@ describe('editing a project', () => {
     });
 
     describe('when a yarn has no colourways or gauges', () => {
-      it('offers an empty colourway and gauge to fill in', async () => {
+      it('shows an empty colourway and gauge to fill in', async () => {
         const { user } = renderHomePage({
           ...seed,
           projects: {

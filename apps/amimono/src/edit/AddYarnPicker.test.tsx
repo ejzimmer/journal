@@ -20,7 +20,7 @@ describe('AddYarnPicker', () => {
   });
 
   describe('when the user types a yarn name', () => {
-    it('offers the typed name above the Ravelry yarns', async () => {
+    it('shows the typed name above the Ravelry yarns', async () => {
       const user = userEvent.setup();
       mockRavelrySearch();
       render(<AddYarnPicker onAdd={jest.fn()} />);
