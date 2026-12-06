@@ -15,8 +15,7 @@
   .yarn-tracking-fields {
     display: grid;
     grid-template-columns: min-content 1fr;
-    row-gap: var(--space-item);
-    column-gap: 12px;
+    gap: var(--space-item);
 
     .yarn-type-picker {
       grid-column: 1/-1;
