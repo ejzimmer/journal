@@ -263,7 +263,7 @@ describe('editing a project', () => {
       ).toEqual(['Mineral', 'Ancient']);
     });
 
-    it('removes a yarn when its remove button is pressed', async () => {
+    it('removes a yarn when its remove button is clicked', async () => {
       const { user } = renderHomePage(seed);
       await openEditForm(user, 'Cardigan');
 
