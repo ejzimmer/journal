@@ -7,7 +7,7 @@
     display: grid;
     align-items: center;
     column-gap: 12px;
-    padding-block: calc(var(--space-item) / 2);
+    padding-block: var(--space-label);
   }
 
   .body-measurement-row,
