@@ -3,3 +3,63 @@
   flex: 1 0 10em;
   min-width: 10em;
 }
+
+/* The hidden copy of the stitch pattern sizes the grid cell the combobox
+   shares, so the combobox is as wide as the text it shows. A width of 0 stops
+   the input's own default width from widening the cell. */
+.stitch-pattern-picker.looks-like-text {
+  display: inline-grid;
+  flex: 0 1 auto;
+  min-width: 0;
+
+  &::after,
+  .combobox-field {
+    grid-area: 1 / 1;
+  }
+
+  &::after {
+    content: attr(data-value);
+    visibility: hidden;
+    white-space: pre;
+  }
+
+  &:has([aria-expanded='true']) {
+    min-width: 8em;
+  }
+
+  .combobox-field {
+    min-width: 0;
+  }
+
+  .combobox-field .combobox .single-value-container {
+    border: 0;
+    border-radius: 0;
+    background: none;
+
+    input[role='combobox'] {
+      width: 0;
+      min-width: 100%;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .value {
+      inset-inline: 0;
+    }
+
+    .arrow {
+      display: none;
+    }
+  }
+
+  &:hover,
+  &:focus-within {
+    .value,
+    input[role='combobox'] {
+      text-decoration: underline dashed;
+      text-underline-offset: 3px;
+    }
+  }
+}

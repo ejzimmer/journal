@@ -3,14 +3,4 @@
   flex-direction: column;
   gap: 6px;
   margin-top: 4px;
-
-  .gauge-label {
-    font-size: 12px;
-    color: hsl(0 0% 45%);
-  }
-
-  .needle-size {
-    min-width: 4.2em;
-    justify-content: flex-end;
-  }
 }

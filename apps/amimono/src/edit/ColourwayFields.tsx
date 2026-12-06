@@ -1,3 +1,5 @@
+import { ReactNode } from 'react';
+
 import { FormControl } from 'shared/controls/FormControl';
 
 import { RavelryColourway } from '../ravelry/types';
@@ -9,12 +11,14 @@ type ColourwayFieldsProps = {
   colourway: ColourwayDraft;
   ravelryColourways?: RavelryColourway[];
   onChange: (colourway: ColourwayDraft) => void;
+  children?: ReactNode;
 };
 
 export function ColourwayFields({
   colourway,
   ravelryColourways,
   onChange,
+  children,
 }: ColourwayFieldsProps) {
   useColourwayColour(colourway, onChange);
 
@@ -58,6 +62,7 @@ export function ColourwayFields({
           onChange={(dyeLot) => onChange({ ...colourway, dyeLot })}
         />
       </td>
+      {children}
     </tr>
   );
 }

@@ -1,0 +1,89 @@
+.colourway-table {
+  --table-border: 2px solid var(--border-colour);
+  --cell-border: 1px solid var(--border-colour);
+  --corner-radius: 6px;
+
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+
+  th,
+  td {
+    padding: 0;
+    border-inline-end: var(--cell-border);
+    border-block-end: var(--cell-border);
+    background: white;
+  }
+
+  th {
+    padding: 3px 8px;
+    border-block-start: var(--table-border);
+    background: hsl(214 30% 96%);
+    font-size: 12px;
+    font-weight: normal;
+    text-align: start;
+    color: hsl(0 0% 45%);
+  }
+
+  tr > :first-child {
+    border-inline-start: var(--table-border);
+  }
+
+  tr > :nth-child(3) {
+    border-inline-end: var(--table-border);
+  }
+
+  tbody tr:last-child td {
+    border-block-end: var(--table-border);
+  }
+
+  th:first-child {
+    border-start-start-radius: var(--corner-radius);
+  }
+
+  th:nth-child(3) {
+    border-start-end-radius: var(--corner-radius);
+  }
+
+  tbody tr:last-child > :first-child {
+    border-end-start-radius: var(--corner-radius);
+  }
+
+  tbody tr:last-child > :nth-child(3) {
+    border-end-end-radius: var(--corner-radius);
+  }
+
+  .skeins-column {
+    width: 52px;
+  }
+
+  .dye-lot-column {
+    width: 84px;
+  }
+
+  .add-colourway-column {
+    width: 30px;
+  }
+
+  td input,
+  td .single-value-container {
+    width: 100%;
+    box-sizing: border-box;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  tbody tr:last-child td.add-colourway-cell {
+    border: none;
+    background: none;
+    vertical-align: middle;
+  }
+
+  .add-colourway-button {
+    --button-size: 26px;
+    margin-inline-start: 4px;
+    color: var(--body-colour);
+  }
+}

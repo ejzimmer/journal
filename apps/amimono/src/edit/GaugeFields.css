@@ -36,3 +36,29 @@
     color: hsl(0 0% 35%);
   }
 }
+
+.gauge-fields.reads-as-sentence {
+  gap: 0;
+
+  .gauge-swatch {
+    --rows-width: 27px;
+
+    /* The end padding puts the rows number as far from the diagram's left
+       arrow as the needle size is from the diagram's right edge. */
+    .gauge-rows {
+      box-sizing: border-box;
+      justify-content: flex-end;
+      padding-inline-end: 5px;
+    }
+  }
+
+  .gauge-details {
+    gap: 0 0.3em;
+    color: hsl(0 0% 35%);
+  }
+
+  .add-gauge-button {
+    --button-size: 26px;
+    color: var(--body-colour);
+  }
+}

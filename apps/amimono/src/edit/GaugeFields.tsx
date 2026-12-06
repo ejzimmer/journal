@@ -1,3 +1,5 @@
+import { ReactNode } from 'react';
+
 import './GaugeFields.css';
 import { GaugeSwatch } from '../details/GaugeSwatch';
 import { GaugeNumberInput } from './GaugeNumberInput';
@@ -10,6 +12,8 @@ type GaugeFieldsProps = {
   stitchPatterns: string[];
   craft?: Craft;
   onChange: (gauge: GaugeDraft) => void;
+  readsAsSentence?: boolean;
+  children?: ReactNode;
 };
 
 export function GaugeFields({
@@ -17,9 +21,13 @@ export function GaugeFields({
   stitchPatterns,
   craft,
   onChange,
+  readsAsSentence,
+  children,
 }: GaugeFieldsProps) {
   return (
-    <div className="gauge-fields">
+    <div
+      className={`gauge-fields${readsAsSentence ? ' reads-as-sentence' : ''}`}
+    >
       <GaugeSwatch
         rows={
           <GaugeNumberInput
@@ -46,12 +54,15 @@ export function GaugeFields({
           />
           <span aria-hidden="true">mm</span>
         </span>
+        {readsAsSentence && <span>in</span>}
         <StitchPatternPicker
           stitchPattern={gauge.stitchPattern}
           stitchPatterns={stitchPatterns}
           craft={craft}
+          looksLikeText={readsAsSentence}
           onChange={(stitchPattern) => onChange({ ...gauge, stitchPattern })}
         />
+        {children}
       </div>
     </div>
   );

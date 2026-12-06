@@ -31,6 +31,7 @@ export function useRavelrySearch<T>(
 
   return {
     results: isSearchable ? results : [],
+    searchTerm,
     setSearchTerm,
   };
 }
