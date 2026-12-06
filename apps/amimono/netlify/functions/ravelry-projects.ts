@@ -6,7 +6,7 @@ import {
 import { findRavelryLookups } from '../findRavelryLookups';
 import { findRavelryUsername } from '../findRavelryUsername';
 import { isAmimonoOwner } from '../isAmimonoOwner';
-import { callRavelry } from '../ravelryApi';
+import { callRavelry, createRavelryErrorResponse } from '../ravelryApi';
 
 type CreateProjectResponse = { project: { id: number; permalink: string } };
 
@@ -40,8 +40,7 @@ export default async function createRavelryProject(
     };
     return Response.json(uploadedProject);
   } catch (error) {
-    console.error(error);
-    return Response.json({ error: String(error) }, { status: 502 });
+    return createRavelryErrorResponse(error);
   }
 }
 

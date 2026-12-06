@@ -1,4 +1,5 @@
 import { RavelryPattern } from '../../src/ravelry/types';
+import { createRavelryErrorResponse } from '../ravelryApi';
 import { searchRavelryPatterns } from '../searchRavelryPatterns';
 
 export default async function getRavelryPatterns(
@@ -10,8 +11,8 @@ export default async function getRavelryPatterns(
   let patterns: RavelryPattern[];
   try {
     patterns = await searchRavelryPatterns(query);
-  } catch {
-    return new Response(null, { status: 502 });
+  } catch (error) {
+    return createRavelryErrorResponse(error);
   }
 
   return Response.json(

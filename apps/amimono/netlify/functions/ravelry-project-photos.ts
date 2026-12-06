@@ -1,6 +1,6 @@
 import { findRavelryUsername } from '../findRavelryUsername';
 import { isAmimonoOwner } from '../isAmimonoOwner';
-import { callRavelry } from '../ravelryApi';
+import { callRavelry, createRavelryErrorResponse } from '../ravelryApi';
 
 type UploadTokenResponse = { upload_token: string };
 type UploadedImages = Record<string, { image_id: number }>;
@@ -51,8 +51,7 @@ export default async function addRavelryProjectPhoto(
     });
     return new Response(null, { status: 204 });
   } catch (error) {
-    console.error(error);
-    return Response.json({ error: String(error) }, { status: 502 });
+    return createRavelryErrorResponse(error);
   }
 }
 

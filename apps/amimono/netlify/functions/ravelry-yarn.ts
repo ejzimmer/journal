@@ -1,5 +1,5 @@
 import { RavelryYarnDetails } from '../../src/ravelry/types';
-import { createRavelryAuthHeader } from '../ravelryCredentials';
+import { callRavelry, createRavelryErrorResponse } from '../ravelryApi';
 
 type RavelryYarnResponse = {
   yarn: { permalink: string };
@@ -19,16 +19,17 @@ export default async function getRavelryYarnDetails(
     return new Response(null, { status: 400 });
   }
 
-  const ravelryResponse = await fetch(
-    `https://api.ravelry.com/yarns/${yarnId}.json?include=colorways`,
-    { headers: createRavelryAuthHeader() },
-  );
-  if (!ravelryResponse.ok) {
-    return new Response(null, { status: 502 });
+  let ravelryYarn: RavelryYarnResponse;
+  try {
+    ravelryYarn = await callRavelry<RavelryYarnResponse>(
+      `/yarns/${yarnId}.json?include=colorways`,
+      { access: 'read-only' },
+    );
+  } catch (error) {
+    return createRavelryErrorResponse(error);
   }
 
-  const { yarn, colorways = [] } =
-    (await ravelryResponse.json()) as RavelryYarnResponse;
+  const { yarn, colorways = [] } = ravelryYarn;
   const yarnDetails: RavelryYarnDetails = {
     permalink: yarn.permalink,
     colourways: colorways.map((colorway) => ({
