@@ -79,29 +79,6 @@
     }
   }
 
-  .remove-yarn-button {
-    display: grid;
-    place-items: center;
-    width: 30px;
-    height: 30px;
-    padding: 0;
-    border: 0;
-    border-radius: 6px;
-    background: none;
-    color: var(--delete-colour);
-    cursor: pointer;
-
-    svg {
-      width: 15px;
-    }
-
-    &:hover,
-    &:focus-visible {
-      background: var(--delete-colour);
-      color: white;
-    }
-  }
-
   .colourway-table {
     table-layout: fixed;
     border-spacing: 8px 4px;

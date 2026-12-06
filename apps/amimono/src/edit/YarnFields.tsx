@@ -62,11 +62,11 @@ export function YarnFields({
         />
         {permalink && <RavelryYarnLink permalink={permalink} />}
         <IconButton
-          className="remove-yarn-button"
+          className="cancel-button"
           label="Remove yarn"
           onClick={onRemove}
         >
-          <RubbishBinIcon />
+          <RubbishBinIcon width="16" />
         </IconButton>
       </div>
       <table className="colourway-table">
