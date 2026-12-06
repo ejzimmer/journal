@@ -34,8 +34,8 @@ export function useTodayItems() {
   return {
     daily: sortByPosition(pickTasksAtHome(lists.daily)),
     weekly,
-    calendar: pickTasks(lists.calendar, ids).toSorted((a, b) =>
-      Temporal.PlainDate.compare(a.dueDate, b.dueDate),
-    ),
+    calendar: pickTasks(lists.calendar, ids)
+      .filter((task) => task.status !== 'paused')
+      .toSorted((a, b) => Temporal.PlainDate.compare(a.dueDate, b.dueDate)),
   };
 }

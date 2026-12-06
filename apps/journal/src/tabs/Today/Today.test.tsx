@@ -192,6 +192,19 @@ describe('Today tab', () => {
       });
     });
 
+    describe('when the user pauses it', () => {
+      it('hides it', async () => {
+        const { user } = renderToday({
+          今日: { snapshot: { tax: { id: 'tax', listId: CALENDAR_KEY } } },
+        });
+        const description = await screen.findByText('Lodge tax return');
+
+        await user.click(screen.getByDisplayValue('paused'));
+
+        expect(description).not.toBeInTheDocument();
+      });
+    });
+
     describe('when the user finishes it', () => {
       it('saves the new status', async () => {
         const { storage, user } = renderToday();

@@ -78,8 +78,7 @@ describe('finding the tasks for today', () => {
 
   describe('in the due date list', () => {
     it.each([
-      ['overdue and paused', -2, 'paused' as const],
-      ['due today and paused', 0, 'paused' as const],
+      ['ready and overdue', -2, 'ready' as const],
       ['ready, with a later due date', 10, 'ready' as const],
     ])('takes a task that is %s', (_, dueInDays, status) => {
       expect(
@@ -91,6 +90,7 @@ describe('finding the tasks for today', () => {
 
     it.each([
       ['finished', 0, 'finished' as const],
+      ['paused and overdue', -2, 'paused' as const],
       ['paused, with a later due date', 10, 'paused' as const],
     ])('leaves out a task that is %s', (_, dueInDays, status) => {
       expect(
