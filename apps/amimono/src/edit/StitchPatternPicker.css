@@ -4,19 +4,22 @@
   min-width: 10em;
 }
 
-/* The start margin leaves room for the open pill's padding, which overhangs
-   the text so the text doesn't move when the list opens. */
 .stitch-pattern-picker.looks-like-text {
+  --pill-padding-block: 4px;
+  --pill-padding-inline: 5px;
+  --underline-room: 3px;
+
   flex: 0 1 auto;
   min-width: 0;
-  margin-inline-start: 3px;
+  margin-inline-start: var(--pill-padding-inline);
 
   &:has([aria-expanded='true'])
     .combobox-field
     .combobox
     .single-value-container {
-    margin: -4px -5px;
-    padding: 4px 5px;
+    margin: calc(-1 * var(--pill-padding-block))
+      calc(-1 * var(--pill-padding-inline));
+    padding: var(--pill-padding-block) var(--pill-padding-inline);
     border-radius: 6px;
     background: color-mix(in oklch, var(--card-pastel) 35%, white);
     color: var(--body-colour);
@@ -31,8 +34,8 @@
       field-sizing: content;
       /* An input clips its text to its own box, so the block padding makes
          room for the underline below the text without moving it. */
-      margin-block: -3px;
-      padding: 3px 0;
+      margin-block: calc(-1 * var(--underline-room));
+      padding: var(--underline-room) 0;
       border-radius: 0;
       color: inherit;
       font: inherit;

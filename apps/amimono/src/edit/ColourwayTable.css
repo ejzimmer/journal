@@ -82,11 +82,9 @@
   }
 
   .add-colourway-button {
-    --button-size: 26px;
+    --button-size: var(--add-button-size);
     margin-inline-start: auto;
-    /* The plus is drawn 6px in from the button's edge, so this lines it up
-       with the yarn box's padding. */
-    margin-inline-end: -6px;
+    margin-inline-end: calc(-1 * var(--add-button-overhang));
     color: var(--body-colour);
   }
 }
