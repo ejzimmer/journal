@@ -192,19 +192,6 @@ describe('Today tab', () => {
       });
     });
 
-    describe('when the user pauses it', () => {
-      it('hides it', async () => {
-        const { user } = renderToday({
-          今日: { snapshot: { tax: { id: 'tax', listId: CALENDAR_KEY } } },
-        });
-        const description = await screen.findByText('Lodge tax return');
-
-        await user.click(screen.getByDisplayValue('paused'));
-
-        expect(description).not.toBeInTheDocument();
-      });
-    });
-
     describe('when the user finishes it', () => {
       it('saves the new status', async () => {
         const { storage, user } = renderToday();
@@ -218,6 +205,19 @@ describe('Today tab', () => {
       });
     });
   });
+  describe('when a due date task in the snapshot is paused during the day', () => {
+    it('stays on the tab', async () => {
+      const { user } = renderToday({
+        今日: { snapshot: { tax: { id: 'tax', listId: CALENDAR_KEY } } },
+      });
+      await screen.findByText('Lodge tax return');
+
+      await user.click(screen.getByDisplayValue('paused'));
+
+      expect(screen.getByText('Lodge tax return')).toBeInTheDocument();
+    });
+  });
+
   describe('when a due date task in the snapshot is finished during the day', () => {
     it('stays on the tab', async () => {
       const { storage } = renderToday({
