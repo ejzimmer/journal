@@ -1,0 +1,16 @@
+.ravelry-project-link {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition:
+    filter 0.15s,
+    box-shadow 0.15s;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    filter: brightness(1.08) saturate(1.2);
+    box-shadow: 0 0 12px 4px hsl(5 80% 66% / 0.7);
+  }
+}

@@ -91,7 +91,9 @@ describe('uploading a finished project to Ravelry', () => {
       await uploadTelja();
 
       expect(
-        within(findCard('Telja')).getByRole('link', { name: 'On Ravelry' }),
+        within(findCard('Telja')).getByRole('link', {
+          name: 'Open on Ravelry',
+        }),
       ).toHaveAttribute('href', RAVELRY_URL);
     });
   });
