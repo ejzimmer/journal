@@ -1,6 +1,4 @@
 import './ColourwayTable.css';
-import { IconButton } from 'shared/controls/IconButton';
-import { PlusIcon } from 'shared/icons/Plus';
 import { RavelryColourway } from '../ravelry/types';
 import { ColourwayFields } from './ColourwayFields';
 import { ColourwayDraft, createColourwayDraft } from './projectDraft';
@@ -47,21 +45,12 @@ export function ColourwayTable({
             colourway={colourway}
             ravelryColourways={ravelryColourways}
             onChange={updateColourway}
-          >
-            {colourway === lastColourway && (
-              <td className="add-colourway-cell">
-                <IconButton
-                  className="round-button add-colourway-button"
-                  label="Add colourway"
-                  onClick={() =>
-                    onChange([...colourways, createColourwayDraft()])
-                  }
-                >
-                  <PlusIcon width="16" strokeWidth="1.5" />
-                </IconButton>
-              </td>
-            )}
-          </ColourwayFields>
+            onAdd={
+              colourway === lastColourway
+                ? () => onChange([...colourways, createColourwayDraft()])
+                : undefined
+            }
+          />
         ))}
       </tbody>
     </table>

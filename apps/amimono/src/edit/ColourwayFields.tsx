@@ -1,6 +1,6 @@
-import { ReactNode } from 'react';
-
 import { FormControl } from 'shared/controls/FormControl';
+import { IconButton } from 'shared/controls/IconButton';
+import { PlusIcon } from 'shared/icons/Plus';
 
 import { RavelryColourway } from '../ravelry/types';
 import { ColourwayPicker } from './ColourwayPicker';
@@ -11,14 +11,14 @@ type ColourwayFieldsProps = {
   colourway: ColourwayDraft;
   ravelryColourways?: RavelryColourway[];
   onChange: (colourway: ColourwayDraft) => void;
-  children?: ReactNode;
+  onAdd?: () => void;
 };
 
 export function ColourwayFields({
   colourway,
   ravelryColourways,
   onChange,
-  children,
+  onAdd,
 }: ColourwayFieldsProps) {
   useColourwayColour(colourway, onChange);
 
@@ -62,7 +62,17 @@ export function ColourwayFields({
           onChange={(dyeLot) => onChange({ ...colourway, dyeLot })}
         />
       </td>
-      {children}
+      {onAdd && (
+        <td className="add-colourway-cell">
+          <IconButton
+            className="round-button add-colourway-button"
+            label="Add colourway"
+            onClick={onAdd}
+          >
+            <PlusIcon width="16" strokeWidth="1.5" />
+          </IconButton>
+        </td>
+      )}
     </tr>
   );
 }

@@ -1,6 +1,4 @@
 import './GaugeFieldList.css';
-import { IconButton } from 'shared/controls/IconButton';
-import { PlusIcon } from 'shared/icons/Plus';
 import { GaugeFields } from './GaugeFields';
 import { createGaugeDraft, GaugeDraft } from './projectDraft';
 import { Craft } from '../projects/types';
@@ -37,17 +35,12 @@ export function GaugeFieldList({
           craft={craft}
           onChange={updateGauge}
           readsAsSentence
-        >
-          {gauge === lastGauge && (
-            <IconButton
-              className="round-button add-gauge-button"
-              label="Add gauge"
-              onClick={() => onChange([...gauges, createGaugeDraft()])}
-            >
-              <PlusIcon width="16" strokeWidth="1.5" />
-            </IconButton>
-          )}
-        </GaugeFields>
+          onAdd={
+            gauge === lastGauge
+              ? () => onChange([...gauges, createGaugeDraft()])
+              : undefined
+          }
+        />
       ))}
     </div>
   );

@@ -1,6 +1,6 @@
-import { ReactNode } from 'react';
-
 import './GaugeFields.css';
+import { IconButton } from 'shared/controls/IconButton';
+import { PlusIcon } from 'shared/icons/Plus';
 import { GaugeSwatch } from '../details/GaugeSwatch';
 import { GaugeNumberInput } from './GaugeNumberInput';
 import { GaugeDraft } from './projectDraft';
@@ -13,7 +13,7 @@ type GaugeFieldsProps = {
   craft?: Craft;
   onChange: (gauge: GaugeDraft) => void;
   readsAsSentence?: boolean;
-  children?: ReactNode;
+  onAdd?: () => void;
 };
 
 export function GaugeFields({
@@ -22,7 +22,7 @@ export function GaugeFields({
   craft,
   onChange,
   readsAsSentence,
-  children,
+  onAdd,
 }: GaugeFieldsProps) {
   return (
     <div
@@ -62,7 +62,15 @@ export function GaugeFields({
           looksLikeText={readsAsSentence}
           onChange={(stitchPattern) => onChange({ ...gauge, stitchPattern })}
         />
-        {children}
+        {onAdd && (
+          <IconButton
+            className="round-button add-gauge-button"
+            label="Add gauge"
+            onClick={onAdd}
+          >
+            <PlusIcon width="16" strokeWidth="1.5" />
+          </IconButton>
+        )}
       </div>
     </div>
   );
