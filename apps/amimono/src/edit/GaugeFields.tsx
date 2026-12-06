@@ -59,7 +59,7 @@ export function GaugeFields({
           stitchPattern={gauge.stitchPattern}
           stitchPatterns={stitchPatterns}
           craft={craft}
-          looksLikeText={readsAsSentence}
+          variant={readsAsSentence ? 'inline' : undefined}
           onChange={(stitchPattern) => onChange({ ...gauge, stitchPattern })}
         />
         {onAdd && (

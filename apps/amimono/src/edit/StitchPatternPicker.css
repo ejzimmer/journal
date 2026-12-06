@@ -4,7 +4,7 @@
   min-width: 10em;
 }
 
-.stitch-pattern-picker.looks-like-text {
+.stitch-pattern-picker.inline {
   --pill-padding-block: 4px;
   --pill-padding-inline: 5px;
   --underline-room: 3px;
