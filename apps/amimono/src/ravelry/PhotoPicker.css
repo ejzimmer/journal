@@ -6,8 +6,7 @@
   .photo-tiles {
     display: flex;
     flex-wrap: wrap;
-    row-gap: var(--space-item);
-    column-gap: 6px;
+    gap: var(--space-item);
     margin: 0;
     padding: 0;
     list-style: none;
