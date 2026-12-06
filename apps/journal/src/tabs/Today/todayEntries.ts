@@ -1,4 +1,3 @@
-import { isAfterToday } from 'shared/dates';
 import {
   CALENDAR_KEY,
   CalendarTask,
@@ -21,8 +20,7 @@ export type TodoLists = {
 };
 
 export const isCalendarTaskForToday = (task: CalendarTask) =>
-  task.status !== 'finished' &&
-  (task.status === 'ready' || !isAfterToday(task.dueDate));
+  task.status === 'ready';
 
 const createEntries = (listId: string, tasks: { id: string }[]) =>
   tasks.map(({ id }) => ({ id, listId }));
