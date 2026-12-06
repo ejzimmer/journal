@@ -1,5 +1,6 @@
 import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
+import { RubbishBinIcon } from 'shared/icons/RubbishBin';
 import { useRavelryYarnDetails } from '../ravelry/useRavelryYarnDetails';
 import { ColourwayFields } from './ColourwayFields';
 import { GaugeFieldList } from './GaugeFieldList';
@@ -18,6 +19,7 @@ type YarnFieldsProps = {
   stitchPatterns: string[];
   craft?: Craft;
   onChange: (yarn: YarnDraft) => void;
+  onRemove: () => void;
 };
 
 export function YarnFields({
@@ -25,6 +27,7 @@ export function YarnFields({
   stitchPatterns,
   craft,
   onChange,
+  onRemove,
 }: YarnFieldsProps) {
   const { permalink, colourways: ravelryColourways } = useRavelryYarnDetails(
     yarn.ravelryId,
@@ -58,6 +61,13 @@ export function YarnFields({
           onChange={changeYarnName}
         />
         {permalink && <RavelryYarnLink permalink={permalink} />}
+        <IconButton
+          className="cancel-button"
+          label="Remove yarn"
+          onClick={onRemove}
+        >
+          <RubbishBinIcon width="16" />
+        </IconButton>
       </div>
       <table className="colourway-table">
         <thead>
