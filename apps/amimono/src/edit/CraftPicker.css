@@ -1,26 +1,9 @@
 [role='radiogroup'].switch.craft-picker {
-  isolation: isolate;
   border: 2px solid var(--border-colour);
-  border-radius: 999px;
-  padding: 2px;
   background: white;
 
-  &:focus-within {
-    outline: none;
-  }
-
   label {
-    padding: 0;
-    border-radius: 999px;
     color: hsl(0 0% 45%);
-
-    &:not(:last-of-type) {
-      border-inline-end: none;
-    }
-
-    &:has(input:not(:checked)) {
-      box-shadow: none;
-    }
 
     &:has(input:checked) {
       color: var(--card-dark);
@@ -28,11 +11,9 @@
   }
 
   .indicator {
-    border-radius: 999px;
     --indicator-fill: rgb(from var(--card-pastel) r g b / 0.55);
     background: linear-gradient(var(--indicator-fill), var(--indicator-fill))
       white;
-    box-shadow: none;
   }
 }
 

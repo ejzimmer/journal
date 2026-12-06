@@ -92,29 +92,12 @@
   }
 
   [role='radiogroup'].switch.sock-direction {
-    isolation: isolate;
     gap: 2px;
     flex-shrink: 0;
-    padding: 2px;
     border: 2px solid color(from var(--sock-knit) srgb r g b / 0.9);
-    border-radius: 999px;
-
-    &:focus-within {
-      outline: none;
-    }
 
     label {
-      padding: 0;
-      border-radius: 999px;
       color: var(--sock-arrow);
-
-      &:not(:last-of-type) {
-        border-inline-end: none;
-      }
-
-      &:has(input:not(:checked)) {
-        box-shadow: none;
-      }
 
       &:has(input:checked) {
         color: var(--sock-arrow-selected);
@@ -137,9 +120,7 @@
     }
 
     .indicator {
-      border-radius: 999px;
       background: color-mix(in srgb, var(--sock-knit) 42%, white);
-      box-shadow: none;
     }
   }
 
