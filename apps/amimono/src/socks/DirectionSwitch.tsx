@@ -29,6 +29,7 @@ export function DirectionSwitch({ value, onChange }: DirectionSwitchProps) {
       name={name}
       Option={DirectionOption}
       className="sock-direction"
+      variant="pill"
     />
   );
 }
