@@ -60,6 +60,9 @@
   .add-gauge-button {
     --button-size: 26px;
     margin-inline-start: auto;
+    /* The plus is drawn 6px in from the button's edge, so this lines it up
+       with the yarn box's padding. */
+    margin-inline-end: -6px;
     color: var(--body-colour);
   }
 }

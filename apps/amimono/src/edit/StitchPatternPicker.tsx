@@ -29,7 +29,6 @@ export function StitchPatternPicker({
   onChange,
 }: StitchPatternPickerProps) {
   const defaultPattern = findDefaultStitchPattern(craft);
-  const shownPattern = stitchPattern || defaultPattern;
   const options = [...new Set([defaultPattern, ...stitchPatterns])].map(
     createStitchPatternOption,
   );
@@ -37,11 +36,10 @@ export function StitchPatternPicker({
   return (
     <div
       className={`stitch-pattern-picker${looksLikeText ? ' looks-like-text' : ''}`}
-      data-value={shownPattern}
     >
       <Combobox
         ariaLabel="Stitch pattern"
-        value={createStitchPatternOption(shownPattern)}
+        value={createStitchPatternOption(stitchPattern || defaultPattern)}
         options={options}
         createOption={createStitchPatternOption}
         onClear={() => onChange('')}

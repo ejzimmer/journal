@@ -4,31 +4,19 @@
   min-width: 10em;
 }
 
-/* The hidden copy of the stitch pattern sizes the grid cell the combobox
-   shares, so the combobox is as wide as the text it shows. A width of 0 stops
-   the input's own default width from widening the cell. */
 .stitch-pattern-picker.looks-like-text {
-  display: inline-grid;
   flex: 0 1 auto;
   min-width: 0;
 
-  &::after,
-  .combobox-field {
-    grid-area: 1 / 1;
-  }
-
-  &::after {
-    content: attr(data-value);
-    visibility: hidden;
-    white-space: pre;
-  }
-
-  &:has([aria-expanded='true']) {
-    min-width: 8em;
-  }
-
-  .combobox-field {
-    min-width: 0;
+  &:has([aria-expanded='true'])
+    .combobox-field
+    .combobox
+    .single-value-container {
+    margin-block: -2px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: color-mix(in oklch, var(--card-pastel) 35%, white);
+    color: var(--body-colour);
   }
 
   .combobox-field .combobox .single-value-container {
@@ -37,21 +25,15 @@
     background: none;
 
     input[role='combobox'] {
-      width: 0;
-      min-width: 100%;
+      field-sizing: content;
       padding: 0;
       color: inherit;
       font: inherit;
       cursor: pointer;
 
       &::selection {
-        background: var(--card-pastel);
-        color: inherit;
+        background: transparent;
       }
-    }
-
-    .value {
-      inset-inline: 0;
     }
 
     .arrow {
@@ -61,7 +43,6 @@
 
   &:hover,
   &:focus-within {
-    .value,
     input[role='combobox'] {
       text-decoration: underline dashed;
       text-underline-offset: 3px;
