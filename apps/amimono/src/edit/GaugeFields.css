@@ -37,7 +37,7 @@
   }
 }
 
-.gauge-fields.reads-as-sentence {
+.gauge-fields.inline {
   gap: 0;
 
   .gauge-swatch {

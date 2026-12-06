@@ -12,7 +12,7 @@ type GaugeFieldsProps = {
   stitchPatterns: string[];
   craft?: Craft;
   onChange: (gauge: GaugeDraft) => void;
-  readsAsSentence?: boolean;
+  variant?: 'inline';
   onAdd?: () => void;
 };
 
@@ -21,13 +21,11 @@ export function GaugeFields({
   stitchPatterns,
   craft,
   onChange,
-  readsAsSentence,
+  variant,
   onAdd,
 }: GaugeFieldsProps) {
   return (
-    <div
-      className={`gauge-fields${readsAsSentence ? ' reads-as-sentence' : ''}`}
-    >
+    <div className={`gauge-fields${variant ? ` ${variant}` : ''}`}>
       <GaugeSwatch
         rows={
           <GaugeNumberInput
@@ -54,12 +52,12 @@ export function GaugeFields({
           />
           <span aria-hidden="true">mm</span>
         </span>
-        {readsAsSentence && <span>in</span>}
+        {variant === 'inline' && <span>in</span>}
         <StitchPatternPicker
           stitchPattern={gauge.stitchPattern}
           stitchPatterns={stitchPatterns}
           craft={craft}
-          variant={readsAsSentence ? 'inline' : undefined}
+          variant={variant}
           onChange={(stitchPattern) => onChange({ ...gauge, stitchPattern })}
         />
         {onAdd && (
