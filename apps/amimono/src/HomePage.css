@@ -66,8 +66,7 @@
   .queues {
     display: flex;
     flex-wrap: wrap;
-    row-gap: var(--space-block);
-    column-gap: 32px;
+    gap: var(--space-block);
     align-items: flex-start;
 
     .yarn-bowl {
