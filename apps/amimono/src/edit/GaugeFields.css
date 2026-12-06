@@ -59,6 +59,7 @@
 
   .add-gauge-button {
     --button-size: 26px;
+    margin-inline-start: auto;
     color: var(--body-colour);
   }
 }

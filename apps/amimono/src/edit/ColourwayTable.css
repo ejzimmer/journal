@@ -83,7 +83,7 @@
 
   .add-colourway-button {
     --button-size: 26px;
-    margin-inline-start: 4px;
+    margin-inline-start: auto;
     color: var(--body-colour);
   }
 }

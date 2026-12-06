@@ -43,6 +43,11 @@
       color: inherit;
       font: inherit;
       cursor: pointer;
+
+      &::selection {
+        background: var(--card-pastel);
+        color: inherit;
+      }
     }
 
     .value {
