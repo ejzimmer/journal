@@ -5,7 +5,6 @@ import { TickIcon } from 'shared/icons/Tick';
 import { XIcon } from 'shared/icons/X';
 
 import { CardActionButton } from '../projects/CardActionButton';
-import { CardActionLink } from '../projects/CardActionLink';
 import { Project } from '../projects/types';
 import { useProjectActions } from '../projects/useProjectActions';
 import {
@@ -13,6 +12,7 @@ import {
   createRavelryUploadDraft,
   RavelryUploadDraft,
 } from './createRavelryProjectUpload';
+import { RavelryProjectLink } from './RavelryProjectLink';
 import { RavelryUploadFields } from './RavelryUploadFields';
 import { RavelryCraft } from './types';
 import { describeFailedPhotos } from './describeFailedPhotos';
@@ -74,7 +74,7 @@ export function RavelryUpload({ project, craft }: RavelryUploadProps) {
     <FormModal
       trigger={(props) =>
         project.ravelryUrl ? (
-          <CardActionLink href={project.ravelryUrl}>On Ravelry</CardActionLink>
+          <RavelryProjectLink href={project.ravelryUrl} />
         ) : (
           <CardActionButton {...props}>
             <ArrowUpIcon width="12" strokeWidth="2.5" aria-hidden="true" />
