@@ -39,8 +39,9 @@ export default async function createRavelryProject(
       url: `https://www.ravelry.com/projects/${username}/${project.permalink}`,
     };
     return Response.json(uploadedProject);
-  } catch {
-    return new Response(null, { status: 502 });
+  } catch (error) {
+    console.error(error);
+    return Response.json({ error: String(error) }, { status: 502 });
   }
 }
 

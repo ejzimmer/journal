@@ -50,8 +50,9 @@ export default async function addRavelryProjectPhoto(
       body: JSON.stringify({ image_id: imageId }),
     });
     return new Response(null, { status: 204 });
-  } catch {
-    return new Response(null, { status: 502 });
+  } catch (error) {
+    console.error(error);
+    return Response.json({ error: String(error) }, { status: 502 });
   }
 }
 

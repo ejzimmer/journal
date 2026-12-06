@@ -11,7 +11,9 @@ export async function callRavelry<T>(
     headers: { ...createRavelryPersonalAuthHeader(), ...init.headers },
   });
   if (!response.ok) {
-    throw new Error(`Ravelry ${path} failed with ${response.status}`);
+    throw new Error(
+      `Ravelry ${path} failed with ${response.status}: ${await response.text()}`,
+    );
   }
   return (await response.json()) as T;
 }
