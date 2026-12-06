@@ -13,33 +13,25 @@
     margin-block: -6px;
   }
 
-  .details-toggle {
+  .pattern-heading {
     margin-inline-end: auto;
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 4px;
-    border: 0;
-    background: transparent;
-    padding: 4px 6px 4px 0;
-    font: inherit;
-    font-size: 15px;
-    color: hsl(0 0% 35%);
-    cursor: pointer;
-    border-radius: 6px;
 
-    svg {
-      width: 16px;
-      height: 16px;
-      rotate: -90deg;
-      transition: rotate 0.15s;
+    a {
+      color: var(--link-colour);
     }
+  }
 
-    &[aria-expanded='true'] svg {
-      rotate: 0deg;
-    }
+  .details-toggle svg {
+    width: 18px;
+    height: 18px;
+    rotate: -90deg;
+    transition: rotate 0.15s;
+  }
 
-    &:hover {
-      color: hsl(0 0% 15%);
-    }
+  .details-toggle[aria-expanded='true'] svg {
+    rotate: 0deg;
   }
 }

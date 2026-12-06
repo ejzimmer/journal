@@ -324,7 +324,6 @@ describe('editing a project', () => {
         );
         await user.click(screen.getByRole('button', { name: 'Save changes' }));
         const card = within(findCard('Hat'));
-        await user.click(card.getByRole('button', { name: 'Details' }));
 
         expect(card.getByRole('link', { name: 'Lucca Hat' })).toHaveAttribute(
           'href',
@@ -344,7 +343,6 @@ describe('editing a project', () => {
         );
         await user.click(screen.getByRole('button', { name: 'Save changes' }));
         const card = within(findCard('Hat'));
-        await user.click(card.getByRole('button', { name: 'Details' }));
 
         expect(
           card.getByRole('link', { name: 'https://example.com/tam' }),

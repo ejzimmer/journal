@@ -16,7 +16,7 @@ import { RavelryUpload } from '../ravelry/RavelryUpload';
 import { getSockProgress } from '../socks/getSockProgress';
 import { SockTracker } from '../socks/SockTracker';
 import { SubtaskList } from '../subtasks/SubtaskList';
-import { hasProjectDetails } from './hasProjectDetails';
+import { PatternSummary } from './PatternSummary';
 import { ProjectDetails } from './ProjectDetails';
 import { ProjectNotes } from './ProjectNotes';
 import { ProjectSummary } from './ProjectSummary';
@@ -34,7 +34,8 @@ export function ProjectDrawer({ project, listKey }: ProjectDrawerProps) {
     openForm: startEditing,
     closeForm: stopEditing,
   } = useFormToggle();
-  const hasDetails = hasProjectDetails(project);
+  const { pattern } = project;
+  const hasYarns = Object.keys(project.yarns ?? {}).length > 0;
   const socks = getSockProgress(project);
   const { startProject } = useProjectActions();
 
@@ -51,16 +52,21 @@ export function ProjectDrawer({ project, listKey }: ProjectDrawerProps) {
   return (
     <div className="project-drawer">
       <div className="drawer-header">
-        {hasDetails && (
-          <button
-            className="details-toggle"
-            aria-expanded={areDetailsOpen}
-            onClick={() => setAreDetailsOpen(!areDetailsOpen)}
-          >
-            <ChevronDownIcon />
-            Details
-          </button>
-        )}
+        <div className="pattern-heading">
+          {(pattern?.name || pattern?.url) && (
+            <PatternSummary pattern={pattern} />
+          )}
+          {hasYarns && (
+            <IconButton
+              className="card-control details-toggle"
+              label="Details"
+              aria-expanded={areDetailsOpen}
+              onClick={() => setAreDetailsOpen(!areDetailsOpen)}
+            >
+              <ChevronDownIcon />
+            </IconButton>
+          )}
+        </div>
         {canStartProject(project, listKey) && (
           <StartProjectButton onClick={() => startProject(project.id)} />
         )}
@@ -76,7 +82,7 @@ export function ProjectDrawer({ project, listKey }: ProjectDrawerProps) {
           <PencilIcon width="17" />
         </IconButton>
       </div>
-      {hasDetails &&
+      {hasYarns &&
         (areDetailsOpen ? (
           <ProjectDetails project={project} />
         ) : (

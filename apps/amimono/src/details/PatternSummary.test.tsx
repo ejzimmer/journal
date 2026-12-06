@@ -69,18 +69,11 @@ async function linkPattern(user: UserEvent, patternName: string) {
   await user.click(screen.getByRole('button', { name: 'Save changes' }));
 }
 
-async function openDetails(user: UserEvent) {
-  await user.click(
-    within(findCard('Jumper')).getByRole('button', { name: 'Details' }),
-  );
-}
-
 describe('a project linked to a saved custom pattern', () => {
-  describe('in the project details', () => {
+  describe('in the project drawer', () => {
     it('opens the pattern on the Patterns tab', async () => {
       const { user } = renderHomePage(seed);
       await linkPattern(user, 'Hooded pullover');
-      await openDetails(user);
 
       await user.click(screen.getByRole('link', { name: 'Hooded pullover' }));
 
@@ -98,7 +91,6 @@ describe('a project linked to a saved custom pattern', () => {
     it('shows the written pattern in an overlay', async () => {
       const { user } = renderHomePage(seed);
       await linkPattern(user, 'Hooded pullover');
-      await openDetails(user);
 
       await user.click(
         screen.getByRole('button', { name: 'Show written pattern' }),
@@ -124,7 +116,6 @@ describe('a project linked to a saved custom pattern', () => {
       await user.click(form.getByRole('combobox', { name: 'Type' }));
       await user.click(form.getByRole('option', { name: 'Socks' }));
       await user.click(screen.getByRole('button', { name: 'Save changes' }));
-      await openDetails(user);
 
       expect(
         within(findCard('Jumper')).getByText('Hooded pullover').tagName,
