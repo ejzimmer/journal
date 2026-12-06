@@ -1,7 +1,7 @@
 .pattern-gauge-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-item);
 
   .add-gauge-button {
     justify-self: start;

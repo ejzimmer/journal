@@ -2,7 +2,7 @@ dialog.modal.written-pattern-overlay {
   width: min(760px, 100vw);
 
   h2 {
-    margin: 0 0 12px;
+    margin: 0 0 var(--space-item);
     font-size: 20px;
   }
 

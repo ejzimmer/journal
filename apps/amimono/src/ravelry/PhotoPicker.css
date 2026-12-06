@@ -1,12 +1,13 @@
 .photo-picker {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-label);
 
   .photo-tiles {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    row-gap: var(--space-item);
+    column-gap: 6px;
     margin: 0;
     padding: 0;
     list-style: none;
