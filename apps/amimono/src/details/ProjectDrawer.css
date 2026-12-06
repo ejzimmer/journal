@@ -27,11 +27,10 @@
   .details-toggle svg {
     width: 18px;
     height: 18px;
-    rotate: -90deg;
     transition: rotate 0.15s;
   }
 
   .details-toggle[aria-expanded='true'] svg {
-    rotate: 0deg;
+    rotate: 180deg;
   }
 }

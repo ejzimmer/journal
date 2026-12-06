@@ -9,15 +9,21 @@ type YarnSummaryProps = {
 };
 
 export function YarnSummary({ yarn }: YarnSummaryProps) {
+  const gauges = sortByPosition(Object.values(yarn.gauges ?? {}));
+
   return (
     <div className="yarn-summary">
       <span className="yarn-name">{yarn.name}</span>
       {sortByPosition(Object.values(yarn.colourways ?? {})).map((colourway) => (
         <ColourwayRow key={colourway.id} colourway={colourway} />
       ))}
-      {sortByPosition(Object.values(yarn.gauges ?? {})).map((gauge) => (
-        <GaugeSummary key={gauge.id} gauge={gauge} />
-      ))}
+      {gauges.length > 0 && (
+        <div className="yarn-gauges">
+          {gauges.map((gauge) => (
+            <GaugeSummary key={gauge.id} gauge={gauge} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

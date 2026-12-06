@@ -8,4 +8,29 @@
   .stitch-pattern {
     color: hsl(0 0% 35%);
   }
+
+  /* Sized like the edit form's gauge diagram. The rows and stitches padding
+     stands in for the 3px border and padding around the edit form's number
+     inputs, so the numbers sit in the same place in both. */
+  .gauge-swatch {
+    --icon-size: 48px;
+    --rows-width: 27px;
+    --stitches-height: 24px;
+
+    margin-inline-end: -4px;
+
+    .gauge-rows,
+    .gauge-stitches {
+      line-height: 20px;
+    }
+
+    .gauge-rows {
+      box-sizing: border-box;
+      padding-inline-end: 8px;
+    }
+
+    .gauge-stitches {
+      padding-top: 3px;
+    }
+  }
 }

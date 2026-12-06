@@ -22,4 +22,11 @@
       background: hsl(214 30% 95%);
     }
   }
+
+  .yarn-gauges {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+  }
 }
