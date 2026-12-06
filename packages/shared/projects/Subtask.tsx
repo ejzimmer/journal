@@ -5,7 +5,7 @@ import { EditableText } from '../controls/EditableText';
 import { DraggableListItem } from '../drag-and-drop/DraggableListItem';
 import { DragPreview } from '../drag-and-drop/DragPreview';
 import { draggableTypeKey } from '../drag-and-drop/types';
-import { TodayLinkCheckbox } from '../dailyGoals/TodayLinkCheckbox';
+import { TodayLinkSwitch } from '../dailyGoals/TodayLinkSwitch';
 import { BaseSubtask } from './types';
 
 type SubtaskProps = {
@@ -61,7 +61,7 @@ export function Subtask({
         className="subtask-description"
         style={{ fontSize: '1em' }}
       />
-      <TodayLinkCheckbox
+      <TodayLinkSwitch
         projectPath={dailyGoalProjectPath}
         subtaskPath={`${dailyGoalProjectPath}/subtasks/${subtask.id}`}
       />

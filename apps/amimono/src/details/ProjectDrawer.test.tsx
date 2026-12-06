@@ -158,11 +158,11 @@ describe('the project drawer', () => {
     }
 
     describe('when a Today slot is free', () => {
-      it('ticks the link checkbox once the subtask is on today', async () => {
+      it('turns the today switch on once the subtask is on today', async () => {
         const { user, sleeves } = await expandCardigan({
           paint: createOtherGoal('paint', 0),
         });
-        const link = sleeves.getByRole('checkbox', { name: 'On today' });
+        const link = sleeves.getByRole('switch', { name: 'On today' });
 
         await user.click(link);
 
@@ -171,7 +171,7 @@ describe('the project drawer', () => {
     });
 
     describe('when every Today slot is full', () => {
-      it('disables the link checkbox', async () => {
+      it('disables the today switch', async () => {
         const { sleeves } = await expandCardigan({
           paint: createOtherGoal('paint', 0),
           sand: createOtherGoal('sand', 1),
@@ -179,13 +179,13 @@ describe('the project drawer', () => {
         });
 
         expect(
-          sleeves.getByRole('checkbox', { name: 'On today' }),
+          sleeves.getByRole('switch', { name: 'On today' }),
         ).toBeDisabled();
       });
     });
 
     describe('when the subtask is already on today', () => {
-      it('takes it off today when the link checkbox is unticked', async () => {
+      it('takes it off today when the today switch is turned off', async () => {
         const { user, sleeves } = await expandCardigan({
           sleeves: {
             id: 'sleeves',
@@ -194,7 +194,7 @@ describe('the project drawer', () => {
             subtaskPath: `${cardiganPath}/subtasks/sleeves`,
           },
         });
-        const link = sleeves.getByRole('checkbox', { name: 'On today' });
+        const link = sleeves.getByRole('switch', { name: 'On today' });
         expect(link).toBeChecked();
 
         await user.click(link);

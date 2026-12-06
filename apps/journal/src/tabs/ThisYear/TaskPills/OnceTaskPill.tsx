@@ -5,7 +5,7 @@ import { DailyTaskEditor } from '../../Todo/Today/DailyTaskEditor';
 import { ReorderableItem } from '../../Todo/Today/ReorderableItem';
 import { TodayTaskView } from '../../Todo/Today/TodayTaskView';
 import { toggleDailyTaskStatus } from '../../Todo/Today/toggleDailyTaskStatus';
-import { ArrowSwitch } from './ArrowSwitch';
+import { ArrowSwitch } from 'shared/controls/ArrowSwitch';
 
 import './OnceTaskPill.css';
 

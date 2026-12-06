@@ -45,12 +45,12 @@ function renderSubtask(slots: Record<string, SubtaskGoal> = {}) {
 describe('Subtask', () => {
   describe('when the subtask is not on today', () => {
     describe('and a Today slot is free', () => {
-      describe('and the user ticks the link checkbox', () => {
+      describe('and the user turns on the today switch', () => {
         it('puts the subtask in the next Today slot', async () => {
           const { addItem } = renderSubtask({ a: createGoal('a', 0) });
 
           await userEvent.click(
-            screen.getByRole('checkbox', { name: 'On today' }),
+            screen.getByRole('switch', { name: 'On today' }),
           );
 
           expect(addItem).toHaveBeenCalledWith(DAILY_GOALS_KEY, {
@@ -59,29 +59,27 @@ describe('Subtask', () => {
             position: 1,
           });
           expect(
-            screen.getByRole('checkbox', { name: 'On today' }),
+            screen.getByRole('switch', { name: 'On today' }),
           ).toBeChecked();
         });
       });
     });
 
     describe('and every Today slot is full', () => {
-      it('disables the link checkbox', () => {
+      it('disables the today switch', () => {
         renderSubtask({
           a: createGoal('a', 0),
           b: createGoal('b', 1),
           c: createGoal('c', 2),
         });
 
-        expect(
-          screen.getByRole('checkbox', { name: 'On today' }),
-        ).toBeDisabled();
+        expect(screen.getByRole('switch', { name: 'On today' })).toBeDisabled();
       });
     });
   });
 
   describe('when the subtask is already a daily goal', () => {
-    describe('and the user unticks the link checkbox', () => {
+    describe('and the user turns off the today switch', () => {
       it('removes the goal', async () => {
         const { setValues } = renderSubtask({
           goal: {
@@ -91,15 +89,15 @@ describe('Subtask', () => {
             subtaskPath: `${path}/drill`,
           },
         });
-        const checkbox = screen.getByRole('checkbox', { name: 'On today' });
-        expect(checkbox).toBeChecked();
+        const todaySwitch = screen.getByRole('switch', { name: 'On today' });
+        expect(todaySwitch).toBeChecked();
 
-        await userEvent.click(checkbox);
+        await userEvent.click(todaySwitch);
 
         expect(setValues).toHaveBeenCalledWith({
           [`${DAILY_GOALS_KEY}/goal`]: null,
         });
-        expect(checkbox).not.toBeChecked();
+        expect(todaySwitch).not.toBeChecked();
       });
     });
   });
