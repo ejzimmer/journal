@@ -15,8 +15,8 @@
     .combobox-field
     .combobox
     .single-value-container {
-    margin: -2px -5px;
-    padding: 2px 5px;
+    margin: -4px -5px;
+    padding: 4px 5px;
     border-radius: 6px;
     background: color-mix(in oklch, var(--card-pastel) 35%, white);
     color: var(--body-colour);
@@ -29,7 +29,11 @@
 
     input[role='combobox'] {
       field-sizing: content;
-      padding: 0;
+      /* An input clips its text to its own box, so the block padding makes
+         room for the underline below the text without moving it. */
+      margin-block: -3px;
+      padding: 3px 0;
+      border-radius: 0;
       color: inherit;
       font: inherit;
       cursor: pointer;
