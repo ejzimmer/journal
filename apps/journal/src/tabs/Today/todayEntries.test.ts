@@ -63,12 +63,12 @@ describe('finding the tasks for today', () => {
   });
 
   describe('in the weekly list', () => {
-    it('takes the tasks that are due, and not the ones done recently', () => {
+    it('takes the tasks that would fall short of their target tomorrow', () => {
       expect(
         findIds({
           weekly: {
-            run: createWeeklyTask('run', [5]),
-            piano: createWeeklyTask('piano', [0]),
+            run: createWeeklyTask('run', [6, 3, 1]),
+            piano: createWeeklyTask('piano', [5, 3, 1]),
             yoga: createWeeklyTask('yoga', []),
           },
         }),

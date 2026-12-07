@@ -36,17 +36,14 @@ const countRemainingDones = (task: WeeklyTask) =>
 export const compareWeeklyPriority = (a: WeeklyTask, b: WeeklyTask) =>
   countRemainingDones(b) - countRemainingDones(a) || compareLastCompleted(a, b);
 
-const MAX_DAYS_BETWEEN_DONES = 5;
+// useWeeklyReset drops a done once it is 7 days old
+const DAYS_A_DONE_COUNTS = 7;
 
-export const isTaskDue = (lastDone: string | undefined, frequency: number) => {
-  if (!lastDone) return true;
+const isStillCountedTomorrow = (date: string) =>
+  getDaysSince(date) + 1 < DAYS_A_DONE_COUNTS;
 
-  const daysBetweenDones = Math.min(
-    Math.floor(7 / frequency),
-    MAX_DAYS_BETWEEN_DONES,
-  );
-  return getDaysSince(lastDone) >= daysBetweenDones;
-};
+export const isTaskDue = (completed: string[] = [], frequency: number) =>
+  completed.filter(isStillCountedTomorrow).length < frequency;
 
 export const getMostRecentlyDone = (completed: string[] = []) =>
   completed.reduce<string | undefined>(
@@ -58,4 +55,4 @@ export const getMostRecentlyDone = (completed: string[] = []) =>
   );
 
 export const isWeeklyTaskDue = (task: WeeklyTask) =>
-  isTaskDue(getMostRecentlyDone(task.completed), task.frequency);
+  isTaskDue(task.completed, task.frequency);
