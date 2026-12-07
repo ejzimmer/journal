@@ -1,5 +1,5 @@
 import './GaugeFields.css';
-import { ReactNode } from 'react';
+import { FormControl } from 'shared/controls/FormControl';
 import { IconButton } from 'shared/controls/IconButton';
 import { PlusIcon } from 'shared/icons/Plus';
 import { GaugeSwatch } from '../details/GaugeSwatch';
@@ -8,23 +8,23 @@ import { GaugeDraft } from './projectDraft';
 import { StitchPatternPicker } from './StitchPatternPicker';
 import { Craft } from '../projects/types';
 
-type GaugeFieldsProps = {
-  gauge: GaugeDraft;
+type GaugeFieldsProps<Gauge extends GaugeDraft & { yarn?: string }> = {
+  gauge: Gauge;
   stitchPatterns: string[];
   craft?: Craft;
-  onChange: (gauge: GaugeDraft) => void;
+  onChange: (gauge: Gauge) => void;
+  showYarnInput?: boolean;
   onAdd?: () => void;
-  children?: ReactNode;
 };
 
-export function GaugeFields({
+export function GaugeFields<Gauge extends GaugeDraft & { yarn?: string }>({
   gauge,
   stitchPatterns,
   craft,
   onChange,
+  showYarnInput,
   onAdd,
-  children,
-}: GaugeFieldsProps) {
+}: GaugeFieldsProps<Gauge>) {
   return (
     <div className="gauge-fields">
       <GaugeSwatch
@@ -60,7 +60,13 @@ export function GaugeFields({
           craft={craft}
           onChange={(stitchPattern) => onChange({ ...gauge, stitchPattern })}
         />
-        {children}
+        {showYarnInput && (
+          <FormControl
+            label="Yarn"
+            value={gauge.yarn ?? ''}
+            onChange={(yarn) => onChange({ ...gauge, yarn })}
+          />
+        )}
         {onAdd && (
           <IconButton
             className="round-button add-gauge-button"
