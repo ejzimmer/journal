@@ -1,5 +1,6 @@
 import { getDaysSince } from 'shared/dates';
 import { WeeklyTask } from '../../../types';
+import { DAYS_A_DONE_COUNTS } from '../../Today/useWeeklyReset';
 
 const dateFormatter = Intl.DateTimeFormat('en-AU', {
   weekday: 'short',
@@ -35,9 +36,6 @@ const countRemainingDones = (task: WeeklyTask) =>
 
 export const compareWeeklyPriority = (a: WeeklyTask, b: WeeklyTask) =>
   countRemainingDones(b) - countRemainingDones(a) || compareLastCompleted(a, b);
-
-// useWeeklyReset drops a done once it is 7 days old
-const DAYS_A_DONE_COUNTS = 7;
 
 const isStillCountedTomorrow = (date: string) =>
   getDaysSince(date) + 1 < DAYS_A_DONE_COUNTS;

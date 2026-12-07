@@ -3,6 +3,8 @@ import { useStorageContext } from 'shared/FirebaseContext';
 import { useDailyJob } from 'shared/dailyJobs/DailyJobsContext';
 import { WEEKLY_KEY, WEEKLY_RESET_KEY, WeeklyTask } from '../../types';
 
+export const DAYS_A_DONE_COUNTS = 7;
+
 export function refreshTasks(
   tasks: WeeklyTask[],
   updateTask: (task: WeeklyTask) => void,
@@ -11,7 +13,7 @@ export function refreshTasks(
     if (!task.completed) return;
 
     const updatedCompleted = task.completed.filter(
-      (date) => getDaysSince(date) < 7,
+      (date) => getDaysSince(date) < DAYS_A_DONE_COUNTS,
     );
     if (updatedCompleted.length !== task.completed.length) {
       updateTask({ ...task, completed: updatedCompleted });
