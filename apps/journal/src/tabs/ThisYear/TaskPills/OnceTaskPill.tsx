@@ -5,8 +5,9 @@ import { DailyTaskEditor } from '../../Todo/Today/DailyTaskEditor';
 import { ReorderableItem } from '../../Todo/Today/ReorderableItem';
 import { TodayTaskView } from '../../Todo/Today/TodayTaskView';
 import { toggleDailyTaskStatus } from '../../Todo/Today/toggleDailyTaskStatus';
-import { ArrowSwitch } from './ArrowSwitch';
+import { ArrowSwitch } from 'shared/controls/ArrowSwitch';
 
+import './LedArrowSwitch.css';
 import './OnceTaskPill.css';
 
 type OnceTaskPillProps = {
@@ -62,7 +63,11 @@ export function OnceTaskPill({
         label={`Do ${task.description} today`}
         isOn={isInSlot}
         isDisabled={!isInSlot && !canAddToSlot}
-        className={task.status === 'ready' ? undefined : 'done-task-switch'}
+        className={
+          task.status === 'ready'
+            ? 'led-arrow-switch'
+            : 'led-arrow-switch done-task-switch'
+        }
         onClick={onToggleSlot}
       />
     </ReorderableItem>

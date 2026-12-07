@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from 'shared/icons/ArrowRight';
+import { ArrowRightIcon } from '../icons/ArrowRight';
 
 import './ArrowSwitch.css';
 

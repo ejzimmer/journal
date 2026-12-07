@@ -129,21 +129,6 @@
     box-shadow: 0 1px 4px hsl(0 0% 0% / 0.3);
   }
 
-  .start-project-button {
-    --start-button-background: linear-gradient(
-      135deg in oklch,
-      var(--sock-yarn-colour),
-      var(--cotton-colour),
-      var(--wool-colour),
-      var(--acrylic-colour)
-    );
-    --start-button-glow: color-mix(
-      in oklch,
-      var(--acrylic-colour) 55%,
-      transparent
-    );
-  }
-
   .future-projects {
     display: flex;
     flex-direction: column;

@@ -1,0 +1,61 @@
+.arrow-switch {
+  --switch-width: 60px;
+  --switch-height: 30px;
+  --switch-border-width: 0px;
+  --knob-inset: 3px;
+  --knob-size: calc(
+    var(--switch-height) - 2 * var(--switch-border-width) - 2 *
+      var(--knob-inset)
+  );
+  --icon-inset: 9px;
+
+  position: relative;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: var(--switch-width);
+  height: var(--switch-height);
+  padding: 0;
+  border: var(--switch-border-width) solid transparent;
+  border-radius: 999px;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    color 0.2s;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: var(--knob-inset);
+    left: var(--knob-inset);
+    width: var(--knob-size);
+    height: var(--knob-size);
+    border-radius: 50%;
+    transition:
+      left 0.2s,
+      background 0.2s;
+  }
+
+  svg {
+    position: absolute;
+    top: 50%;
+    right: var(--icon-inset);
+    translate: 0 -50%;
+  }
+
+  &:disabled {
+    opacity: 1;
+    cursor: default;
+  }
+
+  &[aria-checked='true'] {
+    &::before {
+      left: calc(100% - var(--knob-size) - var(--knob-inset));
+    }
+
+    svg {
+      right: auto;
+      left: var(--icon-inset);
+    }
+  }
+}
