@@ -10,8 +10,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0 0.3em;
-    /* GaugeSwatch's icon height, so the text centres on the diagram's square */
-    min-height: 48px;
+    min-height: var(--gauge-icon-size);
     color: hsl(0 0% 35%);
   }
 
