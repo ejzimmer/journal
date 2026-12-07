@@ -29,16 +29,6 @@ registerRoute(
 );
 
 registerRoute(
-  ({ url }) =>
-    url.origin === self.location.origin &&
-    /\.(png|jpe?g|webp|gif|svg)$/.test(url.pathname),
-  new StaleWhileRevalidate({
-    cacheName: 'images',
-    plugins: [fetchTimeoutPlugin, new ExpirationPlugin({ maxEntries: 50 })],
-  }),
-);
-
-registerRoute(
   ({ url }) => url.origin === 'https://fonts.googleapis.com',
   new StaleWhileRevalidate({
     cacheName: 'google-fonts-stylesheets',
