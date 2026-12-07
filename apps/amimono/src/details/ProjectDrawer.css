@@ -1,45 +1,52 @@
 .project-drawer {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-group);
   padding: 16px;
   font-size: 17px;
 
-  .drawer-header {
-    display: flex;
+  .project-overview {
+    display: grid;
+    grid-template-columns: auto auto 1fr repeat(3, auto);
     align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-block: -6px;
+    row-gap: var(--space-label);
+
+    .details-toggle {
+      grid-area: 1 / 2;
+      margin-inline-start: 4px;
+    }
+
+    .start-project-button,
+    .card-action-button,
+    .edit-button {
+      margin-inline-start: 8px;
+    }
+
+    .start-project-button {
+      grid-area: 1 / 4;
+    }
+
+    .card-action-button {
+      grid-area: 1 / 5;
+    }
+
+    .edit-button {
+      grid-area: 1 / 6;
+    }
+
+    .project-summary,
+    .project-details {
+      grid-column: 1 / -1;
+    }
   }
 
-  .details-toggle {
-    margin-inline-end: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    border: 0;
-    background: transparent;
-    padding: 4px 6px 4px 0;
-    font: inherit;
-    font-size: 15px;
-    color: hsl(0 0% 35%);
-    cursor: pointer;
-    border-radius: 6px;
+  .details-toggle svg {
+    width: 18px;
+    height: 18px;
+    transition: rotate 0.15s;
+  }
 
-    svg {
-      width: 16px;
-      height: 16px;
-      rotate: -90deg;
-      transition: rotate 0.15s;
-    }
-
-    &[aria-expanded='true'] svg {
-      rotate: 0deg;
-    }
-
-    &:hover {
-      color: hsl(0 0% 15%);
-    }
+  .details-toggle[aria-expanded='true'] svg {
+    rotate: 180deg;
   }
 }

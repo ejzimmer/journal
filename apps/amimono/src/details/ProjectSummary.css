@@ -1,0 +1,11 @@
+.project-summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-label);
+  font-size: 15px;
+
+  .needle-sizes,
+  .yarn-names {
+    color: hsl(0 0% 35%);
+  }
+}

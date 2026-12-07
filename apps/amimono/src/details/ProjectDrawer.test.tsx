@@ -36,6 +36,19 @@ const seed = {
           },
           position: 1,
         },
+        haze: {
+          id: 'haze',
+          name: 'Kidsilk Haze',
+          gauges: {
+            held: {
+              id: 'held',
+              needleMm: 4.5,
+              stitchPattern: 'garter',
+              position: 1,
+            },
+          },
+          position: 2,
+        },
       },
       subtasks: {
         swatch: {
@@ -89,6 +102,21 @@ describe('the project drawer', () => {
         'aria-expanded',
         'false',
       );
+    });
+  });
+
+  describe('with the details closed', () => {
+    it('summarises the pattern, needle sizes and yarn names', async () => {
+      const { user } = renderHomePage(seed);
+      const card = within(findCard('Cardigan'));
+
+      await user.click(card.getByRole('button', { name: 'Expand project' }));
+
+      expect(
+        card.getByRole('link', { name: 'Telja Cardigan' }),
+      ).toHaveAttribute('href', 'https://example.com/telja');
+      expect(card.getByText('4mm, 4.5mm')).toBeInTheDocument();
+      expect(card.getByText('Felted Tweed, Kidsilk Haze')).toBeInTheDocument();
     });
   });
 

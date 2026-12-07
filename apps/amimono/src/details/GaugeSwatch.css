@@ -1,19 +1,18 @@
 .gauge-swatch {
-  --rows-width: 18px;
-  --icon-size: 52px;
-  --stitches-height: 18px;
+  --rows-width: 27px;
+  --stitches-height: 24px;
 
   position: relative;
   flex: none;
-  width: calc(var(--rows-width) + var(--icon-size) - 2px);
-  height: calc(var(--icon-size) + var(--stitches-height));
+  width: calc(var(--rows-width) + var(--gauge-icon-size) - 2px);
+  height: calc(var(--gauge-icon-size) + var(--stitches-height));
 
   img {
     position: absolute;
     left: calc(var(--rows-width) - 2px);
     top: 0;
-    width: var(--icon-size);
-    height: var(--icon-size);
+    width: var(--gauge-icon-size);
+    height: var(--gauge-icon-size);
   }
 
   .gauge-rows,
@@ -22,20 +21,22 @@
     display: flex;
     font-size: 12px;
     font-weight: 600;
-    line-height: 16px;
+    line-height: 20px;
   }
 
   .gauge-rows {
+    box-sizing: border-box;
     left: 0;
-    top: calc(var(--icon-size) * 0.27);
+    top: calc(var(--gauge-icon-size) * 0.27);
     width: var(--rows-width);
     justify-content: flex-end;
+    padding-inline-end: 5px;
   }
 
   .gauge-stitches {
-    left: calc(var(--rows-width) + var(--icon-size) * 0.23);
-    top: var(--icon-size);
-    width: calc(var(--icon-size) * 0.69);
+    left: calc(var(--rows-width) + var(--gauge-icon-size) * 0.23);
+    top: var(--gauge-icon-size);
+    width: calc(var(--gauge-icon-size) * 0.69);
     justify-content: center;
   }
 }

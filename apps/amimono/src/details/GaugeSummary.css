@@ -8,4 +8,20 @@
   .stitch-pattern {
     color: hsl(0 0% 35%);
   }
+
+  .gauge-swatch {
+    margin-inline-end: -4px;
+  }
+
+  /* In the edit form these numbers are inputs, whose text sits inside a 2px
+     border and 1px padding. The same 3px here puts the numbers in the same
+     place on the diagram. */
+  .gauge-rows,
+  .gauge-stitches {
+    padding: 3px;
+  }
+
+  .gauge-rows {
+    padding-inline-end: 8px;
+  }
 }

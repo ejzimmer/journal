@@ -1,7 +1,7 @@
 .yarn-summary {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-label);
   font-size: 15px;
 
   .yarn-name {
@@ -21,5 +21,12 @@
     &:hover {
       background: hsl(214 30% 95%);
     }
+  }
+
+  .yarn-gauges {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-label);
+    margin-top: var(--space-item);
   }
 }

@@ -23,6 +23,7 @@ body {
   --error-colour: hsl(10 89% 41%);
   --delete-colour: hsl(355 75% 64%);
   --table-edge-colour: hsl(200 90% 92%);
+  --gauge-icon-size: 48px;
 
   /* Vertical spacing follows the content's hierarchy: things at the same
      level are equally spaced, and each level up gets a bigger gap than the
@@ -35,6 +36,10 @@ body {
   --space-section: 54px;
 
   color: var(--body-colour);
+}
+
+a {
+  color: var(--link-colour);
 }
 
 *,
