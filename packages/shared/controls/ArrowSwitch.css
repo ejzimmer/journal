@@ -1,84 +1,61 @@
 .arrow-switch {
-  --switch-hue: 205;
-  --switch-lightness: 58%;
+  --switch-width: 60px;
+  --switch-height: 30px;
+  --switch-border-width: 0px;
+  --knob-inset: 3px;
+  --knob-size: calc(
+    var(--switch-height) - 2 * var(--switch-border-width) - 2 *
+      var(--knob-inset)
+  );
+  --icon-inset: 9px;
 
   position: relative;
   flex-shrink: 0;
-  width: 60px;
-  height: 30px;
+  box-sizing: border-box;
+  width: var(--switch-width);
+  height: var(--switch-height);
   padding: 0;
-  border: 0;
+  border: var(--switch-border-width) solid transparent;
   border-radius: 999px;
-  color: hsl(219 10% 62%);
-  background: hsl(216 15% 91%);
-  box-shadow:
-    inset 2px 2px 4px hsl(218 10% 76%),
-    inset -2px -2px 4px hsl(0 0% 100%);
   transition:
     background 0.2s,
+    border-color 0.2s,
     box-shadow 0.2s,
     color 0.2s;
 
   &::before {
     content: '';
     position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 24px;
-    height: 24px;
+    top: var(--knob-inset);
+    left: var(--knob-inset);
+    width: var(--knob-size);
+    height: var(--knob-size);
     border-radius: 50%;
-    background: hsl(216 20% 97%);
-    box-shadow: 0 0 0 1px hsl(0 0% 0% / 0.07);
-    transition: left 0.2s;
+    transition:
+      left 0.2s,
+      background 0.2s;
   }
 
   svg {
     position: absolute;
     top: 50%;
-    right: 9px;
+    right: var(--icon-inset);
     translate: 0 -50%;
   }
 
   &:disabled {
     opacity: 1;
-    color: hsl(219 10% 82%);
-    background: hsl(216 15% 92%);
-    box-shadow:
-      inset 1px 1px 3px hsl(218 10% 80%),
-      inset -1px -1px 3px hsl(0 0% 100%);
     cursor: default;
-
-    &::before {
-      background: hsl(216 12% 90%);
-      box-shadow: 0 0 0 1px hsl(0 0% 0% / 0.06);
-    }
   }
 
   &[aria-checked='true'] {
-    color: hsl(var(--switch-hue) 95% var(--switch-lightness));
-    background: hsl(var(--switch-hue) 45% 92%);
-    box-shadow:
-      inset 2px 2px 4px hsl(var(--switch-hue) 60% 30% / 0.35),
-      inset -2px -2px 4px hsl(var(--switch-hue) 90% 88%),
-      inset 0 0 6px 3px
-        hsl(var(--switch-hue) 100% var(--switch-lightness) / 0.95),
-      0 0 14px 2px hsl(var(--switch-hue) 100% var(--switch-lightness) / 0.65);
-
     &::before {
-      left: 33px;
-      box-shadow:
-        0 0 0 1px hsl(var(--switch-hue) 60% 40% / 0.3),
-        0 0 5px 1px hsl(var(--switch-hue) 100% var(--switch-lightness) / 0.7);
+      left: calc(100% - var(--knob-size) - var(--knob-inset));
     }
 
     svg {
       right: auto;
-      left: 9px;
-      filter: drop-shadow(0 -0.5px 0.5px hsl(var(--switch-hue) 60% 18% / 0.55))
-        drop-shadow(0 0 0.5px hsl(var(--switch-hue) 60% 18% / 0.35))
-        drop-shadow(
-          0 0 4px hsl(var(--switch-hue) 100% var(--switch-lightness) / 0.8)
-        );
+      left: var(--icon-inset);
     }
   }
 }

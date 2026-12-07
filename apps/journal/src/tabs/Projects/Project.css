@@ -181,6 +181,8 @@
   }
 
   .subtasks-section {
+    --today-switch-colour: var(--project-colour-solid);
+    --today-switch-fill: color(from var(--project-colour) srgb r g b / 0.3);
     --drawer-border-colour: var(--card-border-colour);
     --drawer-radius: var(--radius);
   }

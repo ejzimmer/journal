@@ -1,0 +1,44 @@
+.today-link-switch {
+  --switch-width: 52px;
+  --switch-height: 26px;
+  --switch-border-width: 2px;
+  --knob-inset: 2px;
+  --icon-inset: 8px;
+
+  color: hsl(0 0% 60%);
+  background: white;
+  border-color: var(--border-colour);
+  cursor: pointer;
+
+  &::before {
+    background: var(--border-colour);
+  }
+
+  svg {
+    width: 12px;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--today-switch-colour);
+    outline-offset: 1px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+  }
+
+  &[aria-checked='true'] {
+    color: var(--today-switch-colour);
+    border-color: var(--today-switch-colour);
+    background: linear-gradient(
+        var(--today-switch-fill),
+        var(--today-switch-fill)
+      )
+      white;
+
+    &::before {
+      background: var(--today-switch-colour);
+    }
+  }
+}

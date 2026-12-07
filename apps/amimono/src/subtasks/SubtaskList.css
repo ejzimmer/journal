@@ -1,4 +1,6 @@
 .subtask-list {
+  --today-switch-colour: var(--card-dark);
+  --today-switch-fill: rgb(from var(--card-pastel) r g b / 0.55);
   display: flex;
   flex-direction: column;
   gap: 12px;

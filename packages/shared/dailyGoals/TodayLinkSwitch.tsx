@@ -1,6 +1,8 @@
 import { ArrowSwitch } from '../controls/ArrowSwitch';
 import { useDailyGoals } from './useDailyGoals';
 
+import './TodayLinkSwitch.css';
+
 type TodayLinkSwitchProps = { projectPath: string; subtaskPath: string };
 
 export function TodayLinkSwitch({
@@ -12,6 +14,7 @@ export function TodayLinkSwitch({
 
   return (
     <ArrowSwitch
+      className="today-link-switch"
       label="On today"
       isOn={isGoal}
       isDisabled={!isGoal && !hasFreeSlot}
