@@ -24,10 +24,6 @@
     display: flex;
     align-items: center;
     gap: 4px;
-
-    a {
-      color: var(--link-colour);
-    }
   }
 
   .details-toggle svg {

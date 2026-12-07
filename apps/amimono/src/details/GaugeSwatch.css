@@ -1,7 +1,7 @@
 .gauge-swatch {
-  --rows-width: 18px;
-  --icon-size: 52px;
-  --stitches-height: 18px;
+  --rows-width: 27px;
+  --icon-size: 48px;
+  --stitches-height: 24px;
 
   position: relative;
   flex: none;
@@ -22,14 +22,16 @@
     display: flex;
     font-size: 12px;
     font-weight: 600;
-    line-height: 16px;
+    line-height: 20px;
   }
 
   .gauge-rows {
+    box-sizing: border-box;
     left: 0;
     top: calc(var(--icon-size) * 0.27);
     width: var(--rows-width);
     justify-content: flex-end;
+    padding-inline-end: 5px;
   }
 
   .gauge-stitches {

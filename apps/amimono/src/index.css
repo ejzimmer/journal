@@ -27,6 +27,10 @@ body {
   color: var(--body-colour);
 }
 
+a {
+  color: var(--link-colour);
+}
+
 *,
 *::before,
 *::after {
