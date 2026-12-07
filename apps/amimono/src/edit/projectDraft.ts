@@ -8,6 +8,7 @@ import {
   Yarn,
 } from '../projects/types';
 import { parseRavelryName } from '../projects/parseRavelryName';
+import { YarnName } from './YarnNamePicker';
 
 // Number inputs hold strings so a half-typed value stays as typed, optional
 // text is '' so inputs stay controlled, and rows are arrays in display order.
@@ -80,10 +81,11 @@ export function getStitchPatterns(yarns: YarnDraft[]) {
   return [...new Set(stitchPatterns.filter(Boolean))];
 }
 
-export function createYarnDraft(): YarnDraft {
+export function createYarnDraft({ name, ravelryId }: YarnName): YarnDraft {
   return {
     id: crypto.randomUUID(),
-    name: '',
+    name,
+    ...(ravelryId && { ravelryId }),
     colourways: [createColourwayDraft()],
     gauges: [createGaugeDraft()],
   };
@@ -95,22 +97,34 @@ export function createProjectDraft(project: Project): ProjectDraft {
     pattern: createPatternDraft(project.pattern),
     yarns: sortByPosition(Object.values(project.yarns ?? {})).map((yarn) => ({
       ...yarn,
-      colourways: sortByPosition(Object.values(yarn.colourways ?? {})).map(
-        (colourway) => ({
-          ...colourway,
-          skeins: String(colourway.skeins),
-          dyeLot: colourway.dyeLot ?? '',
-        }),
-      ),
-      gauges: sortByPosition(Object.values(yarn.gauges ?? {})).map((gauge) => ({
-        id: gauge.id,
-        stitches: String(gauge.stitches ?? ''),
-        rows: String(gauge.rows ?? ''),
-        needleMm: String(gauge.needleMm ?? ''),
-        stitchPattern: gauge.stitchPattern ?? '',
-      })),
+      colourways: createColourwayDrafts(yarn.colourways),
+      gauges: createGaugeDrafts(yarn.gauges),
     })),
   };
+}
+
+function createColourwayDrafts(
+  colourways: Record<string, Colourway> = {},
+): ColourwayDraft[] {
+  if (!Object.keys(colourways).length) return [createColourwayDraft()];
+
+  return sortByPosition(Object.values(colourways)).map((colourway) => ({
+    ...colourway,
+    skeins: String(colourway.skeins),
+    dyeLot: colourway.dyeLot ?? '',
+  }));
+}
+
+function createGaugeDrafts(gauges: Record<string, Gauge> = {}): GaugeDraft[] {
+  if (!Object.keys(gauges).length) return [createGaugeDraft()];
+
+  return sortByPosition(Object.values(gauges)).map((gauge) => ({
+    id: gauge.id,
+    stitches: String(gauge.stitches ?? ''),
+    rows: String(gauge.rows ?? ''),
+    needleMm: String(gauge.needleMm ?? ''),
+    stitchPattern: gauge.stitchPattern ?? '',
+  }));
 }
 
 export function convertDraftToFields(draft: ProjectDraft): ProjectFields {

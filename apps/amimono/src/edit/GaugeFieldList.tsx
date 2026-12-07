@@ -1,8 +1,4 @@
-import { useId } from 'react';
-
 import './GaugeFieldList.css';
-import { IconButton } from 'shared/controls/IconButton';
-import { PlusIcon } from 'shared/icons/Plus';
 import { GaugeFields } from './GaugeFields';
 import { createGaugeDraft, GaugeDraft } from './projectDraft';
 import { Craft } from '../projects/types';
@@ -20,8 +16,6 @@ export function GaugeFieldList({
   craft,
   onChange,
 }: GaugeFieldListProps) {
-  const labelId = useId();
-
   const updateGauge = (updatedGauge: GaugeDraft) =>
     onChange(
       gauges.map((gauge) =>
@@ -29,11 +23,10 @@ export function GaugeFieldList({
       ),
     );
 
+  const lastGauge = gauges.at(-1);
+
   return (
-    <div className="gauge-field-list" role="group" aria-labelledby={labelId}>
-      <span id={labelId} className="gauge-label">
-        Gauge
-      </span>
+    <div className="gauge-field-list" role="group" aria-label="Gauge">
       {gauges.map((gauge) => (
         <GaugeFields
           key={gauge.id}
@@ -41,15 +34,13 @@ export function GaugeFieldList({
           stitchPatterns={stitchPatterns}
           craft={craft}
           onChange={updateGauge}
+          onAdd={
+            gauge === lastGauge
+              ? () => onChange([...gauges, createGaugeDraft()])
+              : undefined
+          }
         />
       ))}
-      <IconButton
-        className="round-button add-button"
-        label="Add gauge"
-        onClick={() => onChange([...gauges, createGaugeDraft()])}
-      >
-        <PlusIcon width="18" />
-      </IconButton>
     </div>
   );
 }

@@ -4,18 +4,23 @@
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 4px;
   font-size: 15px;
 
   .gauge-swatch {
     --icon-size: var(--gauge-icon-size);
-    --rows-width: 31px;
+    --rows-width: 27px;
     --stitches-height: 24px;
 
     .gauge-rows,
     .gauge-stitches {
       justify-content: center;
       line-height: 20px;
+    }
+
+    .gauge-rows {
+      box-sizing: border-box;
+      justify-content: flex-end;
+      padding-inline-end: 5px;
     }
   }
 
@@ -24,8 +29,9 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px;
+    gap: 0 0.3em;
     min-height: var(--gauge-icon-size);
+    color: hsl(0 0% 35%);
   }
 
   .needle-size {
@@ -33,6 +39,32 @@
 
     display: flex;
     align-items: center;
-    color: hsl(0 0% 35%);
+  }
+
+  .add-gauge-button {
+    --button-size: var(--add-button-size);
+    margin-inline-start: auto;
+    margin-inline-end: calc(-1 * var(--add-button-overhang));
+    color: var(--body-colour);
+  }
+
+  .form-control {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    margin-inline-start: 12px;
+
+    label {
+      font-weight: normal;
+    }
+
+    input {
+      width: 140px;
+      padding: 5px 8px;
+      border-color: var(--border-colour);
+      border-radius: 8px;
+      font-size: 15px;
+    }
   }
 }

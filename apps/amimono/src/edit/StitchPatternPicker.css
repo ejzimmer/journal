@@ -1,5 +1,48 @@
-/* 10em fits "stocking stitch" beside the combobox's dropdown arrow. */
 .stitch-pattern-picker {
-  flex: 1 0 10em;
-  min-width: 10em;
+  --pill-padding-block: 4px;
+  --pill-padding-inline: 5px;
+
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-inline-start: var(--pill-padding-inline);
+
+  .combobox-field .combobox .single-value-container {
+    margin: calc(-1 * var(--pill-padding-block))
+      calc(-1 * var(--pill-padding-inline));
+    border: 0;
+    border-radius: 6px;
+    background: none;
+
+    input[role='combobox'] {
+      field-sizing: content;
+      padding: var(--pill-padding-block) var(--pill-padding-inline);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+
+      &::selection {
+        background: transparent;
+      }
+    }
+
+    .arrow {
+      display: none;
+    }
+  }
+
+  &:has([aria-expanded='true'])
+    .combobox-field
+    .combobox
+    .single-value-container {
+    background: color-mix(in oklch, var(--card-pastel) 35%, white);
+    color: var(--body-colour);
+  }
+
+  &:hover,
+  &:focus-within {
+    input[role='combobox'] {
+      text-decoration: underline dashed;
+      text-underline-offset: 3px;
+    }
+  }
 }

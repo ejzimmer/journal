@@ -1,9 +1,6 @@
-import { useId } from 'react';
-
-import { IconButton } from 'shared/controls/IconButton';
-import { PlusIcon } from 'shared/icons/Plus';
 import { createYarnDraft, getStitchPatterns, YarnDraft } from './projectDraft';
 import { YarnFields } from './YarnFields';
+import { AddYarnPicker } from './AddYarnPicker';
 import { Craft } from '../projects/types';
 
 type YarnFieldListProps = {
@@ -13,8 +10,6 @@ type YarnFieldListProps = {
 };
 
 export function YarnFieldList({ yarns, craft, onChange }: YarnFieldListProps) {
-  const labelId = useId();
-
   const stitchPatterns = getStitchPatterns(yarns);
 
   const updateYarn = (updatedYarn: YarnDraft) =>
@@ -23,14 +18,7 @@ export function YarnFieldList({ yarns, craft, onChange }: YarnFieldListProps) {
     );
 
   return (
-    <div
-      className="edit-field yarn-field-list"
-      role="group"
-      aria-labelledby={labelId}
-    >
-      <span id={labelId} className="field-label">
-        Yarn
-      </span>
+    <div className="edit-field yarn-field-list" role="group" aria-label="Yarns">
       {yarns.map((yarn) => (
         <YarnFields
           key={yarn.id}
@@ -41,13 +29,9 @@ export function YarnFieldList({ yarns, craft, onChange }: YarnFieldListProps) {
           onRemove={() => onChange(yarns.filter(({ id }) => id !== yarn.id))}
         />
       ))}
-      <IconButton
-        className="round-button add-button"
-        label="Add yarn"
-        onClick={() => onChange([...yarns, createYarnDraft()])}
-      >
-        <PlusIcon width="20" />
-      </IconButton>
+      <AddYarnPicker
+        onAdd={(yarnName) => onChange([...yarns, createYarnDraft(yarnName)])}
+      />
     </div>
   );
 }
