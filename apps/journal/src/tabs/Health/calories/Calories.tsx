@@ -28,10 +28,9 @@ function ViewIcon({ value }: ViewIconProps) {
 
 export function Calories() {
   const [view, setView] = useState<View>('week');
-  const [dismissed, setDismissed] = useState(false);
   const [selectedDayId, setSelectedDayId] = useState<string | null>(null);
 
-  const { days: storedDays, isLoading, updateDay } = useHealthStorage();
+  const { days: storedDays, updateDay } = useHealthStorage();
 
   const days = useMemo(() => setupDays(storedDays), [storedDays]);
   const { years, selectedYear, selectYear, isInSelectedYear } = useItemYears(
@@ -40,27 +39,11 @@ export function Calories() {
     getDayYear,
   );
   const pastDays = useMemo(() => days.slice(0, -1), [days]);
-  const yesterday = pastDays[pastDays.length - 1];
-  const yesterdayId = yesterday && yesterday.id;
-  const caloriesRecordedYesterday = typeof yesterday?.diff === 'number';
-
-  const activeDayId =
-    selectedDayId ??
-    (!isLoading && yesterdayId && !caloriesRecordedYesterday && !dismissed
-      ? yesterdayId
-      : null);
-  const activeDay = activeDayId
-    ? days.find((day) => day.id === activeDayId)
+  const activeDay = selectedDayId
+    ? days.find((day) => day.id === selectedDayId)
     : undefined;
-  const activeDayData = activeDayId ? storedDays?.[activeDayId] : undefined;
-
-  const closeForm = () => {
-    if (selectedDayId) {
-      setSelectedDayId(null);
-    } else {
-      setDismissed(true);
-    }
-  };
+  const activeDayData = selectedDayId ? storedDays?.[selectedDayId] : undefined;
+  const closeForm = () => setSelectedDayId(null);
 
   return (
     <div className="calories">
@@ -94,9 +77,9 @@ export function Calories() {
         >
           <WeeklyCalorieTracker days={pastDays} />
         </div>
-        {activeDay && activeDayId && (
+        {activeDay && selectedDayId && (
           <CalorieForm
-            key={activeDayId}
+            key={selectedDayId}
             date={{ day: activeDay.day, month: activeDay.month }}
             consumed={activeDayData?.consumed}
             expended={activeDayData?.expended}
@@ -104,7 +87,7 @@ export function Calories() {
             onClose={closeForm}
             onSubmit={({ consumed, expended, trackers }) => {
               updateDay({
-                id: activeDayId,
+                id: selectedDayId,
                 trackers,
                 ...(consumed !== undefined && { consumed }),
                 ...(expended !== undefined && { expended }),
