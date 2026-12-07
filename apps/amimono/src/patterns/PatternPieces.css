@@ -1,15 +1,16 @@
 .pattern-pieces {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-group);
   max-width: 720px;
-  padding: 16px 20px;
+  padding: var(--space-group) 20px;
   border-radius: 12px;
   background: rgb(255 255 255 / 0.85);
   line-height: 1.5;
 
   h3 {
-    margin: 0 0 4px;
+    margin: 0;
+    margin-bottom: var(--space-label);
     font-size: 17px;
   }
 

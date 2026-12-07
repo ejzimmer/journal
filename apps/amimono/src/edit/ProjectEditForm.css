@@ -61,6 +61,9 @@
   }
 
   .yarn-fields {
+    --add-button-size: 26px;
+    --add-button-overhang: 6px;
+
     display: flex;
     flex-direction: column;
     gap: 6px;
@@ -71,43 +74,12 @@
 
   .yarn-name-row {
     display: flex;
+    margin-bottom: 12px;
     align-items: center;
     gap: 4px;
 
     .combobox-field {
       flex: 1;
-    }
-  }
-
-  .colourway-table {
-    table-layout: fixed;
-    border-spacing: 8px 4px;
-    margin: -4px -8px;
-    width: calc(100% + 16px);
-    font-size: 14px;
-
-    th {
-      font-size: 12px;
-      font-weight: normal;
-      text-align: start;
-      color: hsl(0 0% 45%);
-    }
-
-    th:nth-child(2) {
-      width: 72px;
-    }
-
-    th:nth-child(3) {
-      width: 92px;
-    }
-
-    td {
-      padding: 0;
-    }
-
-    input {
-      width: 100%;
-      box-sizing: border-box;
     }
   }
 

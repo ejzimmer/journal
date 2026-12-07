@@ -5,12 +5,13 @@
 
   max-width: 1280px;
   margin: 0 auto;
-  padding: 16px 24px 28px;
+  padding-block: var(--space-group) var(--space-block);
+  padding-inline: 24px;
 
   .tabs {
     [role='tablist'] {
       border-bottom: 0;
-      margin-bottom: 24px;
+      margin-bottom: var(--space-block);
     }
 
     [role='tab'] {
@@ -43,11 +44,9 @@
   }
 
   .projects-tab {
-    --section-gap: 54px;
-
     display: flex;
     flex-direction: column;
-    gap: var(--section-gap);
+    gap: var(--space-section);
   }
 
   .future-projects,
@@ -61,13 +60,13 @@
         transparent
       )
       1;
-    padding-top: var(--section-gap);
+    padding-top: var(--space-section);
   }
 
   .queues {
     display: flex;
     flex-wrap: wrap;
-    gap: 32px;
+    gap: var(--space-block);
     align-items: flex-start;
 
     .yarn-bowl {
@@ -90,7 +89,7 @@
   }
 
   .combobox-field {
-    gap: 6px;
+    gap: var(--space-label);
   }
 
   .combobox .single-value-container {
@@ -148,6 +147,6 @@
   .future-projects {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--space-group);
   }
 }

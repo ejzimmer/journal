@@ -100,6 +100,32 @@ describe('editing a project', () => {
         screen.getByRole('spinbutton', { name: 'Needle size in mm' }),
       ).toHaveValue(4);
     });
+
+    describe('when a yarn has no colourways or gauges', () => {
+      it('shows an empty colourway and gauge to fill in', async () => {
+        const { user } = renderHomePage({
+          ...seed,
+          projects: {
+            ...seed.projects,
+            cardigan: {
+              ...seed.projects.cardigan,
+              yarns: {
+                tweed: { id: 'tweed', name: 'Felted Tweed', position: 1 },
+              },
+            },
+          },
+        });
+
+        await openEditForm(user, 'Cardigan');
+
+        expect(screen.getByRole('textbox', { name: 'Colourway' })).toHaveValue(
+          '',
+        );
+        expect(
+          screen.getByRole('spinbutton', { name: 'Needle size in mm' }),
+        ).toHaveValue(null);
+      });
+    });
   });
 
   describe('choosing a stitch pattern', () => {
@@ -218,11 +244,11 @@ describe('editing a project', () => {
       const { user } = renderHomePage(seed);
       await openEditForm(user, 'Cardigan');
 
-      await user.click(screen.getByRole('button', { name: 'Add yarn' }));
       await user.type(
-        screen.getAllByRole('combobox', { name: 'Yarn name' })[1],
+        screen.getByRole('combobox', { name: 'Add yarn' }),
         'Kid-Silk',
       );
+      await user.click(screen.getByRole('option', { name: 'Kid-Silk' }));
       await user.type(
         screen.getAllByRole('textbox', { name: 'Colourway' })[1],
         'Beige',
@@ -263,6 +289,25 @@ describe('editing a project', () => {
       ).toEqual(['Mineral', 'Ancient']);
     });
 
+    it('removes a yarn when its remove button is clicked', async () => {
+      const { user } = renderHomePage(seed);
+      await openEditForm(user, 'Cardigan');
+
+      await user.click(screen.getByRole('button', { name: 'Remove yarn' }));
+      await user.click(screen.getByRole('button', { name: 'Save changes' }));
+      await user.click(
+        within(findCard('Cardigan')).getByRole('button', {
+          name: 'Edit project',
+        }),
+      );
+
+      expect(
+        within(screen.getByRole('group', { name: 'Yarns' })).getByRole(
+          'combobox',
+        ),
+      ).toHaveAccessibleName('Add yarn');
+    });
+
     it('removes a yarn whose fields are all cleared', async () => {
       const { user } = renderHomePage(seed);
       await openEditForm(user, 'Cardigan');
@@ -288,7 +333,9 @@ describe('editing a project', () => {
       );
 
       expect(
-        within(screen.getByRole('group', { name: 'Yarn' })).getByRole('button'),
+        within(screen.getByRole('group', { name: 'Yarns' })).getByRole(
+          'combobox',
+        ),
       ).toHaveAccessibleName('Add yarn');
     });
 
@@ -300,7 +347,11 @@ describe('editing a project', () => {
         screen.getByRole('combobox', { name: 'Pattern' }),
         'Fair Isle tam',
       );
-      await user.click(screen.getByRole('button', { name: 'Add yarn' }));
+      await user.type(
+        screen.getByRole('combobox', { name: 'Add yarn' }),
+        'Jamieson',
+      );
+      await user.click(screen.getByRole('option', { name: 'Jamieson' }));
       await user.type(
         screen.getByRole('spinbutton', { name: 'Needle size in mm' }),
         '3.25',

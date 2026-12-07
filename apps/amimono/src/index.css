@@ -24,6 +24,16 @@ body {
   --delete-colour: hsl(355 75% 64%);
   --table-edge-colour: hsl(200 90% 92%);
 
+  /* Vertical spacing follows the content's hierarchy: things at the same
+     level are equally spaced, and each level up gets a bigger gap than the
+     one inside it, so siblings always sit closer to each other than to
+     anything else. */
+  --space-label: 4px;
+  --space-item: 8px;
+  --space-group: 16px;
+  --space-block: 28px;
+  --space-section: 54px;
+
   color: var(--body-colour);
 }
 

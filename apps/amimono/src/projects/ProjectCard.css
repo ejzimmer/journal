@@ -134,9 +134,10 @@
     --subtask-progress-track-colour: rgb(from var(--card-pastel) r g b / 0.8);
     --subtask-progress-fill-colour: var(--card-dark);
 
-    margin: 6px 0 0 24px;
+    margin-top: var(--space-label);
+    margin-inline-start: 24px;
     border-top: 1px solid rgb(from var(--card-dark) r g b / 0.3);
-    padding-top: 6px;
+    padding-top: var(--space-label);
     font-size: 13px;
     color: hsl(0 0% 30%);
   }

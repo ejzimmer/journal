@@ -1,7 +1,5 @@
-import { IconButton } from 'shared/controls/IconButton';
-import { PlusIcon } from 'shared/icons/Plus';
 import { PatternGaugeDraft } from './patternDrafts';
-import { PatternGaugeFields } from './PatternGaugeFields';
+import { GaugeFields } from '../edit/GaugeFields';
 
 import './PatternGaugeList.css';
 
@@ -22,23 +20,15 @@ export function PatternGaugeList({
     <section className="pattern-gauge-list" aria-label="Gauges">
       <h3 className="measurement-group-title">Gauge per 10cm</h3>
       {gauges.map((gauge, index) => (
-        <PatternGaugeFields
+        <GaugeFields
           key={gauge.id}
           gauge={gauge}
           stitchPatterns={stitchPatterns}
-          hasYarn={index > 0}
+          craft="knitting"
+          showYarnInput={index > 0}
           onChange={onChange}
-        >
-          {index === 0 && (
-            <IconButton
-              className="round-button add-gauge-button"
-              label="Add gauge"
-              onClick={onAdd}
-            >
-              <PlusIcon width="18" />
-            </IconButton>
-          )}
-        </PatternGaugeFields>
+          onAdd={index === gauges.length - 1 ? onAdd : undefined}
+        />
       ))}
     </section>
   );
