@@ -9,11 +9,7 @@
     display: grid;
     grid-template-columns: auto auto 1fr repeat(3, auto);
     align-items: center;
-    /* The 30px buttons in row one stand 6px taller than the text beside
-       them, so the row is pulled up by that much and the gap below it
-       shrinks by that much. */
-    row-gap: calc(var(--space-item) - 6px);
-    margin-top: -6px;
+    row-gap: var(--space-label);
 
     .details-toggle {
       grid-area: 1 / 2;
