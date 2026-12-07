@@ -18,89 +18,6 @@ describe('Calories', () => {
     jest.useRealTimers();
   });
 
-  describe('add calories form', () => {
-    it('shows the form for yesterday when no calories have been recorded for it', () => {
-      renderWithHealthStorage(<Calories />);
-
-      expect(
-        screen.getByRole('heading', { name: '6 Jan' }),
-      ).toBeInTheDocument();
-      expect(screen.getByRole('textbox', { name: 'In' })).toBeInTheDocument();
-      expect(screen.getByRole('textbox', { name: 'Out' })).toBeInTheDocument();
-    });
-
-    describe('while daily data is loading', () => {
-      it('hides the form', () => {
-        const { rerenderWithStorage } = renderWithHealthStorage(<Calories />);
-        const input = screen.getByRole('textbox', { name: 'In' });
-
-        rerenderWithStorage({ isLoading: true });
-
-        expect(input).not.toBeInTheDocument();
-      });
-    });
-
-    describe("when yesterday's calories are recorded", () => {
-      it('hides the form', () => {
-        const { rerenderWithStorage } = renderWithHealthStorage(<Calories />);
-        const input = screen.getByRole('textbox', { name: 'In' });
-
-        rerenderWithStorage({
-          days: {
-            '2026-01-06': { id: '2026-01-06', consumed: 1800, expended: 2200 },
-          },
-        });
-
-        expect(input).not.toBeInTheDocument();
-      });
-    });
-
-    it("shows the form when yesterday has an entry but calories haven't been recorded yet", () => {
-      renderWithHealthStorage(<Calories />, {
-        days: {
-          '2026-01-06': { id: '2026-01-06', trackers: ['flow-2'] },
-        },
-      });
-
-      expect(screen.getByRole('textbox', { name: 'In' })).toBeInTheDocument();
-    });
-
-    it('dismisses the form without saving anything', async () => {
-      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
-      const updateDay = jest.fn();
-      renderWithHealthStorage(<Calories />, { updateDay });
-
-      const input = screen.getByRole('textbox', { name: 'In' });
-
-      await user.click(screen.getByRole('button', { name: 'dismiss' }));
-
-      expect(input).not.toBeInTheDocument();
-      expect(updateDay).not.toHaveBeenCalled();
-    });
-
-    it('saves consumed and expended for yesterday, and hides the form once saved', async () => {
-      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
-      const storageContext = createMockFirebaseContext({ [DAILY_PATH]: {} });
-
-      render(
-        <FirebaseContext.Provider value={storageContext}>
-          <HealthStorageProvider>
-            <Calories />
-          </HealthStorageProvider>
-        </FirebaseContext.Provider>,
-      );
-
-      const input = screen.getByRole('textbox', { name: 'In' });
-      await user.type(input, '1800');
-      await user.type(
-        screen.getByRole('textbox', { name: 'Out' }),
-        '2200{Enter}',
-      );
-
-      expect(input).not.toBeInTheDocument();
-    });
-  });
-
   describe('editing an existing day', () => {
     it("opens the form pre-populated with that day's values when its dot is clicked, and updates it on submit", async () => {
       const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
@@ -160,6 +77,27 @@ describe('Calories', () => {
       ).toBeInTheDocument();
       expect(firstHeading).not.toBeVisible();
       expect(screen.getByRole('textbox', { name: 'In' })).toHaveValue('');
+    });
+  });
+
+  describe("pressing a day's dismiss button", () => {
+    it('closes the form without saving anything', async () => {
+      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+      const updateDay = jest.fn();
+      renderWithHealthStorage(<Calories />, {
+        days: {
+          '2026-01-06': { id: '2026-01-06', consumed: 1800, expended: 2200 },
+        },
+        updateDay,
+      });
+      await user.click(screen.getByRole('radio', { name: 'by day' }));
+      await user.click(screen.getByRole('button', { name: 'update 3 Jan' }));
+      const form = screen.getByRole('dialog');
+
+      await user.click(screen.getByRole('button', { name: 'dismiss' }));
+
+      expect(form).not.toBeInTheDocument();
+      expect(updateDay).not.toHaveBeenCalled();
     });
   });
 

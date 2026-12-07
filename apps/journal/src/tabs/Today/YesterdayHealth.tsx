@@ -3,11 +3,13 @@ import { useStorageContext } from 'shared/FirebaseContext';
 import { FormControl } from 'shared/controls/FormControl';
 import { getDateDaysAgo } from 'shared/dates';
 import { DAILY_PATH, DayData } from '../../types';
+import { SymptomPicker } from '../Health/calories/SymptomPicker';
+import { WatchChargedToggle } from '../Health/calories/WatchChargedToggle';
 
 const parseCalories = (value: FormDataEntryValue | null) =>
   typeof value === 'string' && value ? Number.parseInt(value) : undefined;
 
-export function YesterdayCalories() {
+export function YesterdayHealth() {
   const { useValue, updateItem } = useStorageContext();
   const yesterdayId = getDateDaysAgo(1);
   const { value: yesterday, synced } = useValue<DayData>(
@@ -21,6 +23,14 @@ export function YesterdayCalories() {
   if ((!synced && !yesterday) || (isComplete && !isPoweringOff)) {
     return null;
   }
+
+  const trackers = yesterday?.trackers ?? [];
+  const updateTrackers = (trackers: string[]) =>
+    updateItem<DayData>(DAILY_PATH, {
+      ...yesterday,
+      id: yesterdayId,
+      trackers,
+    });
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -43,7 +53,7 @@ export function YesterdayCalories() {
 
   return (
     <form
-      className={`yesterday-calories ${isPoweringOff ? 'powering-off' : ''}`}
+      className={`yesterday-health ${isPoweringOff ? 'powering-off' : ''}`}
       onSubmit={handleSubmit}
       onAnimationEnd={() => setIsPoweringOff(false)}
     >
@@ -63,6 +73,8 @@ export function YesterdayCalories() {
         defaultValue={`${yesterday?.expended ?? ''}`}
         size={4}
       />
+      <WatchChargedToggle trackers={trackers} onChange={updateTrackers} />
+      <SymptomPicker trackers={trackers} onChange={updateTrackers} />
       <button type="submit" hidden />
     </form>
   );

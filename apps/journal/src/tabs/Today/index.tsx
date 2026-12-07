@@ -3,8 +3,7 @@ import { TodoCategoriesProvider } from '../Todo/TodoCategoriesProvider';
 import { TodayDailyTask } from './TodayDailyTask';
 import { TodayWeeklyTask } from './TodayWeeklyTask';
 import { TodayDueDateTask } from './TodayDueDateTask';
-import { YesterdayCalories } from './YesterdayCalories';
-import { TodaySymptoms } from './TodaySymptoms';
+import { YesterdayHealth } from './YesterdayHealth';
 import { DailyGoals } from './DailyGoals';
 import { useTodayItems } from './useTodayItems';
 
@@ -24,7 +23,7 @@ export function Today() {
           className="today-panel today-health"
           style={{ gridArea: 'health' }}
         >
-          <YesterdayCalories />
+          <YesterdayHealth />
         </div>
         <div className="today-panel" style={{ gridArea: 'lists' }}>
           <div className="todo-task-list">
@@ -64,9 +63,6 @@ export function Today() {
                 </li>
               ))}
             </ol>
-            <div className="today-symptoms">
-              <TodaySymptoms />
-            </div>
           </div>
         </div>
       </div>
