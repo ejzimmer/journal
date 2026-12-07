@@ -43,10 +43,32 @@ function createPouringBowlWorld(balls: PileBall[]) {
   return world;
 }
 
-function useAnimatedBalls(world: BowlWorld, balls: PileBall[]) {
+function getTopOfPouredPile(balls: PileBall[]) {
+  const world = createPouringBowlWorld(balls);
+  world.settle();
+  return world.getTopOfPile();
+}
+
+function createBowlWorld(balls: PileBall[]) {
+  if (isReducedMotionPreferred()) {
+    const world = createSettledBowlWorld(balls);
+    return { world, restingPileTop: world.getTopOfPile() };
+  }
+
+  return {
+    world: createPouringBowlWorld(balls),
+    restingPileTop: getTopOfPouredPile(balls),
+  };
+}
+
+function useAnimatedBalls(
+  world: BowlWorld,
+  balls: PileBall[],
+  restingPileTop: number,
+) {
   const [frame, setFrame] = useState(() => ({
     balls: world.getBalls(),
-    pileTop: world.getTopOfPile(),
+    pileTop: restingPileTop,
   }));
   const pileTopRef = useRef(createTween(frame.pileTop, HEADROOM_DURATION));
 
@@ -125,12 +147,8 @@ export function YarnPile({ balls }: YarnPileProps) {
   const width = useElementWidth(containerRef);
   const isSmallScreen = useMediaQuery(SMALL_SCREEN_QUERY);
   const maxUnitSize = isSmallScreen ? SMALL_SCREEN_BALL_SIZE : BALL_SIZE;
-  const [world] = useState(() =>
-    isReducedMotionPreferred()
-      ? createSettledBowlWorld(balls)
-      : createPouringBowlWorld(balls),
-  );
-  const frame = useAnimatedBalls(world, balls);
+  const [{ world, restingPileTop }] = useState(() => createBowlWorld(balls));
+  const frame = useAnimatedBalls(world, balls, restingPileTop);
   const scene = useMemo(
     () => placeBowlScene(world, frame.balls, frame.pileTop, width, maxUnitSize),
     [world, frame, width, maxUnitSize],
