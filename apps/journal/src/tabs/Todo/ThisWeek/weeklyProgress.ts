@@ -19,7 +19,7 @@ export function getWeeklyProgress(completed: string[], frequency: number) {
   return {
     numberDone,
     remainder: Math.max(numberDone - frequency, 0),
-    isDue: isTaskDue(mostRecentlyDone, frequency),
+    isDue: isTaskDue(completed, frequency),
     fillOpacity:
       daysSinceDone > 2 ? Math.max(0, 1 - 0.2 * (daysSinceDone - 2)) : 1,
   };
