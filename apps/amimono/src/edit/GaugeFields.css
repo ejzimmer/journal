@@ -1,28 +1,8 @@
 .gauge-fields {
-  --gauge-icon-size: 48px;
-
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
   font-size: 15px;
-
-  .gauge-swatch {
-    --icon-size: var(--gauge-icon-size);
-    --rows-width: 27px;
-    --stitches-height: 24px;
-
-    .gauge-rows,
-    .gauge-stitches {
-      justify-content: center;
-      line-height: 20px;
-    }
-
-    .gauge-rows {
-      box-sizing: border-box;
-      justify-content: flex-end;
-      padding-inline-end: 5px;
-    }
-  }
 
   .gauge-details {
     flex: 1 1 0;
@@ -30,7 +10,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0 0.3em;
-    min-height: var(--gauge-icon-size);
+    /* GaugeSwatch's icon height, so the text centres on the diagram's square */
+    min-height: 48px;
     color: hsl(0 0% 35%);
   }
 

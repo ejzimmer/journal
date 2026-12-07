@@ -1,7 +1,7 @@
 .project-summary {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-label);
   font-size: 15px;
 
   .needle-sizes,

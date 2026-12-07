@@ -1,6 +1,6 @@
 .project-details {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: var(--space-block);
   font-size: 16px;
 }
