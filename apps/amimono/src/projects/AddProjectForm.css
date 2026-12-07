@@ -1,6 +1,6 @@
 .add-project-form {
   display: flex;
-  gap: 8px;
+  gap: var(--space-item);
   align-items: center;
   flex-wrap: wrap;
   max-width: 760px;

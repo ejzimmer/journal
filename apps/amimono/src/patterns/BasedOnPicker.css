@@ -2,8 +2,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin: 8px 0 0;
+  gap: var(--space-item);
+  margin: 0;
+  margin-top: var(--space-item);
   font-size: 13px;
   color: var(--muted-colour);
 

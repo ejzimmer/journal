@@ -1,11 +1,11 @@
 .subtask-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-item);
 
   &:not(:first-child) {
     border-top: 1px solid hsl(214 32% 88%);
-    padding-top: 14px;
+    padding-top: var(--space-group);
   }
 
   ol.subtasks {
@@ -14,7 +14,7 @@
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: var(--space-item);
   }
 
   .subtask {

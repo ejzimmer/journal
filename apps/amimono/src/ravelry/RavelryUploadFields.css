@@ -1,7 +1,7 @@
 .ravelry-upload-fields {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-group);
   font-size: 15px;
   text-align: start;
 
@@ -15,7 +15,7 @@
   }
 
   .form-control {
-    gap: 4px;
+    gap: var(--space-label);
   }
 
   input:not([type='file']),
@@ -32,7 +32,7 @@
   .ravelry-upload-notes {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--space-label);
   }
 
   .ravelry-upload-dates {
