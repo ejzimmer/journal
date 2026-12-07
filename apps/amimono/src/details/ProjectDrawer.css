@@ -5,25 +5,42 @@
   padding: 16px;
   font-size: 17px;
 
+  /* Spacing is on the items rather than column-gap, so the column of a
+     button a project doesn't show takes up no room. */
   .project-overview {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .drawer-header {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto auto 1fr repeat(3, auto);
     align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-    margin-block: -6px;
-  }
+    row-gap: 2px;
+    margin-top: -6px;
 
-  .pattern-heading {
-    margin-inline-end: auto;
-    display: flex;
-    align-items: center;
-    gap: 4px;
+    .details-toggle {
+      grid-area: 1 / 2;
+      margin-inline-start: 4px;
+    }
+
+    .start-project-button,
+    .card-action-button,
+    .edit-button {
+      margin-inline-start: 8px;
+    }
+
+    .start-project-button {
+      grid-area: 1 / 4;
+    }
+
+    .card-action-button {
+      grid-area: 1 / 5;
+    }
+
+    .edit-button {
+      grid-area: 1 / 6;
+    }
+
+    .project-summary,
+    .project-details {
+      grid-column: 1 / -1;
+    }
   }
 
   .details-toggle svg {

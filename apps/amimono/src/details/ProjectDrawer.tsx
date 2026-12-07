@@ -52,37 +52,33 @@ export function ProjectDrawer({ project, listKey }: ProjectDrawerProps) {
   return (
     <div className="project-drawer">
       <div className="project-overview">
-        <div className="drawer-header">
-          <div className="pattern-heading">
-            {(pattern?.name || pattern?.url) && (
-              <PatternSummary pattern={pattern} />
-            )}
-            {hasYarns && (
-              <IconButton
-                className="card-control details-toggle"
-                label="Details"
-                aria-expanded={areDetailsOpen}
-                onClick={() => setAreDetailsOpen(!areDetailsOpen)}
-              >
-                <ChevronDownIcon />
-              </IconButton>
-            )}
-          </div>
-          {canStartProject(project, listKey) && (
-            <StartProjectButton onClick={() => startProject(project.id)} />
-          )}
-          {isRavelryCraft(project.craft) && isProjectFinished(project) && (
-            <RavelryUpload project={project} craft={project.craft} />
-          )}
+        {(pattern?.name || pattern?.url) && (
+          <PatternSummary pattern={pattern} />
+        )}
+        {hasYarns && (
           <IconButton
-            className="card-control edit-button"
-            label="Edit project"
-            ref={editButtonRef}
-            onClick={startEditing}
+            className="card-control details-toggle"
+            label="Details"
+            aria-expanded={areDetailsOpen}
+            onClick={() => setAreDetailsOpen(!areDetailsOpen)}
           >
-            <PencilIcon width="17" />
+            <ChevronDownIcon />
           </IconButton>
-        </div>
+        )}
+        {canStartProject(project, listKey) && (
+          <StartProjectButton onClick={() => startProject(project.id)} />
+        )}
+        {isRavelryCraft(project.craft) && isProjectFinished(project) && (
+          <RavelryUpload project={project} craft={project.craft} />
+        )}
+        <IconButton
+          className="card-control edit-button"
+          label="Edit project"
+          ref={editButtonRef}
+          onClick={startEditing}
+        >
+          <PencilIcon width="17" />
+        </IconButton>
         {hasYarns &&
           (areDetailsOpen ? (
             <ProjectDetails project={project} />
