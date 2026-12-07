@@ -1,7 +1,7 @@
 .project-notes {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-label);
 
   label {
     font-size: 13px;

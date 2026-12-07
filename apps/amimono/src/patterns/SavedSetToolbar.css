@@ -2,7 +2,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 12px;
+  row-gap: var(--space-item);
+  column-gap: 12px;
 
   select {
     min-width: 200px;

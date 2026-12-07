@@ -3,6 +3,7 @@ import { CSSProperties, useEffect, useRef, useState } from 'react';
 import './Switch.css';
 
 type SwitchOrientation = 'horizontal' | 'vertical';
+type SwitchVariant = 'segmented' | 'pill';
 
 type SwitchProps<T extends string> = {
   options: T[];
@@ -13,6 +14,7 @@ type SwitchProps<T extends string> = {
   className?: string;
   label?: string;
   orientation?: SwitchOrientation;
+  variant?: SwitchVariant;
 };
 
 export function Switch<T extends string>({
@@ -24,6 +26,7 @@ export function Switch<T extends string>({
   className,
   label,
   orientation = 'horizontal',
+  variant = 'segmented',
 }: SwitchProps<T>) {
   const radioGroupRef = useRef<HTMLDivElement>(null);
   const [indicatorPosition, setIndicatorPosition] = useState<CSSProperties>();
@@ -44,21 +47,12 @@ export function Switch<T extends string>({
 
       const labelBounds = checkedOptionLabel.getBoundingClientRect();
       const radioGroupBounds = radioGroup.getBoundingClientRect();
-      setIndicatorPosition(
-        orientation === 'vertical'
-          ? {
-              top:
-                labelBounds.top - radioGroupBounds.top - radioGroup.clientTop,
-              height: checkedOptionLabel.clientHeight,
-            }
-          : {
-              left:
-                labelBounds.left -
-                radioGroupBounds.left -
-                radioGroup.clientLeft,
-              width: checkedOptionLabel.clientWidth,
-            },
-      );
+      setIndicatorPosition({
+        top: labelBounds.top - radioGroupBounds.top - radioGroup.clientTop,
+        left: labelBounds.left - radioGroupBounds.left - radioGroup.clientLeft,
+        width: checkedOptionLabel.clientWidth,
+        height: checkedOptionLabel.clientHeight,
+      });
     };
 
     positionIndicator();
@@ -66,7 +60,7 @@ export function Switch<T extends string>({
     const observer = new ResizeObserver(positionIndicator);
     observer.observe(radioGroup);
     return () => observer.disconnect();
-  }, [value, orientation]);
+  }, [value]);
 
   return (
     <div
@@ -74,7 +68,7 @@ export function Switch<T extends string>({
       role="radiogroup"
       aria-label={label}
       aria-orientation={orientation}
-      className={`switch ${className ?? ''}`.trim()}
+      className={`switch ${variant} ${className ?? ''}`.trim()}
     >
       {options.map((option) => {
         return (

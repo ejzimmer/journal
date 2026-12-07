@@ -30,6 +30,7 @@ export function CraftPicker({ craft, onChange, hideLabel }: CraftPickerProps) {
         name={name}
         Option={CraftOptionLabel}
         className="craft-picker"
+        variant="pill"
       />
     </fieldset>
   );

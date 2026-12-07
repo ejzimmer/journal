@@ -42,7 +42,6 @@
   }
 
   .indicator {
-    height: 100%;
     z-index: -1;
     position: absolute;
     --light: var(--action-colour);
@@ -52,5 +51,33 @@
     transition-property: left, box-shadow, border-radius;
     transition-duration: 0.2s;
     transition-timing-function: ease-out;
+  }
+}
+
+[role='radiogroup'].switch.pill {
+  isolation: isolate;
+  padding: 2px;
+  border-radius: 999px;
+
+  &:focus-within {
+    outline: none;
+  }
+
+  label {
+    padding: 0;
+    border-radius: 999px;
+
+    &:not(:last-of-type) {
+      border-inline-end: none;
+    }
+
+    &:has(input:not(:checked)) {
+      box-shadow: none;
+    }
+  }
+
+  .indicator {
+    border-radius: 999px;
+    box-shadow: none;
   }
 }

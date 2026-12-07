@@ -2,9 +2,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-item);
   margin: 0;
-  padding: 14px;
+  padding: var(--space-group);
   border-radius: 12px;
   background: hsl(205 90% 76% / 0.1);
 
