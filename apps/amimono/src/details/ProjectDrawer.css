@@ -5,8 +5,6 @@
   padding: 16px;
   font-size: 17px;
 
-  /* Spacing is on the items rather than column-gap, so the column of a
-     button a project doesn't show takes up no room. */
   .project-overview {
     display: grid;
     grid-template-columns: auto auto 1fr repeat(3, auto);
