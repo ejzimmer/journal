@@ -369,6 +369,35 @@ describe('Today tab', () => {
         expect(caloriesIn).not.toBeInTheDocument();
       });
     });
+
+    describe('and the user ticks the watch as charged', () => {
+      it('logs it against yesterday', async () => {
+        const { storage, user } = renderToday({ health: { daily: {} } });
+
+        await user.click(
+          await screen.findByRole('checkbox', { name: 'watch charged' }),
+        );
+
+        expect(
+          readValue<DayData>(storage, `${DAILY_PATH}/${getDateDaysAgo(1)}`),
+        ).toEqual(expect.objectContaining({ trackers: ['watch-charged'] }));
+      });
+    });
+
+    describe('and the user picks a symptom', () => {
+      it('logs it against yesterday', async () => {
+        const { storage, user } = renderToday({ health: { daily: {} } });
+
+        await user.click(
+          await screen.findByRole('combobox', { name: 'symptoms' }),
+        );
+        await user.click(screen.getByRole('gridcell', { name: 'headache 2' }));
+
+        expect(
+          readValue<DayData>(storage, `${DAILY_PATH}/${getDateDaysAgo(1)}`),
+        ).toEqual(expect.objectContaining({ trackers: ['headache-2'] }));
+      });
+    });
   });
 
   describe('when a daily goal is a one-off task', () => {

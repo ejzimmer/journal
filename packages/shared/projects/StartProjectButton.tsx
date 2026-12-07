@@ -1,20 +1,18 @@
+import { IconButton } from '../controls/IconButton';
 import { PlayButtonIcon } from '../icons/PlayButton';
-
-import './StartProjectButton.css';
 
 type StartProjectButtonProps = {
   onClick: () => void;
+  className?: string;
 };
 
-export function StartProjectButton({ onClick }: StartProjectButtonProps) {
+export function StartProjectButton({
+  onClick,
+  className,
+}: StartProjectButtonProps) {
   return (
-    <button
-      className="start-project-button"
-      aria-label="Start"
-      title="Start"
-      onClick={onClick}
-    >
-      <PlayButtonIcon width="14" />
-    </button>
+    <IconButton className={className} label="Start" onClick={onClick}>
+      <PlayButtonIcon width="18" fill="none" />
+    </IconButton>
   );
 }

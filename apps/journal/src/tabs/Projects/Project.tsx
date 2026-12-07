@@ -146,6 +146,7 @@ export function Project({
             <div className="project-actions">
               {canStartProject(project) && (
                 <StartProjectButton
+                  className="icon ghost project-action-button"
                   onClick={() =>
                     updateItem<ProjectDetails>(PROJECTS_KEY, {
                       ...project,

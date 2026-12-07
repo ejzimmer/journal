@@ -36,9 +36,10 @@
   }
 }
 
-.today-symptoms {
-  display: flex;
-  margin-block-start: 12px;
+.yesterday-health {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
 
   .symptom-trigger {
     justify-content: start;
@@ -81,11 +82,15 @@
   .symptom-trigger:focus-visible + .symptom-list .symptom-level[data-active] {
     outline-color: var(--crt-green);
   }
-}
 
-.yesterday-calories {
-  flex-direction: row;
-  gap: 8px;
+  .emoji-checkbox {
+    filter: none;
+
+    &:not(.done) svg {
+      opacity: 0.35;
+      filter: grayscale(60%);
+    }
+  }
 
   &.powering-off {
     pointer-events: none;
