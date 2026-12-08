@@ -44,28 +44,55 @@ function registerValidSW(swUrl: string, config?: Config) {
   navigator.serviceWorker
     .register(swUrl)
     .then((registration) => {
-      if (registration.waiting && navigator.serviceWorker.controller) {
-        config?.onUpdate?.(registration);
+      reportWaitingWorker(registration, config);
+
+      // The browser can start installing an update (after a navigation, or
+      // a fetch more than a day after the last check) before this promise
+      // resolves, in which case updatefound has already fired.
+      if (registration.installing) {
+        watchInstallingWorker(registration, registration.installing, config);
       }
 
-      registration.onupdatefound = () => {
-        const installingWorker = registration.installing;
-        if (!installingWorker) return;
+      registration.addEventListener('updatefound', () => {
+        if (registration.installing) {
+          watchInstallingWorker(registration, registration.installing, config);
+        }
+      });
 
-        installingWorker.onstatechange = () => {
-          if (installingWorker.state !== 'installed') return;
-
-          if (navigator.serviceWorker.controller) {
-            config?.onUpdate?.(registration);
-          } else {
-            config?.onSuccess?.(registration);
-          }
-        };
-      };
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState !== 'visible') return;
+        reportWaitingWorker(registration, config);
+        registration.update().catch(() => {});
+      });
     })
     .catch((error) => {
       console.error('Error during service worker registration:', error);
     });
+}
+
+function reportWaitingWorker(
+  registration: ServiceWorkerRegistration,
+  config?: Config,
+) {
+  if (registration.waiting && navigator.serviceWorker.controller) {
+    config?.onUpdate?.(registration);
+  }
+}
+
+function watchInstallingWorker(
+  registration: ServiceWorkerRegistration,
+  installingWorker: ServiceWorker,
+  config?: Config,
+) {
+  installingWorker.addEventListener('statechange', () => {
+    if (installingWorker.state !== 'installed') return;
+
+    if (navigator.serviceWorker.controller) {
+      config?.onUpdate?.(registration);
+    } else {
+      config?.onSuccess?.(registration);
+    }
+  });
 }
 
 function checkValidServiceWorker(swUrl: string, config?: Config) {

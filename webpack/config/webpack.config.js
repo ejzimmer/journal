@@ -1,5 +1,6 @@
 'use strict';
 
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const webpack = require('webpack');
@@ -22,6 +23,19 @@ const ModuleNotFoundPlugin = require('react-dev-utils/ModuleNotFoundPlugin');
 const ReactRefreshWebpackPlugin = require('@pmmmwh/react-refresh-webpack-plugin');
 
 const createEnvironmentHash = require('./webpack/persistentCache/createEnvironmentHash');
+
+function getPublicImageManifestEntries() {
+  return fs
+    .readdirSync(paths.appPublic)
+    .filter((file) => /\.(png|jpe?g|webp|gif|svg)$/.test(file))
+    .map((file) => ({
+      url: `${paths.publicUrlOrPath}${file}`,
+      revision: crypto
+        .createHash('md5')
+        .update(fs.readFileSync(path.join(paths.appPublic, file)))
+        .digest('hex'),
+    }));
+}
 
 // Source maps are resource heavy and can cause out of memory issue for large source files.
 const shouldUseSourceMap = process.env.GENERATE_SOURCEMAP !== 'false';
@@ -578,6 +592,7 @@ module.exports = function (webpackEnv) {
           swSrc,
           dontCacheBustURLsMatching: /\.[0-9a-f]{8}\./,
           exclude: [/\.map$/, /asset-manifest\.json$/, /LICENSE/],
+          additionalManifestEntries: getPublicImageManifestEntries(),
           // Bump up the default maximum size (2mb) that's precached,
           // to make lazy-loading failure scenarios less likely.
           // See https://github.com/cra-template/pwa/issues/13#issuecomment-722667270
