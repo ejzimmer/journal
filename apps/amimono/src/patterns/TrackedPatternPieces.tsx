@@ -18,13 +18,13 @@ export function TrackedPatternPieces({
     `writtenPattern:${patternId}:currentStep`,
   );
   const positions = pieces.flatMap(({ key, steps }) =>
-    steps.map(({ key: step }) => ({ piece: key, step })),
+    steps.map(({ id }) => ({ piece: key, stepId: id })),
   );
   const currentIndex = Math.max(
     0,
     positions.findIndex(
-      ({ piece, step }) =>
-        piece === storedStep?.piece && step === storedStep.step,
+      ({ piece, stepId }) =>
+        piece === storedStep?.piece && stepId === storedStep.stepId,
     ),
   );
 

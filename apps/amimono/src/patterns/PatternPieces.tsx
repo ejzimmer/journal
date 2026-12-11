@@ -25,16 +25,16 @@ export function PatternPieces({
           <ol>
             {steps.map((step) => (
               <PatternStepItem
-                key={step.key}
+                key={step.id}
                 piece={key}
                 step={step}
                 stepGaugeChoice={stepGaugeChoice}
                 isCurrent={
-                  currentStep?.piece === key && currentStep.step === step.key
+                  currentStep?.piece === key && currentStep.stepId === step.id
                 }
                 onSelect={
                   onSelectStep &&
-                  (() => onSelectStep({ piece: key, step: step.key }))
+                  (() => onSelectStep({ piece: key, stepId: step.id }))
                 }
               />
             ))}

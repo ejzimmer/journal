@@ -101,7 +101,7 @@ export type PatternPieceKey =
 
 export type PatternStepPosition = {
   piece: PatternPieceKey;
-  step: PatternStepKey;
+  stepId: string;
 };
 
 // Steps without a chosen gauge use the pattern's first gauge.
@@ -125,6 +125,7 @@ export type PatternInputs = Record<MeasurementKey, number> & {
 };
 
 export type PatternStep = {
+  id: string;
   key: PatternStepKey;
   text: string;
   gaugeId?: string;

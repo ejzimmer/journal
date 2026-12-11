@@ -12,6 +12,11 @@ import {
   PatternStepKey,
 } from './types';
 
+export type StepLine = {
+  text: string;
+  stitchCount?: number;
+};
+
 // Writes a piece's steps in order, so each step can say what changes from the
 // gauge of the step before it.
 export function createPieceStepWriter(
@@ -20,18 +25,26 @@ export function createPieceStepWriter(
 ) {
   const steps: PatternStep[] = [];
   let currentGauge: PatternGauge | undefined;
-  let hasWorkedRows = false;
+  let isInPattern = false;
 
   const findGauge = (key: PatternStepKey) => findStepGauge(inputs, piece, key);
 
-  const addStep = (
+  // A step can be written over several lines. Only its first line carries the
+  // gauge, so the gauge picker shows once per step.
+  const addLines = (
     key: PatternStepKey,
-    gauge: PatternGauge,
-    text: string,
-    stitchCount?: number,
+    gauge: PatternGauge | undefined,
+    lines: StepLine[],
   ) => {
-    steps.push({ key, text, gaugeId: gauge.id, stitchCount });
-    currentGauge = gauge;
+    lines.forEach((line, index) => {
+      steps.push({
+        id: index === 0 ? key : `${key}-${index + 1}`,
+        key,
+        gaugeId: index === 0 ? gauge?.id : undefined,
+        ...line,
+      });
+    });
+    if (gauge) currentGauge = gauge;
   };
 
   const describeGaugeChange = (gauge: PatternGauge) => {
@@ -43,49 +56,75 @@ export function createPieceStepWriter(
     return changes.length > 0 ? `Change to ${changes.join(' and ')}. ` : '';
   };
 
+  const describeWorkingIn = (
+    gauge: PatternGauge,
+    stitchPattern: string,
+    length: string,
+  ) => {
+    const changes = currentGauge
+      ? getNeedleAndYarnChanges(currentGauge, gauge)
+      : [];
+    return changes.length > 0
+      ? `Change to ${changes.join(' and ')} and work in ${stitchPattern} ${length}.`
+      : `Work in ${stitchPattern} ${length}.`;
+  };
+
+  const workLines = (
+    key: PatternStepKey,
+    [firstLine, ...otherLines]: StepLine[],
+  ) => {
+    const gauge = findGauge(key);
+    addLines(key, gauge, [
+      { ...firstLine, text: `${describeGaugeChange(gauge)}${firstLine.text}` },
+      ...otherLines,
+    ]);
+    isInPattern = true;
+  };
+
   return {
     steps,
     findGauge,
     startWith(
       key: PatternStepKey,
       writeStart: (needlesAndYarn: string, gauge: PatternGauge) => string,
+      stitchCount?: number,
     ) {
       const gauge = findGauge(key);
-      addStep(key, gauge, writeStart(describeNeedlesAndYarn(gauge), gauge));
-      hasWorkedRows = false;
+      addLines(key, gauge, [
+        { text: writeStart(describeNeedlesAndYarn(gauge), gauge), stitchCount },
+      ]);
+      isInPattern = false;
+    },
+    workRibbing(
+      key: PatternStepKey,
+      length: string,
+      fabricKey: PatternStepKey,
+    ) {
+      const gauge = findGauge(key);
+      const isSameGaugeAsFabric = gauge.id === findGauge(fabricKey).id;
+      const stitchPattern = isSameGaugeAsFabric
+        ? 'ribbing'
+        : formatStitchPattern(gauge);
+      addLines(key, gauge, [
+        { text: describeWorkingIn(gauge, stitchPattern, length) },
+      ]);
+      isInPattern = false;
     },
     workLength(key: PatternStepKey, length: string) {
       const gauge = findGauge(key);
-      const stitchPattern = formatStitchPattern(gauge);
-      if (currentGauge?.id === gauge.id) {
-        addStep(
-          key,
-          gauge,
-          hasWorkedRows
-            ? `Continue in pattern ${length}.`
-            : `Work ${stitchPattern} ${length}.`,
-        );
-      } else {
-        const changes = currentGauge
-          ? getNeedleAndYarnChanges(currentGauge, gauge)
-          : [];
-        addStep(
-          key,
-          gauge,
-          changes.length > 0
-            ? `Change to ${changes.join(' and ')} and knit ${stitchPattern} ${length}.`
-            : `Knit ${stitchPattern} ${length}.`,
-        );
-      }
-      hasWorkedRows = true;
+      const text =
+        isInPattern && currentGauge?.id === gauge.id
+          ? `Continue in pattern ${length}.`
+          : describeWorkingIn(gauge, formatStitchPattern(gauge), length);
+      addLines(key, gauge, [{ text }]);
+      isInPattern = true;
     },
+    workLines,
     work(key: PatternStepKey, text: string, stitchCount?: number) {
-      const gauge = findGauge(key);
-      addStep(key, gauge, `${describeGaugeChange(gauge)}${text}`, stitchCount);
-      hasWorkedRows = true;
+      workLines(key, [{ text, stitchCount }]);
     },
     addWithoutGauge(key: PatternStepKey, text: string) {
-      steps.push({ key, text });
+      addLines(key, undefined, [{ text }]);
     },
   };
 }

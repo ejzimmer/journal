@@ -60,73 +60,88 @@ describe('writePattern', () => {
   describe('for the example cardigan', () => {
     it('writes the back', () => {
       expect(findSteps(EXAMPLE_INPUTS, 'Back')).toEqual([
-        'With 4.5mm needles and the grey yarn, cast on 128 sts.',
-        'Work stocking stitch for 5cm.',
-        'Continue in pattern for 7cm.',
-        'Work a left-leaning decrease 1 st in from the right edge and a right-leaning decrease 1 st in from the left edge every 5th row 9 times. (110 sts)',
-        'Work a right-leaning increase 1 st in from the right edge and a left-leaning increase 1 st in from the left edge every 10th row 2 times, then every 9th row 2 times. (118 sts)',
-        'Bind off 6 sts at the start of the next 2 rows. (106 sts)',
-        'Bind off 3 sts at the start of the next 2 rows. (100 sts)',
-        'Work a left-leaning decrease 1 st in from the right edge and a right-leaning decrease 1 st in from the left edge every right side row 3 times. (94 sts)',
+        'With 4.5mm needles and the grey yarn, CO 128 sts.',
+        'Work in ribbing for 5cm.',
+        'Work in stocking stitch for 7cm.',
+        'Dec 2 sts every 5th row 9 times. (110 sts)',
+        'Inc 2 sts every 10th row 2 times, then every 9th row 2 times. (118 sts)',
+        'BO 6 sts at the start of the next 2 rows. (106 sts)',
+        'BO 3 sts at the start of the next 2 rows. (100 sts)',
+        'Dec 2 sts every RS row 3 times. (94 sts)',
         'Continue in pattern until the back measures 64cm.',
-        'On each side, short row across the 12 sts on the neck side, then bind off all 24 shoulder sts.',
+        'K24, turn.',
+        '(Short row) P12, turn.',
+        'K12.',
+        'BO 24 sts.',
+        'Join yarn at left edge, P24, turn.',
+        '(Short row) K12, turn.',
+        'P12.',
+        'BO 24 sts.',
         'Leave the 46 back neck sts live for the hood.',
       ]);
     });
 
     describe('writes the fronts', () => {
       const stepsBeforeShaping = [
-        'With 4.5mm needles and the grey yarn, cast on 64 sts.',
-        'Work stocking stitch for 5cm.',
-        'Continue in pattern for 7cm.',
+        'With 4.5mm needles and the grey yarn, CO 64 sts.',
+        'Work in ribbing for 5cm.',
+        'Work in stocking stitch for 7cm.',
       ];
 
       it('shapes the right front with its side on the left edge and its neck on the right edge', () => {
         expect(findSteps(EXAMPLE_INPUTS, 'Right front')).toEqual([
           ...stepsBeforeShaping,
-          'Work a right-leaning decrease 1 st in from the left edge every 5th row 9 times. (55 sts)',
-          'Work a left-leaning increase 1 st in from the left edge every 10th row 2 times, then every 9th row 2 times. (59 sts)',
-          'Bind off 6 sts, then 3 sts at the start of the next 2 wrong side rows. (50 sts)',
-          'Work a right-leaning decrease 1 st in from the left edge every right side row 3 times. (47 sts)',
+          'Dec 1 st every 5th row 9 times. (55 sts)',
+          'Inc 1 st every 10th row 2 times, then every 9th row 2 times. (59 sts)',
+          'BO 6 sts, then 3 sts at the start of the next 2 wrong side rows. (50 sts)',
+          'Dec 1 st every RS row 3 times. (47 sts)',
           'Continue in pattern until the front measures 56cm.',
-          'Bind off 12 sts at the start of the next right side row. (35 sts)',
-          'Work a left-leaning decrease 1 st in from the right edge every row 7 times, then every 2nd row 4 times. (24 sts)',
+          'BO 12 sts at the start of the next right side row. (35 sts)',
+          'Dec 1 st every row 7 times. (28 sts)',
+          'Dec 1 st every RS row 4 times. (24 sts)',
           'Continue in pattern until the front measures 64cm.',
-          'Short row across the 12 sts on the neck side, then bind off all 24 shoulder sts.',
+          'P24, turn.',
+          '(Short row) K12, turn.',
+          'P12.',
+          'BO 24 sts.',
         ]);
       });
 
       it('shapes the left front with its side on the right edge and its neck on the left edge', () => {
         expect(findSteps(EXAMPLE_INPUTS, 'Left front')).toEqual([
           ...stepsBeforeShaping,
-          'Work a left-leaning decrease 1 st in from the right edge every 5th row 9 times. (55 sts)',
-          'Work a right-leaning increase 1 st in from the right edge every 10th row 2 times, then every 9th row 2 times. (59 sts)',
-          'Bind off 6 sts, then 3 sts at the start of the next 2 right side rows. (50 sts)',
-          'Work a left-leaning decrease 1 st in from the right edge every right side row 3 times. (47 sts)',
+          'Dec 1 st every 5th row 9 times. (55 sts)',
+          'Inc 1 st every 10th row 2 times, then every 9th row 2 times. (59 sts)',
+          'BO 6 sts, then 3 sts at the start of the next 2 right side rows. (50 sts)',
+          'Dec 1 st every RS row 3 times. (47 sts)',
           'Continue in pattern until the front measures 56cm.',
-          'Bind off 12 sts at the start of the next wrong side row. (35 sts)',
-          'Work a right-leaning decrease 1 st in from the left edge every row 7 times, then every 2nd row 4 times. (24 sts)',
+          'BO 12 sts at the start of the next wrong side row. (35 sts)',
+          'Dec 1 st every row 7 times. (28 sts)',
+          'Dec 1 st every RS row 4 times. (24 sts)',
           'Continue in pattern until the front measures 64cm.',
-          'Short row across the 12 sts on the neck side, then bind off all 24 shoulder sts.',
+          'K24, turn.',
+          '(Short row) P12, turn.',
+          'K12.',
+          'BO 24 sts.',
         ]);
       });
     });
 
     it('writes the sleeves in the sleeve gauge', () => {
       expect(findSteps(EXAMPLE_INPUTS, 'Sleeves (make 2)')).toEqual([
-        'With 4mm needles, cast on 56 sts.',
-        'Work stocking stitch for 5cm.',
-        'Work a right-leaning increase 1 st in from the right edge and a left-leaning increase 1 st in from the left edge every 11th row 10 times, then every 10th row 3 times. (82 sts)',
-        'Bind off 10 sts at the start of the next 2 rows. (62 sts)',
-        'Work a left-leaning decrease 1 st in from the right edge and a right-leaning decrease 1 st in from the left edge every right side row 17 times. (28 sts)',
-        'Work a left-leaning decrease 1 st in from the right edge and a right-leaning decrease 1 st in from the left edge every 3rd right side row 2 times. (24 sts)',
-        'Bind off the remaining 24 sts.',
+        'With 4mm needles, CO 56 sts.',
+        'Work in ribbing for 5cm.',
+        'Inc 2 sts every 11th row 10 times, then every 10th row 3 times. (82 sts)',
+        'BO 10 sts at the start of the next 2 rows. (62 sts)',
+        'Dec 2 sts every RS row 17 times. (28 sts)',
+        'Dec 2 sts every 3rd RS row 2 times. (24 sts)',
+        'BO the remaining 24 sts.',
       ]);
     });
 
     it('writes the hood', () => {
       expect(findSteps(EXAMPLE_INPUTS, 'Hood')).toEqual([
-        'With the right side facing, using 4.5mm needles and the grey yarn, pick up and knit 36 sts along the right front neck edge, knit across the 46 live back neck sts, then pick up and knit 36 sts along the left front neck edge (118 sts). Place a marker either side of the back sts.',
+        'With the right side facing, using 4.5mm needles and the grey yarn, pick up and knit 36 sts along the right front neck edge, PM, K46, PM, pick up and knit 36 sts along the left front neck edge. (118 sts)',
         'Increase 1 st outside each marker every 2nd row 6 times, then every row 8 times. (146 sts)',
         'Over the 46 centre sts, work 44 pairs of short rows around the back of the head.',
         'Decrease 1 st outside each marker every 2nd row 7 times, then every row 43 times. (46 sts)',
@@ -155,16 +170,16 @@ describe('writePattern', () => {
 
     it('casts on and works the ribbing in it, then changes back', () => {
       expect(findSteps(inputs, 'Back').slice(0, 4)).toEqual([
-        'With 3.5mm needles and the grey yarn, cast on 148 sts in 2x2 ribbing.',
-        'Work 2x2 ribbing for 5cm.',
-        'Change to 4.5mm needles and knit stocking stitch for 10cm.',
-        'Work a left-leaning decrease 1 st in from the right edge and a right-leaning decrease 1 st in from the left edge every 2nd row 19 times. (110 sts)',
+        'With 3.5mm needles and the grey yarn, CO 148 sts in 2x2 ribbing.',
+        'Work in 2x2 ribbing for 5cm.',
+        'Change to 4.5mm needles and work in stocking stitch for 10cm.',
+        'Dec 2 sts every 2nd row 19 times. (110 sts)',
       ]);
     });
 
     it('leaves the other pieces in their own gauges', () => {
       expect(findSteps(inputs, 'Right front')[0]).toBe(
-        'With 4.5mm needles and the grey yarn, cast on 64 sts.',
+        'With 4.5mm needles and the grey yarn, CO 64 sts.',
       );
     });
   });
@@ -177,8 +192,8 @@ describe('writePattern', () => {
       };
 
       expect(findSteps(inputs, 'Back').slice(6, 8)).toEqual([
-        'Change to 4mm needles. Bind off 3 sts at the start of the next 2 rows. (100 sts)',
-        'Change to 4.5mm needles and the grey yarn. Work a left-leaning decrease 1 st in from the right edge and a right-leaning decrease 1 st in from the left edge every right side row 3 times. (94 sts)',
+        'Change to 4mm needles. BO 3 sts at the start of the next 2 rows. (100 sts)',
+        'Change to 4.5mm needles and the grey yarn. Dec 2 sts every RS row 3 times. (94 sts)',
       ]);
     });
   });
@@ -191,7 +206,7 @@ describe('writePattern', () => {
       };
 
       expect(findSteps(inputs, 'Back')[0]).toBe(
-        'With 4.5mm needles, cast on 128 sts.',
+        'With 4.5mm needles, CO 128 sts.',
       );
     });
   });
@@ -204,7 +219,7 @@ describe('writePattern', () => {
 
     it('casts on with just the yarn', () => {
       expect(findSteps(inputs, 'Back')[0]).toBe(
-        'With the grey yarn, cast on 128 sts.',
+        'With the grey yarn, CO 128 sts.',
       );
     });
 
@@ -218,7 +233,7 @@ describe('writePattern', () => {
           ],
         };
 
-        expect(findSteps(unnamedInputs, 'Back')[0]).toBe('Cast on 128 sts.');
+        expect(findSteps(unnamedInputs, 'Back')[0]).toBe('CO 128 sts.');
       });
     });
   });
