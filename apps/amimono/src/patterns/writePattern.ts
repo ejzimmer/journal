@@ -48,14 +48,16 @@ function writeBodyStepsToArmholes(
   if (numbers.waistShaping) {
     writer.work(
       'waistDecreases',
-      `Work ${describeEdgeShaping('decrease', sideEdges)} ${describeShapingRates([numbers.waistShaping.rate])} (${divide(numbers.waistStitches)} sts).`,
+      `Work ${describeEdgeShaping('decrease', sideEdges)} ${describeShapingRates([numbers.waistShaping.rate])}.`,
+      divide(numbers.waistStitches),
     );
   }
 
   if (numbers.bustShaping.length > 0) {
     writer.work(
       'bustShaping',
-      `Work ${describeEdgeShaping('increase', sideEdges)} ${describeShapingRates(numbers.bustShaping)} (${divide(numbers.bustStitches)} sts).`,
+      `Work ${describeEdgeShaping('increase', sideEdges)} ${describeShapingRates(numbers.bustShaping)}.`,
+      divide(numbers.bustStitches),
     );
   } else {
     writer.workLength('bustShaping', `for ${numbers.bustRows} rows`);
@@ -86,16 +88,19 @@ function writeBack(inputs: PatternInputs) {
   writeBodyStepsToArmholes(writer, numbers, BACK);
   writer.work(
     'firstArmholeBindOff',
-    `Bind off ${firstBindOff} sts at the start of the next 2 rows (${afterFirstBindOff} sts).`,
+    `Bind off ${firstBindOff} sts at the start of the next 2 rows.`,
+    afterFirstBindOff,
   );
   writer.work(
     'secondArmholeBindOff',
-    `Bind off ${secondBindOff} sts at the start of the next 2 rows (${afterSecondBindOff} sts).`,
+    `Bind off ${secondBindOff} sts at the start of the next 2 rows.`,
+    afterSecondBindOff,
   );
   if (numbers.armholeDecreaseRows > 0) {
     writer.work(
       'armholeDecreases',
-      `Work ${describeEdgeShaping('decrease', BOTH_EDGES)} every right side row ${formatTimes(numbers.armholeDecreaseRows)} (${afterSecondBindOff - 2 * numbers.armholeDecreaseRows} sts).`,
+      `Work ${describeEdgeShaping('decrease', BOTH_EDGES)} every right side row ${formatTimes(numbers.armholeDecreaseRows)}.`,
+      afterSecondBindOff - 2 * numbers.armholeDecreaseRows,
     );
   }
   writer.workLength(
@@ -165,12 +170,14 @@ function writeFront(
   });
   writer.work(
     'armholeBindOffs',
-    `Bind off ${firstBindOff} sts, then ${secondBindOff} sts at the start of the next 2 ${findRowsStartingAt(sideEdge)} rows (${afterBindOffs} sts).`,
+    `Bind off ${firstBindOff} sts, then ${secondBindOff} sts at the start of the next 2 ${findRowsStartingAt(sideEdge)} rows.`,
+    afterBindOffs,
   );
   if (numbers.armholeDecreaseRows > 0) {
     writer.work(
       'armholeDecreases',
-      `Work ${describeEdgeShaping('decrease', [sideEdge])} every right side row ${formatTimes(numbers.armholeDecreaseRows)} (${afterArmhole} sts).`,
+      `Work ${describeEdgeShaping('decrease', [sideEdge])} every right side row ${formatTimes(numbers.armholeDecreaseRows)}.`,
+      afterArmhole,
     );
   }
   writer.workLength(
@@ -179,7 +186,8 @@ function writeFront(
   );
   writer.work(
     'neckBindOff',
-    `Bind off ${numbers.frontNeckBindOff} sts at the start of the next ${findRowsStartingAt(neckEdge)} row (${afterNeckBindOff} sts).`,
+    `Bind off ${numbers.frontNeckBindOff} sts at the start of the next ${findRowsStartingAt(neckEdge)} row.`,
+    afterNeckBindOff,
   );
   writer.work(
     'neckDecreases',
@@ -188,7 +196,8 @@ function writeFront(
         { interval: 1, count: numbers.frontNeckDecreasesEveryRow },
         { interval: 2, count: numbers.frontNeckDecreasesEverySecondRow },
       ].filter(({ count }) => count > 0),
-    )} (${numbers.shoulderStitches} sts).`,
+    )}.`,
+    numbers.shoulderStitches,
   );
   writer.workLength(
     'knitToShoulders',
@@ -234,25 +243,29 @@ function writeSleeves(
   if (numbers.increases.length > 0) {
     writer.work(
       'increases',
-      `Work ${describeEdgeShaping('increase', BOTH_EDGES)} ${describeShapingRates(numbers.increases)} (${numbers.bicepsStitches} sts).`,
+      `Work ${describeEdgeShaping('increase', BOTH_EDGES)} ${describeShapingRates(numbers.increases)}.`,
+      numbers.bicepsStitches,
     );
   } else {
     writer.workLength('increases', `for ${numbers.increaseRows} rows`);
   }
   writer.work(
     'underarmBindOff',
-    `Bind off ${numbers.underarmBindOff} sts at the start of the next 2 rows (${numbers.capStitches} sts).`,
+    `Bind off ${numbers.underarmBindOff} sts at the start of the next 2 rows.`,
+    numbers.capStitches,
   );
   if (numbers.capDecreasesEveryRightSideRow > 0) {
     writer.work(
       'capDecreases',
-      `Work ${describeEdgeShaping('decrease', BOTH_EDGES)} every right side row ${formatTimes(numbers.capDecreasesEveryRightSideRow)} (${afterRightSideDecreases} sts).`,
+      `Work ${describeEdgeShaping('decrease', BOTH_EDGES)} every right side row ${formatTimes(numbers.capDecreasesEveryRightSideRow)}.`,
+      afterRightSideDecreases,
     );
   }
   if (numbers.capDecreasesEveryThirdRightSideRow > 0) {
     writer.work(
       'slowCapDecreases',
-      `Work ${describeEdgeShaping('decrease', BOTH_EDGES)} every 3rd right side row ${formatTimes(numbers.capDecreasesEveryThirdRightSideRow)} (${numbers.capTopStitches} sts).`,
+      `Work ${describeEdgeShaping('decrease', BOTH_EDGES)} every 3rd right side row ${formatTimes(numbers.capDecreasesEveryThirdRightSideRow)}.`,
+      numbers.capTopStitches,
     );
   }
   writer.work(
@@ -293,7 +306,8 @@ function writeHood(
   if (numbers.increases.length > 0) {
     writer.work(
       'increases',
-      `Increase 1 st outside each marker ${describeShapingRates(numbers.increases)} (${2 * sideStitchesAtBackOfHead + centreStitches} sts).`,
+      `Increase 1 st outside each marker ${describeShapingRates(numbers.increases)}.`,
+      2 * sideStitchesAtBackOfHead + centreStitches,
     );
   } else {
     writer.workLength('increases', `for ${numbers.increaseRows} rows`);
@@ -307,7 +321,8 @@ function writeHood(
   if (numbers.decreases.length > 0) {
     writer.work(
       'decreases',
-      `Decrease 1 st outside each marker ${describeShapingRates(numbers.decreases)} (${centreStitches} sts).`,
+      `Decrease 1 st outside each marker ${describeShapingRates(numbers.decreases)}.`,
+      centreStitches,
     );
   }
   return writer.steps;

@@ -24,8 +24,13 @@ export function createPieceStepWriter(
 
   const findGauge = (key: PatternStepKey) => findStepGauge(inputs, piece, key);
 
-  const addStep = (key: PatternStepKey, gauge: PatternGauge, text: string) => {
-    steps.push({ key, text, gaugeId: gauge.id });
+  const addStep = (
+    key: PatternStepKey,
+    gauge: PatternGauge,
+    text: string,
+    stitchCount?: number,
+  ) => {
+    steps.push({ key, text, gaugeId: gauge.id, stitchCount });
     currentGauge = gauge;
   };
 
@@ -74,9 +79,9 @@ export function createPieceStepWriter(
       }
       hasWorkedRows = true;
     },
-    work(key: PatternStepKey, text: string) {
+    work(key: PatternStepKey, text: string, stitchCount?: number) {
       const gauge = findGauge(key);
-      addStep(key, gauge, `${describeGaugeChange(gauge)}${text}`);
+      addStep(key, gauge, `${describeGaugeChange(gauge)}${text}`, stitchCount);
       hasWorkedRows = true;
     },
     addWithoutGauge(key: PatternStepKey, text: string) {

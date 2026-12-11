@@ -116,6 +116,7 @@ Element.prototype.scrollIntoView = function mock() {};
 globalThis.ResizeObserver = FakeResizeObserver;
 beforeEach(() => {
   FakeResizeObserver.instances = [];
+  localStorage.clear();
 });
 
 // jsdom doesn't implement structuredClone, which fake-indexeddb relies on.

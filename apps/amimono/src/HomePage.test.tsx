@@ -1,4 +1,4 @@
-import { act, screen, within } from '@testing-library/react';
+import { act, cleanup, screen, within } from '@testing-library/react';
 
 import { findCard, renderHomePage } from './homePageTestUtils';
 
@@ -355,6 +355,48 @@ describe('HomePage', () => {
         showPageAgain();
 
         expect(findProjectNamesIn('Portable')).toEqual(['Hat', 'Scarf']);
+      });
+    });
+  });
+
+  describe('opening the page again', () => {
+    describe('after a project was expanded', () => {
+      it('shows the project still expanded', async () => {
+        const { user } = renderHomePage(seed);
+        await user.click(
+          within(findCard('Cardigan')).getByRole('button', {
+            name: 'Expand project',
+          }),
+        );
+
+        cleanup();
+        renderHomePage(seed);
+
+        expect(
+          within(findCard('Cardigan')).getByRole('button', {
+            name: 'Collapse project',
+          }),
+        ).toHaveAttribute('aria-expanded', 'true');
+      });
+    });
+
+    describe('after a project was expanded and collapsed again', () => {
+      it('shows the project collapsed', async () => {
+        const { user } = renderHomePage(seed);
+        const card = within(findCard('Cardigan'));
+        await user.click(card.getByRole('button', { name: 'Expand project' }));
+        await user.click(
+          card.getByRole('button', { name: 'Collapse project' }),
+        );
+
+        cleanup();
+        renderHomePage(seed);
+
+        expect(
+          within(findCard('Cardigan')).getByRole('button', {
+            name: 'Expand project',
+          }),
+        ).toHaveAttribute('aria-expanded', 'false');
       });
     });
   });

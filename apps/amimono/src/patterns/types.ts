@@ -99,6 +99,11 @@ export type PatternStepKey = BodyStepKey | SleeveStepKey | HoodStepKey;
 export type PatternPieceKey =
   'back' | 'rightFront' | 'leftFront' | 'sleeves' | 'hood';
 
+export type PatternStepPosition = {
+  piece: PatternPieceKey;
+  step: PatternStepKey;
+};
+
 // Steps without a chosen gauge use the pattern's first gauge.
 export type StepGaugeIds = Partial<
   Record<PatternPieceKey, Partial<Record<PatternStepKey, string>>>
@@ -123,6 +128,7 @@ export type PatternStep = {
   key: PatternStepKey;
   text: string;
   gaugeId?: string;
+  stitchCount?: number;
 };
 
 export type PatternPiece = {

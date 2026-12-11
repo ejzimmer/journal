@@ -1,12 +1,12 @@
-import { useState } from 'react';
 import { IconButton } from 'shared/controls/IconButton';
 import { ModalDialog } from 'shared/controls/ModalDialog';
 import { ChecklistIcon } from 'shared/icons/Checklist';
 import { createSavedPatternInputs } from '../patterns/createSavedPatternInputs';
 import { writePattern } from '../patterns/writePattern';
-import { PatternPieces } from '../patterns/PatternPieces';
+import { TrackedPatternPieces } from '../patterns/TrackedPatternPieces';
 import { SavedPatternSets } from '../patterns/resolvePatternMeasurements';
 import { CustomPattern } from '../patterns/types';
+import { useStoredFlag } from '../storage/useStoredFlag';
 
 import './WrittenPatternOverlay.css';
 
@@ -19,7 +19,9 @@ export function WrittenPatternOverlay({
   pattern,
   sets,
 }: WrittenPatternOverlayProps) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useStoredFlag(
+    `writtenPattern:${pattern.id}:open`,
+  );
   const inputs = createSavedPatternInputs(pattern, sets);
 
   if (!inputs) return null;
@@ -40,7 +42,10 @@ export function WrittenPatternOverlay({
           className="written-pattern-overlay"
         >
           <h2>{pattern.name}</h2>
-          <PatternPieces pieces={writePattern(inputs)} />
+          <TrackedPatternPieces
+            patternId={pattern.id}
+            pieces={writePattern(inputs)}
+          />
         </ModalDialog>
       )}
     </>

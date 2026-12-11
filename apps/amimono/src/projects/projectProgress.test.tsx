@@ -64,14 +64,11 @@ describe('project notes', () => {
 
     it('saves notes typed in view mode', async () => {
       const { user } = renderHomePage(createSeed('priority'));
-      const expandHat = () =>
-        user.click(
-          within(findCard('Hat')).getByRole('button', {
-            name: 'Expand project',
-          }),
-        );
-
-      await expandHat();
+      await user.click(
+        within(findCard('Hat')).getByRole('button', {
+          name: 'Expand project',
+        }),
+      );
       await user.type(
         within(findCard('Hat')).getByRole('textbox', { name: 'Notes' }),
         'Brim in a contrast colour',
@@ -79,7 +76,6 @@ describe('project notes', () => {
       await user.tab();
       await user.click(screen.getByRole('tab', { name: 'Socks' }));
       await user.click(screen.getByRole('tab', { name: 'Projects' }));
-      await expandHat();
 
       expect(
         within(findCard('Hat')).getByRole('textbox', { name: 'Notes' }),
