@@ -1,11 +1,9 @@
 .range-calendar {
   display: grid;
   gap: 8px;
-  font:
-    600 13px system-ui,
-    sans-serif;
+  font: 600 13px var(--crt-font);
   font-variant-numeric: tabular-nums;
-  color: hsl(219 10% 40%);
+  color: var(--crt-green);
 }
 
 .calendar-month {
@@ -22,16 +20,15 @@
   width: 28px;
   height: 28px;
   padding: 0;
-  border: 0;
-  border-radius: 50%;
-  color: hsl(219 10% 55%);
-  background: var(--button-face);
-  box-shadow: var(--button-raised);
+  border: 1px solid hsl(0 0% 0%);
+  border-radius: 6px;
+  color: var(--crt-green);
+  background: var(--crt-key-face);
+  box-shadow: var(--crt-key-raised);
   cursor: pointer;
 
   &:is(:hover, :focus-visible) {
-    color: hsl(30 100% 42%);
-    background: var(--button-face);
+    background: var(--crt-key-face-hover);
   }
 
   &.previous svg {
@@ -39,7 +36,8 @@
   }
 
   &:focus-visible {
-    outline: 2px solid hsl(205 95% 55%);
+    outline: 1px solid var(--crt-green);
+    outline-offset: 2px;
   }
 }
 
@@ -52,7 +50,7 @@
 .calendar-weekday {
   text-align: center;
   font-size: 11px;
-  color: hsl(219 10% 62%);
+  color: var(--crt-dim);
 }
 
 .calendar-day {
@@ -67,31 +65,25 @@
   cursor: pointer;
 
   &:is(:hover, :focus-visible) {
-    color: hsl(30 100% 42%);
-    background: none;
+    background: var(--highlight-colour);
   }
 
   &:focus-visible {
-    border-radius: 50%;
-    outline: 2px solid hsl(205 95% 55%);
+    outline: 1px solid var(--crt-green);
   }
 
   &.today {
-    text-decoration: underline 2px hsl(30 100% 55% / 0.6);
+    text-decoration: underline 2px var(--crt-dim);
     text-underline-offset: 3px;
   }
 
   &.in-range {
-    background: hsl(30 100% 55% / 0.16);
+    background: var(--highlight-colour);
   }
 
   &:is(.range-start, .range-end) {
-    color: hsl(30 100% 42%);
-    border-radius: 999px;
-    background: hsl(30 50% 92%);
-    box-shadow:
-      inset 1px 1px 3px hsl(30 50% 40% / 0.35),
-      inset -1px -1px 3px hsl(30 90% 97%),
-      inset 0 0 5px 1px hsl(30 100% 58% / 0.6);
+    color: var(--crt-bg);
+    background: var(--crt-green);
+    box-shadow: 0 0 10px var(--crt-glow);
   }
 }

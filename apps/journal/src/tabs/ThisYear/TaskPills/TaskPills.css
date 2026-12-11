@@ -1,17 +1,6 @@
 @scope (.task-pills) {
   :scope {
-    --pill-bg: hsl(216 15% 94%);
-    --pill-shade: hsl(218 10% 79%);
-    --pill-ink: hsl(219 10% 27%);
-    --pill-font: 17px system-ui, sans-serif;
-    --button-face: radial-gradient(
-      circle at 50% 35%,
-      hsl(216 20% 97%),
-      hsl(216 12% 90%) 85%
-    );
-    --button-raised:
-      inset 0 1px 1px hsl(0 0% 100% / 0.8), 0 0 0 1px hsl(0 0% 0% / 0.06),
-      1px 2px 3px hsl(0 0% 0% / 0.12);
+    --pill-font: 18px var(--crt-font);
 
     display: flex;
     flex-direction: column;
@@ -23,88 +12,96 @@
   }
 
   .task-pill {
-    --light-hue: 108;
-    --light-saturation: 95%;
-    --light-lightness: 50%;
-
     width: 100%;
-    margin-block: 3.5px;
+    margin-block: 3px;
 
     .today-task-description {
-      position: relative;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       width: 100%;
       min-width: 260px;
       box-sizing: border-box;
-      padding: 9px 30px 9px 9px;
-      border-radius: 999px;
-      background: var(--pill-bg);
-      box-shadow:
-        inset 3px 3px 5px var(--pill-shade),
-        inset -3px -3px 5px hsl(0 0% 100%);
-
-      &::before {
-        content: '';
-        position: absolute;
-        inset: 5px;
-        border-radius: inherit;
-        pointer-events: none;
-        box-shadow:
-          2px 2px 4px var(--pill-shade),
-          -2px -2px 4px hsl(0 0% 100%);
-      }
-    }
-
-    .today-task-description > .description-button {
-      flex-grow: 1;
-      height: auto;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: none;
-      box-shadow: none;
-      font: var(--pill-font);
-      color: var(--pill-ink);
-      line-height: 1.3;
-      text-align: start;
-      text-shadow: none;
 
       &:focus-visible {
-        outline: none;
+        outline: 1px solid var(--crt-green);
+        outline-offset: 2px;
+        border-radius: 8px;
       }
     }
 
-    .emoji-checkbox {
+    .today-task-description > .description-button,
+    input.subtle {
+      flex-grow: 1;
+      min-width: 0;
+      height: auto;
+      margin: 0;
+      padding: 4px 10px;
+      border: 1px solid hsl(0 0% 0%);
+      border-radius: 4px;
+      background: var(--crt-screen);
+      box-shadow: var(--crt-screen-shadow);
+      font: var(--pill-font);
+      color: var(--crt-green);
+      line-height: 1.3;
+      text-align: start;
+      text-shadow: 0 0 5px var(--crt-glow);
+
+      &:focus-visible {
+        outline: 1px solid var(--crt-green);
+        outline-offset: 2px;
+      }
+    }
+
+    input.subtle {
+      flex: 1;
+      field-sizing: content;
+      caret-color: var(--crt-green);
+    }
+
+    .emoji-checkbox,
+    .combobox .single-value-container {
       position: relative;
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      overflow: hidden;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       padding: 0;
+      border: 1px solid hsl(0 0% 0%);
       border-radius: 50%;
-      font-size: 17px;
+      font-size: 20px;
       text-shadow: none;
-      background: var(--button-face);
-      box-shadow: var(--button-raised);
+      background: var(--crt-key-face);
+      box-shadow: var(--crt-key-raised);
+      transition:
+        translate 0.1s ease,
+        box-shadow 0.1s ease,
+        background 0.2s ease;
+    }
 
-      .glowing-emoji > * {
-        filter: none;
+    .emoji-checkbox {
+      overflow: hidden;
+
+      &:is(:hover, :has(:focus-visible)) {
+        background: var(--crt-key-face-hover);
       }
 
-      .glow {
-        display: none;
+      &:has(:focus-visible) {
+        outline: 1px solid var(--crt-green);
+        outline-offset: 2px;
+      }
+
+      &:active {
+        translate: 0 2px;
+        background: var(--crt-key-pressed-face);
+        box-shadow: var(--crt-key-pressed);
       }
     }
 
     .done-tick {
       background: none;
-      color: hsl(108 70% 94%);
-      filter: drop-shadow(0 0 3px hsl(108 100% 85% / 0.9));
+      color: hsl(150 4% 58%);
 
       svg {
         width: 55%;
@@ -113,102 +110,18 @@
 
     &:is(.status-done, .status-finished) {
       .emoji-checkbox {
-        background: radial-gradient(
-          circle at 50% 78%,
-          hsl(108 90% 66%),
-          hsl(108 81% 40%) 62%,
-          hsl(108 80% 27%)
-        );
-        box-shadow:
-          inset 0 2px 4px hsl(0 0% 0% / 0.3),
-          0 0 0 1px hsl(0 0% 0% / 0.15),
-          0 0 12px hsl(108 90% 50% / 0.55);
+        translate: 0 2px;
+        background: var(--crt-key-pressed-face);
+        box-shadow: var(--crt-key-pressed);
       }
 
       .today-task-description > .description-button {
-        color: hsl(108 90% 60%);
-        text-shadow:
-          0 -0.5px 0.5px hsl(108 60% 18% / 0.55),
-          0 0 0.5px hsl(108 60% 18% / 0.35),
-          0 0 6px hsl(108 95% 50% / 0.6);
+        color: var(--crt-unlit);
+        text-shadow: none;
       }
-    }
-
-    &:is(.status-done, .status-finished) .today-task-description,
-    .today-task-description:is(:focus-visible, :has(:focus-visible)),
-    .today-task-description:has(input.subtle),
-    .add-todo-form:is(:focus-within, .just-created) {
-      outline: none;
-      box-shadow:
-        inset 2px 2px 4px hsl(var(--light-hue) 60% 30% / 0.35),
-        inset -2px -2px 4px hsl(var(--light-hue) 90% 85%),
-        inset 0 0 6px 3px
-          hsl(
-            var(--light-hue) var(--light-saturation) var(--light-lightness) /
-              0.95
-          ),
-        0 0 14px 2px
-          hsl(
-            var(--light-hue) var(--light-saturation) var(--light-lightness) /
-              0.6
-          );
-
-      &::before {
-        box-shadow:
-          0 0 5px 2px
-            hsl(
-              var(--light-hue) var(--light-saturation) var(--light-lightness) /
-                0.75
-            ),
-          2px 2px 4px hsl(var(--light-hue) 30% 55% / 0.4),
-          -2px -2px 4px hsl(0 0% 100%);
-      }
-    }
-
-    &:not(:has(input.subtle, .add-todo-form)):has(
-        .today-task-description:focus-visible,
-        .today-task-description :focus-visible
-      ) {
-      --light-hue: 205;
-      --light-lightness: 55%;
-    }
-
-    &:has(input.subtle, .add-todo-form) {
-      --light-hue: 30;
-      --light-saturation: 100%;
-      --light-lightness: 55%;
-    }
-
-    &:has(.add-todo-form.just-created) {
-      --light-hue: 108;
-      --light-saturation: 95%;
-      --light-lightness: 50%;
-    }
-
-    input.subtle {
-      flex: 1;
-      field-sizing: content;
-      min-width: 0;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      background: none;
-      outline: none;
-      font: var(--pill-font);
-      color: var(--pill-ink);
     }
 
     .combobox .single-value-container {
-      display: grid;
-      place-items: center;
-      width: 36px;
-      height: 36px;
-      border: 0;
-      border-radius: 50%;
-      font-size: 17px;
-      background: var(--button-face);
-      box-shadow: var(--button-raised);
-
       > * {
         grid-area: 1 / 1;
       }
@@ -217,6 +130,8 @@
         width: 100%;
         height: 100%;
         padding: 0;
+        border: 0;
+        background: none;
         text-align: center;
         font: inherit;
       }
@@ -231,23 +146,17 @@
       }
 
       &:has(input:focus) {
-        box-shadow:
-          inset 0 2px 3px hsl(0 0% 100% / 0.95),
-          inset 0 -3px 5px hsl(205 60% 40% / 0.22),
-          0 0 0 2px hsl(205 95% 55%),
-          0 0 10px 1px hsl(205 95% 55% / 0.6),
-          0 3px 6px hsl(205 60% 30% / 0.3);
+        outline: 1px solid var(--crt-green);
+        outline-offset: 2px;
       }
     }
 
     .combobox [popover] {
       margin-top: 8px;
       padding: 6px;
-      border-radius: 16px;
-      background: var(--pill-bg);
-      box-shadow:
-        6px 6px 14px var(--pill-shade),
-        -6px -6px 14px hsl(0 0% 100%);
+      border-radius: 4px;
+      background: var(--crt-bg);
+      box-shadow: var(--crt-popover-shadow);
     }
 
     .combobox ul.options li {
@@ -257,23 +166,16 @@
       height: 40px;
       padding: 0;
       border: 0;
-      border-radius: 50%;
+      border-radius: 4px;
       background: none;
       color: inherit;
       font-size: 17px;
       cursor: pointer;
 
       &.highlighted {
-        background: none;
-        box-shadow:
-          inset 2px 2px 5px var(--pill-shade),
-          inset -2px -2px 5px hsl(0 0% 100%),
-          0 0 0 2px hsl(205 95% 55% / 0.8);
+        background: var(--highlight-colour);
+        outline: 1px solid var(--crt-green);
       }
-    }
-
-    .today-task-description.has-end-control {
-      padding-right: 14px;
     }
 
     .today-task-description.is-away {
@@ -281,7 +183,8 @@
 
       > .description-button {
         font-style: italic;
-        color: hsl(219 10% 50%);
+        color: var(--crt-dim);
+        text-shadow: none;
       }
 
       .glowing-emoji {

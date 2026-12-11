@@ -18,7 +18,7 @@ export function DueDateStatusControl({ task }: DueDateStatusControlProps) {
         onChange={changeStatus}
         name={task.id}
         Option={StatusIcon}
-        className="led-switch"
+        className="status-switch"
       />
     </div>
   );

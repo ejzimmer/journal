@@ -28,7 +28,7 @@ export function ProgressBar({
     >
       {filledSegments > 0 && (
         <button
-          className="done led"
+          className="done"
           aria-label="Undo"
           onClick={onRemove}
           style={

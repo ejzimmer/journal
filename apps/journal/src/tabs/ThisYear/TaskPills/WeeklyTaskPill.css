@@ -3,48 +3,52 @@
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     padding: 0;
-    border: 0;
-    border-radius: 50%;
-    font-size: 17px;
+    border: 1px solid hsl(0 0% 0%);
+    border-radius: 6px;
+    font-size: 20px;
     cursor: pointer;
-    background: var(--button-face);
-    box-shadow: var(--button-raised);
+    background: var(--crt-key-face);
+    box-shadow: var(--crt-key-raised);
+
+    &:is(:hover, :focus-visible) {
+      background: var(--crt-key-face-hover);
+    }
 
     &:focus-visible {
-      outline: none;
+      outline: 1px solid var(--crt-green);
+      outline-offset: 2px;
     }
   }
 
   .menu:popover-open {
     padding: 6px;
-    border-radius: 16px;
-    background: var(--pill-bg);
-    box-shadow:
-      6px 6px 14px var(--pill-shade),
-      -6px -6px 14px hsl(0 0% 100%);
+    border-radius: 4px;
+    background: var(--crt-bg);
+    color: var(--crt-green);
+    box-shadow: var(--crt-popover-shadow);
 
     [role='menuitem'] {
       padding: 8px 12px;
-      border-radius: 10px;
+      border-radius: 2px;
       background: none;
-      color: var(--pill-ink);
+      color: var(--crt-green);
       font: var(--pill-font);
       cursor: pointer;
 
       &:is(:hover, :focus-visible) {
-        background: none;
-        box-shadow:
-          inset 2px 2px 5px var(--pill-shade),
-          inset -2px -2px 5px hsl(0 0% 100%);
+        outline: none;
+        background: var(--highlight-colour);
       }
     }
 
     .add-done-on-date {
+      border: 1px solid var(--crt-rule);
+      background: var(--crt-bg);
       font: var(--pill-font);
-      color: var(--pill-ink);
+      color: var(--crt-green);
     }
   }
 
@@ -53,8 +57,7 @@
   }
 
   .not-due {
-    --meter-hue: 205;
-    --meter-lightness: 58%;
+    --led-colour: var(--led-blue);
   }
 
   .dates-popover {
@@ -64,17 +67,13 @@
     z-index: 1;
     width: max-content;
     margin: 0;
-    padding: 8px 12px;
-    border-radius: 12px;
+    padding: 8px;
+    border: 1px solid var(--crt-rule);
     list-style: none;
-    font:
-      14px system-ui,
-      sans-serif;
-    color: var(--pill-ink);
-    background: var(--pill-bg);
-    box-shadow:
-      6px 6px 14px var(--pill-shade),
-      -6px -6px 14px hsl(0 0% 100%);
+    font: 14px var(--crt-font);
+    color: var(--crt-green);
+    background: var(--crt-bg);
+    box-shadow: 0 8px 24px hsl(0 0% 0% / 0.7);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.4s;

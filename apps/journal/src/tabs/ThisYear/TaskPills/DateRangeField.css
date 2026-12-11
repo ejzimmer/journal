@@ -4,12 +4,15 @@
   align-items: center;
   box-sizing: border-box;
   height: 36px;
-  padding-inline: 14px 6px;
-  border-radius: 999px;
-  background: var(--pill-bg);
-  box-shadow:
-    inset 2px 2px 4px var(--pill-shade),
-    inset -2px -2px 4px hsl(0 0% 100%);
+  padding-inline: 10px 4px;
+  border: 1px solid hsl(0 0% 0%);
+  border-radius: 4px;
+  background: var(--crt-screen);
+  box-shadow: var(--crt-screen-shadow);
+
+  &:focus-within {
+    outline: 1px solid var(--crt-green);
+  }
 
   input {
     margin: 0;
@@ -17,14 +20,15 @@
     border: 0;
     background: none;
     outline: none;
-    font:
-      600 13px system-ui,
-      sans-serif;
+    font: bold 14px var(--crt-font);
     font-variant-numeric: tabular-nums;
-    color: hsl(219 10% 45%);
+    color: var(--crt-green);
+    caret-color: var(--crt-green);
+    text-shadow: 0 0 5px var(--crt-glow);
 
     &::placeholder {
-      color: hsl(219 10% 70%);
+      color: var(--crt-unlit);
+      text-shadow: none;
     }
   }
 }
@@ -36,18 +40,18 @@
   height: 26px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  color: hsl(219 10% 55%);
+  border-radius: 4px;
+  color: var(--crt-dim);
   background: none;
   cursor: pointer;
 
   &:is(:hover, :focus-visible) {
-    color: hsl(30 100% 42%);
+    color: var(--crt-green);
     background: none;
   }
 
   &:focus-visible {
-    outline: 2px solid hsl(205 95% 55%);
+    outline: 1px solid var(--crt-green);
   }
 }
 
@@ -60,9 +64,7 @@
   margin: 0;
   padding: 12px;
   border: 0;
-  border-radius: 20px;
-  background: var(--pill-bg);
-  box-shadow:
-    6px 6px 14px var(--pill-shade),
-    -6px -6px 14px hsl(0 0% 100%);
+  border-radius: 4px;
+  background: var(--crt-bg);
+  box-shadow: var(--crt-popover-shadow);
 }

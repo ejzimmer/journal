@@ -1,48 +1,43 @@
 .due-date-chip {
-  --chip-ink: hsl(219 10% 55%);
+  --chip-ink: var(--crt-dim);
 
   flex-shrink: 0;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: 4px;
+  border: 1px solid;
   font:
-    600 13px system-ui,
-    sans-serif;
+    bold 14px var(--crt-font),
+    monospace;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--chip-ink);
-  background: hsl(216 15% 92%);
-  box-shadow:
-    inset 1px 1px 3px hsl(218 10% 76%),
-    inset -1px -1px 3px hsl(0 0% 100%);
-
-  &:is(.overdue, .due-today, .this-week) {
-    text-shadow:
-      0 -0.5px 0.5px hsl(0 0% 10% / 0.4),
-      0 0 6px color-mix(in hsl, var(--chip-ink) 60%, transparent);
-  }
+  text-shadow: 0 0 5px color-mix(in srgb, var(--chip-ink) 60%, transparent);
 
   &.overdue {
-    --chip-ink: hsl(0 90% 58%);
+    --chip-ink: var(--crt-red);
+  }
+
+  &.this-week {
+    --chip-ink: var(--crt-blue);
   }
 
   &.due-today {
-    --chip-ink: hsl(108 90% 42%);
+    border-color: var(--crt-green);
+    background: var(--crt-green);
+    color: var(--crt-bg);
+    text-shadow: none;
+    box-shadow: 0 0 10px var(--crt-glow);
   }
 
   &.in-progress {
     background-image: linear-gradient(
       90deg,
-      hsl(108 90% 50% / 0.28) var(--trip-progress),
+      hsl(120 60% 40% / 0.35) var(--trip-progress),
       transparent var(--trip-progress)
     );
   }
 
-  &.this-week {
-    --chip-ink: hsl(205 90% 52%);
-  }
-
   &.finished {
-    --chip-ink: hsl(219 10% 70%);
+    --chip-ink: var(--crt-unlit);
     text-shadow: none;
   }
 }

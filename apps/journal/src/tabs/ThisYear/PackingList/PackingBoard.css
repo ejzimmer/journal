@@ -9,22 +9,17 @@
 }
 
 .packing-board:popover-open {
-  --packing-bg: hsl(216 15% 94%);
-  --packing-shade: hsl(218 10% 79%);
-  --packing-ink: hsl(219 10% 27%);
-
   display: grid;
   grid-template-columns: repeat(3, minmax(150px, max-content));
   gap: 18px;
   box-sizing: border-box;
   max-width: calc(100vw - 16px);
   padding: 16px 18px 18px;
-  border-radius: 28px;
-  background: var(--packing-bg);
-  box-shadow:
-    inset 3px 3px 5px var(--packing-shade),
-    inset -3px -3px 5px hsl(0 0% 100%),
-    6px 6px 16px hsl(218 10% 75%);
+  border-radius: 6px;
+  font-family: var(--crt-font);
+  color: var(--crt-green);
+  background: var(--crt-bg);
+  box-shadow: var(--crt-popover-shadow);
   top: anchor(top);
   left: anchor(right);
   translate: 14px -10px;
@@ -54,12 +49,11 @@
   width: 34px;
   height: 34px;
   margin-bottom: 4px;
-  border-radius: 50%;
-  color: hsl(219 10% 58%);
-  background: hsl(216 15% 95%);
-  box-shadow:
-    2px 2px 4px var(--packing-shade),
-    -2px -2px 4px hsl(0 0% 100%);
+  border: 1px solid var(--crt-rule);
+  border-radius: 6px;
+  color: var(--crt-green);
+  background: var(--crt-bg);
+  box-shadow: var(--crt-well-shadow);
 }
 
 .packing-items {
@@ -75,23 +69,18 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 5px 6px 5px 5px;
-  border-radius: 999px;
-  font:
-    15px system-ui,
-    sans-serif;
-  color: var(--packing-ink);
-  background: hsl(216 20% 98%);
-  box-shadow:
-    2px 2px 4px var(--packing-shade),
-    -2px -2px 4px hsl(0 0% 100%);
+  padding: 4px 6px;
+  border: 1px solid hsl(0 0% 0%);
+  border-radius: 4px;
+  font: 15px var(--crt-font);
+  color: var(--crt-green);
+  background: var(--crt-screen);
+  box-shadow: var(--crt-screen-shadow);
+  text-shadow: 0 0 5px var(--crt-glow);
 
   &.is-packed {
-    color: hsl(219 8% 62%);
-    background: hsl(216 12% 91%);
-    box-shadow:
-      inset 2px 2px 4px var(--packing-shade),
-      inset -2px -2px 4px hsl(0 0% 100%);
+    color: var(--crt-unlit);
+    text-shadow: none;
   }
 }
 
@@ -104,14 +93,14 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--crt-rule);
+  border-radius: 4px;
   color: transparent;
-  background: hsl(216 15% 94%);
-  box-shadow:
-    inset 1px 1px 3px var(--packing-shade),
-    inset -1px -1px 3px hsl(0 0% 100%);
+  background: var(--crt-bg);
+  box-shadow: var(--crt-well-shadow);
   cursor: pointer;
 
   input {
@@ -123,11 +112,12 @@
   }
 
   &:has(:focus-visible) {
-    outline: 2px solid hsl(205 95% 55%);
+    outline: 1px solid var(--crt-green);
+    outline-offset: 2px;
   }
 
   &:has(:checked) {
-    color: hsl(219 8% 62%);
+    color: var(--crt-dim);
   }
 }
 
@@ -139,16 +129,16 @@
   height: 26px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  color: hsl(219 10% 58%);
+  border-radius: 4px;
+  color: var(--crt-dim);
   background: none;
   cursor: pointer;
 
   &:hover,
   &:focus-visible {
     outline: none;
-    color: var(--packing-ink);
-    background: hsl(216 15% 94%);
+    color: var(--crt-green);
+    background: var(--highlight-colour);
   }
 }
 
@@ -157,12 +147,12 @@
   flex-direction: row;
   align-items: center;
   gap: 10px;
-  padding: 5px 12px 5px 12px;
-  border-radius: 999px;
-  color: hsl(219 10% 58%);
-  box-shadow:
-    inset 2px 2px 4px var(--packing-shade),
-    inset -2px -2px 4px hsl(0 0% 100%);
+  padding: 4px 10px;
+  border: 1px solid var(--crt-rule);
+  border-radius: 4px;
+  color: var(--crt-dim);
+  background: var(--crt-bg);
+  box-shadow: var(--crt-well-shadow);
 
   input {
     flex: 1;
@@ -173,16 +163,15 @@
     border: 0;
     background: none;
     outline: none;
-    font:
-      15px system-ui,
-      sans-serif;
-    color: var(--packing-ink);
+    font: 15px var(--crt-font);
+    color: var(--crt-green);
+    caret-color: var(--crt-green);
   }
 
   &:focus-within {
+    outline: 1px solid var(--crt-green);
     box-shadow:
-      inset 2px 2px 4px var(--packing-shade),
-      inset -2px -2px 4px hsl(0 0% 100%),
-      0 0 0 2px hsl(205 95% 55%);
+      var(--crt-well-shadow),
+      0 0 8px var(--crt-glow);
   }
 }
