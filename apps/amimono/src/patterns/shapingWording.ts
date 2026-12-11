@@ -31,18 +31,14 @@ export function describeShapingRates(rates: ShapingRate[]) {
 export type Edge = 'right' | 'left';
 type Shaping = 'increase' | 'decrease';
 
-const LEANS: Record<Shaping, Record<Edge, string>> = {
-  decrease: { right: 'left-leaning', left: 'right-leaning' },
-  increase: { right: 'right-leaning', left: 'left-leaning' },
+const SHAPING_ABBREVIATIONS: Record<Shaping, string> = {
+  decrease: 'Dec',
+  increase: 'Inc',
 };
 
 export const BOTH_EDGES: Edge[] = ['right', 'left'];
 
 export function describeEdgeShaping(shaping: Shaping, edges: Edge[]) {
-  return edges
-    .map(
-      (edge) =>
-        `a ${LEANS[shaping][edge]} ${shaping} 1 st in from the ${edge} edge`,
-    )
-    .join(' and ');
+  const stitches = edges.length === 1 ? 'st' : 'sts';
+  return `${SHAPING_ABBREVIATIONS[shaping]} ${edges.length} ${stitches}`;
 }

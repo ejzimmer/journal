@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import { Drawer } from 'shared/drawer/Drawer';
 import { SubtaskProgress } from 'shared/projects/SubtaskProgress';
 
 import './ProjectCard.css';
 import { ProjectDrawer } from '../details/ProjectDrawer';
+import { useStoredFlag } from '../storage/useStoredFlag';
 import { countProjectSubtasks } from './countProjectSubtasks';
 import { createCardStyle } from './createCardStyle';
 import { isProjectFinished } from './isProjectFinished';
@@ -17,7 +17,9 @@ type ProjectCardProps = {
 };
 
 export function ProjectCard({ project, listKey, onMove }: ProjectCardProps) {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useStoredFlag(
+    `projectCard:${project.id}:expanded`,
+  );
 
   const isDimmed = isProjectFinished(project) && !isExpanded;
 

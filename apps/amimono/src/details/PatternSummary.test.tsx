@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { cleanup, screen, within } from '@testing-library/react';
 import { UserEvent } from '@testing-library/user-event';
 
 import { findCard, renderHomePage } from '../homePageTestUtils';
@@ -56,6 +56,33 @@ const seed = {
 async function openEditForm(user: UserEvent) {
   await user.click(
     within(findCard('Jumper')).getByRole('button', { name: 'Edit project' }),
+  );
+}
+
+const linkedSeed = {
+  ...seed,
+  projects: {
+    jumper: {
+      ...seed.projects.jumper,
+      pattern: { customPatternId: 'hooded', name: 'Hooded pullover' },
+    },
+  },
+};
+
+async function openWrittenPattern(user: UserEvent) {
+  await user.click(
+    within(findCard('Jumper')).getByRole('button', { name: 'Expand project' }),
+  );
+  await user.click(
+    screen.getByRole('button', { name: 'Show written pattern' }),
+  );
+  return within(screen.getByRole('dialog'));
+}
+
+function findCurrentStep(overlay: ReturnType<typeof within>) {
+  const steps = overlay.getAllByRole('listitem');
+  return steps.findIndex(
+    (step: HTMLElement) => step.getAttribute('aria-current') === 'step',
   );
 }
 
@@ -120,6 +147,108 @@ describe('a project linked to a saved custom pattern', () => {
       expect(
         within(findCard('Jumper')).getByText('Hooded pullover').tagName,
       ).toBe('SPAN');
+    });
+  });
+});
+
+describe('the written pattern overlay', () => {
+  describe('when opened for the first time', () => {
+    it('marks the first step as the current one', async () => {
+      const { user } = renderHomePage(linkedSeed);
+
+      const overlay = await openWrittenPattern(user);
+
+      expect(findCurrentStep(overlay)).toBe(0);
+    });
+  });
+
+  describe('moving through the steps', () => {
+    it('moves to the next step with the down arrow', async () => {
+      const { user } = renderHomePage(linkedSeed);
+      const overlay = await openWrittenPattern(user);
+
+      await user.keyboard('{ArrowDown}{ArrowDown}');
+
+      expect(findCurrentStep(overlay)).toBe(2);
+    });
+
+    it('moves to the previous step with the up arrow', async () => {
+      const { user } = renderHomePage(linkedSeed);
+      const overlay = await openWrittenPattern(user);
+      await user.keyboard('{ArrowDown}{ArrowDown}');
+
+      await user.keyboard('{ArrowUp}');
+
+      expect(findCurrentStep(overlay)).toBe(1);
+    });
+
+    it('moves from the last step of a piece to the first step of the next', async () => {
+      const { user } = renderHomePage(linkedSeed);
+      const overlay = await openWrittenPattern(user);
+      const backStepCount = within(
+        overlay.getByRole('region', { name: 'Back' }),
+      ).getAllByRole('listitem').length;
+      await user.click(overlay.getAllByRole('listitem')[backStepCount - 1]);
+
+      await user.keyboard('{ArrowDown}');
+
+      expect(
+        within(
+          overlay.getByRole('region', { name: 'Right front' }),
+        ).getAllByRole('listitem')[0],
+      ).toHaveAttribute('aria-current', 'step');
+    });
+
+    it('makes a clicked step the current one', async () => {
+      const { user } = renderHomePage(linkedSeed);
+      const overlay = await openWrittenPattern(user);
+
+      await user.click(overlay.getAllByRole('listitem')[4]);
+
+      expect(findCurrentStep(overlay)).toBe(4);
+    });
+  });
+
+  describe('when the page is opened again', () => {
+    describe('after the pattern was left open', () => {
+      it('shows the pattern open at the current step', async () => {
+        const { user } = renderHomePage(linkedSeed);
+        await openWrittenPattern(user);
+        await user.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}');
+
+        cleanup();
+        renderHomePage(linkedSeed);
+
+        expect(findCurrentStep(within(screen.getByRole('dialog')))).toBe(3);
+      });
+    });
+
+    describe('after the pattern was closed', () => {
+      it('shows the pattern closed', async () => {
+        const { user } = renderHomePage(linkedSeed);
+        const overlay = await openWrittenPattern(user);
+        await user.click(overlay.getByRole('button', { name: 'close modal' }));
+
+        cleanup();
+        renderHomePage(linkedSeed);
+
+        expect(screen.queryByRole('dialog')).toBeNull();
+      });
+
+      it('reopens the pattern at the current step', async () => {
+        const { user } = renderHomePage(linkedSeed);
+        const overlay = await openWrittenPattern(user);
+        await user.keyboard('{ArrowDown}');
+        await user.click(overlay.getByRole('button', { name: 'close modal' }));
+
+        cleanup();
+        renderHomePage(linkedSeed);
+        await user.click(
+          screen.getByRole('button', { name: 'Show written pattern' }),
+        );
+
+        expect(findCurrentStep(within(screen.getByRole('dialog')))).toBe(1);
+      });
     });
   });
 });

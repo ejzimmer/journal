@@ -313,10 +313,10 @@ describe('PatternsTab', () => {
         await openPatterns(user);
 
         expect(getFirstStep('Back')).toHaveTextContent(
-          'With 4.5mm needles and the grey yarn, cast on 128 sts.',
+          'With 4.5mm needles and the grey yarn, CO 128 sts.',
         );
         expect(getFirstStep('Sleeves (make 2)')).toHaveTextContent(
-          'With 4mm needles, cast on 56 sts in moss stitch.',
+          'With 4mm needles, CO 56 sts in moss stitch.',
         );
         expect(getFirstStep('Hood')).toHaveTextContent(
           'pick up and knit 36 sts along the right front neck edge',
@@ -330,7 +330,7 @@ describe('PatternsTab', () => {
 
           await replaceMeasurement(user, 'Hips', '125');
 
-          expect(getFirstStep('Back')).toHaveTextContent('cast on 136 sts');
+          expect(getFirstStep('Back')).toHaveTextContent('CO 136 sts');
         });
       });
     });
@@ -367,7 +367,7 @@ describe('PatternsTab', () => {
           );
 
           expect(getFirstStep('Back')).toHaveTextContent(
-            'With 4mm needles, cast on 140 sts in moss stitch.',
+            'With 4mm needles, CO 140 sts in moss stitch.',
           );
         });
 
