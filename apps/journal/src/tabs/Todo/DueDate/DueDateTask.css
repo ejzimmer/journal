@@ -1,84 +1,82 @@
-.todo-task-list.calendar ol:first-child {
-  display: grid;
-  grid-template-columns: max-content minmax(0, max-content) min-content;
+.todo-task-list.calendar {
+  --light-hue: 205;
 
-  & > li {
-    display: grid;
-    grid-template-columns: subgrid;
-    grid-column: 1/-1;
-    gap: 12px;
-    margin-block-end: 8px;
-    align-items: center;
-    font-size: 18px;
+  li.status-paused {
+    --light-hue: 30;
 
-    &.status-paused .description .task-screen {
+    .task-text {
       font-style: italic;
     }
+  }
 
-    &.status-finished .description .task-screen {
-      color: var(--crt-unlit);
-      text-shadow: none;
+  li.status-finished {
+    --light-hue: 108;
+
+    .task-text {
+      color: var(--pill-ink-muted);
     }
   }
 
   .due-date {
-    --date-colour: var(--crt-blue);
-    border: 1px solid;
-    font-weight: bold;
-    font-size: 0.8em;
-    padding: 4px;
-    color: var(--date-colour);
-    text-shadow: 0 0 5px color-mix(in srgb, var(--date-colour) 60%, transparent);
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: var(--pill-corner);
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--pill-ink-muted);
+
+    &:is(.overdue, .due-today, .this-week) {
+      text-shadow: var(--pill-lit-text);
+    }
 
     &.overdue {
-      --date-colour: var(--crt-red);
+      color: hsl(0 90% 58%);
     }
+
     &.due-today {
-      border-color: var(--crt-green);
-      background: var(--crt-green);
-      color: var(--crt-bg);
-      text-shadow: none;
-      box-shadow: 0 0 10px var(--crt-glow);
+      color: hsl(108 90% 42%);
     }
+
     &.this-week {
-      --date-colour: var(--crt-green);
+      color: hsl(197 100% 55%);
     }
   }
 
   li.status-finished .due-date {
-    border-color: currentColor;
-    background: none;
-    color: var(--crt-unlit);
+    color: var(--pill-shade);
     text-shadow: none;
-    box-shadow: none;
   }
 
-  .description {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  [role='radiogroup'].switch.status-switch {
+    isolation: isolate;
+    border-radius: var(--pill-corner);
 
-  .switch {
-    --led-colour: var(--led-blue);
-    font-size: 0.6em;
-
-    &:has(input[value='paused']:checked) {
-      --led-colour: var(--led-orange);
+    &:focus-within {
+      outline: none;
     }
-
-    &:has(input[value='finished']:checked) {
-      --led-colour: var(--led-green);
-    }
-    border-radius: 100px;
-    color: var(--body-colour-mid);
 
     label {
-      padding-block: 4px;
-      padding-block-start: 6px;
+      padding-block: 6px 4px;
+      border: 0;
+      color: var(--pill-ink-muted);
 
       &:first-of-type {
         padding-inline-start: 12px;
+      }
+
+      &:has(input:not(:checked)) {
+        box-shadow: none;
+      }
+
+      &:has(input:checked) {
+        color: hsl(var(--light-hue) 90% 45%);
+        filter: drop-shadow(0 0 3px hsl(var(--light-hue) 100% 55% / 0.8));
+      }
+
+      &:has(:focus-visible) {
+        outline: var(--focus-ring);
       }
 
       &:has(:checked):hover svg {
@@ -86,57 +84,45 @@
       }
 
       &:hover:not(:has(:checked)) {
-        color: var(--body-colour);
+        color: var(--pill-ink);
       }
     }
 
-    label:last-of-type {
-      svg {
-        stroke-width: 4;
-      }
+    label:last-of-type svg {
+      stroke-width: 4;
     }
 
     svg {
       overflow: visible;
     }
-  }
-}
 
-.todo-task-list.calendar .status-cycle-button {
-  --led-colour: var(--led-blue);
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: 1px solid var(--led-edge);
-  border-radius: 50%;
-  color: white;
-  cursor: pointer;
-
-  &.status-paused {
-    --led-colour: var(--led-orange);
-  }
-
-  &.status-finished {
-    --led-colour: var(--led-green);
-  }
-
-  svg {
-    filter: drop-shadow(0 0 3px var(--led-edge));
-  }
-}
-
-.todo-task-list.calendar .due-date-status {
-  @media (width > 600px) {
-    .status-cycle-button {
-      display: none;
+    .indicator {
+      transition-property: left, box-shadow, background;
     }
   }
 
-  @media (width <= 600px) {
-    .led-switch {
-      display: none;
+  .status-cycle-button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    color: hsl(var(--light-hue) 90% 45%);
+    cursor: pointer;
+  }
+
+  .due-date-status {
+    @media (width > 600px) {
+      .status-cycle-button {
+        display: none;
+      }
+    }
+
+    @media (width <= 600px) {
+      .status-switch {
+        display: none;
+      }
     }
   }
 }

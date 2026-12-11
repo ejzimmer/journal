@@ -6,48 +6,26 @@
 
   .today-task-description.add-todo-form {
     flex-direction: row;
-    padding-inline-end: 9px;
-    transition: box-shadow 0.3s ease-out;
   }
 
   [role='radiogroup'].todo-type-switch {
+    --led-colour: var(--led-orange);
     flex-shrink: 0;
-    padding: 3px;
-    border: 0;
-    border-radius: 999px;
-    background: var(--pill-bg);
-    box-shadow:
-      inset 2px 2px 4px var(--pill-shade),
-      inset -2px -2px 4px hsl(0 0% 100%);
-
-    &:focus-within {
-      outline: none;
-    }
 
     label {
       padding: 6px 10px;
       border: 0;
-      border-radius: 999px;
-      font:
-        15px system-ui,
-        sans-serif;
-      color: hsl(219 10% 40%);
-      box-shadow: none;
+      font-size: 15px;
     }
 
     label:has(input:checked) {
       font-weight: 600;
-      color: hsl(30 100% 42%);
-      background: var(--button-face);
-      box-shadow: var(--button-raised);
+      color: hsl(30 100% 12%);
+      text-shadow: none;
     }
 
     label:has(input:focus-visible) {
-      outline: 2px solid hsl(205 95% 55%);
-    }
-
-    .indicator {
-      display: none;
+      outline: var(--crt-focus-ring);
     }
   }
 
@@ -56,16 +34,26 @@
     min-width: 0;
     height: 36px;
     margin: 0;
-    padding: 0 14px;
-    border: 0;
-    border-radius: 999px;
-    background: var(--pill-bg);
-    box-shadow:
-      inset 2px 2px 4px var(--pill-shade),
-      inset -2px -2px 4px hsl(0 0% 100%);
+    padding: 0 10px;
     outline: none;
-    font: var(--pill-font);
-    color: var(--pill-ink);
+    font-size: var(--pill-font-size);
+    transition:
+      background 0.3s ease-out,
+      color 0.3s ease-out;
+
+    &:focus {
+      outline: var(--crt-focus-ring);
+      box-shadow:
+        var(--crt-screen-shadow),
+        0 0 8px var(--crt-glow);
+    }
+  }
+
+  .add-todo-form.just-created .add-todo-description {
+    background: var(--crt-green);
+    color: var(--crt-bg);
+    text-shadow: none;
+    box-shadow: 0 0 10px var(--crt-glow);
   }
 
   .add-todo-description {
@@ -74,7 +62,7 @@
 
   .add-todo-frequency {
     flex: none;
-    width: calc(4ch + 28px);
+    width: calc(4ch + 22px);
     text-align: end;
   }
 
@@ -82,19 +70,9 @@
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     padding: 0;
-    border: 0;
-    border-radius: 50%;
-    color: hsl(108 70% 35%);
-    background: var(--button-face);
-    box-shadow: var(--button-raised);
-    cursor: pointer;
-
-    &:focus-visible {
-      outline: 2px solid hsl(205 95% 55%);
-      outline-offset: 2px;
-    }
+    border-radius: var(--crt-key-corner);
   }
 }

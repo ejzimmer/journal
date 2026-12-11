@@ -23,7 +23,7 @@ export function CheckableTask({
         onChange={onToggle}
         useTickForDone
       />
-      <div className="task-screen">{description}</div>
+      <div className="task-text">{description}</div>
     </div>
   );
 }

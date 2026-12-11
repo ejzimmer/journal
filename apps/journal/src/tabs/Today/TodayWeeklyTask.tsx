@@ -24,7 +24,7 @@ export function TodayWeeklyTask({ task }: TodayWeeklyTaskProps) {
           onAdd={addDone}
         />
       </div>
-      <div className="task-screen">{task.description}</div>
+      <div className="task-text">{task.description}</div>
       <ProgressIndicator
         completed={task.completed}
         frequency={task.frequency}

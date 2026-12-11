@@ -1,53 +1,25 @@
 .led-arrow-switch {
-  --switch-hue: 205;
-  --switch-lightness: 58%;
+  --switch-hue: 195;
+  --switch-border-width: 1px;
+  --led-colour: hsl(var(--switch-hue) 100% 50%);
 
-  color: hsl(219 10% 62%);
-  background: hsl(216 15% 91%);
-  box-shadow:
-    inset 2px 2px 4px hsl(218 10% 76%),
-    inset -2px -2px 4px hsl(0 0% 100%);
+  color: var(--crt-dim);
 
   &::before {
-    background: hsl(216 20% 97%);
-    box-shadow: 0 0 0 1px hsl(0 0% 0% / 0.07);
+    background: var(--crt-key-face);
+    box-shadow: 0 1px 0 hsl(0 0% 0% / 0.7);
+  }
+
+  &:focus-visible {
+    outline: var(--crt-focus-ring);
+    outline-offset: 2px;
   }
 
   &:disabled {
-    color: hsl(219 10% 82%);
-    background: hsl(216 15% 92%);
-    box-shadow:
-      inset 1px 1px 3px hsl(218 10% 80%),
-      inset -1px -1px 3px hsl(0 0% 100%);
+    color: var(--crt-unlit);
 
     &::before {
-      background: hsl(216 12% 90%);
-      box-shadow: 0 0 0 1px hsl(0 0% 0% / 0.06);
-    }
-  }
-
-  &[aria-checked='true'] {
-    color: hsl(var(--switch-hue) 95% var(--switch-lightness));
-    background: hsl(var(--switch-hue) 45% 92%);
-    box-shadow:
-      inset 2px 2px 4px hsl(var(--switch-hue) 60% 30% / 0.35),
-      inset -2px -2px 4px hsl(var(--switch-hue) 90% 88%),
-      inset 0 0 6px 3px
-        hsl(var(--switch-hue) 100% var(--switch-lightness) / 0.95),
-      0 0 14px 2px hsl(var(--switch-hue) 100% var(--switch-lightness) / 0.65);
-
-    &::before {
-      box-shadow:
-        0 0 0 1px hsl(var(--switch-hue) 60% 40% / 0.3),
-        0 0 5px 1px hsl(var(--switch-hue) 100% var(--switch-lightness) / 0.7);
-    }
-
-    svg {
-      filter: drop-shadow(0 -0.5px 0.5px hsl(var(--switch-hue) 60% 18% / 0.55))
-        drop-shadow(0 0 0.5px hsl(var(--switch-hue) 60% 18% / 0.35))
-        drop-shadow(
-          0 0 4px hsl(var(--switch-hue) 100% var(--switch-lightness) / 0.8)
-        );
+      background: var(--crt-key-pressed-face);
     }
   }
 }

@@ -1,7 +1,3 @@
-body:has(.this-year) {
-  background: hsl(216 15% 94%);
-}
-
 .this-year {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -14,7 +10,7 @@ body:has(.this-year) {
   flex-wrap: wrap;
   justify-content: center;
   align-items: start;
-  gap: 0 48px;
+  gap: 0 40px;
 }
 
 .task-pill-column {

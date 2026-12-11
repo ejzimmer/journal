@@ -4,12 +4,11 @@
   align-items: center;
   box-sizing: border-box;
   height: 36px;
-  padding-inline: 14px 6px;
-  border-radius: 999px;
-  background: var(--pill-bg);
-  box-shadow:
-    inset 2px 2px 4px var(--pill-shade),
-    inset -2px -2px 4px hsl(0 0% 100%);
+  padding-inline: 10px 4px;
+
+  &:focus-within {
+    outline: var(--crt-focus-ring);
+  }
 
   input {
     margin: 0;
@@ -17,14 +16,13 @@
     border: 0;
     background: none;
     outline: none;
-    font:
-      600 13px system-ui,
-      sans-serif;
+    font-size: 14px;
+    font-weight: bold;
     font-variant-numeric: tabular-nums;
-    color: hsl(219 10% 45%);
 
     &::placeholder {
-      color: hsl(219 10% 70%);
+      color: var(--crt-unlit);
+      text-shadow: none;
     }
   }
 }
@@ -36,18 +34,18 @@
   height: 26px;
   padding: 0;
   border: 0;
-  border-radius: 50%;
-  color: hsl(219 10% 55%);
+  border-radius: var(--crt-corner);
+  color: var(--crt-dim);
   background: none;
   cursor: pointer;
 
   &:is(:hover, :focus-visible) {
-    color: hsl(30 100% 42%);
+    color: var(--crt-green);
     background: none;
   }
 
   &:focus-visible {
-    outline: 2px solid hsl(205 95% 55%);
+    outline: var(--crt-focus-ring);
   }
 }
 
@@ -59,10 +57,4 @@
   translate: 6px 10px;
   margin: 0;
   padding: 12px;
-  border: 0;
-  border-radius: 20px;
-  background: var(--pill-bg);
-  box-shadow:
-    6px 6px 14px var(--pill-shade),
-    -6px -6px 14px hsl(0 0% 100%);
 }

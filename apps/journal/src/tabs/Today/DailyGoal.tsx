@@ -17,7 +17,7 @@ export function DailyGoal(props: DailyGoalProps) {
 
   return (
     <li
-      className={`today-task item today-slot status-${task.status} ${typeClass}`}
+      className={`today-pill today-task item today-slot status-${task.status} ${typeClass}`}
     >
       <CheckableTask
         category={category}

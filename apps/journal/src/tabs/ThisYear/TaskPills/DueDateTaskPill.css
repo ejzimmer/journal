@@ -1,4 +1,5 @@
 .today-task-description.due-date-task-pill.is-paused > .description-button {
   font-style: italic;
-  color: hsl(219 10% 50%);
+  color: var(--crt-dim);
+  text-shadow: none;
 }

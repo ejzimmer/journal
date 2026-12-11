@@ -18,7 +18,7 @@ export function StatusCycleButton({
   return (
     <button
       type="button"
-      className={`status-cycle-button led status-${status}`}
+      className={`status-cycle-button status-${status}`}
       aria-label={`Status: ${status}`}
       onClick={() => onChange(getNextStatus(status))}
     >

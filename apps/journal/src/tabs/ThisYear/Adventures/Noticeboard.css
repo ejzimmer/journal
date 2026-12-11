@@ -1,5 +1,13 @@
 .noticeboard {
+  --body-colour: hsl(0 0% 20%);
+  --body-colour-mid: hsl(0 0% 50%);
+  --border-colour: hsl(214 32% 82%);
+  --error-colour: hsl(10, 89%, 41%);
+
   display: flex;
+  color-scheme: light;
+  color: var(--body-colour);
+  font-family: var(--body-font);
   flex-direction: column;
   width: 100%;
   max-width: 1200px;

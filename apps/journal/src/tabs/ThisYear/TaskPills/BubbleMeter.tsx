@@ -31,7 +31,7 @@ export function BubbleMeter({
     >
       {filledSegments > 0 && (
         <button
-          className="bubble-meter-fill"
+          className="bubble-meter-fill led"
           aria-label="Undo"
           onClick={onRemove}
           style={{ width: `${(filledSegments / segmentCount) * 100}%` }}
@@ -47,7 +47,7 @@ export function BubbleMeter({
       {Array.from({ length: extraCount }, (_, index) => (
         <span
           key={index}
-          className="bubble-meter-extra"
+          className="bubble-meter-extra led"
           style={{ '--index': index } as CSSProperties}
         />
       ))}

@@ -103,7 +103,7 @@ export function AddTodoForm() {
             value={type}
             onChange={setType}
             name="todo-type"
-            className="todo-type-switch"
+            className="todo-type-switch led-switch"
           />
           <Combobox
             ariaLabel="Category"

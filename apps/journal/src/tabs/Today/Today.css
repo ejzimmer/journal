@@ -40,35 +40,31 @@
   flex-direction: row;
   align-items: center;
   gap: 8px;
+  padding: 7px;
 
   .symptom-trigger {
+    display: flex;
+    align-items: center;
     justify-content: start;
-    min-width: 40px;
+    min-width: 36px;
     max-width: 100%;
     min-height: 36px;
-    color: var(--crt-green);
-
-    &:focus-visible {
-      outline: 1px solid var(--crt-green);
-      outline-offset: 2px;
-    }
+    box-sizing: border-box;
+    padding: 4px 8px;
+    color: var(--pill-ink-muted);
   }
 
   .symptom-list[popover] {
     left: anchor(left);
-    translate: 0 6px;
+    translate: 0 8px;
     position-try-fallbacks:
       flip-block,
       flip-inline,
       flip-block flip-inline;
-    border: 1px solid var(--crt-dim);
-    border-radius: 4px;
-    background: var(--crt-bg);
-    box-shadow: 0 0 16px hsl(120 100% 50% / 0.15);
   }
 
   .symptom-row ~ .symptom-row {
-    border-top-color: var(--crt-rule);
+    border-top-color: var(--pill-shade);
   }
 
   .symptom-level:not(:hover, [aria-selected='true']) {
@@ -76,76 +72,68 @@
   }
 
   .symptom-level[aria-selected='true'] {
-    background: var(--highlight-colour);
+    border-radius: 50%;
   }
 
   .symptom-trigger:focus-visible + .symptom-list .symptom-level[data-active] {
-    outline-color: var(--crt-green);
+    outline: var(--focus-ring);
   }
 
-  .emoji-checkbox {
-    filter: none;
-
-    &:not(.done) svg {
-      opacity: 0.35;
-      filter: grayscale(60%);
-    }
+  .emoji-checkbox:not(.done) svg {
+    opacity: 0.35;
+    filter: grayscale(60%);
   }
 
   &.powering-off {
     pointer-events: none;
-    animation: crt-power-on 0.45s ease-in reverse forwards;
+    animation: fade-away 0.45s ease-in forwards;
   }
 
   input {
     box-sizing: content-box;
     width: calc(4ch + 6px);
-    border-radius: 4px;
     padding: 8px;
     font-size: 16px;
+    text-align: center;
+  }
+}
+
+@keyframes fade-away {
+  to {
+    opacity: 0;
+    scale: 0.9;
   }
 }
 
 .today-tab .today-slots {
   margin-block: 0 16px;
-  border: 1px solid var(--crt-green);
-  border-radius: 6px;
-  padding: 8px;
+  padding: 10px;
+  border-radius: 30px;
 
   .today-slot.empty {
-    height: 38px;
-    margin-block: 2px;
-    margin-inline-start: 48px;
-    border: 1px dashed var(--crt-rule);
-    border-radius: 4px;
+    height: 54px;
+    box-sizing: border-box;
+    margin-block: 3.5px;
+    border: 2px dashed var(--pill-shade);
+    border-radius: var(--pill-corner);
   }
 }
 
-.today-tab .today-task:not(.today-slot) .today-task-description > .task-screen {
-  flex-grow: 1;
-}
-
 .today-tab .category-label {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 38px;
-  height: 38px;
-  font-size: 20px;
-
   @media (width <= 600px) {
     display: none;
   }
 }
 
-.today-tab .todo-task-list.calendar ol:first-child .description {
-  gap: 4px;
+.today-tab .todo-task-list.calendar .description {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  gap: 14px;
 }
 
-.today-tab .weekly .done-today > .task-screen {
-  color: var(--crt-unlit);
-  text-shadow: none;
+.today-tab .weekly .done-today > .task-text {
+  color: var(--pill-ink-muted);
 }
 
 .today-tab .weekly-add-done {
@@ -153,5 +141,11 @@
 
   @media (width <= 600px) {
     display: none;
+  }
+}
+
+.today-tab :is(.weekly, .calendar) .today-pill {
+  @media (width <= 600px) {
+    padding-inline-start: 20px;
   }
 }

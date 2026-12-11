@@ -12,6 +12,7 @@ import { EveryDayTaskList } from './TaskPills/EveryDayTaskList';
 import { OnceTaskList } from './TaskPills/OnceTaskList';
 import { WeeklyTaskList } from './TaskPills/WeeklyTaskList';
 
+import './crt.css';
 import './ThisYear.css';
 
 export function ThisYear() {

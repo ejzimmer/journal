@@ -7,7 +7,7 @@ import { YesterdayHealth } from './YesterdayHealth';
 import { DailyGoals } from './DailyGoals';
 import { useTodayItems } from './useTodayItems';
 
-import './crt.css';
+import './pills.css';
 import '../Todo/Today/TodayTask.css';
 import '../Todo/ThisWeek/ThisWeekTask.css';
 import '../Todo/DueDate/DueDateTask.css';
@@ -32,7 +32,7 @@ export function Today() {
               {daily.map((task) => (
                 <li
                   key={task.id}
-                  className={`today-task item status-${task.status} type-${task.type}`}
+                  className={`today-pill today-task item status-${task.status} type-${task.type}`}
                 >
                   <TodayDailyTask task={task} />
                 </li>
@@ -46,7 +46,7 @@ export function Today() {
               {weekly.map((task) => (
                 <li
                   key={task.id}
-                  className={`item ${task.completed?.some(isToday) ? 'done-today' : ''}`}
+                  className={`today-pill item ${task.completed?.some(isToday) ? 'done-today' : ''}`}
                 >
                   <TodayWeeklyTask task={task} />
                 </li>
@@ -58,7 +58,10 @@ export function Today() {
           <div className="todo-task-list calendar">
             <ol>
               {calendar.map((task) => (
-                <li key={task.id} className={`status-${task.status}`}>
+                <li
+                  key={task.id}
+                  className={`today-pill status-${task.status}`}
+                >
                   <TodayDueDateTask task={task} />
                 </li>
               ))}
