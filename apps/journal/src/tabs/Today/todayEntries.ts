@@ -1,3 +1,4 @@
+import { isAfterToday } from 'shared/dates';
 import {
   CALENDAR_KEY,
   CalendarTask,
@@ -19,8 +20,10 @@ export type TodoLists = {
   calendar?: Record<string, CalendarTask>;
 };
 
+// The add form saves due-date tasks without a status until one is set.
 export const isCalendarTaskForToday = (task: CalendarTask) =>
-  task.status === 'ready';
+  task.status === 'ready' ||
+  (task.status === undefined && !isAfterToday(task.dueDate));
 
 const createEntries = (listId: string, tasks: { id: string }[]) =>
   tasks.map(({ id }) => ({ id, listId }));
