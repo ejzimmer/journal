@@ -28,20 +28,19 @@
     color: var(--pill-ink-muted);
 
     &:is(.overdue, .due-today, .this-week) {
-      color: hsl(var(--light-hue) 90% 45%);
       text-shadow: var(--pill-lit-text);
     }
 
     &.overdue {
-      --light-hue: 0;
+      color: hsl(0 90% 58%);
     }
 
     &.due-today {
-      --light-hue: 108;
+      color: hsl(108 90% 42%);
     }
 
     &.this-week {
-      --light-hue: 205;
+      color: hsl(197 100% 55%);
     }
   }
 
