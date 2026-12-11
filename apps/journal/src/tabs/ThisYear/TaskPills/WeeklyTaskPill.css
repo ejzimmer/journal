@@ -6,49 +6,20 @@
     width: 38px;
     height: 38px;
     padding: 0;
-    border: 1px solid hsl(0 0% 0%);
-    border-radius: 6px;
+    border-radius: var(--crt-key-corner);
     font-size: 20px;
-    cursor: pointer;
-    background: var(--crt-key-face);
-    box-shadow: var(--crt-key-raised);
-
-    &:is(:hover, :focus-visible) {
-      background: var(--crt-key-face-hover);
-    }
-
-    &:focus-visible {
-      outline: 1px solid var(--crt-green);
-      outline-offset: 2px;
-    }
   }
 
   .menu:popover-open {
     padding: 6px;
-    border-radius: 4px;
-    background: var(--crt-bg);
-    color: var(--crt-green);
-    box-shadow: var(--crt-popover-shadow);
 
     [role='menuitem'] {
       padding: 8px 12px;
-      border-radius: 2px;
-      background: none;
-      color: var(--crt-green);
-      font: var(--pill-font);
-      cursor: pointer;
-
-      &:is(:hover, :focus-visible) {
-        outline: none;
-        background: var(--highlight-colour);
-      }
+      font-size: var(--pill-font-size);
     }
 
     .add-done-on-date {
-      border: 1px solid var(--crt-rule);
-      background: var(--crt-bg);
-      font: var(--pill-font);
-      color: var(--crt-green);
+      font-size: var(--pill-font-size);
     }
   }
 
@@ -68,12 +39,8 @@
     width: max-content;
     margin: 0;
     padding: 8px;
-    border: 1px solid var(--crt-rule);
     list-style: none;
-    font: 14px var(--crt-font);
-    color: var(--crt-green);
-    background: var(--crt-bg);
-    box-shadow: 0 8px 24px hsl(0 0% 0% / 0.7);
+    font-size: 14px;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.4s;

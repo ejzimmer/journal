@@ -1,15 +1,25 @@
 body:has(.today) {
-  background: hsl(216 15% 94%);
-}
-
-.today {
   --pill-bg: hsl(216 15% 94%);
   --pill-shade: hsl(218 10% 79%);
+  --pill-highlight: hsl(0 0% 100%);
   --pill-ink: hsl(219 10% 27%);
+  --pill-ink-muted: hsl(219 10% 55%);
+  --pill-corner: 999px;
+  --pill-popover-corner: 16px;
+  --pill-item-corner: 10px;
+  --pill-inset:
+    inset 3px 3px 5px var(--pill-shade),
+    inset -3px -3px 5px var(--pill-highlight);
   --pill-recessed:
-    inset 2px 2px 4px var(--pill-shade), inset -2px -2px 4px hsl(0 0% 100%);
+    inset 2px 2px 4px var(--pill-shade),
+    inset -2px -2px 4px var(--pill-highlight);
+  --pill-raised:
+    2px 2px 4px var(--pill-shade), -2px -2px 4px var(--pill-highlight);
   --pill-popover-shadow:
-    6px 6px 14px var(--pill-shade), -6px -6px 14px hsl(0 0% 100%);
+    6px 6px 14px var(--pill-shade), -6px -6px 14px var(--pill-highlight);
+  --pill-lit-text:
+    0 -0.5px 0.5px hsl(0 0% 10% / 0.4),
+    0 0 6px color-mix(in hsl, currentColor 60%, transparent);
   --button-face: radial-gradient(
     circle at 50% 35%,
     hsl(216 20% 97%),
@@ -20,12 +30,14 @@ body:has(.today) {
     1px 2px 3px hsl(0 0% 0% / 0.12);
   --focus-ring: 2px solid hsl(205 95% 55%);
 
+  background: var(--pill-bg);
+}
+
+.today {
   display: grid;
   gap: 40px;
   padding-block-start: 20px;
-  font:
-    17px system-ui,
-    sans-serif;
+  font-size: 17px;
   color: var(--pill-ink);
 
   @media (width <= 880px) {
@@ -43,6 +55,68 @@ body:has(.today) {
   }
 }
 
+:where(.today) :where(button, input) {
+  font: inherit;
+  color: inherit;
+}
+
+:where(.today) :is(button, input, .emoji-checkbox, [role='combobox']) {
+  &:focus-visible,
+  &:has(:focus-visible) {
+    outline: var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+:where(.today) .today-pill,
+:where(.today) .yesterday-health,
+:where(.today) .today-slots {
+  border-radius: var(--pill-corner);
+  background: var(--pill-bg);
+  box-shadow: var(--pill-inset);
+}
+
+:where(.today) .category-button,
+:where(.today) .emoji-checkbox,
+:where(.today) .category-label,
+:where(.today) .symptom-trigger {
+  border: 0;
+  border-radius: var(--pill-corner);
+  background: var(--button-face);
+  box-shadow: var(--button-raised);
+}
+
+:where(.today) .today-panel input,
+:where(.today) .progress-count,
+:where(.today) [role='radiogroup'].switch.status-switch,
+:where(.today) .due-date,
+:where(.today) .symptom-level[aria-selected='true'],
+:where(.today) .menu [role='menuitem']:is(:hover, :focus-visible) {
+  border: 0;
+  background: var(--pill-bg);
+  box-shadow: var(--pill-recessed);
+}
+
+:where(.today) .menu:popover-open,
+:where(.today) .symptom-list[popover],
+:where(.today) .dates-popover {
+  border: 0;
+  border-radius: var(--pill-popover-corner);
+  background: var(--pill-bg);
+  box-shadow: var(--pill-popover-shadow);
+}
+
+:where(.today) [role='radiogroup'].switch.status-switch .indicator,
+:where(.today) .status-cycle-button,
+:where(.today) .progress-bar .done {
+  --light-lit: hsl(var(--light-hue) 100% var(--light-lightness, 55%));
+  border-radius: var(--pill-corner);
+  background: hsl(var(--light-hue) 45% 93%);
+  box-shadow:
+    inset 0 0 6px 3px color-mix(in hsl, var(--light-lit) 95%, transparent),
+    0 0 10px 1px color-mix(in hsl, var(--light-lit) 55%, transparent);
+}
+
 .today-pill {
   position: relative;
   display: flex;
@@ -52,11 +126,6 @@ body:has(.today) {
   box-sizing: border-box;
   margin-block: 3.5px;
   padding: 9px 14px 9px 9px;
-  border-radius: 999px;
-  background: var(--pill-bg);
-  box-shadow:
-    inset 3px 3px 5px var(--pill-shade),
-    inset -3px -3px 5px hsl(0 0% 100%);
 
   &::before {
     content: '';
@@ -64,9 +133,7 @@ body:has(.today) {
     inset: 5px;
     border-radius: inherit;
     pointer-events: none;
-    box-shadow:
-      2px 2px 4px var(--pill-shade),
-      -2px -2px 4px hsl(0 0% 100%);
+    box-shadow: var(--pill-raised);
   }
 }
 
@@ -75,7 +142,7 @@ body:has(.today) {
   line-height: 1.3;
 }
 
-.today button.category-button,
+.today .category-button,
 .today .emoji-checkbox,
 .today .category-label {
   position: relative;
@@ -85,28 +152,14 @@ body:has(.today) {
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 0;
-  border-radius: 50%;
   font-size: 17px;
   text-shadow: none;
-  background: var(--button-face);
-  box-shadow: var(--button-raised);
-}
-
-.today button.category-button,
-.today .emoji-checkbox {
-  cursor: pointer;
-
-  &:focus-visible,
-  &:has(:focus-visible) {
-    outline: var(--focus-ring);
-    outline-offset: 2px;
-  }
 }
 
 .today .emoji-checkbox {
   overflow: hidden;
   filter: none;
+  cursor: pointer;
 
   .done-tick {
     background: none;
@@ -134,36 +187,20 @@ body:has(.today) {
 
 .today-panel {
   input {
-    border: 0;
-    border-radius: 999px;
-    background: var(--pill-bg);
-    box-shadow: var(--pill-recessed);
-    font: inherit;
-    color: var(--pill-ink);
-
-    &:focus-visible {
-      outline: var(--focus-ring);
-    }
+    border-radius: var(--pill-corner);
   }
 
   .menu:popover-open {
     padding: 6px;
-    border-radius: 16px;
-    background: var(--pill-bg);
-    box-shadow: var(--pill-popover-shadow);
 
     [role='menuitem'] {
       padding: 8px 12px;
-      border-radius: 10px;
+      border-radius: var(--pill-item-corner);
       background: none;
-      color: var(--pill-ink);
-      font: inherit;
       cursor: pointer;
 
       &:is(:hover, :focus-visible) {
         outline: none;
-        background: none;
-        box-shadow: var(--pill-recessed);
       }
     }
 

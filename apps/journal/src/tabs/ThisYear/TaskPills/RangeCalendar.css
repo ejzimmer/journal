@@ -1,9 +1,9 @@
 .range-calendar {
   display: grid;
   gap: 8px;
-  font: 600 13px var(--crt-font);
+  font-size: 13px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  color: var(--crt-green);
 }
 
 .calendar-month {
@@ -20,24 +20,10 @@
   width: 28px;
   height: 28px;
   padding: 0;
-  border: 1px solid hsl(0 0% 0%);
-  border-radius: 6px;
-  color: var(--crt-green);
-  background: var(--crt-key-face);
-  box-shadow: var(--crt-key-raised);
-  cursor: pointer;
-
-  &:is(:hover, :focus-visible) {
-    background: var(--crt-key-face-hover);
-  }
+  border-radius: var(--crt-key-corner);
 
   &.previous svg {
     scale: -1 1;
-  }
-
-  &:focus-visible {
-    outline: 1px solid var(--crt-green);
-    outline-offset: 2px;
   }
 }
 
@@ -69,7 +55,7 @@
   }
 
   &:focus-visible {
-    outline: 1px solid var(--crt-green);
+    outline: var(--crt-focus-ring);
   }
 
   &.today {

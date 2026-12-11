@@ -3,7 +3,6 @@
   width: min(100%, 760px);
   max-width: none;
   margin-block-start: 8px;
-  font-family: var(--crt-font);
 
   .today-task-description.add-todo-form {
     flex-direction: row;
@@ -16,7 +15,7 @@
     label {
       padding: 6px 10px;
       border: 0;
-      font: 15px var(--crt-font);
+      font-size: 15px;
     }
 
     label:has(input:checked) {
@@ -26,7 +25,7 @@
     }
 
     label:has(input:focus-visible) {
-      outline: 1px solid var(--crt-green);
+      outline: var(--crt-focus-ring);
     }
   }
 
@@ -36,21 +35,14 @@
     height: 36px;
     margin: 0;
     padding: 0 10px;
-    border: 1px solid hsl(0 0% 0%);
-    border-radius: 4px;
-    background: var(--crt-screen);
-    box-shadow: var(--crt-screen-shadow);
     outline: none;
-    font: var(--pill-font);
-    color: var(--crt-green);
-    caret-color: var(--crt-green);
-    text-shadow: 0 0 5px var(--crt-glow);
+    font-size: var(--pill-font-size);
     transition:
       background 0.3s ease-out,
       color 0.3s ease-out;
 
     &:focus {
-      outline: 1px solid var(--crt-green);
+      outline: var(--crt-focus-ring);
       box-shadow:
         var(--crt-screen-shadow),
         0 0 8px var(--crt-glow);
@@ -81,26 +73,6 @@
     width: 38px;
     height: 38px;
     padding: 0;
-    border: 1px solid hsl(0 0% 0%);
-    border-radius: 6px;
-    color: var(--crt-green);
-    background: var(--crt-key-face);
-    box-shadow: var(--crt-key-raised);
-    cursor: pointer;
-
-    &:is(:hover, :focus-visible) {
-      background: var(--crt-key-face-hover);
-    }
-
-    &:focus-visible {
-      outline: 1px solid var(--crt-green);
-      outline-offset: 2px;
-    }
-
-    &:active {
-      translate: 0 2px;
-      background: var(--crt-key-pressed-face);
-      box-shadow: var(--crt-key-pressed);
-    }
+    border-radius: var(--crt-key-corner);
   }
 }

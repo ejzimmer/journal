@@ -9,11 +9,8 @@
   &.status-done,
   &.status-finished {
     .today-task-description > :last-child {
-      color: hsl(108 90% 60%);
-      text-shadow:
-        0 -0.5px 0.5px hsl(108 60% 18% / 0.55),
-        0 0 0.5px hsl(108 60% 18% / 0.35),
-        0 0 6px hsl(108 95% 50% / 0.6);
+      color: hsl(108 90% 45%);
+      text-shadow: var(--pill-lit-text);
     }
   }
 

@@ -13,56 +13,46 @@
     --light-hue: 108;
 
     .task-text {
-      color: hsl(219 10% 60%);
+      color: var(--pill-ink-muted);
     }
   }
 
   .due-date {
-    --chip-ink: hsl(219 10% 55%);
     flex-shrink: 0;
     padding: 4px 10px;
-    border-radius: 999px;
-    font:
-      600 13px system-ui,
-      sans-serif;
+    border-radius: var(--pill-corner);
+    font-size: 13px;
+    font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    color: var(--chip-ink);
-    background: hsl(216 15% 92%);
-    box-shadow:
-      inset 1px 1px 3px hsl(218 10% 76%),
-      inset -1px -1px 3px hsl(0 0% 100%);
+    color: var(--pill-ink-muted);
 
     &:is(.overdue, .due-today, .this-week) {
-      text-shadow:
-        0 -0.5px 0.5px hsl(0 0% 10% / 0.4),
-        0 0 6px color-mix(in hsl, var(--chip-ink) 60%, transparent);
+      color: hsl(var(--light-hue) 90% 45%);
+      text-shadow: var(--pill-lit-text);
     }
 
     &.overdue {
-      --chip-ink: hsl(0 90% 58%);
+      --light-hue: 0;
     }
 
     &.due-today {
-      --chip-ink: hsl(108 90% 42%);
+      --light-hue: 108;
     }
 
     &.this-week {
-      --chip-ink: hsl(205 90% 52%);
+      --light-hue: 205;
     }
   }
 
   li.status-finished .due-date {
-    --chip-ink: hsl(219 10% 70%);
+    color: var(--pill-shade);
     text-shadow: none;
   }
 
   [role='radiogroup'].switch.status-switch {
     isolation: isolate;
-    border: 0;
-    border-radius: 999px;
-    background: var(--pill-bg);
-    box-shadow: var(--pill-recessed);
+    border-radius: var(--pill-corner);
 
     &:focus-within {
       outline: none;
@@ -71,7 +61,7 @@
     label {
       padding-block: 6px 4px;
       border: 0;
-      color: hsl(219 10% 58%);
+      color: var(--pill-ink-muted);
 
       &:first-of-type {
         padding-inline-start: 12px;
@@ -82,7 +72,7 @@
       }
 
       &:has(input:checked) {
-        color: hsl(var(--light-hue) 95% 45%);
+        color: hsl(var(--light-hue) 90% 45%);
         filter: drop-shadow(0 0 3px hsl(var(--light-hue) 100% 55% / 0.8));
       }
 
@@ -108,11 +98,6 @@
     }
 
     .indicator {
-      border-radius: 999px;
-      background: hsl(var(--light-hue) 45% 94%);
-      box-shadow:
-        inset 0 0 5px 2px hsl(var(--light-hue) 100% 55% / 0.9),
-        0 0 8px hsl(var(--light-hue) 100% 55% / 0.5);
       transition-property: left, box-shadow, background;
     }
   }
@@ -124,18 +109,8 @@
     height: 32px;
     padding: 0;
     border: 0;
-    border-radius: 50%;
-    color: hsl(var(--light-hue) 95% 45%);
-    background: hsl(var(--light-hue) 45% 94%);
-    box-shadow:
-      inset 0 0 5px 2px hsl(var(--light-hue) 100% 55% / 0.9),
-      0 0 8px hsl(var(--light-hue) 100% 55% / 0.5);
+    color: hsl(var(--light-hue) 90% 45%);
     cursor: pointer;
-
-    &:focus-visible {
-      outline: var(--focus-ring);
-      outline-offset: 2px;
-    }
   }
 
   .due-date-status {

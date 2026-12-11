@@ -8,11 +8,7 @@
   width: 34px;
   height: 34px;
   padding: 0;
-  border: 1px solid var(--crt-rule);
-  border-radius: 6px;
-  color: var(--crt-green);
-  background: var(--crt-bg);
-  box-shadow: var(--crt-well-shadow);
+  border-radius: var(--crt-key-corner);
   cursor: pointer;
   transition:
     background 0.2s ease,
@@ -21,18 +17,12 @@
     translate 0.1s ease;
 
   &:focus-visible {
-    outline: 1px solid var(--crt-green);
+    outline: var(--crt-focus-ring);
     outline-offset: 2px;
   }
 
   &[aria-pressed='true'] {
     --led-press: inset 0 2px 3px var(--led-edge);
     translate: 0 1px;
-    border-color: var(--led-edge);
-    color: white;
-
-    svg {
-      filter: drop-shadow(0 0 3px var(--led-edge));
-    }
   }
 }

@@ -10,9 +10,6 @@
   flex-direction: column;
   gap: 4px;
   padding: 6px;
-  border-radius: 4px;
-  background: var(--crt-bg);
-  box-shadow: var(--crt-popover-shadow);
   top: anchor(bottom);
   left: anchor(left);
   translate: -10px 8px;
@@ -24,20 +21,10 @@
     height: auto;
     padding: 6px 12px 6px 6px;
     border: 0;
-    border-radius: 2px;
-    background: none;
     box-shadow: none;
-    font: 15px var(--crt-font);
-    color: var(--crt-green);
+    font-size: 15px;
     text-align: start;
     white-space: nowrap;
-    cursor: pointer;
-
-    &:hover,
-    &:focus-visible {
-      outline: none;
-      background: var(--highlight-colour);
-    }
   }
 
   .trip-icon {
@@ -45,18 +32,16 @@
     place-items: center;
     width: 26px;
     height: 26px;
-    border: 1px solid hsl(0 0% 0%);
     border-radius: 50%;
     font-size: 13px;
-    background: var(--crt-key-face);
-    box-shadow: var(--crt-key-raised);
   }
 
   .trip-date {
     margin-inline-start: auto;
     padding: 1px 4px;
     border: 1px solid;
-    font: bold 12px var(--crt-font);
+    font-size: 12px;
+    font-weight: bold;
     color: var(--crt-dim);
   }
 }

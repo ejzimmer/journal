@@ -11,7 +11,6 @@
   justify-content: center;
   align-items: start;
   gap: 0 40px;
-  font-family: var(--crt-font);
 }
 
 .task-pill-column {

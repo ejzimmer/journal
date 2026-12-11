@@ -4,9 +4,6 @@
   --led-colour: hsl(var(--switch-hue) 100% 50%);
 
   color: var(--crt-dim);
-  border-color: var(--crt-rule);
-  background: var(--crt-bg);
-  box-shadow: var(--crt-well-shadow);
 
   &::before {
     background: var(--crt-key-face);
@@ -14,7 +11,7 @@
   }
 
   &:focus-visible {
-    outline: 1px solid var(--crt-green);
+    outline: var(--crt-focus-ring);
     outline-offset: 2px;
   }
 
@@ -23,15 +20,6 @@
 
     &::before {
       background: var(--crt-key-pressed-face);
-    }
-  }
-
-  &[aria-checked='true'] {
-    border-color: var(--led-edge);
-    color: white;
-
-    svg {
-      filter: drop-shadow(0 0 3px var(--led-edge));
     }
   }
 }

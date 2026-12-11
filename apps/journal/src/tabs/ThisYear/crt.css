@@ -9,23 +9,22 @@ body:has(.this-year) {
   --crt-red: hsl(10 90% 60%);
   --crt-blue: hsl(195 90% 65%);
   --crt-font: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --crt-edge: 1px solid hsl(0 0% 0%);
+  --crt-corner: 4px;
+  --crt-key-corner: 6px;
+  --crt-text-glow: 0 0 5px var(--crt-glow);
+  --crt-focus-ring: 1px solid var(--crt-green);
 
-  --crt-screen:
-    repeating-linear-gradient(hsl(0 0% 0% / 0.22) 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse at 50% 40%, hsl(150 30% 10%), hsl(150 35% 4%) 90%);
   --crt-screen-shadow:
     inset 0 0 12px hsl(0 0% 0% / 0.8), 0 0 0 1px hsl(150 4% 18%);
   --crt-well-shadow: inset 0 2px 3px hsl(0 0% 0% / 0.8);
   --crt-key-face: linear-gradient(hsl(150 4% 24%), hsl(150 4% 15%));
-  --crt-key-face-hover: linear-gradient(hsl(150 4% 28%), hsl(150 4% 18%));
   --crt-key-raised:
     inset 0 1px 0 hsl(0 0% 100% / 0.12), 0 2px 0 hsl(0 0% 0% / 0.7),
     0 3px 6px hsl(0 0% 0% / 0.4);
   --crt-key-pressed-face: linear-gradient(hsl(150 4% 11%), hsl(150 4% 18%));
   --crt-key-pressed:
     inset 0 3px 5px hsl(0 0% 0% / 0.85), inset 0 -1px 0 hsl(0 0% 100% / 0.06);
-  --crt-popover-shadow:
-    0 0 0 1px var(--crt-rule), 0 8px 24px hsl(0 0% 0% / 0.7);
 
   --body-colour: var(--crt-green);
   --body-colour-mid: var(--crt-dim);
@@ -53,6 +52,104 @@ body:has(.this-year) {
   --led-green: hsl(115 100% 50%);
   --led-blue: hsl(195 100% 50%);
   --led-orange: hsl(34 100% 50%);
+  font-family: var(--crt-font);
+}
+
+:where(.this-year) :where(button, input) {
+  font-family: inherit;
+  color: inherit;
+}
+
+:where(.this-year) .task-pill .description-button,
+:where(.this-year) .task-pill input.subtle,
+:where(.this-year) .add-todo-input,
+:where(.this-year) .date-range-field,
+:where(.this-year) .packing-item {
+  border: var(--crt-edge);
+  border-radius: var(--crt-corner);
+  background:
+    repeating-linear-gradient(hsl(0 0% 0% / 0.22) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% 40%, hsl(150 30% 10%), hsl(150 35% 4%) 90%);
+  box-shadow: var(--crt-screen-shadow);
+  text-shadow: var(--crt-text-glow);
+}
+
+:where(.this-year) .task-pill .emoji-checkbox,
+:where(.this-year) .task-pill .combobox .single-value-container,
+:where(.this-year) .weekly-task-pill .weekly-add-done,
+:where(.this-year) .add-todo-submit,
+:where(.this-year) .calendar-month-button,
+:where(.this-year) .trip-icon {
+  border: var(--crt-edge);
+  background: var(--crt-key-face);
+  box-shadow: var(--crt-key-raised);
+  transition:
+    translate 0.1s ease,
+    box-shadow 0.1s ease,
+    background 0.2s ease;
+}
+
+:where(.this-year) .task-pill .emoji-checkbox,
+:where(.this-year) .weekly-task-pill .weekly-add-done,
+:where(.this-year) .add-todo-submit,
+:where(.this-year) .calendar-month-button {
+  cursor: pointer;
+
+  &:is(:hover, :focus-visible, :has(:focus-visible)) {
+    background: linear-gradient(hsl(150 4% 28%), hsl(150 4% 18%));
+  }
+
+  &:is(:focus-visible, :has(:focus-visible)) {
+    outline: var(--crt-focus-ring);
+    outline-offset: 2px;
+  }
+
+  &:active {
+    translate: 0 2px;
+    background: var(--crt-key-pressed-face);
+    box-shadow: var(--crt-key-pressed);
+  }
+}
+
+:where(.this-year) .latch-button,
+:where(.this-year) .led-arrow-switch,
+:where(.this-year) [role='radiogroup'].switch.led-switch,
+:where(.this-year) .bubble-meter,
+:where(.this-year) .bike-grid,
+:where(.this-year) .packing-column-icon,
+:where(.this-year) .packing-checkbox,
+:where(.this-year) .add-packing-item,
+:where(.this-year) .weekly-task-pill .add-done-on-date {
+  border: 1px solid var(--crt-rule);
+  background: var(--crt-bg);
+  box-shadow: var(--crt-well-shadow);
+}
+
+:where(.this-year) .task-pill .combobox [popover],
+:where(.this-year) .weekly-task-pill .menu:popover-open,
+:where(.this-year) .weekly-task-pill .dates-popover,
+:where(.this-year) .date-range-popover[popover],
+:where(.this-year) .new-packing-list-menu:popover-open,
+:where(.this-year) .packing-board:popover-open {
+  border: 0;
+  border-radius: var(--crt-corner);
+  background: var(--crt-bg);
+  box-shadow:
+    0 0 0 1px var(--crt-rule),
+    0 8px 24px hsl(0 0% 0% / 0.7);
+}
+
+:where(.this-year) .weekly-task-pill .menu [role='menuitem'],
+:where(.this-year) .new-packing-list-menu [role='menuitem'],
+:where(.this-year) .packing-move-button {
+  border-radius: var(--crt-corner);
+  background: none;
+  cursor: pointer;
+
+  &:is(:hover, :focus-visible) {
+    outline: none;
+    background: var(--highlight-colour);
+  }
 }
 
 .led,
@@ -77,16 +174,23 @@ body:has(.this-year) {
     0 0 16px color-mix(in srgb, var(--led-lit) 60%, transparent);
 }
 
+.latch-button[aria-pressed='true'],
+.led-arrow-switch[aria-checked='true'] {
+  border-color: var(--led-edge);
+  color: white;
+
+  svg {
+    filter: drop-shadow(0 0 3px var(--led-edge));
+  }
+}
+
 [role='radiogroup'].switch.led-switch {
   --led-colour: var(--led-blue);
   isolation: isolate;
-  border-color: var(--crt-rule);
   border-radius: 999px;
-  background: var(--crt-bg);
-  box-shadow: var(--crt-well-shadow);
 
   &:focus-within {
-    outline-color: var(--crt-green);
+    outline: var(--crt-focus-ring);
   }
 
   label:not(:last-of-type) {

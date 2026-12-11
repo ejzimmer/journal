@@ -4,9 +4,8 @@
   flex-shrink: 0;
   padding: 4px;
   border: 1px solid;
-  font:
-    bold 14px var(--crt-font),
-    monospace;
+  font-size: 14px;
+  font-weight: bold;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--chip-ink);

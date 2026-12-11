@@ -41,11 +41,6 @@
   align-items: center;
   gap: 8px;
   padding: 7px;
-  border-radius: 999px;
-  background: var(--pill-bg);
-  box-shadow:
-    inset 3px 3px 5px var(--pill-shade),
-    inset -3px -3px 5px hsl(0 0% 100%);
 
   .symptom-trigger {
     display: flex;
@@ -56,15 +51,7 @@
     min-height: 36px;
     box-sizing: border-box;
     padding: 4px 8px;
-    border-radius: 999px;
-    color: hsl(219 10% 55%);
-    background: var(--button-face);
-    box-shadow: var(--button-raised);
-
-    &:focus-visible {
-      outline: var(--focus-ring);
-      outline-offset: 2px;
-    }
+    color: var(--pill-ink-muted);
   }
 
   .symptom-list[popover] {
@@ -74,10 +61,6 @@
       flip-block,
       flip-inline,
       flip-block flip-inline;
-    border: 0;
-    border-radius: 16px;
-    background: var(--pill-bg);
-    box-shadow: var(--pill-popover-shadow);
   }
 
   .symptom-row ~ .symptom-row {
@@ -90,7 +73,6 @@
 
   .symptom-level[aria-selected='true'] {
     border-radius: 50%;
-    box-shadow: var(--pill-recessed);
   }
 
   .symptom-trigger:focus-visible + .symptom-list .symptom-level[data-active] {
@@ -127,17 +109,13 @@
   margin-block: 0 16px;
   padding: 10px;
   border-radius: 30px;
-  background: hsl(216 15% 92%);
-  box-shadow:
-    inset 3px 3px 6px var(--pill-shade),
-    inset -3px -3px 6px hsl(0 0% 100%);
 
   .today-slot.empty {
     height: 54px;
     box-sizing: border-box;
     margin-block: 3.5px;
-    border: 2px dashed hsl(218 10% 82%);
-    border-radius: 999px;
+    border: 2px dashed var(--pill-shade);
+    border-radius: var(--pill-corner);
   }
 }
 
@@ -155,7 +133,7 @@
 }
 
 .today-tab .weekly .done-today > .task-text {
-  color: hsl(219 10% 55%);
+  color: var(--pill-ink-muted);
 }
 
 .today-tab .weekly-add-done {

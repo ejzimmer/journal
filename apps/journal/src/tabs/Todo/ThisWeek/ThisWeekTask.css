@@ -9,17 +9,17 @@
     margin-inline-start: 0.2em;
     font-size: 0.8em;
     font-weight: bold;
-    color: hsl(var(--meter-hue) 90% 42%);
+    color: hsl(var(--light-hue) 90% 42%);
   }
 
   .indicators {
-    --meter-hue: 108;
-    --meter-lightness: 52%;
+    --light-hue: 108;
+    --light-lightness: 52%;
     position: relative;
 
     &:has(.not-due) {
-      --meter-hue: 205;
-      --meter-lightness: 58%;
+      --light-hue: 205;
+      --light-lightness: 58%;
     }
 
     .progress-bar {
@@ -28,17 +28,16 @@
       display: flex;
       width: 130px;
       height: 30px;
-      border-radius: 999px;
+      border-radius: var(--pill-corner);
       background-color: hsl(216 25% 97% / 0.6);
       background-image: repeating-linear-gradient(
         to right,
         transparent 0 calc(var(--segment) - 1px),
-        hsl(218 10% 80% / 0.8) calc(var(--segment) - 1px) var(--segment)
+        var(--pill-shade) calc(var(--segment) - 1px) var(--segment)
       );
       box-shadow:
-        inset 0 0 6px 3px hsl(216 15% 82%),
-        inset 0 0 0 1px hsl(216 12% 78% / 0.8),
-        0 1px 2px hsl(218 10% 70% / 0.4);
+        inset 0 0 6px 3px var(--pill-shade),
+        0 1px 2px var(--pill-shade);
 
       @media (width <= 600px) {
         width: 100px;
@@ -49,11 +48,8 @@
         position: absolute;
         inset: 3px 12px auto;
         height: 30%;
-        border-radius: 999px;
-        background-image: linear-gradient(
-          hsl(0 0% 100% / 0.9),
-          hsl(0 0% 100% / 0)
-        );
+        border-radius: inherit;
+        background-image: linear-gradient(var(--pill-highlight), transparent);
         pointer-events: none;
       }
 
@@ -66,13 +62,8 @@
         height: 100%;
         padding: 0;
         border: none;
-        border-radius: 999px;
+        border-radius: var(--pill-corner);
         cursor: pointer;
-
-        &:focus-visible {
-          outline: var(--focus-ring);
-          outline-offset: 2px;
-        }
       }
 
       .not-done {
@@ -82,11 +73,6 @@
 
       .done {
         opacity: var(--fill-opacity, 1);
-        background: hsl(var(--meter-hue) 45% 92%);
-        box-shadow:
-          inset 0 0 6px 3px
-            hsl(var(--meter-hue) 100% var(--meter-lightness) / 0.95),
-          0 0 10px 1px hsl(var(--meter-hue) 100% var(--meter-lightness) / 0.55);
       }
     }
   }
@@ -99,10 +85,7 @@
     width: max-content;
     margin: 0;
     padding: 8px 12px;
-    border-radius: 12px;
     font-size: 14px;
-    background: var(--pill-bg);
-    box-shadow: var(--pill-popover-shadow);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.4s;
@@ -112,21 +95,13 @@
 .todo-task-list.weekly .progress-count {
   display: flex;
   height: 30px;
-  border-radius: 999px;
-  background: var(--pill-bg);
-  box-shadow: var(--pill-recessed);
-  color: hsl(219 10% 55%);
+  border-radius: var(--pill-corner);
+  color: var(--pill-ink-muted);
   font-weight: bold;
 
   &.lit {
-    color: hsl(var(--meter-hue) 90% 42%);
-    text-shadow:
-      0 -0.5px 0.5px hsl(0 0% 10% / 0.4),
-      0 0 6px
-        hsl(
-          var(--meter-hue) 100% var(--meter-lightness) /
-            calc(var(--fill-opacity) * 0.6)
-        );
+    color: hsl(var(--light-hue) 90% 42%);
+    text-shadow: var(--pill-lit-text);
   }
 
   &:hover ~ .dates-popover {
@@ -139,8 +114,6 @@
     padding: 0;
     border: 0;
     background: none;
-    color: inherit;
-    font: inherit;
     cursor: pointer;
 
     &:first-child {

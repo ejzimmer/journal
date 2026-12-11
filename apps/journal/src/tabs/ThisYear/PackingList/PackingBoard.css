@@ -15,11 +15,6 @@
   box-sizing: border-box;
   max-width: calc(100vw - 16px);
   padding: 16px 18px 18px;
-  border-radius: 6px;
-  font-family: var(--crt-font);
-  color: var(--crt-green);
-  background: var(--crt-bg);
-  box-shadow: var(--crt-popover-shadow);
   top: anchor(top);
   left: anchor(right);
   translate: 14px -10px;
@@ -49,11 +44,7 @@
   width: 34px;
   height: 34px;
   margin-bottom: 4px;
-  border: 1px solid var(--crt-rule);
-  border-radius: 6px;
-  color: var(--crt-green);
-  background: var(--crt-bg);
-  box-shadow: var(--crt-well-shadow);
+  border-radius: var(--crt-key-corner);
 }
 
 .packing-items {
@@ -70,13 +61,7 @@
   align-items: center;
   gap: 10px;
   padding: 4px 6px;
-  border: 1px solid hsl(0 0% 0%);
-  border-radius: 4px;
-  font: 15px var(--crt-font);
-  color: var(--crt-green);
-  background: var(--crt-screen);
-  box-shadow: var(--crt-screen-shadow);
-  text-shadow: 0 0 5px var(--crt-glow);
+  font-size: 15px;
 
   &.is-packed {
     color: var(--crt-unlit);
@@ -96,11 +81,8 @@
   width: 24px;
   height: 24px;
   box-sizing: border-box;
-  border: 1px solid var(--crt-rule);
-  border-radius: 4px;
+  border-radius: var(--crt-corner);
   color: transparent;
-  background: var(--crt-bg);
-  box-shadow: var(--crt-well-shadow);
   cursor: pointer;
 
   input {
@@ -112,7 +94,7 @@
   }
 
   &:has(:focus-visible) {
-    outline: 1px solid var(--crt-green);
+    outline: var(--crt-focus-ring);
     outline-offset: 2px;
   }
 
@@ -129,16 +111,10 @@
   height: 26px;
   padding: 0;
   border: 0;
-  border-radius: 4px;
   color: var(--crt-dim);
-  background: none;
-  cursor: pointer;
 
-  &:hover,
-  &:focus-visible {
-    outline: none;
+  &:is(:hover, :focus-visible) {
     color: var(--crt-green);
-    background: var(--highlight-colour);
   }
 }
 
@@ -148,11 +124,11 @@
   align-items: center;
   gap: 10px;
   padding: 4px 10px;
-  border: 1px solid var(--crt-rule);
-  border-radius: 4px;
-  color: var(--crt-dim);
-  background: var(--crt-bg);
-  box-shadow: var(--crt-well-shadow);
+  border-radius: var(--crt-corner);
+
+  > svg {
+    color: var(--crt-dim);
+  }
 
   input {
     flex: 1;
@@ -163,13 +139,11 @@
     border: 0;
     background: none;
     outline: none;
-    font: 15px var(--crt-font);
-    color: var(--crt-green);
-    caret-color: var(--crt-green);
+    font-size: 15px;
   }
 
   &:focus-within {
-    outline: 1px solid var(--crt-green);
+    outline: var(--crt-focus-ring);
     box-shadow:
       var(--crt-well-shadow),
       0 0 8px var(--crt-glow);
