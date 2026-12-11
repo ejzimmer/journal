@@ -397,6 +397,153 @@ describe('the daily work update', () => {
     });
   });
 
+  describe('a task with dependent tasks', () => {
+    const dependent = (
+      listId: string,
+      id: string,
+      position: number,
+      overrides: Partial<WorkTask> = {},
+    ) =>
+      createTask(listId, id, {
+        description: `^^ ${id}`,
+        position,
+        ...overrides,
+      });
+
+    describe('when it is due', () => {
+      const lists = () => [
+        createList('today', 'Today', 0, [createTask('today', 'already-today')]),
+        createList('backlog', 'Backlog', 1, [
+          createTask('backlog', 'fix-the-thing', { dueDate: getToday() }),
+          dependent('backlog', 'test-the-fix', 1),
+          dependent('backlog', 'ship-the-fix', 2),
+          createTask('backlog', 'other-thing', { position: 3 }),
+        ]),
+        createList('done', 'Done', 2),
+      ];
+
+      it('moves to the Today list with its dependents straight after it', async () => {
+        const storage = await updateLists(lists());
+
+        expect(storage.updateList).toHaveBeenCalledWith(
+          `${WORK_KEY}/today/items`,
+          [
+            expect.objectContaining({ id: 'fix-the-thing', position: 0 }),
+            expect.objectContaining({
+              id: 'test-the-fix',
+              parentId: `${WORK_KEY}/today/items`,
+              position: 1,
+            }),
+            expect.objectContaining({
+              id: 'ship-the-fix',
+              parentId: `${WORK_KEY}/today/items`,
+              position: 2,
+            }),
+            expect.objectContaining({ id: 'already-today', position: 3 }),
+          ],
+        );
+      });
+
+      it('takes its dependents out of the list it came from', async () => {
+        const storage = await updateLists(lists());
+
+        expect(storage.updateList).toHaveBeenCalledWith(
+          `${WORK_KEY}/backlog/items`,
+          [expect.objectContaining({ id: 'other-thing', position: 0 })],
+        );
+      });
+
+      describe('and one of its dependents was done on an earlier day', () => {
+        it('sends that dependent to the done list', async () => {
+          const storage = await updateLists([
+            createList('today', 'Today', 0),
+            createList('backlog', 'Backlog', 1, [
+              createTask('backlog', 'fix-the-thing', { dueDate: getToday() }),
+              dependent('backlog', 'test-the-fix', 1, {
+                status: 'done',
+                lastStatusUpdate: getDateDaysAgo(1),
+              }),
+            ]),
+            createList('done', 'Done', 2),
+          ]);
+
+          expect(storage.addItem).toHaveBeenCalledWith(
+            `${WORK_KEY}/done/items`,
+            expect.objectContaining({ id: 'test-the-fix' }),
+          );
+          expect(storage.updateList).toHaveBeenCalledWith(
+            `${WORK_KEY}/today/items`,
+            [expect.objectContaining({ id: 'fix-the-thing' })],
+          );
+        });
+      });
+    });
+
+    describe('when it was done on an earlier day', () => {
+      describe('and so were all its dependents', () => {
+        it('moves to the done list with its dependents straight after it', async () => {
+          const storage = await updateLists([
+            createList('today', 'Today', 0, [
+              createDoneTask('today', 'fix-the-thing', getDateDaysAgo(1)),
+              dependent('today', 'test-the-fix', 1, {
+                status: 'done',
+                lastStatusUpdate: getDateDaysAgo(1),
+              }),
+            ]),
+            createList('done', 'Done', 1),
+          ]);
+
+          expect(jest.mocked(storage.addItem).mock.calls).toEqual([
+            [
+              `${WORK_KEY}/done/items`,
+              expect.objectContaining({ id: 'fix-the-thing', position: 0 }),
+            ],
+            [
+              `${WORK_KEY}/done/items`,
+              expect.objectContaining({ id: 'test-the-fix', position: 1 }),
+            ],
+          ]);
+        });
+      });
+
+      describe('but one of its dependents is unfinished', () => {
+        it('stays with that dependent', async () => {
+          const storage = await updateLists([
+            createList('today', 'Today', 0, [
+              createDoneTask('today', 'fix-the-thing', getDateDaysAgo(1)),
+              dependent('today', 'ship-the-fix', 1),
+            ]),
+            createList('done', 'Done', 1),
+          ]);
+
+          expect(storage.addItem).not.toHaveBeenCalled();
+          expect(storage.updateList).not.toHaveBeenCalled();
+        });
+      });
+    });
+
+    describe('when only a dependent is due', () => {
+      it('moves to the Today list on its own', async () => {
+        const storage = await updateLists([
+          createList('today', 'Today', 0),
+          createList('backlog', 'Backlog', 1, [
+            createTask('backlog', 'fix-the-thing'),
+            dependent('backlog', 'test-the-fix', 1, { dueDate: getToday() }),
+          ]),
+        ]);
+
+        expect(storage.updateList).toHaveBeenCalledWith(
+          `${WORK_KEY}/today/items`,
+          [expect.objectContaining({ id: 'test-the-fix' })],
+        );
+        expect(storage.updateList).toHaveBeenCalledWith(
+          `${WORK_KEY}/backlog/items`,
+          [expect.objectContaining({ id: 'fix-the-thing' })],
+        );
+      });
+    });
+  });
+
   describe("when the lists haven't arrived yet", () => {
     it('cleans them up once they arrive', async () => {
       const storedValues: Record<string, unknown> = {};

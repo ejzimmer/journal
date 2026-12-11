@@ -6,6 +6,7 @@ import { WorkTask, WORK_CLEANUP_KEY, WORK_KEY } from './types';
 import { getAppendPosition } from './taskPosition';
 import { TODAY_LIST_NAME } from './priorityDestination';
 import { addSourceListLabel } from './labelUtils';
+import { groupTasksWithDependents } from './dependentTasks';
 
 const finishedBeforeToday = (task: WorkTask) =>
   task.status === 'done' && isBeforeToday(task.lastStatusUpdate);
@@ -19,6 +20,23 @@ const removeBlocker = ({ blockedOn, ...task }: WorkTask): WorkTask => task;
 
 const getUnblockedItems = (list: WorkTask) =>
   sortByPosition(Object.values(list.items ?? {})).map(removeBlocker);
+
+const getTaskGroups = (list: WorkTask) =>
+  groupTasksWithDependents(getUnblockedItems(list));
+
+const getTasksToFinish = (list: WorkTask) =>
+  getTaskGroups(list).flatMap(([head, ...dependents]) =>
+    [head, ...dependents].every(finishedBeforeToday)
+      ? [head, ...dependents]
+      : dependents.filter(finishedBeforeToday),
+  );
+
+const getDueTasks = (list: WorkTask) =>
+  getTaskGroups(list).flatMap(([head, ...dependents]) =>
+    isDue(head)
+      ? [head, ...dependents.filter((task) => !finishedBeforeToday(task))]
+      : dependents.filter(isDue),
+  );
 
 const findListByName = (lists: WorkTask[], name: string) =>
   lists.find((list) => list.description === name);
@@ -47,22 +65,18 @@ export function useWorkDailyUpdate() {
       const activeLists = allLists.filter((list) => list !== doneList);
 
       const tasksToFinish = doneList
-        ? activeLists.flatMap((list) =>
-            getUnblockedItems(list).filter(finishedBeforeToday),
-          )
+        ? activeLists.flatMap(getTasksToFinish)
         : [];
       const dueTasks = todayList
         ? activeLists.flatMap((list) =>
-            getUnblockedItems(list)
-              .filter(isDue)
-              .map((task) =>
-                list === todayList
-                  ? task
-                  : {
-                      ...addSourceListLabel(task, list),
-                      parentId: getItemsKey(todayList),
-                    },
-              ),
+            getDueTasks(list).map((task) =>
+              list === todayList
+                ? task
+                : {
+                    ...addSourceListLabel(task, list),
+                    parentId: getItemsKey(todayList),
+                  },
+            ),
           )
         : [];
 
