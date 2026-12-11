@@ -88,6 +88,40 @@ describe('finding the tasks for today', () => {
       ).toEqual(['task']);
     });
 
+    describe('with no status', () => {
+      const createUnstartedTask = (dueInDays: number, endInDays?: number) => {
+        const { status, ...task } = createCalendarTask(
+          'task',
+          dueInDays,
+          'ready',
+        );
+        return {
+          ...task,
+          ...(endInDays !== undefined && {
+            endDate: getDateDaysAhead(endInDays),
+          }),
+        } as CalendarTask;
+      };
+
+      it.each([
+        ['overdue', -2, undefined],
+        ['due today', 0, undefined],
+        ['partway through its date range', -2, 3],
+      ])('takes a task that is %s', (_, dueInDays, endInDays) => {
+        expect(
+          findIds({
+            calendar: { task: createUnstartedTask(dueInDays, endInDays) },
+          }),
+        ).toEqual(['task']);
+      });
+
+      it('leaves out a task that starts later', () => {
+        expect(
+          findIds({ calendar: { task: createUnstartedTask(3, 5) } }),
+        ).toEqual([]);
+      });
+    });
+
     it.each([
       ['finished', 0, 'finished' as const],
       ['paused and overdue', -2, 'paused' as const],
