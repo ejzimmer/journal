@@ -2,26 +2,48 @@
   :scope {
     --pill-font-size: 18px;
 
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) repeat(3, auto);
     width: fit-content;
-    max-width: 520px;
+    max-width: 600px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  :where(
+    .today-task-description:not(form, :has(input.subtle))
+      > :last-child:nth-child(n + 3)
+  ) {
+    grid-column: -2;
+  }
+
   .task-pill {
-    width: 100%;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
     margin-block: 3px;
+
+    > * {
+      grid-column: 1 / -1;
+    }
 
     .today-task-description {
       display: flex;
       align-items: center;
       gap: 10px;
-      width: 100%;
       min-width: 260px;
       box-sizing: border-box;
+
+      &:not(form, :has(input.subtle)) {
+        display: grid;
+        grid-template-columns: subgrid;
+        column-gap: 0;
+
+        > :nth-child(n + 2):not([popover]) {
+          margin-inline-start: 10px;
+        }
+      }
 
       &:focus-visible {
         outline: var(--crt-focus-ring);

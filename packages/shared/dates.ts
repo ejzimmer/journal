@@ -74,6 +74,16 @@ export const formatDayAndMonth = (date: string) => {
   return `${plainDate.day.toString().padStart(2, '0')} ${formatMonth(plainDate)}`;
 };
 
+export const formatDayAndMonthRange = (startDate: string, endDate: string) => {
+  const start = Temporal.PlainDate.from(startDate);
+  const end = Temporal.PlainDate.from(endDate);
+
+  if (start.toPlainYearMonth().equals(end.toPlainYearMonth())) {
+    return `${start.day.toString().padStart(2, '0')}–${formatDayAndMonth(endDate)}`;
+  }
+  return `${formatDayAndMonth(startDate)} – ${formatDayAndMonth(endDate)}`;
+};
+
 export const formatDayMonthAndYear = (date: string) => {
   const plainDate = Temporal.PlainDate.from(date);
 

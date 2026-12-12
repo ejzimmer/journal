@@ -1,5 +1,5 @@
 import { CSSProperties } from 'react';
-import { formatDayAndMonth } from 'shared/dates';
+import { formatDayAndMonth, formatDayAndMonthRange } from 'shared/dates';
 import { getDueDateUrgency } from '../../Todo/DueDate/getDueDateUrgency';
 import { calculateTripProgress } from '../../Todo/DueDate/calculateTripProgress';
 
@@ -24,7 +24,7 @@ export function DueDateChip({
       ? calculateTripProgress(dueDate, endDate)
       : undefined;
   const dates = endDate
-    ? `${formatDayAndMonth(dueDate)} – ${formatDayAndMonth(endDate)}`
+    ? formatDayAndMonthRange(dueDate, endDate)
     : formatDayAndMonth(dueDate);
 
   return (

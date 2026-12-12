@@ -24,6 +24,7 @@
   }
 
   .weekly-progress {
+    grid-column: 3;
     position: relative;
   }
 
