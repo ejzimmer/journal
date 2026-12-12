@@ -1,6 +1,6 @@
 @scope (.task-pills) {
   :scope {
-    --pill-font-size: 18px;
+    --pill-font-size: 15px;
 
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) repeat(3, auto);
