@@ -74,7 +74,7 @@ function reportWaitingWorker(
   registration: ServiceWorkerRegistration,
   config?: Config,
 ) {
-  if (registration.waiting && navigator.serviceWorker.controller) {
+  if (registration.waiting && registration.active) {
     config?.onUpdate?.(registration);
   }
 }
@@ -87,7 +87,7 @@ function watchInstallingWorker(
   installingWorker.addEventListener('statechange', () => {
     if (installingWorker.state !== 'installed') return;
 
-    if (navigator.serviceWorker.controller) {
+    if (registration.active) {
       config?.onUpdate?.(registration);
     } else {
       config?.onSuccess?.(registration);
