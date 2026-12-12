@@ -28,6 +28,7 @@
 }
 
 .today-health {
+  position: relative;
   display: flex;
   justify-content: center;
 
@@ -86,7 +87,6 @@
 
   &.powering-off {
     pointer-events: none;
-    animation: fade-away 0.45s ease-in forwards;
   }
 
   input {
@@ -98,11 +98,18 @@
   }
 }
 
-@keyframes fade-away {
-  to {
-    opacity: 0;
-    scale: 0.9;
+.pixel-dissolve {
+  position: absolute;
+  pointer-events: none;
+
+  svg {
+    position: absolute;
   }
+}
+
+.pixel-dissolve-tile {
+  position: absolute;
+  inset: 0;
 }
 
 .today-tab .today-slots {
