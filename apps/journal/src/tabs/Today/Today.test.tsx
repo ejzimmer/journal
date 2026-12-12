@@ -1,4 +1,4 @@
-import { act, fireEvent, screen } from '@testing-library/react';
+import { act, screen, waitFor } from '@testing-library/react';
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {
@@ -352,7 +352,21 @@ describe('Today tab', () => {
 
   describe("when yesterday's calories haven't been entered", () => {
     describe('and the user enters both and presses Enter', () => {
-      it('saves them against yesterday and hides the inputs once they power off', async () => {
+      beforeEach(() => {
+        Element.prototype.animate = jest.fn(
+          () =>
+            ({
+              finished: Promise.resolve(),
+              cancel: jest.fn(),
+            }) as unknown as Animation,
+        );
+      });
+
+      afterEach(() => {
+        delete (Element.prototype as Partial<Element>).animate;
+      });
+
+      it('saves them against yesterday and hides the inputs once they dissolve', async () => {
         const { storage, user } = renderToday({ health: { daily: {} } });
         const caloriesIn = await screen.findByRole('textbox', { name: 'In' });
 
@@ -365,8 +379,7 @@ describe('Today tab', () => {
         expect(
           readValue<DayData>(storage, `${DAILY_PATH}/${getDateDaysAgo(1)}`),
         ).toEqual(expect.objectContaining({ consumed: 1850, expended: 2100 }));
-        fireEvent.animationEnd(caloriesIn);
-        expect(caloriesIn).not.toBeInTheDocument();
+        await waitFor(() => expect(caloriesIn).not.toBeInTheDocument());
       });
     });
 

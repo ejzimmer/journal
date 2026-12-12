@@ -1,10 +1,11 @@
-import { FormEvent, useState } from 'react';
+import { FormEvent, useEffect, useRef, useState } from 'react';
 import { useStorageContext } from 'shared/FirebaseContext';
 import { FormControl } from 'shared/controls/FormControl';
 import { getDateDaysAgo } from 'shared/dates';
 import { DAILY_PATH, DayData } from '../../types';
 import { SymptomPicker } from '../Health/calories/SymptomPicker';
 import { WatchChargedToggle } from '../Health/calories/WatchChargedToggle';
+import { dissolveElement } from './dissolveElement';
 
 const parseCalories = (value: FormDataEntryValue | null) =>
   typeof value === 'string' && value ? Number.parseInt(value) : undefined;
@@ -16,6 +17,20 @@ export function YesterdayHealth() {
     `${DAILY_PATH}/${yesterdayId}`,
   );
   const [isPoweringOff, setIsPoweringOff] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  useEffect(() => {
+    if (!isPoweringOff || !formRef.current) {
+      return;
+    }
+    const dissolve = dissolveElement(formRef.current);
+    dissolve.finished.then(
+      () => setIsPoweringOff(false),
+      // Animation.finished rejects when cancel() runs on unmount.
+      () => undefined,
+    );
+    return dissolve.cancel;
+  }, [isPoweringOff]);
 
   const isComplete =
     typeof yesterday?.consumed === 'number' &&
@@ -53,9 +68,9 @@ export function YesterdayHealth() {
 
   return (
     <form
+      ref={formRef}
       className={`yesterday-health ${isPoweringOff ? 'powering-off' : ''}`}
       onSubmit={handleSubmit}
-      onAnimationEnd={() => setIsPoweringOff(false)}
     >
       <FormControl
         hideLabel

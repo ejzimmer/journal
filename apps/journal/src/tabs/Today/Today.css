@@ -28,6 +28,7 @@
 }
 
 .today-health {
+  position: relative;
   display: flex;
   justify-content: center;
 
@@ -86,7 +87,6 @@
 
   &.powering-off {
     pointer-events: none;
-    animation: fade-away 0.45s ease-in forwards;
   }
 
   input {
@@ -98,11 +98,18 @@
   }
 }
 
-@keyframes fade-away {
-  to {
-    opacity: 0;
-    scale: 0.9;
+.pixel-dissolve {
+  position: absolute;
+  pointer-events: none;
+
+  svg {
+    position: absolute;
   }
+}
+
+.pixel-dissolve-tile {
+  position: absolute;
+  inset: 0;
 }
 
 .today-tab .today-slots {
@@ -133,8 +140,6 @@
 }
 
 .today-tab .weekly .done-today {
-  --bubble-hue: 205;
-
   background: hsl(216 13% 91%);
   box-shadow:
     inset 4px 4px 7px var(--pill-shade),
@@ -146,6 +151,19 @@
 
   > .task-text {
     color: hsl(219 10% 64%);
+  }
+
+  .category-button {
+    background: radial-gradient(
+      circle at 50% 65%,
+      hsl(195 100% 92%),
+      hsl(198 100% 70%) 50%,
+      hsl(202 95% 56%)
+    );
+    box-shadow:
+      inset 0 2px 3px hsl(0 0% 100% / 0.6),
+      0 0 0 1px hsl(205 60% 40% / 0.2),
+      0 0 14px 2px hsl(198 100% 62% / 0.75);
   }
 }
 
