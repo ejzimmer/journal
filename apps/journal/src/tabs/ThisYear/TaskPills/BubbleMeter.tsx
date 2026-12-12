@@ -34,7 +34,12 @@ export function BubbleMeter({
           className="bubble-meter-fill led"
           aria-label="Undo"
           onClick={onRemove}
-          style={{ width: `${(filledSegments / segmentCount) * 100}%` }}
+          style={
+            {
+              width: `${(filledSegments / segmentCount) * 100}%`,
+              '--lit-segments': filledSegments,
+            } as CSSProperties
+          }
         />
       )}
       {filledSegments < segmentCount && (
