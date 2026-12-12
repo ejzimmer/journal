@@ -132,8 +132,21 @@
   gap: 14px;
 }
 
-.today-tab .weekly .done-today > .task-text {
-  color: var(--pill-ink-muted);
+.today-tab .weekly .done-today {
+  --bubble-hue: 205;
+
+  background: hsl(216 13% 91%);
+  box-shadow:
+    inset 4px 4px 7px var(--pill-shade),
+    inset -3px -3px 6px var(--pill-highlight);
+
+  &::before {
+    box-shadow: none;
+  }
+
+  > .task-text {
+    color: hsl(219 10% 64%);
+  }
 }
 
 .today-tab .weekly-add-done {

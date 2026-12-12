@@ -50,12 +50,12 @@ export function DueDateTaskPill({ task }: DueDateTaskPillProps) {
         onToggle={() => changeStatus(isFinished ? 'ready' : 'finished')}
         onEdit={startEditing}
       />
+      {task.category === TRAVEL_CATEGORY && <PackingListLatch trip={task} />}
       <DueDateChip
         dueDate={task.dueDate}
         endDate={task.endDate}
         isFinished={isFinished}
       />
-      {task.category === TRAVEL_CATEGORY && <PackingListLatch trip={task} />}
       <LatchButton
         label={`Pause ${task.description}`}
         isPressed={isPaused}

@@ -170,19 +170,24 @@ body:has(.today) {
       width: 55%;
     }
   }
+}
 
-  &:has(input:checked) {
-    background: radial-gradient(
-      circle at 50% 78%,
-      hsl(108 90% 66%),
-      hsl(108 81% 40%) 62%,
-      hsl(108 80% 27%)
-    );
-    box-shadow:
-      inset 0 2px 4px hsl(0 0% 0% / 0.3),
-      0 0 0 1px hsl(0 0% 0% / 0.15),
-      0 0 12px hsl(108 90% 50% / 0.55);
-  }
+.today .emoji-checkbox:has(input:checked),
+.today .weekly .done-today .category-button {
+  background: radial-gradient(
+    circle at 50% 78%,
+    hsl(var(--bubble-hue) 90% 66%),
+    hsl(var(--bubble-hue) 81% 40%) 62%,
+    hsl(var(--bubble-hue) 80% 27%)
+  );
+  box-shadow:
+    inset 0 2px 4px hsl(0 0% 0% / 0.3),
+    0 0 0 1px hsl(0 0% 0% / 0.15),
+    0 0 12px hsl(var(--bubble-hue) 90% 50% / 0.55);
+}
+
+.today .emoji-checkbox:has(input:checked) {
+  --bubble-hue: 108;
 }
 
 .today-panel {

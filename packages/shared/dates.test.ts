@@ -2,6 +2,7 @@ import {
   formatDate,
   formatDateId,
   formatDayAndMonth,
+  formatDayAndMonthRange,
   formatMonthAndYear,
   formatWeekdayDayAndMonth,
   getDaysSince,
@@ -194,6 +195,32 @@ describe('dates', () => {
     describe("when the locale's short month is longer than three letters", () => {
       it('trims it to three', () => {
         expect(formatDayAndMonth('2026-09-20')).toBe('20 Sep');
+      });
+    });
+  });
+
+  describe('formatDayAndMonthRange', () => {
+    describe('when both dates are in the same month', () => {
+      it('shows the month once, after both days', () => {
+        expect(formatDayAndMonthRange('2026-12-09', '2026-12-14')).toBe(
+          '09–14 Dec',
+        );
+      });
+    });
+
+    describe('when the dates are in different months', () => {
+      it('shows the day and month of each', () => {
+        expect(formatDayAndMonthRange('2026-12-30', '2027-01-02')).toBe(
+          '30 Dec – 02 Jan',
+        );
+      });
+    });
+
+    describe('when the dates are in the same month of different years', () => {
+      it('shows the day and month of each', () => {
+        expect(formatDayAndMonthRange('2026-12-30', '2027-12-02')).toBe(
+          '30 Dec – 02 Dec',
+        );
       });
     });
   });

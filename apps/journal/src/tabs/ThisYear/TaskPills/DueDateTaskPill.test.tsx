@@ -36,7 +36,7 @@ describe('DueDateTaskPill', () => {
     it('shows the start and end dates', () => {
       renderPill({ ...task, dueDate: '2026-11-04', endDate: '2026-11-08' });
 
-      expect(screen.getByText('04 Nov – 08 Nov')).toBeInTheDocument();
+      expect(screen.getByText('04–08 Nov')).toBeInTheDocument();
     });
   });
 

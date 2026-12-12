@@ -9,7 +9,6 @@
   }
 
   [role='radiogroup'].todo-type-switch {
-    --led-colour: var(--led-orange);
     flex-shrink: 0;
 
     label {

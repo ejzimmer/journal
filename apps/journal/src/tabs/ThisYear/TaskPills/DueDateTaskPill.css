@@ -1,3 +1,21 @@
+.today-task-description.due-date-task-pill:not(:has(input.subtle)) {
+  > .description-button {
+    grid-column: 2 / 4;
+  }
+
+  > .packing-list-latch {
+    grid-column: 3;
+  }
+
+  &:has(> .packing-list-latch) > .description-button {
+    grid-column: 2;
+  }
+
+  > .due-date-chip {
+    grid-column: 4;
+  }
+}
+
 .today-task-description.due-date-task-pill.is-paused > .description-button {
   font-style: italic;
   color: var(--crt-dim);

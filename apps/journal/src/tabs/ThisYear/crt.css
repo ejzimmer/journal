@@ -121,7 +121,7 @@ body:has(.this-year) {
 :where(.this-year) .add-packing-item,
 :where(.this-year) .weekly-task-pill .add-done-on-date {
   border: 1px solid var(--crt-rule);
-  background: var(--crt-bg);
+  background-color: var(--crt-bg);
   box-shadow: var(--crt-well-shadow);
 }
 
