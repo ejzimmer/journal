@@ -162,8 +162,11 @@
       font-size: 17px;
       cursor: pointer;
 
-      &.highlighted {
+      &:is(.highlighted, :hover) {
         background: var(--highlight-colour);
+      }
+
+      &.highlighted {
         outline: var(--crt-focus-ring);
       }
     }
