@@ -32,7 +32,6 @@
     padding: 0;
     border: 0;
     border-radius: 999px;
-    cursor: pointer;
 
     &:focus-visible {
       outline: var(--crt-focus-ring);
@@ -41,11 +40,13 @@
   }
 
   .bubble-meter-fill {
+    cursor: url('../../../cursors/remove.svg') 4 2, pointer;
     background-size: calc(100% / var(--lit-segments)) 100%;
     opacity: var(--meter-opacity, 1);
   }
 
   .bubble-meter-empty {
+    cursor: url('../../../cursors/add.svg') 4 2, copy;
     flex-grow: 1;
     background: none;
   }

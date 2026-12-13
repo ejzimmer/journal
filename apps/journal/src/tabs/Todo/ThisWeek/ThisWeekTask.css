@@ -63,15 +63,16 @@
         padding: 0;
         border: none;
         border-radius: var(--pill-corner);
-        cursor: pointer;
       }
 
       .not-done {
+        cursor: url('../../../cursors/add.svg') 4 2, copy;
         flex-grow: 1;
         background-color: transparent;
       }
 
       .done {
+        cursor: url('../../../cursors/remove.svg') 4 2, pointer;
         opacity: var(--fill-opacity, 1);
       }
     }
