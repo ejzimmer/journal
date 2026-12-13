@@ -6,9 +6,11 @@ import { WEEKLY_KEY, WeeklyTask } from '../../../types';
 import { AddDoneMenu } from '../../Todo/ThisWeek/AddDoneMenu';
 import { CompletedDates } from '../../Todo/ThisWeek/CompletedDates';
 import { getWeeklyProgress } from '../../Todo/ThisWeek/weeklyProgress';
+import { isRestingToday } from '../../Todo/ThisWeek/utils';
 import { BubbleMeter } from './BubbleMeter';
 import { WeeklyTaskEditor } from './WeeklyTaskEditor';
 import { StaysHomeLatch } from './StaysHomeLatch';
+import { RestDayLatch } from './RestDayLatch';
 import { isAwayFromHome } from '../../Todo/DueDate/isTravellingToday';
 import { useIsTravelling } from '../../Todo/DueDate/useIsTravelling';
 
@@ -26,6 +28,7 @@ export function WeeklyTaskPill({ task }: WeeklyTaskPillProps) {
   } = useFormToggle();
   const { updateItem, deleteItem } = useStorageContext();
   const isAway = isAwayFromHome(task, useIsTravelling());
+  const isResting = isRestingToday(task);
 
   const updateTask = (task: WeeklyTask) =>
     updateItem<WeeklyTask>(WEEKLY_KEY, task);
@@ -55,7 +58,7 @@ export function WeeklyTaskPill({ task }: WeeklyTaskPillProps) {
 
   return (
     <div
-      className={`today-task-description has-end-control weekly-task-pill${isAway ? ' is-away' : ''}`}
+      className={`today-task-description has-end-control weekly-task-pill${isAway ? ' is-away' : ''}${isResting ? ' is-resting' : ''}`}
     >
       <AddDoneMenu
         category={task.category}
@@ -88,6 +91,13 @@ export function WeeklyTaskPill({ task }: WeeklyTaskPillProps) {
           description={task.description}
           staysHome
           onChange={(staysHome) => updateTask({ ...task, staysHome })}
+        />
+      )}
+      {isResting && (
+        <RestDayLatch
+          description={task.description}
+          needsRestDay
+          onChange={(needsRestDay) => updateTask({ ...task, needsRestDay })}
         />
       )}
     </div>

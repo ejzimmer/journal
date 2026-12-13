@@ -54,3 +54,12 @@ export const getMostRecentlyDone = (completed: string[] = []) =>
 
 export const isWeeklyTaskDue = (task: WeeklyTask) =>
   isTaskDue(task.completed, task.frequency);
+
+export const isRestingToday = (task: WeeklyTask) => {
+  const lastDone = getMostRecentlyDone(task.completed);
+  return (
+    task.needsRestDay === true &&
+    lastDone !== undefined &&
+    getDaysSince(lastDone) === 1
+  );
+};

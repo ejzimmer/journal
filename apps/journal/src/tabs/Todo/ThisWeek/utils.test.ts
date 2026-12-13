@@ -1,5 +1,6 @@
 import { getDateDaysAgo } from 'shared/dates';
-import { isTaskDue } from './utils';
+import { WEEKLY_KEY, WeeklyTask } from '../../../types';
+import { isRestingToday, isTaskDue } from './utils';
 
 const getDatesDaysAgo = (...daysAgo: number[]) => daysAgo.map(getDateDaysAgo);
 
@@ -46,6 +47,48 @@ describe('isTaskDue', () => {
     describe('and it has been done fewer than 3 times', () => {
       it('is due, even if it was done today', () => {
         expect(isTaskDue(getDatesDaysAgo(1, 0), 3)).toBe(true);
+      });
+    });
+  });
+});
+
+describe('isRestingToday', () => {
+  const createTask = (
+    needsRestDay: boolean,
+    ...daysAgoDone: number[]
+  ): WeeklyTask => ({
+    id: 'run',
+    description: 'Go for a run',
+    category: '🏃‍♀️',
+    parentId: WEEKLY_KEY,
+    position: 0,
+    frequency: 3,
+    completed: getDatesDaysAgo(...daysAgoDone),
+    needsRestDay,
+  });
+
+  describe('when the task needs a rest day', () => {
+    describe('and it was last done yesterday', () => {
+      it('is resting, even when its dones are stored out of order', () => {
+        expect(isRestingToday(createTask(true, 1, 4))).toBe(true);
+      });
+    });
+
+    describe.each([
+      ['today', [1, 0]],
+      ['2 days ago', [2]],
+      ['never', []],
+    ])('and it was last done %s', (_, daysAgoDone) => {
+      it('is not resting', () => {
+        expect(isRestingToday(createTask(true, ...daysAgoDone))).toBe(false);
+      });
+    });
+  });
+
+  describe('when the task does not need a rest day', () => {
+    describe('and it was last done yesterday', () => {
+      it('is not resting', () => {
+        expect(isRestingToday(createTask(false, 1))).toBe(false);
       });
     });
   });

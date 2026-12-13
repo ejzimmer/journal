@@ -171,8 +171,9 @@
       }
     }
 
-    .today-task-description.is-away {
+    .today-task-description:is(.is-away, .is-resting) {
       --stays-home-hue: 30;
+      --rest-day-hue: 30;
 
       > .description-button {
         font-style: italic;

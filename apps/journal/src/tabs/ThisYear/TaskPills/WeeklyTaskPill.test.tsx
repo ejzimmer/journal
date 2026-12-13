@@ -91,6 +91,42 @@ describe('WeeklyTaskPill', () => {
     });
   });
 
+  describe('the day after a task that needs a rest day was done', () => {
+    const restingTask = {
+      ...task,
+      needsRestDay: true,
+      completed: [getDateDaysAgo(4), getDateDaysAgo(1)],
+    };
+
+    it('shows the rest day latch pushed in', () => {
+      renderPill(restingTask);
+
+      expect(
+        screen.getByRole('button', {
+          name: 'Strength training needs a rest day',
+        }),
+      ).toHaveAttribute('aria-pressed', 'true');
+    });
+
+    describe('and the user pushes the latch', () => {
+      it('stops the task needing a rest day', async () => {
+        const user = userEvent.setup();
+        const { updateItem } = renderPill(restingTask);
+
+        await user.click(
+          screen.getByRole('button', {
+            name: 'Strength training needs a rest day',
+          }),
+        );
+
+        expect(updateItem).toHaveBeenCalledWith(WEEKLY_KEY, {
+          ...restingTask,
+          needsRestDay: false,
+        });
+      });
+    });
+  });
+
   describe('in view mode', () => {
     it('shows how many times the task has been done out of how many are needed', () => {
       renderPill();
@@ -287,6 +323,25 @@ describe('WeeklyTaskPill', () => {
         expect(updateItem).toHaveBeenCalledWith(WEEKLY_KEY, {
           ...task,
           staysHome: true,
+        });
+      });
+    });
+
+    describe('when the user pushes the rest day latch', () => {
+      it('marks the task as needing a rest day', async () => {
+        const user = userEvent.setup();
+        const { updateItem } = renderPill();
+
+        await startEditing(user);
+        await user.click(
+          screen.getByRole('button', {
+            name: 'Strength training needs a rest day',
+          }),
+        );
+
+        expect(updateItem).toHaveBeenCalledWith(WEEKLY_KEY, {
+          ...task,
+          needsRestDay: true,
         });
       });
     });
