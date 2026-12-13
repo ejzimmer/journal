@@ -66,7 +66,7 @@
   }
 }
 
-.today-task-description.weekly-task-pill.is-away {
+.today-task-description.weekly-task-pill:is(.is-away, .is-resting) {
   .weekly-add-done,
   .bubble-meter {
     opacity: 0.45;

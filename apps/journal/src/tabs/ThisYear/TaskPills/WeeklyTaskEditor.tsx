@@ -3,6 +3,7 @@ import { InlineEditor } from 'shared/controls/InlineEditor';
 import { WeeklyTask } from '../../../types';
 import { CategoryCombobox } from '../../Todo/CategoryCombobox';
 import { StaysHomeLatch } from './StaysHomeLatch';
+import { RestDayLatch } from './RestDayLatch';
 
 type WeeklyTaskEditorProps = {
   task: WeeklyTask;
@@ -78,6 +79,11 @@ export function WeeklyTaskEditor({
         description={task.description}
         staysHome={task.staysHome ?? false}
         onChange={(staysHome) => onChange({ ...task, staysHome })}
+      />
+      <RestDayLatch
+        description={task.description}
+        needsRestDay={task.needsRestDay ?? false}
+        onChange={(needsRestDay) => onChange({ ...task, needsRestDay })}
       />
     </InlineEditor>
   );

@@ -1,0 +1,3 @@
+.latch-button.rest-day-latch {
+  --latch-hue: var(--rest-day-hue, 205);
+}

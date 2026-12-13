@@ -74,6 +74,19 @@ describe('finding the tasks for today', () => {
         }),
       ).toEqual(['run', 'yoga']);
     });
+
+    describe('when a task that needs a rest day was done yesterday', () => {
+      it('leaves it out, even though it would fall short of its target', () => {
+        expect(
+          findIds({
+            weekly: {
+              run: { ...createWeeklyTask('run', [1]), needsRestDay: true },
+              yoga: createWeeklyTask('yoga', [1]),
+            },
+          }),
+        ).toEqual(['yoga']);
+      });
+    });
   });
 
   describe('in the due date list', () => {

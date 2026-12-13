@@ -8,7 +8,7 @@ import {
   WEEKLY_KEY,
   WeeklyTask,
 } from '../../types';
-import { isWeeklyTaskDue } from '../Todo/ThisWeek/utils';
+import { isRestingToday, isWeeklyTaskDue } from '../Todo/ThisWeek/utils';
 import {
   isAwayFromHome,
   isTravellingToday,
@@ -47,7 +47,8 @@ export function findEntriesForToday({
     ...createEntries(
       WEEKLY_KEY,
       Object.values(weekly).filter(
-        (task) => isWeeklyTaskDue(task) && isAtHome(task),
+        (task) =>
+          isWeeklyTaskDue(task) && !isRestingToday(task) && isAtHome(task),
       ),
     ),
     ...createEntries(

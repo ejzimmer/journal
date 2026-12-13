@@ -27,6 +27,7 @@ export type WeeklyTaskDetails = {
   frequency: number;
   completed?: string[];
   staysHome?: boolean;
+  needsRestDay?: boolean;
 };
 export type WeeklyTask = WeeklyTaskDetails & TodoTask;
 
