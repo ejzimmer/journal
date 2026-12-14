@@ -13,6 +13,7 @@ export function ProgressBar({
   onRemove,
 }: ProgressBarProps) {
   const filledSegments = Math.min(numberDone, frequency);
+  const extraCount = Math.max(numberDone - frequency, 0);
 
   return (
     <div
@@ -42,6 +43,13 @@ export function ProgressBar({
       {filledSegments < frequency && (
         <button className="not-done" aria-label="Mark done" onClick={onAdd} />
       )}
+      {Array.from({ length: extraCount }, (_, index) => (
+        <span
+          key={index}
+          className="extra"
+          style={{ '--index': index } as CSSProperties}
+        />
+      ))}
     </div>
   );
 }

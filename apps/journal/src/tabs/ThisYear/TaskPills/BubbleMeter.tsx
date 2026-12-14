@@ -49,13 +49,9 @@ export function BubbleMeter({
           onClick={onAdd}
         />
       )}
-      {Array.from({ length: extraCount }, (_, index) => (
-        <span
-          key={index}
-          className="bubble-meter-extra led"
-          style={{ '--index': index } as CSSProperties}
-        />
-      ))}
+      {extraCount > 0 && (
+        <span className="bubble-meter-extra">+{extraCount}</span>
+      )}
     </div>
   );
 }
