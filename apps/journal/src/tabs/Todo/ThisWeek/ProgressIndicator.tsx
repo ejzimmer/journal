@@ -22,7 +22,7 @@ export function ProgressIndicator({
 }: ProgressIndicatorProps) {
   const isSmallScreen = useMediaQuery(SMALL_SCREEN_QUERY);
   const completedDates = completed ?? [];
-  const { numberDone, remainder, isDue, fillOpacity } = getWeeklyProgress(
+  const { numberDone, isDue, fillOpacity } = getWeeklyProgress(
     completedDates,
     frequency,
   );
@@ -42,10 +42,7 @@ export function ProgressIndicator({
       {isSmallScreen ? (
         <ProgressCount {...progressProps} />
       ) : (
-        <>
-          <ProgressBar {...progressProps} />
-          {remainder > 0 && <span className="remainder">+{remainder}</span>}
-        </>
+        <ProgressBar {...progressProps} />
       )}
       {numberDone > 0 && <CompletedDates dates={completedDates} />}
     </div>

@@ -149,6 +149,21 @@ describe('WeeklyTaskPill', () => {
           }),
         ).toBeInTheDocument();
       });
+
+      it('shows how many extra dones there are beside the meter', () => {
+        renderPill({
+          ...task,
+          completed: [...task.completed!, getDateDaysAgo(1), getToday()],
+        });
+
+        expect(
+          within(
+            screen.getByRole('group', {
+              name: 'Strength training: 4 of 3 done',
+            }),
+          ).getByText('+1'),
+        ).toBeInTheDocument();
+      });
     });
 
     describe('when the user clicks the empty part of the meter', () => {

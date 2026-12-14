@@ -40,29 +40,30 @@
   }
 
   .bubble-meter-fill {
-    cursor: url('../../../cursors/remove.svg') 4 2, pointer;
+    cursor:
+      url('../../../cursors/remove.svg') 4 2,
+      pointer;
     background-size: calc(100% / var(--lit-segments)) 100%;
     opacity: var(--meter-opacity, 1);
   }
 
   .bubble-meter-empty {
-    cursor: url('../../../cursors/add.svg') 4 2, copy;
+    cursor:
+      url('../../../cursors/add.svg') 4 2,
+      copy;
     flex-grow: 1;
     background: none;
   }
 
   .bubble-meter-extra {
-    --size: calc(10px - mod(var(--index), 2) * 2px);
-
     position: absolute;
-    right: calc(10px + mod(var(--index), 3) * 17px);
-    bottom: calc(
-      100% + 4px + round(down, var(--index) / 3) * 10px + mod(var(--index), 2) *
-        4px
-    );
-    width: var(--size);
-    height: var(--size);
-    border-radius: 50%;
+    top: 0;
+    right: 0;
+    transform: translate(50%, -50%);
+    font-size: 0.8em;
+    font-weight: bold;
+    color: color-mix(in srgb, var(--led-colour) 60%, white);
+    text-shadow: 0 0 5px var(--led-colour);
     pointer-events: none;
     opacity: var(--meter-opacity, 1);
   }
