@@ -212,12 +212,12 @@ describe('the written pattern overlay', () => {
   describe('when the page is opened again', () => {
     describe('after the pattern was left open', () => {
       it('shows the pattern open at the current step', async () => {
-        const { user } = renderHomePage(linkedSeed);
+        const { user, storage } = renderHomePage(linkedSeed);
         await openWrittenPattern(user);
         await user.keyboard('{ArrowDown}{ArrowDown}{ArrowDown}');
 
         cleanup();
-        renderHomePage(linkedSeed);
+        renderHomePage(linkedSeed, storage);
 
         expect(findCurrentStep(within(screen.getByRole('dialog')))).toBe(3);
       });
@@ -225,29 +225,44 @@ describe('the written pattern overlay', () => {
 
     describe('after the pattern was closed', () => {
       it('shows the pattern closed', async () => {
-        const { user } = renderHomePage(linkedSeed);
+        const { user, storage } = renderHomePage(linkedSeed);
         const overlay = await openWrittenPattern(user);
         await user.click(overlay.getByRole('button', { name: 'close modal' }));
 
         cleanup();
-        renderHomePage(linkedSeed);
+        renderHomePage(linkedSeed, storage);
 
         expect(screen.queryByRole('dialog')).toBeNull();
       });
 
       it('reopens the pattern at the current step', async () => {
-        const { user } = renderHomePage(linkedSeed);
+        const { user, storage } = renderHomePage(linkedSeed);
         const overlay = await openWrittenPattern(user);
         await user.keyboard('{ArrowDown}');
         await user.click(overlay.getByRole('button', { name: 'close modal' }));
 
         cleanup();
-        renderHomePage(linkedSeed);
+        renderHomePage(linkedSeed, storage);
         await user.click(
           screen.getByRole('button', { name: 'Show written pattern' }),
         );
 
         expect(findCurrentStep(within(screen.getByRole('dialog')))).toBe(1);
+      });
+    });
+
+    describe('on another device', () => {
+      it('opens the pattern at the current step', async () => {
+        const { user, storage } = renderHomePage(linkedSeed);
+        await openWrittenPattern(user);
+        await user.keyboard('{ArrowDown}{ArrowDown}');
+
+        cleanup();
+        localStorage.clear();
+        renderHomePage(linkedSeed, storage);
+        await openWrittenPattern(user);
+
+        expect(findCurrentStep(within(screen.getByRole('dialog')))).toBe(2);
       });
     });
   });

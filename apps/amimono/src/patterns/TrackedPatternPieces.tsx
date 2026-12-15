@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { useStoredState } from '../storage/useStoredState';
 import { PatternPieces } from './PatternPieces';
-import { PatternPiece, PatternStepPosition } from './types';
+import { useCurrentPatternStep } from './useCurrentPatternStep';
+import { PatternPiece } from './types';
 
 type TrackedPatternPiecesProps = {
   patternId: string;
@@ -14,9 +14,7 @@ export function TrackedPatternPieces({
   patternId,
   pieces,
 }: TrackedPatternPiecesProps) {
-  const [storedStep, setCurrentStep] = useStoredState<PatternStepPosition>(
-    `writtenPattern:${patternId}:currentStep`,
-  );
+  const [storedStep, setCurrentStep] = useCurrentPatternStep(patternId);
   const positions = pieces.flatMap(({ key, steps }) =>
     steps.map(({ id }) => ({ piece: key, stepId: id })),
   );
