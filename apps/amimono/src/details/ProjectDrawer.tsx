@@ -49,7 +49,7 @@ export function ProjectDrawer({ project, listKey }: ProjectDrawerProps) {
     <div className="project-drawer">
       <div className="project-overview">
         {(pattern?.name || pattern?.url) && (
-          <PatternSummary pattern={pattern} />
+          <PatternSummary projectId={project.id} pattern={pattern} />
         )}
         {hasYarns && (
           <IconButton

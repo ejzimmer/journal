@@ -1,9 +1,10 @@
 import { useStorageContext } from 'shared/FirebaseContext';
-import { CURRENT_PATTERN_STEPS_KEY, PatternStepPosition } from './types';
+import { PROJECTS_KEY } from '../projects/types';
+import { PatternStepPosition } from './types';
 
-export function useCurrentPatternStep(patternId: string) {
+export function useCurrentPatternStep(projectId: string) {
   const { useValue, setValue } = useStorageContext();
-  const path = `${CURRENT_PATTERN_STEPS_KEY}/${patternId}`;
+  const path = `${PROJECTS_KEY}/${projectId}/currentPatternStep`;
   const { value: currentStep } = useValue<PatternStepPosition>(path);
 
   const saveCurrentStep = (position: PatternStepPosition) =>

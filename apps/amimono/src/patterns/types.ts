@@ -1,7 +1,6 @@
 export const BODY_MEASUREMENTS_KEY = 'bodyMeasurements';
 export const PATTERN_BLOCKS_KEY = 'patternBlocks';
 export const CUSTOM_PATTERNS_KEY = 'customPatterns';
-export const CURRENT_PATTERN_STEPS_KEY = 'currentPatternSteps';
 
 export type EasedMeasurementKey =
   'bust' | 'waist' | 'hips' | 'biceps' | 'wrist' | 'hoodHeight' | 'hoodDepth';

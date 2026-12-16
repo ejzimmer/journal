@@ -1,5 +1,6 @@
 import { BaseProject, BaseSubtask } from 'shared/projects/types';
 import { SockProgress } from '../socks/types';
+import { PatternStepPosition } from '../patterns/types';
 
 export const PROJECTS_KEY = 'projects';
 export const LISTS_KEY = 'lists';
@@ -75,6 +76,7 @@ export type Project = BaseProject & {
   startedOn?: string;
   finishedOn?: string;
   ravelryUrl?: string;
+  currentPatternStep?: PatternStepPosition;
 };
 
 export type ListPosition = {

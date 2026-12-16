@@ -69,12 +69,13 @@ const linkedSeed = {
   },
 };
 
-async function openWrittenPattern(user: UserEvent) {
+async function openWrittenPattern(user: UserEvent, projectName = 'Jumper') {
+  const card = findCard(projectName);
   await user.click(
-    within(findCard('Jumper')).getByRole('button', { name: 'Expand project' }),
+    within(card).getByRole('button', { name: 'Expand project' }),
   );
   await user.click(
-    screen.getByRole('button', { name: 'Show written pattern' }),
+    within(card).getByRole('button', { name: 'Show written pattern' }),
   );
   return within(screen.getByRole('dialog'));
 }
@@ -85,6 +86,24 @@ function findCurrentStep(overlay: ReturnType<typeof within>) {
     (step: HTMLElement) => step.getAttribute('aria-current') === 'step',
   );
 }
+
+const twoJumpersSeed = {
+  ...linkedSeed,
+  projects: {
+    ...linkedSeed.projects,
+    secondJumper: {
+      ...linkedSeed.projects.jumper,
+      id: 'secondJumper',
+      description: 'Second jumper',
+    },
+  },
+  lists: {
+    priority: {
+      ...seed.lists.priority,
+      secondJumper: { id: 'secondJumper', position: 2 },
+    },
+  },
+};
 
 async function linkPattern(user: UserEvent, patternName: string) {
   await user.click(
@@ -206,6 +225,21 @@ describe('the written pattern overlay', () => {
       await user.click(overlay.getAllByRole('listitem')[4]);
 
       expect(findCurrentStep(overlay)).toBe(4);
+    });
+  });
+
+  describe('for two projects knitted from the same pattern', () => {
+    it('keeps a current step for each project', async () => {
+      const { user } = renderHomePage(twoJumpersSeed);
+      const firstOverlay = await openWrittenPattern(user, 'Jumper');
+      await user.keyboard('{ArrowDown}{ArrowDown}');
+      await user.click(
+        firstOverlay.getByRole('button', { name: 'close modal' }),
+      );
+
+      const secondOverlay = await openWrittenPattern(user, 'Second jumper');
+
+      expect(findCurrentStep(secondOverlay)).toBe(0);
     });
   });
 
