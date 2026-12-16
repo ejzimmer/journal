@@ -13,11 +13,13 @@ import './HomePage.css';
 import {
   findTabPath,
   PATTERNS_PATH,
+  PDFS_PATH,
   PROJECTS_PATH,
   SOCKS_PATH,
   TabPath,
 } from './navigation/paths';
 import { PatternsRoute } from './navigation/PatternsRoute';
+import { PdfsRoute } from './navigation/PdfsRoute';
 import { ProjectsTab } from './ProjectsTab';
 import { SockPlanner } from './sockPlanner/SockPlanner';
 import { YARN_COLOUR_PROPERTIES } from './yarnBowl/utils';
@@ -26,6 +28,7 @@ const TABS: Tab<TabPath>[] = [
   { id: PROJECTS_PATH, label: 'Projects' },
   { id: SOCKS_PATH, label: 'Socks' },
   { id: PATTERNS_PATH, label: 'Patterns' },
+  { id: PDFS_PATH, label: 'PDFs' },
 ];
 
 export function HomePage() {
@@ -50,6 +53,7 @@ export function HomePage() {
               path={`${PATTERNS_PATH}/:patternId?`}
               element={<PatternsRoute />}
             />
+            <Route path={`${PDFS_PATH}/:fileName?`} element={<PdfsRoute />} />
             <Route path="*" element={<Navigate to={PROJECTS_PATH} replace />} />
           </Routes>
         </Tabs>
