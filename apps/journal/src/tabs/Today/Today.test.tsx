@@ -383,6 +383,19 @@ describe('Today tab', () => {
       });
     });
 
+    describe('and the user types four digits into In', () => {
+      it('moves focus to Out', async () => {
+        const { user } = renderToday({ health: { daily: {} } });
+
+        await user.type(
+          await screen.findByRole('textbox', { name: 'In' }),
+          '1850',
+        );
+
+        expect(screen.getByRole('textbox', { name: 'Out' })).toHaveFocus();
+      });
+    });
+
     describe('and the user ticks the watch as charged', () => {
       it('logs it against yesterday', async () => {
         const { storage, user } = renderToday({ health: { daily: {} } });

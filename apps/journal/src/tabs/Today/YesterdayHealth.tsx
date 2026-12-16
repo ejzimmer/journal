@@ -18,6 +18,7 @@ export function YesterdayHealth() {
   );
   const [isPoweringOff, setIsPoweringOff] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const expendedRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (!isPoweringOff || !formRef.current) {
@@ -46,6 +47,12 @@ export function YesterdayHealth() {
       id: yesterdayId,
       trackers,
     });
+
+  const focusExpendedOnceConsumedIsFull = (consumed: string) => {
+    if (/^[0-9]{4}$/.test(consumed)) {
+      expendedRef.current?.focus();
+    }
+  };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -79,8 +86,10 @@ export function YesterdayHealth() {
         pattern="[0-9]{1,4}"
         defaultValue={`${yesterday?.consumed ?? ''}`}
         size={4}
+        onChange={focusExpendedOnceConsumedIsFull}
       />
       <FormControl
+        ref={expendedRef}
         hideLabel
         label="Out"
         name="expended"
