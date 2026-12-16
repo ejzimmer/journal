@@ -3,6 +3,24 @@ import { UserEvent } from '@testing-library/user-event';
 
 import { findCard, renderHomePage } from '../homePageTestUtils';
 import { CUSTOM_PATTERNS_KEY, CustomPattern } from '../patterns/types';
+import { readPatternFile } from '../pdfPatterns/patternFileStorage';
+
+jest.mock('../pdfPatterns/patternFileStorage', () => ({
+  readPatternFile: jest.fn(),
+  savePatternFile: jest.fn(),
+}));
+
+// pdf.js and the loading animation's SVG measurements don't work in jsdom.
+jest.mock('../pdfPatterns/PdfPatternViewer', () => ({
+  PdfPatternViewer: () => null,
+}));
+jest.mock('shared/loading', () => ({ Loading: () => null }));
+
+const mockReadPatternFile = readPatternFile as jest.Mock;
+
+beforeEach(() => {
+  mockReadPatternFile.mockResolvedValue(null);
+});
 
 const customPatterns: Record<string, CustomPattern> = {
   aran: {
@@ -72,10 +90,7 @@ const linkedSeed = {
 async function openWrittenPattern(user: UserEvent, projectName = 'Jumper') {
   const card = findCard(projectName);
   await user.click(
-    within(card).getByRole('button', { name: 'Expand project' }),
-  );
-  await user.click(
-    within(card).getByRole('button', { name: 'Show written pattern' }),
+    await within(card).findByRole('button', { name: 'Show pattern' }),
   );
   return within(screen.getByRole('dialog'));
 }
@@ -133,22 +148,74 @@ describe('a project linked to a saved custom pattern', () => {
         ),
       ).toHaveAttribute('aria-selected', 'true');
     });
+  });
 
-    it('shows the written pattern in an overlay', async () => {
-      const { user } = renderHomePage(seed);
-      await linkPattern(user, 'Hooded pullover');
+  describe('on the project card', () => {
+    const pdf = new File(['%PDF'], 'Pressed Flowers.pdf', {
+      type: 'application/pdf',
+    });
+    const seedWithPdf = {
+      ...linkedSeed,
+      projects: {
+        jumper: {
+          ...linkedSeed.projects.jumper,
+          pattern: {
+            ...linkedSeed.projects.jumper.pattern,
+            pdfFileName: 'Pressed Flowers.pdf',
+          },
+        },
+      },
+    };
 
+    async function openPatternFromCard(user: UserEvent) {
       await user.click(
-        screen.getByRole('button', { name: 'Show written pattern' }),
+        await within(findCard('Jumper')).findByRole('button', {
+          name: 'Show pattern',
+        }),
       );
+      return within(screen.getByRole('dialog'));
+    }
 
-      const overlay = within(screen.getByRole('dialog'));
-      expect(
-        overlay.getByRole('heading', { name: 'Hooded pullover' }),
-      ).toBeInTheDocument();
-      expect(
-        overlay.getByRole('region', { name: 'Written pattern' }),
-      ).toBeInTheDocument();
+    describe('when the project has no PDF', () => {
+      it('shows the written pattern in an overlay', async () => {
+        const { user } = renderHomePage(linkedSeed);
+
+        const overlay = await openPatternFromCard(user);
+
+        expect(
+          overlay.getByRole('heading', { name: 'Hooded pullover' }),
+        ).toBeInTheDocument();
+        expect(
+          overlay.getByRole('region', { name: 'Written pattern' }),
+        ).toBeInTheDocument();
+      });
+    });
+
+    describe('when the project also has a PDF', () => {
+      describe('on this device', () => {
+        it('shows the PDF instead', async () => {
+          mockReadPatternFile.mockResolvedValue(pdf);
+          const { user } = renderHomePage(seedWithPdf);
+
+          const overlay = await openPatternFromCard(user);
+
+          expect(
+            overlay.getByRole('heading', { name: 'Pressed Flowers' }),
+          ).toBeInTheDocument();
+        });
+      });
+
+      describe('only on another device', () => {
+        it('shows the written pattern', async () => {
+          const { user } = renderHomePage(seedWithPdf);
+
+          const overlay = await openPatternFromCard(user);
+
+          expect(
+            overlay.getByRole('heading', { name: 'Hooded pullover' }),
+          ).toBeInTheDocument();
+        });
+      });
     });
   });
 
@@ -253,7 +320,9 @@ describe('the written pattern overlay', () => {
         cleanup();
         renderHomePage(linkedSeed, storage);
 
-        expect(findCurrentStep(within(screen.getByRole('dialog')))).toBe(3);
+        expect(findCurrentStep(within(await screen.findByRole('dialog')))).toBe(
+          3,
+        );
       });
     });
 
@@ -278,7 +347,7 @@ describe('the written pattern overlay', () => {
         cleanup();
         renderHomePage(linkedSeed, storage);
         await user.click(
-          screen.getByRole('button', { name: 'Show written pattern' }),
+          await screen.findByRole('button', { name: 'Show pattern' }),
         );
 
         expect(findCurrentStep(within(screen.getByRole('dialog')))).toBe(1);

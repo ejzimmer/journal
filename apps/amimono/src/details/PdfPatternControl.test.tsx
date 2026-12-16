@@ -50,7 +50,7 @@ describe('a project PDF pattern', () => {
 
       expect(savePatternFile).toHaveBeenCalledWith('socks', pdf);
       expect(
-        await screen.findByRole('button', { name: 'Show PDF pattern' }),
+        await screen.findByRole('button', { name: 'Show pattern' }),
       ).toBeInTheDocument();
     });
   });
@@ -70,13 +70,14 @@ describe('a project PDF pattern', () => {
   });
 
   describe('when this device has the PDF', () => {
-    it('shows a button to open it', async () => {
+    it('shows a button on the card to open it', async () => {
       mockReadPatternFile.mockResolvedValue(pdf);
-      const { user } = renderHomePage(createSeed('Pressed Flowers.pdf'));
-      await expandSocks(user);
+      renderHomePage(createSeed('Pressed Flowers.pdf'));
 
       expect(
-        await screen.findByRole('button', { name: 'Show PDF pattern' }),
+        await within(findCard('Socks')).findByRole('button', {
+          name: 'Show pattern',
+        }),
       ).toBeInTheDocument();
     });
   });

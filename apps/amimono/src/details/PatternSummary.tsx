@@ -2,21 +2,14 @@ import { ProjectPattern } from '../projects/types';
 import { CustomPatternDetails } from './CustomPatternDetails';
 
 type PatternSummaryProps = {
-  projectId: string;
   pattern: ProjectPattern;
 };
 
-export function PatternSummary({ projectId, pattern }: PatternSummaryProps) {
+export function PatternSummary({ pattern }: PatternSummaryProps) {
   const name = pattern.name || pattern.url;
 
   if (pattern.customPatternId) {
-    return (
-      <CustomPatternDetails
-        projectId={projectId}
-        id={pattern.customPatternId}
-        name={name}
-      />
-    );
+    return <CustomPatternDetails id={pattern.customPatternId} name={name} />;
   }
   if (pattern.url) {
     return (

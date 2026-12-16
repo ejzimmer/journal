@@ -4,27 +4,24 @@ import { ChecklistIcon } from 'shared/icons/Checklist';
 import { createSavedPatternInputs } from '../patterns/createSavedPatternInputs';
 import { writePattern } from '../patterns/writePattern';
 import { TrackedPatternPieces } from '../patterns/TrackedPatternPieces';
-import { SavedPatternSets } from '../patterns/resolvePatternMeasurements';
-import { CustomPattern } from '../patterns/types';
+import { useSavedPatternSets } from '../patterns/useSavedPatternSets';
 import { useStoredFlag } from '../storage/useStoredFlag';
 
 import './WrittenPatternOverlay.css';
 
 type WrittenPatternOverlayProps = {
   projectId: string;
-  pattern: CustomPattern;
-  sets: SavedPatternSets;
+  patternId: string;
 };
 
 export function WrittenPatternOverlay({
   projectId,
-  pattern,
-  sets,
+  patternId,
 }: WrittenPatternOverlayProps) {
-  const [isOpen, setIsOpen] = useStoredFlag(
-    `writtenPattern:${pattern.id}:open`,
-  );
-  const inputs = createSavedPatternInputs(pattern, sets);
+  const { sets } = useSavedPatternSets();
+  const [isOpen, setIsOpen] = useStoredFlag(`writtenPattern:${patternId}:open`);
+  const pattern = sets.patterns[patternId];
+  const inputs = pattern && createSavedPatternInputs(pattern, sets);
 
   if (!inputs) return null;
 
@@ -32,7 +29,7 @@ export function WrittenPatternOverlay({
     <>
       <IconButton
         className="card-control"
-        label="Show written pattern"
+        label="Show pattern"
         onClick={() => setIsOpen(true)}
       >
         <ChecklistIcon width="17" />

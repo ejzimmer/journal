@@ -3,6 +3,7 @@ import { SubtaskProgress } from 'shared/projects/SubtaskProgress';
 
 import './ProjectCard.css';
 import { ProjectDrawer } from '../details/ProjectDrawer';
+import { useLinkedPdf } from '../pdfPatterns/useLinkedPdf';
 import { useStoredFlag } from '../storage/useStoredFlag';
 import { countProjectSubtasks } from './countProjectSubtasks';
 import { createCardStyle } from './createCardStyle';
@@ -21,6 +22,8 @@ export function ProjectCard({ project, listKey, onMove }: ProjectCardProps) {
     `projectCard:${project.id}:expanded`,
   );
 
+  const pdf = useLinkedPdf(project.id);
+
   const isDimmed = isProjectFinished(project) && !isExpanded;
 
   const classNames = [
@@ -37,10 +40,11 @@ export function ProjectCard({ project, listKey, onMove }: ProjectCardProps) {
         isExpanded={isExpanded}
         onToggleExpanded={() => setIsExpanded(!isExpanded)}
         onMove={onMove}
+        pdfFile={pdf.file}
       />
       <SubtaskProgress {...countProjectSubtasks(project)} />
       <Drawer isOpen={isExpanded}>
-        <ProjectDrawer project={project} listKey={listKey} />
+        <ProjectDrawer project={project} listKey={listKey} pdf={pdf} />
       </Drawer>
     </li>
   );
