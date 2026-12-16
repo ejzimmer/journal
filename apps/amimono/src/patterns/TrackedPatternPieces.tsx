@@ -1,22 +1,20 @@
 import { useEffect } from 'react';
-import { useStoredState } from '../storage/useStoredState';
 import { PatternPieces } from './PatternPieces';
-import { PatternPiece, PatternStepPosition } from './types';
+import { useCurrentPatternStep } from './useCurrentPatternStep';
+import { PatternPiece } from './types';
 
 type TrackedPatternPiecesProps = {
-  patternId: string;
+  projectId: string;
   pieces: PatternPiece[];
 };
 
 const STEP_OFFSETS: Record<string, number> = { ArrowUp: -1, ArrowDown: 1 };
 
 export function TrackedPatternPieces({
-  patternId,
+  projectId,
   pieces,
 }: TrackedPatternPiecesProps) {
-  const [storedStep, setCurrentStep] = useStoredState<PatternStepPosition>(
-    `writtenPattern:${patternId}:currentStep`,
-  );
+  const [storedStep, setCurrentStep] = useCurrentPatternStep(projectId);
   const positions = pieces.flatMap(({ key, steps }) =>
     steps.map(({ id }) => ({ piece: key, stepId: id })),
   );

@@ -6,16 +6,19 @@ import { HomePage } from './HomePage';
 import { FirebaseContext } from 'shared/FirebaseContext';
 import { createMockFirebaseContext } from 'shared/mockFirebase';
 
-export function renderHomePage(seed: Record<string, unknown>) {
+export function renderHomePage(
+  seed: Record<string, unknown>,
+  storage = createMockFirebaseContext(seed),
+) {
   const user = userEvent.setup();
   render(
-    <FirebaseContext.Provider value={createMockFirebaseContext(seed)}>
+    <FirebaseContext.Provider value={storage}>
       <MemoryRouter>
         <HomePage />
       </MemoryRouter>
     </FirebaseContext.Provider>,
   );
-  return { user };
+  return { user, storage };
 }
 
 export function findCard(projectName: string) {
