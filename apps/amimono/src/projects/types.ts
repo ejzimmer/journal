@@ -1,6 +1,7 @@
 import { BaseProject, BaseSubtask } from 'shared/projects/types';
 import { SockProgress } from '../socks/types';
 import { PatternStepPosition } from '../patterns/types';
+import { StepPosition } from '../pdfPatterns/stepPosition';
 
 export const PROJECTS_KEY = 'projects';
 export const LISTS_KEY = 'lists';
@@ -61,6 +62,7 @@ export type ProjectPattern = {
   name?: string;
   url?: string;
   customPatternId?: string;
+  pdfFileName?: string;
 };
 
 export type Project = BaseProject & {
@@ -77,6 +79,7 @@ export type Project = BaseProject & {
   finishedOn?: string;
   ravelryUrl?: string;
   currentPatternStep?: PatternStepPosition;
+  currentPdfRow?: StepPosition;
 };
 
 export type ListPosition = {

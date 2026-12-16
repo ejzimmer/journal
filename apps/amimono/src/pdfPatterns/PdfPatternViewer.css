@@ -1,11 +1,4 @@
 .pdf-pattern-viewer {
   display: grid;
   gap: var(--space-group);
-  max-width: 900px;
-  margin-inline: auto;
-
-  .back-to-pdfs {
-    justify-self: start;
-    color: white;
-  }
 }

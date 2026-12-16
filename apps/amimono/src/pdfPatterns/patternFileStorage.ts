@@ -1,5 +1,5 @@
-// PDFs are kept in the browser's own storage on this device (the origin
-// private file system), so they never leave it.
+// A project's PDF is kept in the browser's own storage on each device (the
+// origin private file system), so it never leaves that device.
 const DIRECTORY_NAME = 'pdf-patterns';
 
 async function openPatternDirectory() {
@@ -7,28 +7,20 @@ async function openPatternDirectory() {
   return root.getDirectoryHandle(DIRECTORY_NAME, { create: true });
 }
 
-export async function getPatternFileNames() {
+export async function savePatternFile(projectId: string, file: File) {
   const directory = await openPatternDirectory();
-  const names: string[] = [];
-  for await (const name of directory.keys()) names.push(name);
-  return names.sort((first, second) => first.localeCompare(second));
-}
-
-export async function savePatternFile(file: File) {
-  const directory = await openPatternDirectory();
-  const handle = await directory.getFileHandle(file.name, { create: true });
+  const handle = await directory.getFileHandle(projectId, { create: true });
   const writable = await handle.createWritable();
   await writable.write(file);
   await writable.close();
 }
 
-export async function readPatternFile(name: string) {
-  const directory = await openPatternDirectory();
-  const handle = await directory.getFileHandle(name);
-  return handle.getFile();
-}
-
-export async function deletePatternFile(name: string) {
-  const directory = await openPatternDirectory();
-  await directory.removeEntry(name);
+export async function readPatternFile(projectId: string) {
+  try {
+    const directory = await openPatternDirectory();
+    const handle = await directory.getFileHandle(projectId);
+    return await handle.getFile();
+  } catch {
+    return null;
+  }
 }

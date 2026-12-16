@@ -1,34 +1,30 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import { Loading } from 'shared/loading';
-import { PDFS_PATH } from '../navigation/paths';
-import { useStoredState } from '../storage/useStoredState';
 import { PdfPage } from './PdfPage';
 import { RowControls } from './RowControls';
-import { moveToNextRow, moveToPreviousRow, StepPosition } from './stepPosition';
+import { moveToNextRow, moveToPreviousRow } from './stepPosition';
+import { useCurrentPdfRow } from './useCurrentPdfRow';
 import { usePdfPattern } from './usePdfPattern';
 
 import './PdfPatternViewer.css';
 
 type PdfPatternViewerProps = {
-  fileName: string;
+  projectId: string;
+  file: File;
 };
 
-export function PdfPatternViewer({ fileName }: PdfPatternViewerProps) {
-  const pattern = usePdfPattern(fileName);
-  const [position, setPosition] = useStoredState<StepPosition>(
-    `pdfPattern:${fileName}:position`,
-  );
+export function PdfPatternViewer({ projectId, file }: PdfPatternViewerProps) {
+  const pattern = usePdfPattern(file);
+  const [position, setPosition] = useCurrentPdfRow(projectId);
   const steps = pattern?.steps ?? [];
+  const currentStep = position && steps[position.stepIndex];
+  const forwardKey = currentStep?.isChartRow ? 'ArrowUp' : 'ArrowDown';
+  const backKey = currentStep?.isChartRow ? 'ArrowDown' : 'ArrowUp';
 
   const moveForward = () =>
     position && setPosition(moveToNextRow(position, steps));
   const moveBack = () =>
     position && setPosition(moveToPreviousRow(position, steps));
-
-  const currentStep = position && steps[position.stepIndex];
-  const forwardKey = currentStep?.isChartRow ? 'ArrowUp' : 'ArrowDown';
-  const backKey = currentStep?.isChartRow ? 'ArrowDown' : 'ArrowUp';
 
   useEffect(() => {
     const moveWithArrowKeys = (event: KeyboardEvent) => {
@@ -41,13 +37,10 @@ export function PdfPatternViewer({ fileName }: PdfPatternViewerProps) {
     return () => window.removeEventListener('keydown', moveWithArrowKeys);
   });
 
-  if (!pattern) return <Loading stroke="white" />;
+  if (!pattern) return <Loading />;
 
   return (
-    <section className="pdf-pattern-viewer" aria-label={fileName}>
-      <Link to={PDFS_PATH} className="back-to-pdfs">
-        All PDFs
-      </Link>
+    <div className="pdf-pattern-viewer">
       {pattern.pages.map((page, pageIndex) => (
         <PdfPage
           key={pageIndex}
@@ -69,6 +62,6 @@ export function PdfPatternViewer({ fileName }: PdfPatternViewerProps) {
           onMoveForward={moveForward}
         />
       )}
-    </section>
+    </div>
   );
 }
