@@ -72,9 +72,6 @@ const linkedSeed = {
 async function openWrittenPattern(user: UserEvent, projectName = 'Jumper') {
   const card = findCard(projectName);
   await user.click(
-    within(card).getByRole('button', { name: 'Expand project' }),
-  );
-  await user.click(
     within(card).getByRole('button', { name: 'Show written pattern' }),
   );
   return within(screen.getByRole('dialog'));
@@ -133,13 +130,16 @@ describe('a project linked to a saved custom pattern', () => {
         ),
       ).toHaveAttribute('aria-selected', 'true');
     });
+  });
 
+  describe('on the project card', () => {
     it('shows the written pattern in an overlay', async () => {
-      const { user } = renderHomePage(seed);
-      await linkPattern(user, 'Hooded pullover');
+      const { user } = renderHomePage(linkedSeed);
 
       await user.click(
-        screen.getByRole('button', { name: 'Show written pattern' }),
+        within(findCard('Jumper')).getByRole('button', {
+          name: 'Show written pattern',
+        }),
       );
 
       const overlay = within(screen.getByRole('dialog'));

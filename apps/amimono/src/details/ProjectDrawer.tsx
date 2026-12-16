@@ -8,6 +8,7 @@ import { PencilIcon } from 'shared/icons/Pencil';
 import { ProjectEditForm } from '../edit/ProjectEditForm';
 import { isProjectFinished } from '../projects/isProjectFinished';
 import { ListKey, Project } from '../projects/types';
+import { LinkedPdf } from '../pdfPatterns/useLinkedPdf';
 import { isRavelryCraft } from '../ravelry/isRavelryCraft';
 import { RavelryUpload } from '../ravelry/RavelryUpload';
 import { getSockProgress } from '../socks/getSockProgress';
@@ -22,9 +23,10 @@ import { ProjectSummary } from './ProjectSummary';
 type ProjectDrawerProps = {
   project: Project;
   listKey: ListKey;
+  pdf: LinkedPdf;
 };
 
-export function ProjectDrawer({ project, listKey }: ProjectDrawerProps) {
+export function ProjectDrawer({ project, listKey, pdf }: ProjectDrawerProps) {
   const [areDetailsOpen, setAreDetailsOpen] = useState(false);
   const {
     isFormOpen: isEditing,
@@ -50,7 +52,7 @@ export function ProjectDrawer({ project, listKey }: ProjectDrawerProps) {
     <div className="project-drawer">
       <div className="project-overview">
         {(pattern?.name || pattern?.url) && (
-          <PatternSummary projectId={project.id} pattern={pattern} />
+          <PatternSummary pattern={pattern} />
         )}
         {hasYarns && (
           <IconButton
@@ -62,7 +64,7 @@ export function ProjectDrawer({ project, listKey }: ProjectDrawerProps) {
             <ChevronDownIcon />
           </IconButton>
         )}
-        <PdfPatternControl project={project} />
+        <PdfPatternControl project={project} pdf={pdf} />
         {isRavelryCraft(project.craft) && isProjectFinished(project) && (
           <RavelryUpload project={project} craft={project.craft} />
         )}
