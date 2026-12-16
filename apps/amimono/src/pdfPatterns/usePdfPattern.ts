@@ -15,14 +15,21 @@ export function usePdfPattern(file: File) {
 
   useEffect(() => {
     let isCurrent = true;
-    loadPdfDocument(file).then(async (pdf) => {
-      const pages = await readPdfText(pdf);
-      if (isCurrent) {
-        setPattern({ pdf, pages, steps: findPatternSteps(pages) });
-      }
-    });
+    const loadingPdf = loadPdfDocument(file);
+    loadingPdf
+      .then(async (pdf) => {
+        const pages = await readPdfText(pdf);
+        if (isCurrent) {
+          setPattern({ pdf, pages, steps: findPatternSteps(pages) });
+        }
+      })
+      // Destroying the PDF rejects any reads still in progress.
+      .catch((error) => {
+        if (isCurrent) throw error;
+      });
     return () => {
       isCurrent = false;
+      loadingPdf.then((pdf) => pdf.loadingTask.destroy());
     };
   }, [file]);
 

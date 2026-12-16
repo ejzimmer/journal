@@ -12,7 +12,7 @@ type StepHighlightProps = {
   onSelect: () => void;
 };
 
-function findRowLabel(step: PatternStep) {
+function describeStep(step: PatternStep) {
   return step.firstRow === step.lastRow
     ? `Row ${step.firstRow}`
     : `Rows ${step.firstRow} to ${step.lastRow}`;
@@ -24,22 +24,25 @@ export function StepHighlight({
   currentRow,
   onSelect,
 }: StepHighlightProps) {
-  const ref = useRef<HTMLButtonElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const isCurrent = currentRow !== undefined;
   const { box } = step;
 
   useEffect(() => {
     if (isCurrent) {
-      ref.current?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      buttonRef.current?.scrollIntoView({
+        block: 'center',
+        behavior: 'smooth',
+      });
     }
   }, [isCurrent, currentRow]);
 
   return (
     <button
-      ref={ref}
+      ref={buttonRef}
       type="button"
       className={`step-highlight ${isCurrent ? 'current-step' : ''}`}
-      aria-label={findRowLabel(step)}
+      aria-label={describeStep(step)}
       aria-pressed={isCurrent}
       onClick={onSelect}
       style={{

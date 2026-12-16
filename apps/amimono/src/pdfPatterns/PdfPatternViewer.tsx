@@ -22,9 +22,9 @@ export function PdfPatternViewer({ projectId, file }: PdfPatternViewerProps) {
   const backKey = currentStep?.isChartRow ? 'ArrowDown' : 'ArrowUp';
 
   const moveForward = () =>
-    position && setPosition(moveToNextRow(position, steps));
+    position && currentStep && setPosition(moveToNextRow(position, steps));
   const moveBack = () =>
-    position && setPosition(moveToPreviousRow(position, steps));
+    position && currentStep && setPosition(moveToPreviousRow(position, steps));
 
   useEffect(() => {
     const moveWithArrowKeys = (event: KeyboardEvent) => {
@@ -54,7 +54,7 @@ export function PdfPatternViewer({ projectId, file }: PdfPatternViewerProps) {
           }
         />
       ))}
-      {currentStep && position && (
+      {position && currentStep && (
         <RowControls
           row={position.row}
           isChartRow={currentStep.isChartRow}

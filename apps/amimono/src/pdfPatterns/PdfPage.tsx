@@ -36,6 +36,7 @@ export function PdfPage({
       canvas.width = viewport.width;
       canvas.height = viewport.height;
       renderTask = page.render({ canvas, viewport });
+      // Cancelling a render rejects its promise.
       renderTask.promise.catch(() => {});
     });
     return () => {
