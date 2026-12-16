@@ -11,11 +11,13 @@ import { useStoredFlag } from '../storage/useStoredFlag';
 import './WrittenPatternOverlay.css';
 
 type WrittenPatternOverlayProps = {
+  projectId: string;
   pattern: CustomPattern;
   sets: SavedPatternSets;
 };
 
 export function WrittenPatternOverlay({
+  projectId,
   pattern,
   sets,
 }: WrittenPatternOverlayProps) {
@@ -43,7 +45,7 @@ export function WrittenPatternOverlay({
         >
           <h2>{pattern.name}</h2>
           <TrackedPatternPieces
-            patternId={pattern.id}
+            projectId={projectId}
             pieces={writePattern(inputs)}
           />
         </ModalDialog>
