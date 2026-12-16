@@ -29,7 +29,7 @@ export function WrittenPatternOverlay({
     <>
       <IconButton
         className="card-control"
-        label="Show written pattern"
+        label="Show pattern"
         onClick={() => setIsOpen(true)}
       >
         <ChecklistIcon width="17" />

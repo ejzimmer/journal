@@ -31,7 +31,7 @@ export function PdfPatternOverlay({
     <>
       <IconButton
         className="card-control"
-        label="Show PDF pattern"
+        label="Show pattern"
         onClick={() => setIsOpen(true)}
       >
         <PdfIcon width="17" />

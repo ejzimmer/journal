@@ -50,7 +50,7 @@ describe('a project PDF pattern', () => {
 
       expect(savePatternFile).toHaveBeenCalledWith('socks', pdf);
       expect(
-        await screen.findByRole('button', { name: 'Show PDF pattern' }),
+        await screen.findByRole('button', { name: 'Show pattern' }),
       ).toBeInTheDocument();
     });
   });
@@ -76,7 +76,7 @@ describe('a project PDF pattern', () => {
 
       expect(
         await within(findCard('Socks')).findByRole('button', {
-          name: 'Show PDF pattern',
+          name: 'Show pattern',
         }),
       ).toBeInTheDocument();
     });

@@ -4,8 +4,7 @@ import { ChevronDownIcon } from 'shared/icons/ChevronDown';
 import { MoveProjectMenu } from 'shared/projects/MoveProjectMenu';
 import { StartProjectButton } from 'shared/projects/StartProjectButton';
 
-import { PdfPatternOverlay } from '../details/PdfPatternOverlay';
-import { WrittenPatternOverlay } from '../details/WrittenPatternOverlay';
+import { PatternButton } from '../details/PatternButton';
 import { canStartProject } from './canStartProject';
 import { CraftIcon } from './CraftIcon';
 import { LIST_OPTIONS, PROJECT_TYPES } from './projectTypes';
@@ -31,7 +30,6 @@ export function ProjectCardHeader({
 }: ProjectCardHeaderProps) {
   const { renameProject, startProject } = useProjectActions();
   const projectType = PROJECT_TYPES[project.type];
-  const { pattern } = project;
   const expandLabel = isExpanded ? 'Collapse project' : 'Expand project';
 
   const saveName = (name: string) => {
@@ -55,19 +53,11 @@ export function ProjectCardHeader({
         onChange={saveName}
       />
       {project.craft && <CraftIcon craft={project.craft} />}
-      {pattern?.customPatternId && (
-        <WrittenPatternOverlay
-          projectId={project.id}
-          patternId={pattern.customPatternId}
-        />
-      )}
-      {pdfFile && pattern?.pdfFileName && (
-        <PdfPatternOverlay
-          projectId={project.id}
-          file={pdfFile}
-          fileName={pattern.pdfFileName}
-        />
-      )}
+      <PatternButton
+        projectId={project.id}
+        pattern={project.pattern}
+        pdfFile={pdfFile}
+      />
       {canStartProject(project, listKey) && (
         <StartProjectButton
           className="card-control"
