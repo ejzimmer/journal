@@ -16,13 +16,13 @@
       margin-inline-start: 4px;
     }
 
-    .start-project-button,
+    .pdf-pattern-control,
     .card-action-button,
     .edit-button {
       margin-inline-start: 8px;
     }
 
-    .start-project-button {
+    .pdf-pattern-control {
       grid-area: 1 / 4;
     }
 

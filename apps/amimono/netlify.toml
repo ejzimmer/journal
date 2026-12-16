@@ -4,3 +4,7 @@
 
 [functions]
   directory = "apps/amimono/netlify/functions"
+
+# Sign-in doesn't work on deploy previews, so they run on the mock data.
+[context.deploy-preview.environment]
+  REACT_APP_USE_MOCK_FIREBASE = "true"

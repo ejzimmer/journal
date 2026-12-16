@@ -14,6 +14,7 @@ import { getSockProgress } from '../socks/getSockProgress';
 import { SockTracker } from '../socks/SockTracker';
 import { SubtaskList } from '../subtasks/SubtaskList';
 import { PatternSummary } from './PatternSummary';
+import { PdfPatternControl } from './PdfPatternControl';
 import { ProjectDetails } from './ProjectDetails';
 import { ProjectNotes } from './ProjectNotes';
 import { ProjectSummary } from './ProjectSummary';
@@ -61,6 +62,7 @@ export function ProjectDrawer({ project, listKey }: ProjectDrawerProps) {
             <ChevronDownIcon />
           </IconButton>
         )}
+        <PdfPatternControl project={project} />
         {isRavelryCraft(project.craft) && isProjectFinished(project) && (
           <RavelryUpload project={project} craft={project.craft} />
         )}
