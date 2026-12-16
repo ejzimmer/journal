@@ -17,6 +17,12 @@ const WRITTEN_ROW_LABEL = new RegExp(
   'i',
 );
 
+// "Row 3 Ch1, dc across" and "Row 2 (inc at end row) Main Fabric Patt": no
+// punctuation after the label, so the instructions must start with a capital.
+const UNPUNCTUATED_ROW_LABEL = new RegExp(
+  String.raw`^(?:[A-Za-z]+\s+){0,2}?(?:[Rr]ows?|[Rr]nds?|[Rr]ounds?|ROWS?|RNDS?|ROUNDS?|R|SR)\s*${ROW_RANGE}(?:\s*\([^)]*\))?\s+(?=[A-Z])`,
+);
+
 const BARE_ROW_NUMBER = new RegExp(String.raw`^${ROW_RANGE}$`);
 
 function readRowRange(match: RegExpMatchArray) {
@@ -25,10 +31,15 @@ function readRowRange(match: RegExpMatchArray) {
   return lastRow >= firstRow ? { firstRow, lastRow } : undefined;
 }
 
-function findLabelsMatching(lines: TextSpan[][], pattern: RegExp): RowLabel[] {
+function findLabelsMatching(
+  lines: TextSpan[][],
+  patterns: RegExp[],
+): RowLabel[] {
   return lines.flatMap((line, lineIndex) =>
     line.flatMap((span) => {
-      const match = span.text.match(pattern);
+      const match = patterns
+        .map((pattern) => span.text.match(pattern))
+        .find((patternMatch) => patternMatch !== null);
       const rows = match && readRowRange(match);
       const standsAlone = match?.[0].length === span.text.length;
       return rows ? [{ span, lineIndex, standsAlone, ...rows }] : [];
@@ -37,7 +48,7 @@ function findLabelsMatching(lines: TextSpan[][], pattern: RegExp): RowLabel[] {
 }
 
 export function findWrittenRowLabels(lines: LineSegment[][]) {
-  return findLabelsMatching(lines, WRITTEN_ROW_LABEL);
+  return findLabelsMatching(lines, [WRITTEN_ROW_LABEL, UNPUNCTUATED_ROW_LABEL]);
 }
 
 // Row numbers are matched piece by piece, because a chart's numbers can sit
@@ -45,7 +56,7 @@ export function findWrittenRowLabels(lines: LineSegment[][]) {
 export function findBareRowNumbers(lines: LineSegment[][]) {
   return findLabelsMatching(
     lines.map((line) => line.flatMap((segment) => segment.pieces)),
-    BARE_ROW_NUMBER,
+    [BARE_ROW_NUMBER],
   );
 }
 

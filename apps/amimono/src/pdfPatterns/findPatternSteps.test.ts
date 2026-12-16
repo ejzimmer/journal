@@ -32,11 +32,12 @@ describe('findPatternSteps', () => {
       createItem('of the row.', 50, 112),
       createItem('R2: purl.', 50, 124),
       createItem('Rows 3 & 4: knit.', 50, 136),
-      createItem('Repeat these rows twice.', 50, 160),
+      createItem('Row 5 (WS) Ch1, dc across.', 50, 148),
+      createItem('Repeat these rows twice.', 50, 172),
     ]);
 
     it('finds each labelled row in order', () => {
-      expect(findRows([page])).toEqual([1, 2, '3-4']);
+      expect(findRows([page])).toEqual([1, 2, '3-4', 5]);
     });
 
     it('highlights a row down to the end of its instructions', () => {
