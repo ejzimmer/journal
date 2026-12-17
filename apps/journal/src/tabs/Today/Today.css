@@ -109,7 +109,11 @@
 
 .pixel-dissolve-tile {
   position: absolute;
-  inset: 0;
+  overflow: hidden;
+}
+
+.pixel-dissolve-tile-contents {
+  position: absolute;
 }
 
 .today-tab .today-slots {
