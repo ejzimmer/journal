@@ -2,6 +2,7 @@ const TILE_SIZE = 8;
 const PIXEL_SIZE = 6;
 const TILE_DURATION = 1100;
 const SWEEP_DURATION = 900;
+const PIXELATE_DELAY = 310;
 const FILTER_ID = 'pixel-dissolve-filter';
 
 // Keeps one source pixel per PIXEL_SIZE block, then dilates it to fill the block.
@@ -30,8 +31,62 @@ function createSnapshot(element: HTMLElement) {
   snapshot
     .querySelectorAll('[id]')
     .forEach((node) => node.removeAttribute('id'));
+  // Every tile holds a copy of the snapshot, and hundreds of copies of the
+  // same anchor names make each frame's layout take tens of milliseconds.
+  snapshot.querySelectorAll('[popover]').forEach((node) => node.remove());
+  snapshot
+    .querySelectorAll<HTMLElement>('[style*="anchor"]')
+    .forEach((node) => {
+      node.style.removeProperty('anchor-name');
+      node.style.removeProperty('position-anchor');
+    });
   snapshot.style.margin = '0';
   return snapshot;
+}
+
+function createTileContents(
+  snapshot: HTMLElement,
+  left: number,
+  top: number,
+  width: number,
+  height: number,
+) {
+  const contents = document.createElement('div');
+  contents.className = 'pixel-dissolve-tile-contents';
+  Object.assign(contents.style, {
+    left: `${-left}px`,
+    top: `${-top}px`,
+    width: `${width}px`,
+    height: `${height}px`,
+  });
+  contents.append(snapshot.cloneNode(true));
+  return contents;
+}
+
+// The pixelated copy is filtered from the start and swapped in by visibility,
+// so the browser rasterises the filter once per tile instead of every frame.
+function createTile(
+  snapshot: HTMLElement,
+  left: number,
+  top: number,
+  width: number,
+  height: number,
+) {
+  const tile = document.createElement('div');
+  tile.className = 'pixel-dissolve-tile';
+  Object.assign(tile.style, {
+    left: `${left}px`,
+    top: `${top}px`,
+    width: `${TILE_SIZE}px`,
+    height: `${TILE_SIZE}px`,
+    transformOrigin: `${width / 2 - left}px ${height / 2 - top}px`,
+  });
+  const pixelated = createTileContents(snapshot, left, top, width, height);
+  pixelated.style.filter = `url(#${FILTER_ID})`;
+  pixelated.style.visibility = 'hidden';
+  const crisp = createTileContents(snapshot, left, top, width, height);
+  tile.append(pixelated, crisp);
+  return tile;
 }
 
 function animateTile(
@@ -44,22 +99,25 @@ function animateTile(
   const sweepDelay = (column / columns) * SWEEP_DURATION;
   const jitter = Math.random() * SWEEP_DURATION * 0.45;
   const centreDelay = (Math.abs(row - rows / 2) / rows) * 80;
+  const delay = sweepDelay + jitter + centreDelay;
   const driftX = 40 + Math.random() * 110;
   const driftY = -10 - Math.random() * 45;
   const spin = (Math.random() - 0.5) * 40;
   const shrink = 0.6 + Math.random() * 0.3;
 
-  return tile.animate(
+  const [pixelated, crisp] = tile.children as HTMLCollectionOf<HTMLElement>;
+  const swap = {
+    delay: delay + PIXELATE_DELAY,
+    duration: 1,
+    fill: 'forwards',
+  } as const;
+  const showPixelated = pixelated.animate({ visibility: 'visible' }, swap);
+  const hideCrisp = crisp.animate({ visibility: 'hidden' }, swap);
+  const drift = tile.animate(
     [
-      { filter: 'none', transform: 'none', opacity: 1, offset: 0 },
+      { transform: 'none', opacity: 1, offset: 0 },
+      { transform: 'none', opacity: 1, offset: 0.18 },
       {
-        filter: `url(#${FILTER_ID})`,
-        transform: 'none',
-        opacity: 1,
-        offset: 0.18,
-      },
-      {
-        filter: `url(#${FILTER_ID})`,
         transform: `translate(${driftX}px, ${driftY}px) rotate(${spin}deg) scale(${shrink})`,
         opacity: 0,
         offset: 1,
@@ -67,11 +125,12 @@ function animateTile(
     ],
     {
       duration: TILE_DURATION,
-      delay: sweepDelay + jitter + centreDelay,
+      delay,
       easing: 'cubic-bezier(0.4, 0, 0.8, 0.6)',
       fill: 'both',
     },
   );
+  return [showPixelated, hideCrisp, drift];
 }
 
 export function dissolveElement(element: HTMLElement): Dissolve {
@@ -93,20 +152,22 @@ export function dissolveElement(element: HTMLElement): Dissolve {
   const tiles: HTMLElement[] = [];
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) {
-      const tile = document.createElement('div');
-      tile.className = 'pixel-dissolve-tile';
-      const left = column * TILE_SIZE;
-      const top = row * TILE_SIZE;
-      tile.style.clipPath = `inset(${top}px ${offsetWidth - left - TILE_SIZE}px ${offsetHeight - top - TILE_SIZE}px ${left}px)`;
-      tile.append(snapshot.cloneNode(true));
-      tiles.push(tile);
+      tiles.push(
+        createTile(
+          snapshot,
+          column * TILE_SIZE,
+          row * TILE_SIZE,
+          offsetWidth,
+          offsetHeight,
+        ),
+      );
     }
   }
   layer.append(...tiles);
   element.after(layer);
   element.style.visibility = 'hidden';
 
-  const animations = tiles.map((tile, index) =>
+  const animations = tiles.flatMap((tile, index) =>
     animateTile(
       tile,
       index % columns,
