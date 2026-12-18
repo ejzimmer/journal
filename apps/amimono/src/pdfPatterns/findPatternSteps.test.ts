@@ -52,6 +52,31 @@ describe('findPatternSteps', () => {
     });
   });
 
+  describe('on a page of rounds labelled without punctuation', () => {
+    const page = createPage([
+      createItem('Beginning of round 1', 50, 80),
+      createItem('RND 1', 50, 100),
+      createItem('6-SC in MR (6)', 104, 100),
+      createItem('RND 2 [INC, SC] x 6 (12)', 50, 112),
+      createItem('RND 3 12-SC (12)', 50, 124),
+      createItem('Rep Rnds 2 and 3 4 times more.', 50, 136),
+    ]);
+
+    it('finds each round, but not rounds mentioned in prose', () => {
+      expect(findRows([page])).toEqual([1, 2, 3]);
+    });
+
+    it('highlights a round across its tabbed instructions', () => {
+      const [firstRound] = findPatternSteps([page]);
+      expect(firstRound.box).toEqual({
+        left: 50,
+        top: 100,
+        width: 124,
+        height: LINE_HEIGHT,
+      });
+    });
+  });
+
   describe('on a page with two columns', () => {
     const page = createPage([
       createItem('Rnd 1: knit around.', 50, 100),

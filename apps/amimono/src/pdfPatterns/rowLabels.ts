@@ -17,10 +17,19 @@ const WRITTEN_ROW_LABEL = new RegExp(
   'i',
 );
 
-// "Row 3 Ch1, dc across" and "Row 2 (inc at end row) Main Fabric Patt": no
-// punctuation after the label, so the instructions must start with a capital.
+// "Row 3 Ch1, dc across", "RND 10 24-SC (24)" and "Row 2 (inc at end row)
+// Main Fabric Patt": no punctuation after the label, so the instructions must
+// start with a capital, a bracket or a stitch count joined to its stitch, which
+// tells them apart from prose like "Rep Rnds 1 and 2 11 times more".
 const UNPUNCTUATED_ROW_LABEL = new RegExp(
-  String.raw`^(?:[A-Za-z]+\s+){0,2}?(?:[Rr]ows?|[Rr]nds?|[Rr]ounds?|ROWS?|RNDS?|ROUNDS?|R|SR)\s*${ROW_RANGE}(?:\s*\([^)]*\))?\s+(?=[A-Z])`,
+  String.raw`^(?:[A-Za-z]+\s+){0,2}?(?:[Rr]ows?|[Rr]nds?|[Rr]ounds?|ROWS?|RNDS?|ROUNDS?|R|SR)\s*${ROW_RANGE}(?:\s*\([^)]*\))?\s+(?=[A-Z[]|\d+-)`,
+);
+
+// "RND 1" with its instructions a tab's width away. Words before the label
+// would make it prose, like "Beginning of round 1" beside a photo.
+const TABBED_ROW_LABEL = new RegExp(
+  String.raw`^(?:rows?|rnds?|rounds?|r|sr|vueltas?)\s*${ROW_RANGE}(?:\s*\([^)]*\))?$`,
+  'i',
 );
 
 const BARE_ROW_NUMBER = new RegExp(String.raw`^${ROW_RANGE}$`);
@@ -48,7 +57,11 @@ function findLabelsMatching(
 }
 
 export function findWrittenRowLabels(lines: LineSegment[][]) {
-  return findLabelsMatching(lines, [WRITTEN_ROW_LABEL, UNPUNCTUATED_ROW_LABEL]);
+  return findLabelsMatching(lines, [
+    WRITTEN_ROW_LABEL,
+    UNPUNCTUATED_ROW_LABEL,
+    TABBED_ROW_LABEL,
+  ]);
 }
 
 // Row numbers are matched piece by piece, because a chart's numbers can sit
