@@ -11,7 +11,7 @@ import { ConflictBanner } from 'shared/ConflictBanner';
 import { FirebaseContext } from 'shared/FirebaseContext';
 import { FIREBASE_CONFIG } from 'shared/firebaseConfig';
 import { SaveStatusBanner } from 'shared/SaveStatusBanner';
-import { setWaitingRegistration } from 'shared/appUpdateStore';
+import { markUpdateReady } from 'shared/appUpdateStore';
 import { createLocalFirstContext } from 'shared/localFirst/createLocalFirstContext';
 import * as serviceWorkerRegistration from 'shared/serviceWorker/serviceWorkerRegistration';
 
@@ -28,7 +28,7 @@ const {
   AMIMONO_DATA_SHAPE,
 );
 
-serviceWorkerRegistration.register({ onUpdate: setWaitingRegistration });
+serviceWorkerRegistration.register({ onUpdate: markUpdateReady });
 
 hydrate().then(() => {
   const root = createRoot(document.getElementById('root')!);

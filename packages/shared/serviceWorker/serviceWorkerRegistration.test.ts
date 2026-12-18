@@ -1,40 +1,19 @@
 import { register } from './serviceWorkerRegistration';
 
-function createWorker() {
-  return Object.assign(new EventTarget(), { state: 'installing' });
-}
-
-function installWorker(worker: ReturnType<typeof createWorker>) {
-  worker.state = 'installed';
-  worker.dispatchEvent(new Event('statechange'));
-}
-
-function stubServiceWorker({
-  active = {},
-  waiting = null,
-  installing = null,
-  controller = active,
-}: {
-  active?: object | null;
-  waiting?: object | null;
-  installing?: object | null;
-  controller?: object | null;
-}) {
-  const registration = Object.assign(new EventTarget(), {
-    active,
-    waiting,
-    installing,
+function stubServiceWorker({ controller }: { controller: object | null }) {
+  const registration = {
     update: jest.fn().mockResolvedValue(undefined),
+  };
+  const container = Object.assign(new EventTarget(), {
+    controller,
+    ready: new Promise(() => {}),
+    register: jest.fn().mockResolvedValue(registration),
   });
   Object.defineProperty(navigator, 'serviceWorker', {
     configurable: true,
-    value: {
-      controller,
-      ready: new Promise(() => {}),
-      register: jest.fn().mockResolvedValue(registration),
-    },
+    value: container,
   });
-  return registration;
+  return { registration, container };
 }
 
 function setVisibility(visibilityState: DocumentVisibilityState) {
@@ -78,98 +57,42 @@ describe('register', () => {
       );
   });
 
-  describe('when a new version was already waiting before the page loaded', () => {
-    it('reports the update', async () => {
-      const registration = stubServiceWorker({ waiting: {} });
-      const onUpdate = jest.fn();
-
-      await registerOnLoad({ onUpdate });
-
-      expect(onUpdate).toHaveBeenCalledWith(registration);
-    });
-  });
-
-  describe('when the page was loaded without the service worker', () => {
-    describe('and a new version is waiting', () => {
+  describe('when the page loaded under a service worker', () => {
+    describe('and a new version takes over the page', () => {
       it('reports the update', async () => {
-        const registration = stubServiceWorker({
-          waiting: {},
-          controller: null,
-        });
+        const { container } = stubServiceWorker({ controller: {} });
         const onUpdate = jest.fn();
-
         await registerOnLoad({ onUpdate });
 
-        expect(onUpdate).toHaveBeenCalledWith(registration);
+        container.dispatchEvent(new Event('controllerchange'));
+
+        expect(onUpdate).toHaveBeenCalled();
       });
     });
   });
 
-  describe('when the first version installs', () => {
-    it('reports success', async () => {
-      const worker = createWorker();
-      const registration = stubServiceWorker({
-        active: null,
-        installing: worker,
+  describe('when the page loaded without a service worker', () => {
+    describe('and a service worker takes over the page', () => {
+      it("doesn't report an update, because the page's code came from the network", async () => {
+        const { container } = stubServiceWorker({ controller: null });
+        const onUpdate = jest.fn();
+        await registerOnLoad({ onUpdate });
+
+        container.dispatchEvent(new Event('controllerchange'));
+
+        expect(onUpdate).not.toHaveBeenCalled();
       });
-      const onSuccess = jest.fn();
-      await registerOnLoad({ onSuccess });
-
-      installWorker(worker);
-
-      expect(onSuccess).toHaveBeenCalledWith(registration);
-    });
-  });
-
-  describe('when a new version was already installing before the page loaded', () => {
-    it('reports the update once it has installed', async () => {
-      const worker = createWorker();
-      const registration = stubServiceWorker({ installing: worker });
-      const onUpdate = jest.fn();
-      await registerOnLoad({ onUpdate });
-
-      installWorker(worker);
-
-      expect(onUpdate).toHaveBeenCalledWith(registration);
-    });
-  });
-
-  describe('when a new version is found after the page loaded', () => {
-    it('reports the update once it has installed', async () => {
-      const registration = stubServiceWorker({});
-      const onUpdate = jest.fn();
-      await registerOnLoad({ onUpdate });
-      const worker = createWorker();
-
-      registration.installing = worker;
-      registration.dispatchEvent(new Event('updatefound'));
-      installWorker(worker);
-
-      expect(onUpdate).toHaveBeenCalledWith(registration);
     });
   });
 
   describe('when the page becomes visible again', () => {
     it('checks for a new version', async () => {
-      const registration = stubServiceWorker({});
-      await registerOnLoad({ onUpdate: jest.fn() });
+      const { registration } = stubServiceWorker({ controller: {} });
+      await registerOnLoad({});
 
       setVisibility('visible');
 
       expect(registration.update).toHaveBeenCalled();
-    });
-
-    describe('and a new version is waiting', () => {
-      it('reports the update', async () => {
-        const registration = stubServiceWorker({});
-        const onUpdate = jest.fn();
-        await registerOnLoad({ onUpdate });
-
-        registration.waiting = {};
-        setVisibility('visible');
-
-        expect(onUpdate).toHaveBeenCalledWith(registration);
-      });
     });
   });
 });

@@ -6,7 +6,7 @@ import './index.css';
 import { App } from './App';
 import { SaveStatusBanner } from 'shared/SaveStatusBanner';
 import { ConflictBanner } from 'shared/ConflictBanner';
-import { setWaitingRegistration } from 'shared/appUpdateStore';
+import { markUpdateReady } from 'shared/appUpdateStore';
 import * as serviceWorkerRegistration from 'shared/serviceWorker/serviceWorkerRegistration';
 
 import { initializeApp } from 'firebase/app';
@@ -27,7 +27,7 @@ const {
   JOURNAL_DATA_SHAPE,
 );
 
-serviceWorkerRegistration.register({ onUpdate: setWaitingRegistration });
+serviceWorkerRegistration.register({ onUpdate: markUpdateReady });
 
 hydrate().then(() => {
   const container = document.getElementById('root');
