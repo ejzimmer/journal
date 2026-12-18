@@ -28,6 +28,10 @@
       --checkbox-size: 20px;
       color: var(--card-dark);
 
+      @media (pointer: coarse) {
+        --checkbox-size: 30px;
+      }
+
       .control {
         color: rgb(from var(--card-dark) r g b / 0.6);
       }
@@ -66,6 +70,15 @@
       border-radius: 50%;
       background: transparent;
       color: hsl(211 81% 40%);
+
+      @media (pointer: coarse) {
+        width: 44px;
+        height: 44px;
+
+        svg {
+          width: 20px;
+        }
+      }
 
       &:hover,
       &:focus-visible {
