@@ -1,6 +1,6 @@
 import { getDateDaysAgo } from 'shared/dates';
 import { WEEKLY_KEY, WeeklyTask } from '../../../types';
-import { isRestingToday, isTaskDue } from './utils';
+import { isRestingToday, isTaskDue, removeMostRecentlyDone } from './utils';
 
 const getDatesDaysAgo = (...daysAgo: number[]) => daysAgo.map(getDateDaysAgo);
 
@@ -90,6 +90,24 @@ describe('isRestingToday', () => {
       it('is not resting', () => {
         expect(isRestingToday(createTask(false, 1))).toBe(false);
       });
+    });
+  });
+});
+
+describe('removeMostRecentlyDone', () => {
+  describe('when the same date was done twice', () => {
+    it('removes only one of them', () => {
+      expect(
+        removeMostRecentlyDone(['2026-12-15', '2026-12-17', '2026-12-17']),
+      ).toEqual(['2026-12-15', '2026-12-17']);
+    });
+  });
+
+  describe('when an older date was added after a newer one', () => {
+    it('removes the newer date', () => {
+      expect(removeMostRecentlyDone(['2026-12-17', '2026-12-15'])).toEqual([
+        '2026-12-15',
+      ]);
     });
   });
 });

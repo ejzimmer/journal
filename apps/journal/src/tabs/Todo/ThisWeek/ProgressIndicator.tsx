@@ -10,7 +10,6 @@ type ProgressIndicatorProps = Pick<
   'completed' | 'frequency' | 'description'
 > & {
   onAdd: () => void;
-  onRemove: () => void;
 };
 
 export function ProgressIndicator({
@@ -18,7 +17,6 @@ export function ProgressIndicator({
   frequency,
   description,
   onAdd,
-  onRemove,
 }: ProgressIndicatorProps) {
   const isSmallScreen = useMediaQuery(SMALL_SCREEN_QUERY);
   const completedDates = completed ?? [];
@@ -34,7 +32,6 @@ export function ProgressIndicator({
     isDue,
     fillOpacity,
     onAdd,
-    onRemove,
   };
 
   return (

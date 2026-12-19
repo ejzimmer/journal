@@ -3,10 +3,14 @@ import { getToday } from 'shared/dates';
 import { useFormToggle } from 'shared/controls/useFormToggle';
 import { useStorageContext } from 'shared/FirebaseContext';
 import { WEEKLY_KEY, WeeklyTask } from '../../../types';
-import { AddDoneMenu } from '../../Todo/ThisWeek/AddDoneMenu';
+import { DoneMenu } from '../../Todo/ThisWeek/DoneMenu';
 import { CompletedDates } from '../../Todo/ThisWeek/CompletedDates';
 import { getWeeklyProgress } from '../../Todo/ThisWeek/weeklyProgress';
-import { isRestingToday } from '../../Todo/ThisWeek/utils';
+import {
+  getMostRecentlyDone,
+  isRestingToday,
+  removeMostRecentlyDone,
+} from '../../Todo/ThisWeek/utils';
 import { BubbleMeter } from './BubbleMeter';
 import { WeeklyTaskEditor } from './WeeklyTaskEditor';
 import { StaysHomeLatch } from './StaysHomeLatch';
@@ -54,16 +58,18 @@ export function WeeklyTaskPill({ task }: WeeklyTaskPillProps) {
     updateTask({ ...task, completed: [...completedDates, date] });
 
   const removeLastDone = () =>
-    updateTask({ ...task, completed: completedDates.slice(0, -1) });
+    updateTask({ ...task, completed: removeMostRecentlyDone(completedDates) });
 
   return (
     <div
       className={`today-task-description has-end-control weekly-task-pill${isAway ? ' is-away' : ''}${isResting ? ' is-resting' : ''}`}
     >
-      <AddDoneMenu
+      <DoneMenu
         category={task.category}
         className="weekly-add-done"
+        mostRecentDone={getMostRecentlyDone(completedDates)}
         onAdd={addDone}
+        onRemove={removeLastDone}
       />
       <button
         ref={descriptionRef}
@@ -81,7 +87,6 @@ export function WeeklyTaskPill({ task }: WeeklyTaskPillProps) {
           segmentCount={task.frequency}
           filledCount={numberDone}
           onAdd={() => addDone(getToday())}
-          onRemove={removeLastDone}
           className={isDue ? undefined : 'not-due'}
         />
         {numberDone > 0 && <CompletedDates dates={completedDates} />}

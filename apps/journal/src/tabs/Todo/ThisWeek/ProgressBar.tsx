@@ -10,7 +10,6 @@ export function ProgressBar({
   isDue,
   fillOpacity,
   onAdd,
-  onRemove,
 }: ProgressBarProps) {
   const filledSegments = Math.min(numberDone, frequency);
   const extraCount = Math.max(numberDone - frequency, 0);
@@ -28,10 +27,8 @@ export function ProgressBar({
       }
     >
       {filledSegments > 0 && (
-        <button
+        <span
           className="done"
-          aria-label="Undo"
-          onClick={onRemove}
           style={
             {
               width: `${(filledSegments / frequency) * 100}%`,
@@ -40,9 +37,7 @@ export function ProgressBar({
           }
         />
       )}
-      {filledSegments < frequency && (
-        <button className="not-done" aria-label="Mark done" onClick={onAdd} />
-      )}
+      <button className="add-done" aria-label="Mark done" onClick={onAdd} />
       {Array.from({ length: extraCount }, (_, index) => (
         <span
           key={index}

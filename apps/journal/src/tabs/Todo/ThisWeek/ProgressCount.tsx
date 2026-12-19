@@ -10,7 +10,6 @@ export function ProgressCount({
   isDue,
   fillOpacity,
   onAdd,
-  onRemove,
 }: ProgressCountProps) {
   return (
     <div
@@ -20,10 +19,7 @@ export function ProgressCount({
       style={{ '--fill-opacity': fillOpacity } as CSSProperties}
     >
       <button aria-label="Mark done" onClick={onAdd}>
-        {numberDone}
-      </button>
-      <button aria-label="Undo" onClick={onRemove}>
-        {frequency}
+        {numberDone} / {frequency}
       </button>
     </div>
   );

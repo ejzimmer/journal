@@ -25,34 +25,30 @@
     background: linear-gradient(hsl(0 0% 100% / 0.1), hsl(0 0% 100% / 0));
   }
 
-  button {
-    appearance: none;
+  .bubble-meter-fill {
     height: 100%;
+    border-radius: 999px;
+    background-size: calc(100% / var(--lit-segments)) 100%;
+    opacity: var(--meter-opacity, 1);
+  }
+
+  .bubble-meter-add {
+    position: absolute;
+    inset: 0;
+    appearance: none;
     margin: 0;
     padding: 0;
     border: 0;
     border-radius: 999px;
+    background: none;
+    cursor:
+      url('../../../cursors/add.svg') 4 2,
+      copy;
 
     &:focus-visible {
       outline: var(--crt-focus-ring);
       outline-offset: 2px;
     }
-  }
-
-  .bubble-meter-fill {
-    cursor:
-      url('../../../cursors/remove.svg') 4 2,
-      pointer;
-    background-size: calc(100% / var(--lit-segments)) 100%;
-    opacity: var(--meter-opacity, 1);
-  }
-
-  .bubble-meter-empty {
-    cursor:
-      url('../../../cursors/add.svg') 4 2,
-      copy;
-    flex-grow: 1;
-    background: none;
   }
 
   .bubble-meter-extra {

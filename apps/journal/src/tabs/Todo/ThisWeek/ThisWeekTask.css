@@ -46,27 +46,23 @@
         opacity: 1;
       }
 
-      button {
-        appearance: none;
+      .done {
         height: 100%;
+        border-radius: var(--pill-corner);
+        opacity: var(--fill-opacity, 1);
+      }
+
+      .add-done {
+        position: absolute;
+        inset: 0;
+        appearance: none;
         padding: 0;
         border: none;
         border-radius: var(--pill-corner);
-      }
-
-      .not-done {
+        background-color: transparent;
         cursor:
           url('../../../cursors/add.svg') 4 2,
           copy;
-        flex-grow: 1;
-        background-color: transparent;
-      }
-
-      .done {
-        cursor:
-          url('../../../cursors/remove.svg') 4 2,
-          pointer;
-        opacity: var(--fill-opacity, 1);
       }
 
       .extra {
@@ -127,22 +123,13 @@
   button {
     appearance: none;
     height: 100%;
-    padding: 0;
+    padding: 0 12px;
     border: 0;
     background: none;
-    cursor: pointer;
-
-    &:first-child {
-      padding-inline: 12px 4px;
-    }
-
-    &:last-child {
-      padding-inline: 4px 12px;
-
-      &::before {
-        content: '/';
-        margin-inline-end: 8px;
-      }
-    }
+    color: inherit;
+    font: inherit;
+    cursor:
+      url('../../../cursors/add.svg') 4 2,
+      copy;
   }
 }

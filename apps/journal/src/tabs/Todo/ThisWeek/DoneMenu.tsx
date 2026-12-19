@@ -1,18 +1,27 @@
 import { KeyboardEvent } from 'react';
 
-import './AddDoneMenu.css';
+import './DoneMenu.css';
 import { Menu } from 'shared/controls/Menu';
 import { getDateDaysAgo, getToday } from 'shared/dates';
+import { formatWeekday } from './utils';
 
 const OLDEST_TRACKED_DAYS_AGO = 6;
 
-type AddDoneMenuProps = {
+type DoneMenuProps = {
   category: string;
   className: string;
+  mostRecentDone?: string;
   onAdd: (date: string) => void;
+  onRemove: () => void;
 };
 
-export function AddDoneMenu({ category, className, onAdd }: AddDoneMenuProps) {
+export function DoneMenu({
+  category,
+  className,
+  mostRecentDone,
+  onAdd,
+  onRemove,
+}: DoneMenuProps) {
   return (
     <Menu
       trigger={(props) => (
@@ -35,11 +44,18 @@ export function AddDoneMenu({ category, className, onAdd }: AddDoneMenuProps) {
           }
         };
 
+        const removeDone = () => {
+          onRemove();
+          onClose();
+        };
+
         return (
           <>
-            <Menu.Action onClick={() => addDoneOn(getToday())}>
-              Add today
-            </Menu.Action>
+            {mostRecentDone && (
+              <Menu.Action onClick={removeDone}>
+                Remove {formatWeekday(mostRecentDone)}
+              </Menu.Action>
+            )}
             <Menu.Action onClick={() => addDoneOn(getDateDaysAgo(1))}>
               Add yesterday
             </Menu.Action>
