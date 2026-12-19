@@ -1,17 +1,15 @@
 type Listener = () => void;
 
-let waitingRegistration: ServiceWorkerRegistration | undefined;
+let isUpdateReady = false;
 const listeners = new Set<Listener>();
 
-export function setWaitingRegistration(
-  registration: ServiceWorkerRegistration,
-) {
-  waitingRegistration = registration;
+export function markUpdateReady() {
+  isUpdateReady = true;
   listeners.forEach((listener) => listener());
 }
 
-export function getWaitingRegistration() {
-  return waitingRegistration;
+export function getIsUpdateReady() {
+  return isUpdateReady;
 }
 
 export function subscribe(listener: Listener) {

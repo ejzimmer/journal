@@ -1,6 +1,5 @@
 type Config = {
-  onSuccess?: (registration: ServiceWorkerRegistration) => void;
-  onUpdate?: (registration: ServiceWorkerRegistration) => void;
+  onUpdate?: () => void;
 };
 
 const isLocalhost = Boolean(
@@ -24,44 +23,41 @@ export function register(config?: Config) {
     return;
   }
 
+  reportControllerChange(config);
+
   window.addEventListener('load', () => {
     const swUrl = `${process.env.PUBLIC_URL}/service-worker.js`;
 
     if (isLocalhost) {
-      checkValidServiceWorker(swUrl, config);
+      checkValidServiceWorker(swUrl);
       navigator.serviceWorker.ready.then(() => {
         console.log(
           'This app is being served cache-first by a service worker.',
         );
       });
     } else {
-      registerValidSW(swUrl, config);
+      registerValidSW(swUrl);
     }
   });
 }
 
-function registerValidSW(swUrl: string, config?: Config) {
+// A page that loaded without a controller (the first visit, a hard reload,
+// or DevTools' "Bypass for network") got its code from the network, so a
+// worker claiming it later has nothing newer to offer.
+function reportControllerChange(config?: Config) {
+  if (!navigator.serviceWorker.controller) return;
+
+  navigator.serviceWorker.addEventListener('controllerchange', () =>
+    config?.onUpdate?.(),
+  );
+}
+
+function registerValidSW(swUrl: string) {
   navigator.serviceWorker
     .register(swUrl)
     .then((registration) => {
-      reportWaitingWorker(registration, config);
-
-      // The browser can start installing an update (after a navigation, or
-      // a fetch more than a day after the last check) before this promise
-      // resolves, in which case updatefound has already fired.
-      if (registration.installing) {
-        watchInstallingWorker(registration, registration.installing, config);
-      }
-
-      registration.addEventListener('updatefound', () => {
-        if (registration.installing) {
-          watchInstallingWorker(registration, registration.installing, config);
-        }
-      });
-
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState !== 'visible') return;
-        reportWaitingWorker(registration, config);
         registration.update().catch(() => {});
       });
     })
@@ -70,32 +66,7 @@ function registerValidSW(swUrl: string, config?: Config) {
     });
 }
 
-function reportWaitingWorker(
-  registration: ServiceWorkerRegistration,
-  config?: Config,
-) {
-  if (registration.waiting && registration.active) {
-    config?.onUpdate?.(registration);
-  }
-}
-
-function watchInstallingWorker(
-  registration: ServiceWorkerRegistration,
-  installingWorker: ServiceWorker,
-  config?: Config,
-) {
-  installingWorker.addEventListener('statechange', () => {
-    if (installingWorker.state !== 'installed') return;
-
-    if (registration.active) {
-      config?.onUpdate?.(registration);
-    } else {
-      config?.onSuccess?.(registration);
-    }
-  });
-}
-
-function checkValidServiceWorker(swUrl: string, config?: Config) {
+function checkValidServiceWorker(swUrl: string) {
   fetch(swUrl, { headers: { 'Service-Worker': 'script' } })
     .then((response) => {
       const contentType = response.headers.get('content-type');
@@ -109,7 +80,7 @@ function checkValidServiceWorker(swUrl: string, config?: Config) {
           });
         });
       } else {
-        registerValidSW(swUrl, config);
+        registerValidSW(swUrl);
       }
     })
     .catch(() => {

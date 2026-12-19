@@ -9,6 +9,12 @@ import { fetchTimeoutPlugin } from './fetchTimeoutPlugin';
 
 declare const self: ServiceWorkerGlobalScope;
 
+// Chrome holds a waiting worker back until the old one has no work in
+// flight, for up to five minutes, so the new worker skips waiting as soon as
+// it installs and that wait happens in the background. The app is a single
+// bundle, so a page still running the previous build keeps working under the
+// new worker until it reloads.
+self.addEventListener('install', () => self.skipWaiting());
 clientsClaim();
 
 precacheAndRoute(self.__WB_MANIFEST);
@@ -49,9 +55,3 @@ registerRoute(
     ],
   }),
 );
-
-self.addEventListener('message', (event) => {
-  if (event.data?.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
-});
