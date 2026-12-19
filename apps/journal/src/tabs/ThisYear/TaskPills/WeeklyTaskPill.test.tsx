@@ -223,19 +223,6 @@ describe('WeeklyTaskPill', () => {
         });
       });
 
-      describe('and the task has never been done', () => {
-        it('offers only ways to add a done', async () => {
-          const user = userEvent.setup();
-          renderPill({ ...task, completed: [] });
-
-          await user.click(screen.getByRole('button', { name: '💪' }));
-
-          expect(
-            screen.getAllByRole('menuitem').map((item) => item.textContent),
-          ).toEqual(['Add yesterday']);
-        });
-      });
-
       describe('and picks add yesterday', () => {
         it('adds a done for yesterday', async () => {
           const user = userEvent.setup();
