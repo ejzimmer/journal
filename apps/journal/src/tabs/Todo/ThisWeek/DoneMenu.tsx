@@ -3,13 +3,14 @@ import { KeyboardEvent } from 'react';
 import './DoneMenu.css';
 import { Menu } from 'shared/controls/Menu';
 import { getDateDaysAgo, getToday } from 'shared/dates';
+import { formatWeekday } from './utils';
 
 const OLDEST_TRACKED_DAYS_AGO = 6;
 
 type DoneMenuProps = {
   category: string;
   className: string;
-  canRemove: boolean;
+  mostRecentDone?: string;
   onAdd: (date: string) => void;
   onRemove: () => void;
 };
@@ -17,7 +18,7 @@ type DoneMenuProps = {
 export function DoneMenu({
   category,
   className,
-  canRemove,
+  mostRecentDone,
   onAdd,
   onRemove,
 }: DoneMenuProps) {
@@ -62,8 +63,10 @@ export function DoneMenu({
               max={getToday()}
               onKeyDown={addDoneOnEnter}
             />
-            {canRemove && (
-              <Menu.Action onClick={removeDone}>Remove one</Menu.Action>
+            {mostRecentDone && (
+              <Menu.Action onClick={removeDone}>
+                Remove {formatWeekday(mostRecentDone)}
+              </Menu.Action>
             )}
           </>
         );

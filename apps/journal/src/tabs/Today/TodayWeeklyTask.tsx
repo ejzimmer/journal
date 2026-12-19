@@ -2,6 +2,10 @@ import { useStorageContext } from 'shared/FirebaseContext';
 import { getToday } from 'shared/dates';
 import { WEEKLY_KEY, WeeklyTask } from '../../types';
 import { DoneMenu } from '../Todo/ThisWeek/DoneMenu';
+import {
+  getMostRecentlyDone,
+  removeMostRecentlyDone,
+} from '../Todo/ThisWeek/utils';
 import { ProgressIndicator } from '../Todo/ThisWeek/ProgressIndicator';
 
 type TodayWeeklyTaskProps = { task: WeeklyTask };
@@ -15,7 +19,7 @@ export function TodayWeeklyTask({ task }: TodayWeeklyTaskProps) {
   const addDone = (date: string) =>
     updateCompletedDates([...completedDates, date]);
   const removeLastDone = () =>
-    updateCompletedDates(completedDates.slice(0, -1));
+    updateCompletedDates(removeMostRecentlyDone(completedDates));
 
   return (
     <>
@@ -23,7 +27,7 @@ export function TodayWeeklyTask({ task }: TodayWeeklyTaskProps) {
         <DoneMenu
           category={task.category}
           className="category-button"
-          canRemove={completedDates.length > 0}
+          mostRecentDone={getMostRecentlyDone(completedDates)}
           onAdd={addDone}
           onRemove={removeLastDone}
         />

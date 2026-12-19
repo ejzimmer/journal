@@ -6,7 +6,11 @@ import { WEEKLY_KEY, WeeklyTask } from '../../../types';
 import { DoneMenu } from '../../Todo/ThisWeek/DoneMenu';
 import { CompletedDates } from '../../Todo/ThisWeek/CompletedDates';
 import { getWeeklyProgress } from '../../Todo/ThisWeek/weeklyProgress';
-import { isRestingToday } from '../../Todo/ThisWeek/utils';
+import {
+  getMostRecentlyDone,
+  isRestingToday,
+  removeMostRecentlyDone,
+} from '../../Todo/ThisWeek/utils';
 import { BubbleMeter } from './BubbleMeter';
 import { WeeklyTaskEditor } from './WeeklyTaskEditor';
 import { StaysHomeLatch } from './StaysHomeLatch';
@@ -54,7 +58,7 @@ export function WeeklyTaskPill({ task }: WeeklyTaskPillProps) {
     updateTask({ ...task, completed: [...completedDates, date] });
 
   const removeLastDone = () =>
-    updateTask({ ...task, completed: completedDates.slice(0, -1) });
+    updateTask({ ...task, completed: removeMostRecentlyDone(completedDates) });
 
   return (
     <div
@@ -63,7 +67,7 @@ export function WeeklyTaskPill({ task }: WeeklyTaskPillProps) {
       <DoneMenu
         category={task.category}
         className="weekly-add-done"
-        canRemove={completedDates.length > 0}
+        mostRecentDone={getMostRecentlyDone(completedDates)}
         onAdd={addDone}
         onRemove={removeLastDone}
       />

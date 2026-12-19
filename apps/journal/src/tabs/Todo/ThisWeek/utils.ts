@@ -43,6 +43,12 @@ const isStillCountedTomorrow = (date: string) =>
 export const isTaskDue = (completed: string[] = [], frequency: number) =>
   completed.filter(isStillCountedTomorrow).length < frequency;
 
+export const removeMostRecentlyDone = (completed: string[]) => {
+  const mostRecent = getMostRecentlyDone(completed);
+  const index = completed.findIndex((date) => date === mostRecent);
+  return completed.filter((_, i) => i !== index);
+};
+
 export const getMostRecentlyDone = (completed: string[] = []) =>
   completed.reduce<string | undefined>(
     (latest, date) =>

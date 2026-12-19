@@ -10,6 +10,7 @@ import {
   WeeklyTask,
 } from '../../../types';
 import { CategoriesContext } from '../../Todo/TodoCategoriesProvider';
+import { formatWeekday } from '../../Todo/ThisWeek/utils';
 import { WeeklyTaskPill } from './WeeklyTaskPill';
 
 const task: WeeklyTask = {
@@ -199,19 +200,25 @@ describe('WeeklyTaskPill', () => {
     });
 
     describe('when the user opens the emoji menu', () => {
-      describe('and picks remove one', () => {
-        it('removes the most recent done', async () => {
+      describe('and picks remove with the most recent done date', () => {
+        it('removes that done, even if an older one was added after it', async () => {
           const user = userEvent.setup();
-          const { updateItem } = renderPill();
+          const backfilledTask = {
+            ...task,
+            completed: [getDateDaysAgo(2), getDateDaysAgo(4)],
+          };
+          const { updateItem } = renderPill(backfilledTask);
 
           await user.click(screen.getByRole('button', { name: '💪' }));
           await user.click(
-            screen.getByRole('menuitem', { name: 'Remove one' }),
+            screen.getByRole('menuitem', {
+              name: `Remove ${formatWeekday(getDateDaysAgo(2))}`,
+            }),
           );
 
           expect(updateItem).toHaveBeenCalledWith(WEEKLY_KEY, {
-            ...task,
-            completed: [task.completed![0]],
+            ...backfilledTask,
+            completed: [getDateDaysAgo(4)],
           });
         });
       });
