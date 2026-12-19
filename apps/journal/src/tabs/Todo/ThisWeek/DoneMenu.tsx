@@ -51,6 +51,11 @@ export function DoneMenu({
 
         return (
           <>
+            {mostRecentDone && (
+              <Menu.Action onClick={removeDone}>
+                Remove {formatWeekday(mostRecentDone)}
+              </Menu.Action>
+            )}
             <Menu.Action onClick={() => addDoneOn(getDateDaysAgo(1))}>
               Add yesterday
             </Menu.Action>
@@ -63,11 +68,6 @@ export function DoneMenu({
               max={getToday()}
               onKeyDown={addDoneOnEnter}
             />
-            {mostRecentDone && (
-              <Menu.Action onClick={removeDone}>
-                Remove {formatWeekday(mostRecentDone)}
-              </Menu.Action>
-            )}
           </>
         );
       }}
