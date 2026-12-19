@@ -8,7 +8,6 @@ export type WeeklyProgress = {
   isDue: boolean;
   fillOpacity: number;
   onAdd: () => void;
-  onRemove: () => void;
 };
 
 export function getWeeklyProgress(completed: string[], frequency: number) {

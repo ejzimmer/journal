@@ -166,7 +166,7 @@ describe('WeeklyTaskPill', () => {
       });
     });
 
-    describe('when the user clicks the empty part of the meter', () => {
+    describe('when the user clicks the meter', () => {
       it('adds a done for today', async () => {
         const user = userEvent.setup();
         const { updateItem } = renderPill();
@@ -178,37 +178,8 @@ describe('WeeklyTaskPill', () => {
           completed: [...task.completed!, getToday()],
         });
       });
-    });
 
-    describe('when the user clicks the filled part of the meter', () => {
-      it('removes the most recent done', async () => {
-        const user = userEvent.setup();
-        const { updateItem } = renderPill();
-
-        await user.click(screen.getByRole('button', { name: 'Undo' }));
-
-        expect(updateItem).toHaveBeenCalledWith(WEEKLY_KEY, {
-          ...task,
-          completed: [task.completed![0]],
-        });
-      });
-    });
-
-    describe('when the task has been done enough times', () => {
-      it('leaves undo as the only thing the meter can do', () => {
-        renderPill({ ...task, completed: [...task.completed!, getToday()] });
-
-        const meter = screen.getByRole('group', {
-          name: 'Strength training: 3 of 3 done',
-        });
-        expect(
-          within(meter)
-            .getAllByRole('button')
-            .map((button) => button.getAttribute('aria-label')),
-        ).toEqual(['Undo']);
-      });
-
-      describe('and the user opens the emoji menu and picks add today', () => {
+      describe('and the task has been done enough times', () => {
         it('adds another done for today on top of the full meter', async () => {
           const user = userEvent.setup();
           const fullTask = {
@@ -217,8 +188,7 @@ describe('WeeklyTaskPill', () => {
           };
           const { updateItem } = renderPill(fullTask);
 
-          await user.click(screen.getByRole('button', { name: '💪' }));
-          await user.click(screen.getByRole('menuitem', { name: 'Add today' }));
+          await user.click(screen.getByRole('button', { name: 'Mark done' }));
 
           expect(updateItem).toHaveBeenCalledWith(WEEKLY_KEY, {
             ...fullTask,
@@ -228,34 +198,34 @@ describe('WeeklyTaskPill', () => {
       });
     });
 
-    describe('when the task has never been done', () => {
-      it('leaves marking done as the only thing the meter can do', () => {
-        renderPill({ ...task, completed: [] });
-
-        const meter = screen.getByRole('group', {
-          name: 'Strength training: 0 of 3 done',
-        });
-        expect(
-          within(meter)
-            .getAllByRole('button')
-            .map((button) => button.getAttribute('aria-label')),
-        ).toEqual(['Mark done']);
-      });
-    });
-
     describe('when the user opens the emoji menu', () => {
-      describe('and picks add today', () => {
-        it('adds a done for today', async () => {
+      describe('and picks remove one', () => {
+        it('removes the most recent done', async () => {
           const user = userEvent.setup();
           const { updateItem } = renderPill();
 
           await user.click(screen.getByRole('button', { name: '💪' }));
-          await user.click(screen.getByRole('menuitem', { name: 'Add today' }));
+          await user.click(
+            screen.getByRole('menuitem', { name: 'Remove one' }),
+          );
 
           expect(updateItem).toHaveBeenCalledWith(WEEKLY_KEY, {
             ...task,
-            completed: [...task.completed!, getToday()],
+            completed: [task.completed![0]],
           });
+        });
+      });
+
+      describe('and the task has never been done', () => {
+        it('offers only ways to add a done', async () => {
+          const user = userEvent.setup();
+          renderPill({ ...task, completed: [] });
+
+          await user.click(screen.getByRole('button', { name: '💪' }));
+
+          expect(
+            screen.getAllByRole('menuitem').map((item) => item.textContent),
+          ).toEqual(['Add yesterday']);
         });
       });
 

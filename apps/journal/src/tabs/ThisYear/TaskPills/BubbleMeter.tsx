@@ -7,7 +7,6 @@ type BubbleMeterProps = {
   segmentCount: number;
   filledCount: number;
   onAdd: () => void;
-  onRemove: () => void;
   className?: string;
 };
 
@@ -16,7 +15,6 @@ export function BubbleMeter({
   segmentCount,
   filledCount,
   onAdd,
-  onRemove,
   className,
 }: BubbleMeterProps) {
   const filledSegments = Math.min(filledCount, segmentCount);
@@ -30,10 +28,8 @@ export function BubbleMeter({
       style={{ '--segments': segmentCount } as CSSProperties}
     >
       {filledSegments > 0 && (
-        <button
+        <span
           className="bubble-meter-fill led"
-          aria-label="Undo"
-          onClick={onRemove}
           style={
             {
               width: `${(filledSegments / segmentCount) * 100}%`,
@@ -42,13 +38,11 @@ export function BubbleMeter({
           }
         />
       )}
-      {filledSegments < segmentCount && (
-        <button
-          className="bubble-meter-empty"
-          aria-label="Mark done"
-          onClick={onAdd}
-        />
-      )}
+      <button
+        className="bubble-meter-add"
+        aria-label="Mark done"
+        onClick={onAdd}
+      />
       {extraCount > 0 && (
         <span className="bubble-meter-extra">+{extraCount}</span>
       )}
