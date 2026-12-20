@@ -19,6 +19,7 @@
   left: anchor(right);
   translate: 14px -10px;
   position-try-fallbacks: --packing-board-below;
+  position-visibility: always;
 
   @media (width < 600px) {
     grid-template-columns: 1fr;
