@@ -1,4 +1,4 @@
-import { act, screen, waitFor } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import { render } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {
@@ -189,6 +189,51 @@ describe('Today tab', () => {
         expect(
           screen.getByText(formatDayAndMonth(getDateDaysAgo(2))),
         ).toHaveClass('due-today');
+      });
+    });
+
+    describe('when it is a trip leaving today', () => {
+      it('opens its packing list from the latch', async () => {
+        const { user } = renderToday({
+          today: {
+            暦: {
+              trip: {
+                ...tax,
+                id: 'trip',
+                description: 'Tokyo',
+                category: '✈️',
+                dueDate: getToday(),
+                endDate: getDateDaysAhead(4),
+              },
+            },
+          },
+          packing: {
+            trip: {
+              id: 'trip',
+              description: 'Tokyo',
+              dueDate: getToday(),
+              items: {
+                passport: {
+                  id: 'passport',
+                  description: 'Passport',
+                  stage: 'leaving',
+                  isPacked: false,
+                  position: 0,
+                },
+              },
+            },
+          },
+        });
+
+        await user.click(
+          await screen.findByRole('button', { name: 'Tokyo packing list' }),
+        );
+
+        expect(
+          within(screen.getByRole('region', { name: 'Leaving day' })).getByText(
+            'Passport',
+          ),
+        ).toBeVisible();
       });
     });
 

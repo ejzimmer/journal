@@ -1,4 +1,5 @@
 import { AnchoredPopoverProps } from 'shared/controls/useAnchoredPopover';
+import { XIcon } from 'shared/icons/X';
 import { CalendarTask } from '../../../types';
 import { AddPackingItemForm } from './AddPackingItemForm';
 import { PackingColumn } from './PackingColumn';
@@ -29,6 +30,15 @@ export function PackingBoard({
       aria-label={`${trip.description} packing list`}
       onToggle={(event) => onToggle(event.newState === 'open')}
     >
+      <button
+        type="button"
+        className="packing-board-close"
+        aria-label={`Close ${trip.description} packing list`}
+        popoverTarget={popoverProps.id}
+        popoverTargetAction="hide"
+      >
+        <XIcon width="14px" />
+      </button>
       {PACKING_STAGES.map((stage) => (
         <PackingColumn
           key={stage}
