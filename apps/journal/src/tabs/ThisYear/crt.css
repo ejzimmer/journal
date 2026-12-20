@@ -140,6 +140,11 @@ body:has(.this-year) {
 }
 
 :where(.this-year) .weekly-task-pill .menu [role='menuitem'],
+:where(.this-year) .packing-left-count {
+  color: var(--crt-green);
+  text-shadow: var(--crt-text-glow);
+}
+
 :where(.this-year) .packing-board .add-packing-item {
   border-color: var(--crt-dim);
 }

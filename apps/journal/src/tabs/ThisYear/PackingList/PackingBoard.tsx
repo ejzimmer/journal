@@ -22,6 +22,7 @@ export function PackingBoard({
   const { items, addItem, setPacked, moveToNextStage, renameItem, deleteItem } =
     usePackingList(trip);
   const allItems = Object.values(items);
+  const leftToPackCount = allItems.filter((item) => !item.isPacked).length;
 
   return (
     <div
@@ -39,6 +40,9 @@ export function PackingBoard({
       >
         <XIcon width="14px" />
       </button>
+      <output className="packing-left-count" aria-label="Left to pack">
+        {leftToPackCount}
+      </output>
       {PACKING_STAGES.map((stage) => (
         <PackingColumn
           key={stage}
