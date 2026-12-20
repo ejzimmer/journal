@@ -45,6 +45,12 @@
   min-height: 36px;
   font-size: 24px;
   font-variant-numeric: tabular-nums;
+
+  @media (width < 600px) {
+    position: absolute;
+    top: 10px;
+    left: 18px;
+  }
 }
 
 .packing-board-close {
