@@ -68,6 +68,10 @@
     color: var(--crt-unlit);
     text-shadow: none;
   }
+
+  &:has(textarea:focus) {
+    outline: var(--crt-focus-ring);
+  }
 }
 
 .packing-item-description {
@@ -149,4 +153,12 @@
       var(--crt-well-shadow),
       0 0 8px var(--crt-glow);
   }
+}
+
+.packing-item textarea.packing-item-description {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-shadow: inherit;
 }

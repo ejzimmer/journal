@@ -18,7 +18,8 @@ export function PackingBoard({
   popoverProps,
   onToggle,
 }: PackingBoardProps) {
-  const { items, addItem, setPacked, moveToNextStage } = usePackingList(trip);
+  const { items, addItem, setPacked, moveToNextStage, renameItem, deleteItem } =
+    usePackingList(trip);
   const allItems = Object.values(items);
 
   return (
@@ -35,6 +36,8 @@ export function PackingBoard({
           items={allItems.filter((item) => item.stage === stage)}
           onPackedChange={setPacked}
           onMove={moveToNextStage}
+          onRename={renameItem}
+          onDelete={deleteItem}
         >
           {stage === 'now' && <AddPackingItemForm onAdd={addItem} />}
         </PackingColumn>

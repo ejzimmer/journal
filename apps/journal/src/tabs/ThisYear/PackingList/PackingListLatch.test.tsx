@@ -141,6 +141,37 @@ describe('PackingListLatch', () => {
       ).toBeInTheDocument();
     });
 
+    describe('and the user edits an item', () => {
+      it('saves the new description', async () => {
+        renderLatch({ tokyo: tokyoList });
+        await openLatch();
+
+        await userEvent.click(screen.getByRole('button', { name: 'Book' }));
+        const input = screen.getByRole('textbox', { name: 'Book' });
+        await userEvent.clear(input);
+        await userEvent.type(input, 'Kindle{Enter}');
+
+        expect(
+          within(getColumn('Later')).getByText('Kindle'),
+        ).toBeInTheDocument();
+      });
+
+      describe('and clears the description', () => {
+        it('deletes the item', async () => {
+          renderLatch({ tokyo: tokyoList });
+          await openLatch();
+          const bookItem = within(getColumn('Later')).getByRole('listitem');
+
+          await userEvent.click(screen.getByRole('button', { name: 'Book' }));
+          const input = screen.getByRole('textbox', { name: 'Book' });
+          await userEvent.clear(input);
+          await userEvent.type(input, '{Enter}');
+
+          expect(bookItem).not.toBeInTheDocument();
+        });
+      });
+    });
+
     describe('and the user packs the last item left to pack now', () => {
       it('moves the later items into pack now', async () => {
         renderLatch({ tokyo: tokyoList });

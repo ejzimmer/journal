@@ -53,6 +53,22 @@ export function setItemPacked(
   });
 }
 
+export function renamePackingItem(
+  items: PackingItems,
+  id: string,
+  description: string,
+): PackingItems {
+  return { ...items, [id]: { ...items[id], description } };
+}
+
+export function deletePackingItem(
+  items: PackingItems,
+  id: string,
+): PackingItems {
+  const { [id]: _deleted, ...remainingItems } = items;
+  return promoteLaterItemsWhenNowIsEmpty(remainingItems);
+}
+
 export function moveItemToNextStage(
   items: PackingItems,
   id: string,
