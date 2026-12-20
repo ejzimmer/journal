@@ -1,4 +1,5 @@
 import { AnchoredPopoverProps } from 'shared/controls/useAnchoredPopover';
+import { XIcon } from 'shared/icons/X';
 import { CalendarTask } from '../../../types';
 import { AddPackingItemForm } from './AddPackingItemForm';
 import { PackingColumn } from './PackingColumn';
@@ -18,7 +19,8 @@ export function PackingBoard({
   popoverProps,
   onToggle,
 }: PackingBoardProps) {
-  const { items, addItem, setPacked, moveToNextStage } = usePackingList(trip);
+  const { items, addItem, setPacked, moveToNextStage, renameItem, deleteItem } =
+    usePackingList(trip);
   const allItems = Object.values(items);
 
   return (
@@ -28,6 +30,15 @@ export function PackingBoard({
       aria-label={`${trip.description} packing list`}
       onToggle={(event) => onToggle(event.newState === 'open')}
     >
+      <button
+        type="button"
+        className="packing-board-close"
+        aria-label={`Close ${trip.description} packing list`}
+        popoverTarget={popoverProps.id}
+        popoverTargetAction="hide"
+      >
+        <XIcon width="14px" />
+      </button>
       {PACKING_STAGES.map((stage) => (
         <PackingColumn
           key={stage}
@@ -35,6 +46,8 @@ export function PackingBoard({
           items={allItems.filter((item) => item.stage === stage)}
           onPackedChange={setPacked}
           onMove={moveToNextStage}
+          onRename={renameItem}
+          onDelete={deleteItem}
         >
           {stage === 'now' && <AddPackingItemForm onAdd={addItem} />}
         </PackingColumn>

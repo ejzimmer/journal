@@ -1,3 +1,4 @@
+import { EditableText } from 'shared/controls/EditableText';
 import { ArrowRightIcon } from 'shared/icons/ArrowRight';
 import { TickIcon } from 'shared/icons/Tick';
 import { PackingItem, PackingStage } from './packingTypes';
@@ -8,6 +9,8 @@ type PackingItemRowProps = {
   nextStage?: PackingStage;
   onPackedChange: (isPacked: boolean) => void;
   onMove: () => void;
+  onRename: (description: string) => void;
+  onDelete: () => void;
 };
 
 export function PackingItemRow({
@@ -15,6 +18,8 @@ export function PackingItemRow({
   nextStage,
   onPackedChange,
   onMove,
+  onRename,
+  onDelete,
 }: PackingItemRowProps) {
   return (
     <li className={`packing-item${item.isPacked ? ' is-packed' : ''}`}>
@@ -27,7 +32,14 @@ export function PackingItemRow({
         />
         <TickIcon width="12px" strokeWidth="3" />
       </label>
-      <span className="packing-item-description">{item.description}</span>
+      <EditableText
+        label={item.description}
+        value={item.description}
+        onChange={onRename}
+        onDelete={onDelete}
+        className="packing-item-description"
+        style={{ fontSize: 'inherit' }}
+      />
       {nextStage && !item.isPacked && (
         <button
           type="button"

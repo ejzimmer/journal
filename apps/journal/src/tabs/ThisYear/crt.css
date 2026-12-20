@@ -140,6 +140,10 @@ body:has(.this-year) {
 }
 
 :where(.this-year) .weekly-task-pill .menu [role='menuitem'],
+:where(.this-year) .packing-board .add-packing-item {
+  border-color: var(--crt-dim);
+}
+
 :where(.this-year) .new-packing-list-menu [role='menuitem'],
 :where(.this-year) .packing-move-button {
   border-radius: var(--crt-corner);

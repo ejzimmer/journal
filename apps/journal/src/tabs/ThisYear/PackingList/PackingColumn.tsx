@@ -9,6 +9,8 @@ type PackingColumnProps = {
   items: PackingItem[];
   onPackedChange: (id: string, isPacked: boolean) => void;
   onMove: (id: string) => void;
+  onRename: (id: string, description: string) => void;
+  onDelete: (id: string) => void;
   children?: ReactNode;
 };
 
@@ -25,6 +27,8 @@ export function PackingColumn({
   items,
   onPackedChange,
   onMove,
+  onRename,
+  onDelete,
   children,
 }: PackingColumnProps) {
   return (
@@ -43,6 +47,8 @@ export function PackingColumn({
             nextStage={getNextStage(stage)}
             onPackedChange={(isPacked) => onPackedChange(item.id, isPacked)}
             onMove={() => onMove(item.id)}
+            onRename={(description) => onRename(item.id, description)}
+            onDelete={() => onDelete(item.id)}
           />
         ))}
       </ol>

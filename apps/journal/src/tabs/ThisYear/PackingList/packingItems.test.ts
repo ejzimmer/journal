@@ -1,7 +1,9 @@
 import {
   addPackingItem,
   copyItemsToPackAgain,
+  deletePackingItem,
   moveItemToNextStage,
+  renamePackingItem,
   setItemPacked,
 } from './packingItems';
 import { PackingItem, PackingStage } from './packingTypes';
@@ -63,6 +65,49 @@ describe('setItemPacked', () => {
 
       expect(updated.book.stage).toBe('now');
       expect(updated.toothbrush.stage).toBe('leaving');
+    });
+  });
+});
+
+describe('renamePackingItem', () => {
+  it('changes only the description', () => {
+    const items = indexById([createItem('shorts', 'later', { position: 3 })]);
+
+    expect(renamePackingItem(items, 'shorts', 'Board shorts').shorts).toEqual({
+      id: 'shorts',
+      description: 'Board shorts',
+      stage: 'later',
+      isPacked: false,
+      position: 3,
+    });
+  });
+});
+
+describe('deletePackingItem', () => {
+  describe('when other items are left to pack now', () => {
+    it('removes just that item', () => {
+      const items = indexById([
+        createItem('shorts', 'now'),
+        createItem('socks', 'now'),
+        createItem('book', 'later'),
+      ]);
+
+      expect(deletePackingItem(items, 'shorts')).toEqual(
+        indexById([createItem('socks', 'now'), createItem('book', 'later')]),
+      );
+    });
+  });
+
+  describe('when it deletes the last item left to pack now', () => {
+    it('moves the later items into pack now', () => {
+      const items = indexById([
+        createItem('shorts', 'now'),
+        createItem('book', 'later'),
+      ]);
+
+      expect(deletePackingItem(items, 'shorts')).toEqual(
+        indexById([createItem('book', 'now')]),
+      );
     });
   });
 });
