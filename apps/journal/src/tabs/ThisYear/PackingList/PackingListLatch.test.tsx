@@ -114,6 +114,32 @@ describe('PackingListLatch', () => {
   });
 
   describe('when the trip has a list', () => {
+    describe('the count at the top of the board', () => {
+      it('shows how many items are left to pack', async () => {
+        renderLatch({ tokyo: tokyoList });
+        await openLatch();
+
+        expect(
+          screen.getByRole('status', { name: 'Left to pack' }),
+        ).toHaveTextContent('2');
+      });
+
+      describe('when the user packs an item', () => {
+        it('goes down by one', async () => {
+          renderLatch({ tokyo: tokyoList });
+          await openLatch();
+
+          await userEvent.click(
+            screen.getByRole('checkbox', { name: 'Shorts packed' }),
+          );
+
+          expect(
+            screen.getByRole('status', { name: 'Left to pack' }),
+          ).toHaveTextContent('1');
+        });
+      });
+    });
+
     it('adds new items to pack now', async () => {
       renderLatch({ tokyo: tokyoList });
       await openLatch();

@@ -221,12 +221,15 @@ body:has(.today) {
   }
 }
 
-:where(.today) .latch-button,
-:where(.today) .packing-column-icon {
+:where(.today) .latch-button {
   border: 0;
   border-radius: var(--pill-corner);
   background: var(--button-face);
   box-shadow: var(--button-raised);
+  color: var(--pill-ink-muted);
+}
+
+:where(.today) .packing-column-icon {
   color: var(--pill-ink-muted);
 }
 
