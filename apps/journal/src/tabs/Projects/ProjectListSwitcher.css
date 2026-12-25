@@ -1,7 +1,6 @@
 .move-project-menu .list-wireframe {
   --wireframe-colour: hsl(214 30% 93%);
   --wireframe-card-colour: hsl(214 25% 80%);
-  --card-width: 36px;
   --card-height: 6px;
   display: flex;
   flex-direction: column;
@@ -15,7 +14,6 @@
   background: var(--wireframe-colour);
 
   &.in_progress {
-    --card-width: 44px;
     --card-height: 12px;
   }
 
@@ -25,7 +23,7 @@
   }
 
   .wireframe-card {
-    width: var(--card-width);
+    flex-basis: 0;
     height: var(--card-height);
     border-radius: 2px;
     background: var(--wireframe-card-colour);
@@ -52,7 +50,7 @@
   }
 
   .wireframe-slot {
-    width: 8px;
+    flex: 3 0 0;
     height: var(--card-height);
     padding: 0;
     border: 1px dashed var(--wireframe-card-colour);

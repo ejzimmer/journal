@@ -7,10 +7,14 @@ type ListWireframeProps = {
 };
 
 export function ListWireframe({ list, isCurrent, onMove }: ListWireframeProps) {
-  const [firstRowCount, secondRowCount] = list.cardsPerRow;
-  const createCards = (count: number) =>
-    Array.from({ length: count }, (_, index) => (
-      <span key={index} className="wireframe-card" />
+  const [firstRowWidths, secondRowWidths] = list.cardWidthRows;
+  const createCards = (widths: number[]) =>
+    widths.map((width, index) => (
+      <span
+        key={index}
+        className="wireframe-card"
+        style={{ flexGrow: width }}
+      />
     ));
   const createSlot = (place: ListPlace) =>
     isCurrent && (
@@ -25,10 +29,10 @@ export function ListWireframe({ list, isCurrent, onMove }: ListWireframeProps) {
     <>
       <div className="wireframe-row">
         {createSlot('start')}
-        {createCards(firstRowCount)}
+        {createCards(firstRowWidths)}
       </div>
       <div className="wireframe-row">
-        {createCards(secondRowCount)}
+        {createCards(secondRowWidths)}
         {createSlot('end')}
       </div>
     </>
