@@ -1,32 +1,20 @@
+import { ReactNode } from 'react';
 import { IconButton } from '../controls/IconButton';
 import { useAnchoredPopover } from '../controls/useAnchoredPopover';
 import { MoveArrowsIcon } from '../icons/MoveArrows';
 
 import './MoveProjectMenu.css';
-import { ListWireframeButton } from './ListWireframeButton';
-import { ProjectListOption } from './types';
 
-type MoveProjectMenuProps<K extends string> = {
-  queues: ProjectListOption<K>[];
-  future: ProjectListOption<K>;
-  currentList: K;
-  onMove: (targetList: K) => void;
+type MoveProjectMenuProps = {
   triggerClassName?: string;
+  children: (closeMenu: () => void) => ReactNode;
 };
 
-export function MoveProjectMenu<K extends string>({
-  queues,
-  future,
-  currentList,
-  onMove,
+export function MoveProjectMenu({
   triggerClassName,
-}: MoveProjectMenuProps<K>) {
+  children,
+}: MoveProjectMenuProps) {
   const { triggerProps, popoverProps, closePopover } = useAnchoredPopover();
-
-  const moveTo = (targetList: K) => {
-    closePopover();
-    onMove(targetList);
-  };
 
   return (
     <>
@@ -43,22 +31,7 @@ export function MoveProjectMenu<K extends string>({
         role="group"
         aria-label="Move to list"
       >
-        <div className="queue-wireframes">
-          {queues.map((queue) => (
-            <ListWireframeButton
-              key={queue.key}
-              list={queue}
-              currentList={currentList}
-              onMove={moveTo}
-            />
-          ))}
-        </div>
-        <ListWireframeButton
-          list={future}
-          isFuture
-          currentList={currentList}
-          onMove={moveTo}
-        />
+        {children(closePopover)}
       </div>
     </>
   );

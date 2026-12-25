@@ -1,41 +1,34 @@
-.project-list-switcher[popover] {
-  inset: unset;
-  position: absolute;
-  margin: 0;
-  top: anchor(bottom);
-  right: anchor(right);
-  translate: 0 6px;
-  padding: 8px;
-  background: white;
-  border: 1px solid var(--border-colour);
-  border-radius: 8px;
-  box-shadow: 0 6px 18px hsl(214 30% 40% / 0.18);
-}
-
-.project-list-switcher:popover-open {
+.move-project-menu .list-wireframe {
+  --wireframe-colour: hsl(214 30% 93%);
+  --wireframe-card-colour: hsl(214 25% 80%);
+  --card-width: 36px;
+  --card-height: 6px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-
-.project-list-switcher .list-wireframe {
-  --wireframe-colour: hsl(214 30% 93%);
-  --wireframe-item-colour: hsl(214 25% 80%);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  width: 112px;
-  height: 22px;
-  padding: 4px 5px;
+  gap: 3px;
+  width: 150px;
+  height: auto;
+  min-height: 0;
+  padding: 5px;
   border: 0;
   border-radius: 4px;
   background: var(--wireframe-colour);
 
-  .wireframe-item {
-    width: 22px;
-    height: 100%;
+  &.in_progress {
+    --card-width: 44px;
+    --card-height: 12px;
+  }
+
+  .wireframe-row {
+    display: flex;
+    gap: 3px;
+  }
+
+  .wireframe-card {
+    width: var(--card-width);
+    height: var(--card-height);
     border-radius: 2px;
-    background: var(--wireframe-item-colour);
+    background: var(--wireframe-card-colour);
   }
 
   &:is(button) {
@@ -43,7 +36,7 @@
 
     &:hover {
       --wireframe-colour: hsl(211 81% 46% / 0.22);
-      --wireframe-item-colour: hsl(211 81% 46% / 0.45);
+      --wireframe-card-colour: hsl(211 81% 46% / 0.45);
     }
   }
 
@@ -55,21 +48,17 @@
 
   &.current {
     --wireframe-colour: var(--current-list-colour);
-    --wireframe-item-colour: var(--current-list-bar-colour);
+    --wireframe-card-colour: var(--current-list-bar-colour);
   }
 
   .wireframe-slot {
-    width: 10px;
-    height: 100%;
+    width: 8px;
+    height: var(--card-height);
     padding: 0;
-    border: 1.5px dashed var(--wireframe-item-colour);
+    border: 1px dashed var(--wireframe-card-colour);
     border-radius: 2px;
     background: transparent;
     cursor: pointer;
-
-    &:last-child {
-      margin-inline-start: auto;
-    }
 
     &:is(:hover, :focus-visible) {
       border-style: solid;

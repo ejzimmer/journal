@@ -5,7 +5,6 @@
   top: anchor(bottom);
   right: anchor(right);
   translate: 0 6px;
-  width: 112px;
   padding: 8px;
   background: white;
   border: 1px solid var(--border-colour);
@@ -17,81 +16,4 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.move-project-menu .queue-wireframes {
-  display: flex;
-  gap: 6px;
-  justify-content: flex-end;
-}
-
-.move-project-menu .list-wireframe {
-  width: 24px;
-  height: 54px;
-  padding: 5px 4px;
-  border: 0;
-  border-radius: 4px;
-  background: hsl(214 30% 93%);
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  cursor: pointer;
-
-  span {
-    display: block;
-    height: 5px;
-    border-radius: 2px;
-    background: hsl(214 25% 80%);
-  }
-
-  &:hover {
-    background: hsl(211 81% 46% / 0.22);
-
-    span {
-      background: hsl(211 81% 46% / 0.45);
-    }
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--action-colour);
-    outline-offset: 2px;
-  }
-
-  &.current {
-    background: var(--current-list-colour);
-
-    span {
-      background: var(--current-list-bar-colour);
-    }
-
-    &:disabled {
-      cursor: default;
-    }
-
-    &:not(:disabled):is(:hover, :focus-visible) span:first-child {
-      background: hsl(211 81% 46% / 0.6);
-    }
-  }
-
-  &.future {
-    width: 100%;
-    height: 24px;
-    flex-direction: row;
-    flex-wrap: wrap;
-    border: 1.5px dashed hsl(214 32% 75%);
-    background: white;
-
-    span {
-      width: 16px;
-    }
-
-    &:hover {
-      border-color: var(--action-colour);
-      background: hsl(211 81% 46% / 0.1);
-    }
-
-    &.current {
-      background: var(--current-list-colour);
-    }
-  }
 }

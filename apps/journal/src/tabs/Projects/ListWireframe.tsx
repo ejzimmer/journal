@@ -6,38 +6,45 @@ type ListWireframeProps = {
   onMove: (place: ListPlace) => void;
 };
 
-const ITEM_COUNT = 3;
-
 export function ListWireframe({ list, isCurrent, onMove }: ListWireframeProps) {
-  const items = Array.from({ length: ITEM_COUNT }, (_, index) => (
-    <span key={index} className="wireframe-item" />
-  ));
-
-  if (!isCurrent) {
-    return (
+  const [firstRowCount, secondRowCount] = list.cardsPerRow;
+  const createCards = (count: number) =>
+    Array.from({ length: count }, (_, index) => (
+      <span key={index} className="wireframe-card" />
+    ));
+  const createSlot = (place: ListPlace) =>
+    isCurrent && (
       <button
-        className={`list-wireframe ${list.key}`}
-        aria-label={`Move to ${list.label}`}
-        onClick={() => onMove('end')}
-      >
-        {items}
-      </button>
+        className="wireframe-slot"
+        aria-label={`Move to ${place} of ${list.label}`}
+        onClick={() => onMove(place)}
+      />
     );
+
+  const rows = (
+    <>
+      <div className="wireframe-row">
+        {createSlot('start')}
+        {createCards(firstRowCount)}
+      </div>
+      <div className="wireframe-row">
+        {createCards(secondRowCount)}
+        {createSlot('end')}
+      </div>
+    </>
+  );
+
+  if (isCurrent) {
+    return <div className={`list-wireframe ${list.key} current`}>{rows}</div>;
   }
 
   return (
-    <div className={`list-wireframe ${list.key} current`}>
-      <button
-        className="wireframe-slot"
-        aria-label={`Move to start of ${list.label}`}
-        onClick={() => onMove('start')}
-      />
-      {items}
-      <button
-        className="wireframe-slot"
-        aria-label={`Move to end of ${list.label}`}
-        onClick={() => onMove('end')}
-      />
-    </div>
+    <button
+      className={`list-wireframe ${list.key}`}
+      aria-label={`Move to ${list.label}`}
+      onClick={() => onMove('end')}
+    >
+      {rows}
+    </button>
   );
 }
