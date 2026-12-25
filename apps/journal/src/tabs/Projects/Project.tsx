@@ -6,18 +6,23 @@ import { EmojiCheckbox } from 'shared/controls/EmojiCheckbox';
 import { ChevronDownIcon } from 'shared/icons/ChevronDown';
 import { SubtaskList } from './SubtaskList';
 import { SubtaskProgress } from 'shared/projects/SubtaskProgress';
-import { MoveProjectMenu } from 'shared/projects/MoveProjectMenu';
 import { StartProjectButton } from 'shared/projects/StartProjectButton';
 import { getToday } from 'shared/dates';
-import { ProjectDetails, PROJECT_COLOURS, PROJECTS_KEY } from '../../types';
+import {
+  ProjectDetails,
+  PROJECT_COLOURS,
+  PROJECTS_KEY,
+  ProjectStatus,
+} from '../../types';
 import { EditableText } from 'shared/controls/EditableText';
 import { canStartProject, countSubtasks } from './projectProgress';
 import { getStatus } from './utils';
-import { MovableStatus, PROJECT_LIST_OPTIONS } from './projectLists';
+import { ListPlace } from './projectLists';
+import { ProjectListSwitcher } from './ProjectListSwitcher';
 
 type ProjectProps = {
   project: ProjectDetails;
-  onMove: (status: MovableStatus) => void;
+  onMove: (status: ProjectStatus, place: ListPlace) => void;
   onChangeDone: (isDone: boolean) => void;
   onDelete: () => void;
 };
@@ -80,10 +85,8 @@ export function Project({
     '--longest-subtask-chars': longestSubtaskLength,
   } as CSSProperties;
 
-  const moveMenu = status !== 'done' && (
-    <MoveProjectMenu
-      queues={[PROJECT_LIST_OPTIONS.in_progress]}
-      future={PROJECT_LIST_OPTIONS.ready}
+  const moveMenu = (
+    <ProjectListSwitcher
       currentList={status}
       onMove={onMove}
       triggerClassName="icon ghost project-action-button"

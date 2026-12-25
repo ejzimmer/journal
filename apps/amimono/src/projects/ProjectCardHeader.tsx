@@ -1,13 +1,13 @@
 import { EditableText } from 'shared/controls/EditableText';
 import { IconButton } from 'shared/controls/IconButton';
 import { ChevronDownIcon } from 'shared/icons/ChevronDown';
-import { MoveProjectMenu } from 'shared/projects/MoveProjectMenu';
 import { StartProjectButton } from 'shared/projects/StartProjectButton';
 
 import { PatternButton } from '../details/PatternButton';
 import { canStartProject } from './canStartProject';
 import { CraftIcon } from './CraftIcon';
-import { LIST_OPTIONS, PROJECT_TYPES } from './projectTypes';
+import { PROJECT_TYPES } from './projectTypes';
+import { ProjectListSwitcher } from './ProjectListSwitcher';
 import { ListKey, Project } from './types';
 import { useProjectActions } from './useProjectActions';
 
@@ -65,9 +65,7 @@ export function ProjectCardHeader({
         />
       )}
       {onMove && (
-        <MoveProjectMenu
-          queues={[LIST_OPTIONS.priority, LIST_OPTIONS.portable]}
-          future={LIST_OPTIONS.future}
+        <ProjectListSwitcher
           currentList={listKey}
           onMove={onMove}
           triggerClassName="card-control"

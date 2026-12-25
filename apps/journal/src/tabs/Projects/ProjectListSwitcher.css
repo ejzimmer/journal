@@ -1,0 +1,67 @@
+.project-list-wireframe {
+  --wireframe-colour: hsl(214 30% 93%);
+  --wireframe-card-colour: hsl(214 25% 80%);
+  --card-height: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 150px;
+  height: auto;
+  min-height: 0;
+  padding: 5px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--wireframe-colour);
+
+  &.in_progress {
+    --card-height: 12px;
+  }
+
+  .wireframe-row {
+    display: flex;
+    gap: 3px;
+  }
+
+  .wireframe-card {
+    flex-basis: 0;
+    height: var(--card-height);
+    border-radius: 2px;
+    background: var(--wireframe-card-colour);
+  }
+
+  &:is(button) {
+    cursor: pointer;
+
+    &:hover {
+      --wireframe-colour: hsl(211 81% 46% / 0.22);
+      --wireframe-card-colour: hsl(211 81% 46% / 0.45);
+    }
+  }
+
+  &:focus-visible,
+  .wireframe-slot:focus-visible {
+    outline: 2px solid var(--action-colour);
+    outline-offset: 2px;
+  }
+
+  &.current {
+    --wireframe-colour: var(--current-list-colour);
+    --wireframe-card-colour: var(--current-list-bar-colour);
+  }
+
+  .wireframe-slot {
+    flex: 3 0 0;
+    height: var(--card-height);
+    padding: 0;
+    border: 1px dashed var(--wireframe-card-colour);
+    border-radius: 2px;
+    background: transparent;
+    cursor: pointer;
+
+    &:is(:hover, :focus-visible) {
+      border-style: solid;
+      border-color: var(--action-colour);
+      background: hsl(211 81% 46% / 0.45);
+    }
+  }
+}

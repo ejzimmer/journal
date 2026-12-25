@@ -1,4 +1,4 @@
-import { ProjectListOption } from './types';
+import { ProjectListOption } from 'shared/projects/types';
 
 type ListWireframeButtonProps<K extends string> = {
   list: ProjectListOption<K>;

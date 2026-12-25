@@ -77,6 +77,15 @@ describe('Projects', () => {
   });
 
   describe('moving projects', () => {
+    beforeEach(() => {
+      jest.useFakeTimers({ advanceTimers: true });
+      jest.setSystemTime(new Date('2027-02-10'));
+    });
+
+    afterEach(() => {
+      jest.useRealTimers();
+    });
+
     const projects = [
       createProject('knitting', 0, 'in_progress'),
       createProject('sewing', 1, 'in_progress'),
@@ -121,11 +130,11 @@ describe('Projects', () => {
     });
 
     describe('a project in the doing queue', () => {
-      describe('when moved to the top of the queue', () => {
+      describe('when moved to the start of the queue', () => {
         it('goes before the other queued projects', async () => {
           const { updateList } = renderProjects(projects);
 
-          await moveProject('sewing', 'Move to top of Doing');
+          await moveProject('sewing', 'Move to start of Doing');
 
           expect(
             (updateList.mock.lastCall[1] as ProjectDetails[]).map(
@@ -157,6 +166,68 @@ describe('Projects', () => {
             'weaving:ready',
             'knitting:ready',
             'spinning:done',
+          ]);
+        });
+      });
+
+      describe('when moved to the end of the queue', () => {
+        it('goes after the other queued projects', async () => {
+          const { updateList } = renderProjects(projects);
+
+          await moveProject('knitting', 'Move to end of Doing');
+
+          expect(
+            (updateList.mock.lastCall[1] as ProjectDetails[]).map(
+              ({ id, status }) => `${id}:${status}`,
+            ),
+          ).toEqual([
+            'sewing:in_progress',
+            'knitting:in_progress',
+            'quilting:ready',
+            'weaving:ready',
+            'spinning:done',
+          ]);
+        });
+      });
+
+      describe('when moved to done', () => {
+        it('goes to the end of done with today as the date it was finished', async () => {
+          const { updateList } = renderProjects(projects);
+
+          await moveProject('knitting', 'Move to Done');
+
+          const movedProjects = updateList.mock.lastCall[1] as ProjectDetails[];
+          expect(
+            movedProjects.map(({ id, status }) => `${id}:${status}`),
+          ).toEqual([
+            'sewing:in_progress',
+            'quilting:ready',
+            'weaving:ready',
+            'spinning:done',
+            'knitting:done',
+          ]);
+          expect(
+            movedProjects.find(({ id }) => id === 'knitting')?.completedAt,
+          ).toBe('2027-02-10');
+        });
+      });
+    });
+
+    describe('a done project', () => {
+      describe('when moved to the future projects', () => {
+        it('goes to the end of them and drops the finish date', async () => {
+          const { updateList } = renderProjects([
+            createProject('quilting', 0, 'ready'),
+            createProject('spinning', 1, 'done', {
+              completedAt: '2027-02-01',
+            }),
+          ]);
+
+          await moveProject('spinning', 'Move to Future');
+
+          expect(updateList.mock.lastCall[1]).toEqual([
+            createProject('quilting', 0, 'ready'),
+            createProject('spinning', 1, 'ready'),
           ]);
         });
       });
