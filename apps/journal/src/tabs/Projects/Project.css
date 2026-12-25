@@ -25,6 +25,19 @@
     ),
     var(--card-max)
   );
+  --dim-duration: 0.15s;
+  --dim-delay: 0s;
+  transition:
+    opacity var(--dim-duration) ease-in-out var(--dim-delay),
+    filter var(--dim-duration) ease-in-out var(--dim-delay);
+
+  &.dimmed {
+    opacity: 0.7;
+    filter: saturate(0.6);
+    --dim-duration: 0.8s;
+    /* lets the drawer finish closing before the card starts to fade */
+    --dim-delay: 0.2s;
+  }
 
   &:not(.in_progress) {
     button.expand,

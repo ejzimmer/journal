@@ -12,7 +12,7 @@ export function countSubtasks(project: ProjectDetails) {
   };
 }
 
-const isProjectFinished = (project: ProjectDetails) => {
+export const isProjectFinished = (project: ProjectDetails) => {
   const { doneCount, totalCount } = countSubtasks(project);
   return totalCount > 0 && doneCount === totalCount;
 };
