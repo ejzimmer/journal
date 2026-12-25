@@ -85,11 +85,15 @@ export function Projects() {
           updateList(PROJECTS_KEY, reorderProjects(sortedProjects, index));
           deleteItem(PROJECTS_KEY, project);
         }}
-        onMove={(status) =>
-          status === getStatus(project)
-            ? updateList(PROJECTS_KEY, moveProjectToTop(sortedProjects, index))
-            : moveToEndOfList({ ...project, status })
-        }
+        onMove={(status, place) => {
+          if (status === getStatus(project) && place === 'start') {
+            updateList(PROJECTS_KEY, moveProjectToTop(sortedProjects, index));
+          } else {
+            moveToEndOfList(
+              updateCompletionDate({ ...project, status }, status === 'done'),
+            );
+          }
+        }}
         onChangeDone={(isDone) =>
           moveToEndOfList(
             updateCompletionDate(

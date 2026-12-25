@@ -1,10 +1,14 @@
-import { ProjectListOption } from 'shared/projects/types';
+import { ProjectStatus } from '../../types';
 
-export type MovableStatus = 'in_progress' | 'ready';
-
-export const PROJECT_LIST_OPTIONS: {
-  [Status in MovableStatus]: ProjectListOption<Status>;
-} = {
-  in_progress: { key: 'in_progress', label: 'Doing' },
-  ready: { key: 'ready', label: 'Future' },
+export type ListOption = {
+  key: ProjectStatus;
+  label: string;
 };
+
+export type ListPlace = 'start' | 'end';
+
+export const PROJECT_LISTS: ListOption[] = [
+  { key: 'in_progress', label: 'Doing' },
+  { key: 'ready', label: 'Future' },
+  { key: 'done', label: 'Done' },
+];
