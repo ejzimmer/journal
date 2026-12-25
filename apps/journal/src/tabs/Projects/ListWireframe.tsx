@@ -39,12 +39,14 @@ export function ListWireframe({ list, isCurrent, onMove }: ListWireframeProps) {
   );
 
   if (isCurrent) {
-    return <div className={`list-wireframe ${list.key} current`}>{rows}</div>;
+    return (
+      <div className={`project-list-wireframe ${list.key} current`}>{rows}</div>
+    );
   }
 
   return (
     <button
-      className={`list-wireframe ${list.key}`}
+      className={`project-list-wireframe ${list.key}`}
       aria-label={`Move to ${list.label}`}
       onClick={() => onMove('end')}
     >
