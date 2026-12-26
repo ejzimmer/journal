@@ -234,6 +234,55 @@ describe('Projects', () => {
     });
   });
 
+  describe('dimming', () => {
+    describe('when every subtask of a project is done', () => {
+      const renderFinishedProject = () =>
+        renderProjects([
+          createProject('knitting', 0, 'in_progress', {
+            subtasks: createSubtasks(['done', 'done']),
+          }),
+        ]);
+
+      it('dims the card', () => {
+        renderFinishedProject();
+
+        expect(screen.getByText('knitting').closest('.project')).toHaveClass(
+          'dimmed',
+        );
+      });
+
+      describe('and its subtasks are opened', () => {
+        it('brightens the card', async () => {
+          const user = userEvent.setup();
+          renderFinishedProject();
+          const card = screen.getByText('knitting').closest('.project');
+
+          await user.click(
+            within(card as HTMLElement).getByRole('button', {
+              name: 'Show subtasks',
+            }),
+          );
+
+          expect(card).not.toHaveClass('dimmed');
+        });
+      });
+    });
+
+    describe('when a project has a subtask still to do', () => {
+      it('leaves the card bright', () => {
+        renderProjects([
+          createProject('knitting', 0, 'in_progress', {
+            subtasks: createSubtasks(['done', 'ready']),
+          }),
+        ]);
+
+        expect(
+          screen.getByText('knitting').closest('.project'),
+        ).not.toHaveClass('dimmed');
+      });
+    });
+  });
+
   describe('years', () => {
     beforeEach(() => {
       jest.useFakeTimers({ advanceTimers: true });

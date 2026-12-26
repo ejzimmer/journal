@@ -15,7 +15,11 @@ import {
   ProjectStatus,
 } from '../../types';
 import { EditableText } from 'shared/controls/EditableText';
-import { canStartProject, countSubtasks } from './projectProgress';
+import {
+  canStartProject,
+  countSubtasks,
+  isProjectFinished,
+} from './projectProgress';
 import { getStatus } from './utils';
 import { ListPlace } from './projectLists';
 import { ProjectListSwitcher } from './ProjectListSwitcher';
@@ -85,6 +89,8 @@ export function Project({
     '--longest-subtask-chars': longestSubtaskLength,
   } as CSSProperties;
 
+  const isDimmed = isProjectFinished(project) && !subtasksVisible;
+
   const moveMenu = (
     <ProjectListSwitcher
       currentList={status}
@@ -109,7 +115,10 @@ export function Project({
   );
 
   return (
-    <div className={`project ${status}`} style={cardStyle}>
+    <div
+      className={`project ${status} ${isDimmed ? 'dimmed' : ''}`}
+      style={cardStyle}
+    >
       <div className="project-details">
         <div className="project-main-row">
           <EmojiCheckbox
