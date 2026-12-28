@@ -53,7 +53,13 @@ export function createTypeDetails(
     }
     case '期日':
       return dueDate && isEndDateValid(category, dueDate, endDate)
-        ? { dueDate, ...(endDate && { endDate }), repeats }
+        ? {
+            dueDate,
+            ...(endDate && { endDate }),
+            repeats,
+            status: 'ready',
+            statusUpdateDate: getToday(),
+          }
         : undefined;
   }
 }

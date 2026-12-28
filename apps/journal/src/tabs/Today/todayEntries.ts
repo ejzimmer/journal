@@ -20,7 +20,7 @@ export type TodoLists = {
   calendar?: Record<string, CalendarTask>;
 };
 
-// The add form saves due-date tasks without a status until one is set.
+// Due-date tasks added before the add form set a status have none until one is set.
 export const isCalendarTaskForToday = (task: CalendarTask) =>
   task.status === 'ready' ||
   (task.status === undefined && !isAfterToday(task.dueDate));

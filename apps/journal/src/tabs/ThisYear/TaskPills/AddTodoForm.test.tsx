@@ -148,6 +148,20 @@ describe('AddTodoForm', () => {
       );
     };
 
+    describe('and adds a task due in the future', () => {
+      it('adds a ready task', async () => {
+        const { addItem, user } = renderForm();
+
+        await fillInDueDateTask(user, '26/03/2027');
+        await user.click(screen.getByRole('button', { name: 'Create' }));
+
+        expect(addItem).toHaveBeenCalledWith(
+          CALENDAR_KEY,
+          expect.objectContaining({ dueDate: '2027-03-26', status: 'ready' }),
+        );
+      });
+    });
+
     describe('and presses Repeats before adding a task', () => {
       it('adds a repeating task to the due date list', async () => {
         const { addItem, user } = renderForm();
