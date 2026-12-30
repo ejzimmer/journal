@@ -234,6 +234,131 @@ describe('Projects', () => {
     });
   });
 
+  describe('filtering', () => {
+    const projects = [
+      createProject('Knit a hat', 0, 'in_progress', { category: '🧶' }),
+      createProject('Book flights', 1, 'ready', { category: '✈️' }),
+      createProject('Knit socks', 2, 'ready', { category: '🧶' }),
+      createProject('Pack for Tokyo', 3, 'ready', {
+        category: '✈️',
+        subtasks: {
+          adapter: {
+            id: 'adapter',
+            description: 'Buy a plug adapter',
+            category: '✈️',
+            status: 'ready',
+            position: 0,
+          },
+        },
+      }),
+    ];
+
+    const getShownProjectNames = () =>
+      screen
+        .getAllByRole('button', { name: 'project' })
+        .filter((project) => !project.closest('.filtered-out'))
+        .map((project) => project.textContent);
+
+    describe('by category', () => {
+      it('offers only the categories that have projects', () => {
+        renderProjects(projects);
+
+        expect(
+          screen
+            .getAllByRole('checkbox', { name: /^Filter by/ })
+            .map((checkbox) => checkbox.getAttribute('aria-label')),
+        ).toEqual(['Filter by 🧶', 'Filter by ✈️']);
+      });
+
+      describe('when a category is checked', () => {
+        it('shows only the projects in it', async () => {
+          const user = userEvent.setup();
+          renderProjects(projects);
+
+          await user.click(
+            screen.getByRole('checkbox', { name: 'Filter by ✈️' }),
+          );
+
+          expect(getShownProjectNames()).toEqual([
+            'Book flights',
+            'Pack for Tokyo',
+          ]);
+        });
+      });
+    });
+
+    describe('by search', () => {
+      describe('when a search is typed', () => {
+        it('shows only the projects whose names contain it, ignoring case', async () => {
+          const user = userEvent.setup();
+          renderProjects(projects);
+
+          await user.type(
+            screen.getByRole('searchbox', { name: 'Search projects' }),
+            'knit',
+          );
+
+          expect(getShownProjectNames()).toEqual(['Knit a hat', 'Knit socks']);
+        });
+
+        describe('and it matches the text of a subtask', () => {
+          it("shows the subtask's project", async () => {
+            const user = userEvent.setup();
+            renderProjects(projects);
+
+            await user.type(
+              screen.getByRole('searchbox', { name: 'Search projects' }),
+              'ADAPTER',
+            );
+
+            expect(getShownProjectNames()).toEqual(['Pack for Tokyo']);
+          });
+        });
+
+        describe('and a category is checked too', () => {
+          it('shows only the projects that match both', async () => {
+            const user = userEvent.setup();
+            renderProjects(projects);
+
+            await user.click(
+              screen.getByRole('checkbox', { name: 'Filter by ✈️' }),
+            );
+            await user.type(
+              screen.getByRole('searchbox', { name: 'Search projects' }),
+              'tokyo',
+            );
+
+            expect(getShownProjectNames()).toEqual(['Pack for Tokyo']);
+          });
+        });
+      });
+    });
+
+    describe('when the filters are cleared', () => {
+      it('shows every project and empties the search', async () => {
+        const user = userEvent.setup();
+        renderProjects(projects);
+        const search = screen.getByRole('searchbox', {
+          name: 'Search projects',
+        });
+        await user.click(
+          screen.getByRole('checkbox', { name: 'Filter by ✈️' }),
+        );
+        await user.type(search, 'tokyo');
+
+        await user.click(screen.getByRole('button', { name: 'Clear filters' }));
+
+        expect(getShownProjectNames()).toEqual([
+          'Knit a hat',
+          'Book flights',
+          'Knit socks',
+          'Pack for Tokyo',
+        ]);
+        expect(search).toHaveValue('');
+      });
+    });
+  });
+
   describe('dimming', () => {
     describe('when every subtask of a project is done', () => {
       const renderFinishedProject = () =>

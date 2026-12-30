@@ -101,6 +101,17 @@ export const PROJECT_COLOURS = {
   '🪡': 'hsl(203 85% 77% / .5)',
   '🧶': 'hsl(339 78% 67% / .5)',
   '🚚': 'hsl(352 90% 45% / .5)',
+  '✈️': 'hsl(202 100% 33% / .5)',
+  '🏃‍♀️': 'hsl(265 85% 50% / .5)',
+  '🧽': 'hsl(50 100% 60% / .5)',
+  '🍞': 'hsl(28 75% 42% / .5)',
+  '🇯🇵': 'hsl(350 100% 40% / .5)',
+  '🧑‍🤝‍🧑': 'hsl(200 90% 60% / .5)',
+  '💰': 'hsl(45 90% 50% / .5)',
+  '🎤': 'hsl(0 0% 25% / .5)',
+  '🧘': 'hsl(32 100% 55% / .5)',
+  '🖍️': 'hsl(0 80% 60% / .5)',
+  '🇫🇷': 'hsl(225 100% 30% / .5)',
 };
 export const categories = Object.keys(PROJECT_COLOURS);
 export type Category = keyof typeof PROJECT_COLOURS;

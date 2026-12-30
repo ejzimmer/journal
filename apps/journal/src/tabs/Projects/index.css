@@ -74,13 +74,26 @@
 
   .projects-filter {
     display: flex;
-    place-self: center;
-    font-size: 1.2em;
+    flex-direction: column;
     gap: 8px;
+    place-self: center;
     border: 2px solid var(--border-colour);
-    border-radius: 100px;
-    padding-block: 4px;
-    padding-inline: 12px;
+    border-radius: 28px;
+    padding: 12px;
+    font-size: 1.2em;
+
+    &.wrapped .project-search {
+      border-block-start: 1px solid var(--border-colour);
+      margin-block-start: 4px;
+      padding-block-start: 12px;
+    }
+  }
+
+  .category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
 
     label.emoji-checkbox {
       opacity: 0.4;
@@ -89,6 +102,38 @@
         opacity: 1;
         filter: none;
       }
+    }
+  }
+
+  .project-search {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-inline: 12px;
+    border-block-end: 2px solid var(--border-colour);
+    color: var(--body-colour-mid);
+
+    &:focus-within {
+      border-block-end-color: var(--action-colour);
+      color: var(--action-colour);
+    }
+
+    .form-control {
+      flex: 1;
+    }
+
+    input {
+      width: 100%;
+      font-size: 16px;
+      padding: 4px 0;
+      border: 0;
+      background: transparent;
+      color: var(--body-colour);
+      outline: none;
+    }
+
+    input::-webkit-search-cancel-button {
+      display: none;
     }
   }
 
