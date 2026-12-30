@@ -170,6 +170,31 @@ describe('ExerciseClasses', () => {
     });
   });
 
+  describe('an unfinished class', () => {
+    const wheel: ExerciseClass = {
+      id: 'wheel',
+      description: 'Wheel',
+      blocks: [{ id: 'all', total: 5, completed: [0] }],
+    };
+
+    describe('when the user presses delete and then confirms', () => {
+      it('deletes the class', async () => {
+        const user = userEvent.setup();
+        const { storageContext } = renderWithHealthStorage(
+          <ExerciseClasses />,
+          { classes: [wheel] },
+        );
+
+        await user.click(screen.getByRole('button', { name: 'Delete Wheel' }));
+        await user.click(
+          screen.getByRole('button', { name: 'Confirm delete Wheel' }),
+        );
+
+        expect(storageContext.deleteClass).toHaveBeenCalledWith(wheel);
+      });
+    });
+  });
+
   describe('a finished class', () => {
     const handstand: ExerciseClass = {
       id: 'handstand',
