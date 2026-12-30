@@ -101,6 +101,7 @@ export const PROJECT_COLOURS = {
   '🪡': 'hsl(203 85% 77% / .5)',
   '🧶': 'hsl(339 78% 67% / .5)',
   '🚚': 'hsl(352 90% 45% / .5)',
+  '✈️': 'hsl(202 100% 33% / .5)',
 };
 export const categories = Object.keys(PROJECT_COLOURS);
 export type Category = keyof typeof PROJECT_COLOURS;
