@@ -26,6 +26,51 @@ ul.exercise-classes {
     background: var(--class-background);
   }
 
+  li.exercise-class {
+    position: relative;
+
+    &:hover button.delete-class,
+    &:focus-within button.delete-class {
+      opacity: 1;
+    }
+  }
+
+  button.delete-class {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--border-colour);
+    border-radius: 50%;
+    background: white;
+    color: var(--body-colour-mid);
+    opacity: 0;
+    transition: opacity 0.15s;
+
+    svg {
+      width: 12px;
+    }
+
+    &:hover {
+      color: var(--error-colour);
+    }
+
+    &.confirming {
+      border-color: var(--error-colour);
+      background: var(--error-colour);
+      color: white;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+  }
+
   .name {
     font-weight: 700;
   }

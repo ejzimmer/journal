@@ -26,6 +26,7 @@ export type HealthStorageContextType = {
   deleteExerciseUpdate: (exerciseId: string, update: ExerciseUpdate) => void;
   addClass: (exerciseClass: Omit<ExerciseClass, 'id'>) => void;
   updateClass: (exerciseClass: ExerciseClass) => void;
+  deleteClass: (exerciseClass: ExerciseClass) => void;
 };
 
 export const HealthStorageContext = createContext<
@@ -97,6 +98,8 @@ export function HealthStorageProvider({
     },
     updateClass: (exerciseClass) =>
       updateItem<ExerciseClass>(CLASSES_PATH, exerciseClass),
+    deleteClass: (exerciseClass) =>
+      deleteItem<ExerciseClass>(CLASSES_PATH, exerciseClass),
   };
 
   return (

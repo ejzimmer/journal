@@ -178,6 +178,20 @@ describe('HealthStorageContext', () => {
 
       expect(addItem).toHaveBeenCalledWith(CLASSES_PATH, wheel);
     });
+
+    it('deletes a class', () => {
+      const deleteItem = jest.fn();
+      const health = createHealthStorage({ deleteItem });
+      const wheel = {
+        id: 'wheel',
+        description: 'Wheel',
+        blocks: [{ id: 'all', total: 30 }],
+      };
+
+      health.deleteClass(wheel);
+
+      expect(deleteItem).toHaveBeenCalledWith(CLASSES_PATH, wheel);
+    });
   });
 
   describe('while the stored data is loading', () => {

@@ -1,6 +1,7 @@
 import { useId, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { ExerciseClass } from '../../types';
+import { DeleteWithConfirmation } from 'shared/controls/DeleteWithConfirmation';
 import { TickIcon } from 'shared/icons/Tick';
 import { useHealthStorage } from './HealthStorageContext';
 import { SetClass } from './SetClass';
@@ -16,7 +17,7 @@ export function ExerciseClassCard({
   exerciseClass,
   countSetClassColumns,
 }: ExerciseClassCardProps) {
-  const { updateClass } = useHealthStorage();
+  const { updateClass, deleteClass } = useHealthStorage();
   const [isShowingSessions, setIsShowingSessions] = useState(false);
   const firstSessionRef = useRef<HTMLInputElement>(null);
   const shouldFocusTickRef = useRef(false);
@@ -47,6 +48,14 @@ export function ExerciseClassCard({
       <div id={nameId} className="name">
         {exerciseClass.description}
       </div>
+      {!isClassDone(exerciseClass) && (
+        <DeleteWithConfirmation
+          className="delete-class"
+          label={`Delete ${exerciseClass.description}`}
+          confirmLabel={`Confirm delete ${exerciseClass.description}`}
+          onDelete={() => deleteClass(exerciseClass)}
+        />
+      )}
       {isClassDone(exerciseClass) && !isShowingSessions ? (
         <button
           ref={focusTickAfterFinishing}

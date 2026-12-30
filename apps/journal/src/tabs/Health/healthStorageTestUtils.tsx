@@ -20,6 +20,7 @@ export function createHealthStorageContext(
     deleteExerciseUpdate: jest.fn(),
     addClass: jest.fn(),
     updateClass: jest.fn(),
+    deleteClass: jest.fn(),
     ...overrides,
   };
 }
