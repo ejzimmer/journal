@@ -38,20 +38,9 @@ export function ProjectsFilter({
             label={`Filter by ${category}`}
           />
         ))}
-        <button
-          className="icon ghost"
-          aria-label="Clear filters"
-          style={{ marginInlineEnd: '8px' }}
-          onClick={() => {
-            onChangeCategories([]);
-            onChangeSearch('');
-          }}
-        >
-          <XIcon width=".6em" colour="var(--body-colour-mid)" />
-        </button>
       </div>
       <div className="project-search">
-        <MagnifyingGlassIcon width="18px" colour="var(--body-colour-mid)" />
+        <MagnifyingGlassIcon width="18px" />
         <FormControl
           type="search"
           label="Search projects"
@@ -60,6 +49,16 @@ export function ProjectsFilter({
           onChange={onChangeSearch}
         />
       </div>
+      <button
+        className="icon ghost"
+        aria-label="Clear filters"
+        onClick={() => {
+          onChangeCategories([]);
+          onChangeSearch('');
+        }}
+      >
+        <XIcon width=".6em" colour="var(--body-colour-mid)" />
+      </button>
     </div>
   );
 }
