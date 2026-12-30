@@ -74,7 +74,15 @@
 
   .projects-filter {
     display: flex;
-    place-self: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .category-filter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     font-size: 1.2em;
     gap: 8px;
     border: 2px solid var(--border-colour);

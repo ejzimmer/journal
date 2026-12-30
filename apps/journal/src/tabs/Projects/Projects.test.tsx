@@ -234,6 +234,82 @@ describe('Projects', () => {
     });
   });
 
+  describe('filtering', () => {
+    const projects = [
+      createProject('Knit a hat', 0, 'in_progress', { category: '🧶' }),
+      createProject('Book flights', 1, 'ready', { category: '✈️' }),
+      createProject('Knit socks', 2, 'ready', { category: '🧶' }),
+      createProject('Pack for Tokyo', 3, 'ready', { category: '✈️' }),
+    ];
+
+    const getShownProjectNames = () =>
+      screen
+        .getAllByRole('button', { name: 'project' })
+        .filter((project) => !project.closest('.filtered-out'))
+        .map((project) => project.textContent);
+
+    describe('by category', () => {
+      it('offers only the categories that have projects', () => {
+        renderProjects(projects);
+
+        expect(
+          screen
+            .getAllByRole('checkbox', { name: /^Filter by/ })
+            .map((checkbox) => checkbox.getAttribute('aria-label')),
+        ).toEqual(['Filter by 🧶', 'Filter by ✈️']);
+      });
+
+      describe('when a category is checked', () => {
+        it('shows only the projects in it', async () => {
+          const user = userEvent.setup();
+          renderProjects(projects);
+
+          await user.click(
+            screen.getByRole('checkbox', { name: 'Filter by ✈️' }),
+          );
+
+          expect(getShownProjectNames()).toEqual([
+            'Book flights',
+            'Pack for Tokyo',
+          ]);
+        });
+      });
+    });
+
+    describe('by name', () => {
+      describe('when a search is typed', () => {
+        it('shows only the projects whose names contain it, ignoring case', async () => {
+          const user = userEvent.setup();
+          renderProjects(projects);
+
+          await user.type(
+            screen.getByRole('searchbox', { name: 'Search projects' }),
+            'knit',
+          );
+
+          expect(getShownProjectNames()).toEqual(['Knit a hat', 'Knit socks']);
+        });
+
+        describe('and a category is checked too', () => {
+          it('shows only the projects that match both', async () => {
+            const user = userEvent.setup();
+            renderProjects(projects);
+
+            await user.click(
+              screen.getByRole('checkbox', { name: 'Filter by ✈️' }),
+            );
+            await user.type(
+              screen.getByRole('searchbox', { name: 'Search projects' }),
+              'tokyo',
+            );
+
+            expect(getShownProjectNames()).toEqual(['Pack for Tokyo']);
+          });
+        });
+      });
+    });
+  });
+
   describe('dimming', () => {
     describe('when every subtask of a project is done', () => {
       const renderFinishedProject = () =>

@@ -6,13 +6,11 @@ import { Project } from './Project';
 import { AddProjectForm } from './AddProjectForm';
 import {
   Category,
-  PROJECT_COLOURS,
+  categories,
   ProjectDetails,
   PROJECTS_KEY,
   ProjectStatus,
 } from '../../types';
-import { EmojiCheckbox } from 'shared/controls/EmojiCheckbox';
-import { XIcon } from 'shared/icons/X';
 import { sortByPosition } from 'shared/drag-and-drop/utils';
 import {
   getStatus,
@@ -23,6 +21,7 @@ import {
 import { useProjectProgress } from './useProjectProgress';
 import { ProjectList } from './ProjectList';
 import { ProjectsSkeleton } from './ProjectsSkeleton';
+import { ProjectsFilter } from './ProjectsFilter';
 import { YearTabs } from 'shared/controls/YearTabs';
 import {
   getCompletionYear,
@@ -35,6 +34,7 @@ const isProjectDone = (project: ProjectDetails) =>
 
 export function Projects() {
   const [filterCategories, setFilterCategories] = useState<Category[]>([]);
+  const [search, setSearch] = useState('');
 
   const { useValue, updateList, deleteItem } = useStorageContext();
 
@@ -54,21 +54,21 @@ export function Projects() {
     isInSelectedYear,
   } = useItemYears(sortedProjects, isProjectDone, getCompletionYear);
 
+  const yearProjects = sortedProjects.filter(isInSelectedYear);
   const findShownProjects = (status: ProjectStatus) =>
-    sortedProjects.filter(
-      (project) => isInSelectedYear(project) && getStatus(project) === status,
-    );
+    yearProjects.filter((project) => getStatus(project) === status);
 
-  const updateFilterCategories = (
-    category: Category,
-    action: 'add' | 'remove',
-  ) => {
-    if (action === 'add') {
-      setFilterCategories((prev) => [...prev, category]);
-    } else {
-      setFilterCategories((prev) => prev.filter((f) => f !== category));
-    }
-  };
+  const usedCategories = (categories as Category[]).filter((category) =>
+    yearProjects.some((project) => project.category === category),
+  );
+  const checkedCategories = filterCategories.filter((category) =>
+    usedCategories.includes(category),
+  );
+  const searchTerm = search.trim().toLowerCase();
+  const isProjectVisible = (project: ProjectDetails) =>
+    (!checkedCategories.length ||
+      checkedCategories.includes(project.category)) &&
+    project.description.toLowerCase().includes(searchTerm);
 
   const renderProject = (project: ProjectDetails) => {
     const index = sortedProjects.indexOf(project);
@@ -108,29 +108,13 @@ export function Projects() {
 
   return (
     <div className="projects-container">
-      <div className="projects-filter">
-        {(Object.keys(PROJECT_COLOURS) as Category[]).map((category) => (
-          <EmojiCheckbox
-            key={category}
-            emoji={category}
-            isChecked={filterCategories.includes(category)}
-            onChange={() =>
-              updateFilterCategories(
-                category,
-                filterCategories.includes(category) ? 'remove' : 'add',
-              )
-            }
-            label={`Filter by ${category}`}
-          />
-        ))}
-        <button
-          className="icon ghost"
-          style={{ marginInlineEnd: '8px' }}
-          onClick={() => setFilterCategories([])}
-        >
-          <XIcon width=".6em" colour="var(--body-colour-mid)" />
-        </button>
-      </div>
+      <ProjectsFilter
+        categories={usedCategories}
+        checkedCategories={checkedCategories}
+        onChangeCategories={setFilterCategories}
+        search={search}
+        onChangeSearch={setSearch}
+      />
       <YearTabs
         years={years}
         selectedYear={selectedYear}
@@ -143,14 +127,14 @@ export function Projects() {
             <ProjectList
               className="project-queue"
               projects={findShownProjects('in_progress')}
-              filter={filterCategories}
+              isVisible={isProjectVisible}
               renderProject={renderProject}
             />
             <div className="future-projects">
               <ProjectList
                 className="ready-projects"
                 projects={findShownProjects('ready')}
-                filter={filterCategories}
+                isVisible={isProjectVisible}
                 renderProject={renderProject}
               />
               {isThisYearSelected && <AddProjectForm />}
@@ -158,7 +142,7 @@ export function Projects() {
             <ProjectList
               className="done-projects"
               projects={findShownProjects('done')}
-              filter={filterCategories}
+              isVisible={isProjectVisible}
               renderProject={renderProject}
             />
           </div>

@@ -1,22 +1,19 @@
 import { ReactNode } from 'react';
-import { Category, ProjectDetails } from '../../types';
+import { ProjectDetails } from '../../types';
 
 type ProjectListProps = {
   className: string;
   projects: ProjectDetails[];
-  filter: Category[];
+  isVisible: (project: ProjectDetails) => boolean;
   renderProject: (project: ProjectDetails) => ReactNode;
 };
 
 export function ProjectList({
   className,
   projects,
-  filter,
+  isVisible,
   renderProject,
 }: ProjectListProps) {
-  const isVisible = (project: ProjectDetails) =>
-    !filter.length || filter.includes(project.category);
-
   return (
     <ul className={`project-list ${className}`}>
       {projects.map((project) => (
