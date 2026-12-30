@@ -65,10 +65,17 @@ export function Projects() {
     usedCategories.includes(category),
   );
   const searchTerm = search.trim().toLowerCase();
+  const matchesSearch = (project: ProjectDetails) =>
+    [
+      project.description,
+      ...Object.values(project.subtasks ?? {}).map(
+        (subtask) => subtask.description,
+      ),
+    ].some((text) => text.toLowerCase().includes(searchTerm));
   const isProjectVisible = (project: ProjectDetails) =>
     (!checkedCategories.length ||
       checkedCategories.includes(project.category)) &&
-    project.description.toLowerCase().includes(searchTerm);
+    matchesSearch(project);
 
   const renderProject = (project: ProjectDetails) => {
     const index = sortedProjects.indexOf(project);

@@ -239,7 +239,18 @@ describe('Projects', () => {
       createProject('Knit a hat', 0, 'in_progress', { category: '🧶' }),
       createProject('Book flights', 1, 'ready', { category: '✈️' }),
       createProject('Knit socks', 2, 'ready', { category: '🧶' }),
-      createProject('Pack for Tokyo', 3, 'ready', { category: '✈️' }),
+      createProject('Pack for Tokyo', 3, 'ready', {
+        category: '✈️',
+        subtasks: {
+          adapter: {
+            id: 'adapter',
+            description: 'Buy a plug adapter',
+            category: '✈️',
+            status: 'ready',
+            position: 0,
+          },
+        },
+      }),
     ];
 
     const getShownProjectNames = () =>
@@ -276,7 +287,7 @@ describe('Projects', () => {
       });
     });
 
-    describe('by name', () => {
+    describe('by search', () => {
       describe('when a search is typed', () => {
         it('shows only the projects whose names contain it, ignoring case', async () => {
           const user = userEvent.setup();
@@ -288,6 +299,20 @@ describe('Projects', () => {
           );
 
           expect(getShownProjectNames()).toEqual(['Knit a hat', 'Knit socks']);
+        });
+
+        describe('and it matches the text of a subtask', () => {
+          it("shows the subtask's project", async () => {
+            const user = userEvent.setup();
+            renderProjects(projects);
+
+            await user.type(
+              screen.getByRole('searchbox', { name: 'Search projects' }),
+              'ADAPTER',
+            );
+
+            expect(getShownProjectNames()).toEqual(['Pack for Tokyo']);
+          });
         });
 
         describe('and a category is checked too', () => {
