@@ -1,5 +1,6 @@
 import { EmojiCheckbox } from 'shared/controls/EmojiCheckbox';
 import { FormControl } from 'shared/controls/FormControl';
+import { MagnifyingGlassIcon } from 'shared/icons/MagnifyingGlass';
 import { XIcon } from 'shared/icons/X';
 import { Category } from '../../types';
 
@@ -39,20 +40,26 @@ export function ProjectsFilter({
         ))}
         <button
           className="icon ghost"
+          aria-label="Clear filters"
           style={{ marginInlineEnd: '8px' }}
-          onClick={() => onChangeCategories([])}
+          onClick={() => {
+            onChangeCategories([]);
+            onChangeSearch('');
+          }}
         >
           <XIcon width=".6em" colour="var(--body-colour-mid)" />
         </button>
       </div>
-      <FormControl
-        type="search"
-        label="Search projects"
-        hideLabel
-        value={search}
-        onChange={onChangeSearch}
-        inputClass="subtle"
-      />
+      <div className="project-search">
+        <MagnifyingGlassIcon width="18px" colour="var(--body-colour-mid)" />
+        <FormControl
+          type="search"
+          label="Search projects"
+          hideLabel
+          value={search}
+          onChange={onChangeSearch}
+        />
+      </div>
     </div>
   );
 }

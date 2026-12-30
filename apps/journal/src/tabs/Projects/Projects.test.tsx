@@ -333,6 +333,30 @@ describe('Projects', () => {
         });
       });
     });
+
+    describe('when the filters are cleared', () => {
+      it('shows every project and empties the search', async () => {
+        const user = userEvent.setup();
+        renderProjects(projects);
+        const search = screen.getByRole('searchbox', {
+          name: 'Search projects',
+        });
+        await user.click(
+          screen.getByRole('checkbox', { name: 'Filter by ✈️' }),
+        );
+        await user.type(search, 'tokyo');
+
+        await user.click(screen.getByRole('button', { name: 'Clear filters' }));
+
+        expect(getShownProjectNames()).toEqual([
+          'Knit a hat',
+          'Book flights',
+          'Knit socks',
+          'Pack for Tokyo',
+        ]);
+        expect(search).toHaveValue('');
+      });
+    });
   });
 
   describe('dimming', () => {
