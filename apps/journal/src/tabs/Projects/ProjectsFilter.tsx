@@ -1,8 +1,10 @@
+import { useRef } from 'react';
 import { EmojiCheckbox } from 'shared/controls/EmojiCheckbox';
 import { FormControl } from 'shared/controls/FormControl';
 import { MagnifyingGlassIcon } from 'shared/icons/MagnifyingGlass';
 import { XIcon } from 'shared/icons/X';
 import { Category } from '../../types';
+import { useIsWrapped } from './useIsWrapped';
 
 type ProjectsFilterProps = {
   categories: Category[];
@@ -26,9 +28,12 @@ export function ProjectsFilter({
         : [...checkedCategories, category],
     );
 
+  const categoryRowRef = useRef<HTMLDivElement>(null);
+  const isWrapped = useIsWrapped(categoryRowRef);
+
   return (
-    <div className="projects-filter">
-      <div className="category-filter">
+    <div className={`projects-filter ${isWrapped ? 'wrapped' : ''}`}>
+      <div className="category-filter" ref={categoryRowRef}>
         {categories.map((category) => (
           <EmojiCheckbox
             key={category}
@@ -38,6 +43,16 @@ export function ProjectsFilter({
             label={`Filter by ${category}`}
           />
         ))}
+        <button
+          className="icon ghost"
+          aria-label="Clear filters"
+          onClick={() => {
+            onChangeCategories([]);
+            onChangeSearch('');
+          }}
+        >
+          <XIcon width=".6em" colour="var(--body-colour-mid)" />
+        </button>
       </div>
       <div className="project-search">
         <MagnifyingGlassIcon width="18px" />
@@ -49,16 +64,6 @@ export function ProjectsFilter({
           onChange={onChangeSearch}
         />
       </div>
-      <button
-        className="icon ghost"
-        aria-label="Clear filters"
-        onClick={() => {
-          onChangeCategories([]);
-          onChangeSearch('');
-        }}
-      >
-        <XIcon width=".6em" colour="var(--body-colour-mid)" />
-      </button>
     </div>
   );
 }

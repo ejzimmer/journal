@@ -74,15 +74,18 @@
 
   .projects-filter {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 8px 16px;
+    flex-direction: column;
+    gap: 8px;
     place-self: center;
     border: 2px solid var(--border-colour);
     border-radius: 28px;
-    padding: 10px;
+    padding: 12px;
     font-size: 1.2em;
+
+    &.wrapped .project-search {
+      border-block-start: 1px solid var(--border-colour);
+      padding-block-start: 8px;
+    }
   }
 
   .category-filter {
@@ -105,7 +108,6 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    width: 200px;
     border-block-end: 2px solid var(--border-colour);
     color: var(--body-colour-mid);
 
