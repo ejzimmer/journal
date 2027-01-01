@@ -4,6 +4,7 @@ import { renderWithMediaStorage } from '../mediaStorageTestUtils';
 import { MediaStorageContextType } from '../MediaStorageContext';
 import { BookDetails, SeriesDetails } from '../types';
 import { Books } from './Books';
+import { getToday } from 'shared/dates';
 
 const guardsGuards: BookDetails = {
   id: 'book-guards',
@@ -214,7 +215,11 @@ describe('Books', () => {
     describe('when the book is read', () => {
       it('marks it unread', async () => {
         const user = userEvent.setup();
-        const book: BookDetails = { ...guardsGuards, status: 'read' };
+        const book: BookDetails = {
+          ...guardsGuards,
+          status: 'read',
+          completedAt: getToday(),
+        };
         const { storageContext } = renderSingleBook(book);
 
         await user.click(

@@ -6,6 +6,9 @@ import { MediaStorageContext } from '../MediaStorageContext';
 import { createMediaStorageContext } from '../mediaStorageTestUtils';
 import { WIND_WAKER_PATH } from '../windWaker/windWakerPath';
 import { Games } from './Games';
+import { getThisYear } from 'shared/dates';
+
+const thisYear = String(getThisYear());
 
 function renderGames() {
   const storage = {
@@ -36,7 +39,7 @@ describe('Games', () => {
       renderGames();
 
       expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
-        '2026',
+        thisYear,
         'Wind Waker',
       ]);
     });
@@ -44,9 +47,9 @@ describe('Games', () => {
     it('shows the shelves for this year', () => {
       renderGames();
 
-      expect(screen.getByRole('tabpanel', { name: '2026' })).toHaveTextContent(
-        'Hades',
-      );
+      expect(
+        screen.getByRole('tabpanel', { name: thisYear }),
+      ).toHaveTextContent('Hades');
     });
 
     describe('selecting the Wind Waker tab', () => {
@@ -80,10 +83,10 @@ describe('Games', () => {
           await userEvent.click(
             screen.getByRole('tab', { name: 'Wind Waker' }),
           );
-          await userEvent.click(screen.getByRole('tab', { name: '2026' }));
+          await userEvent.click(screen.getByRole('tab', { name: thisYear }));
 
           expect(
-            screen.getByRole('tabpanel', { name: '2026' }),
+            screen.getByRole('tabpanel', { name: thisYear }),
           ).toHaveTextContent('Hades');
         });
       });
