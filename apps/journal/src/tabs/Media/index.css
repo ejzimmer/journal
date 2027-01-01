@@ -54,12 +54,12 @@
       color: var(--media-accent);
       border: 0;
       border-radius: 50%;
-      background: hsl(222 32% 36% / 0.12);
+      background: color-mix(in srgb, var(--media-accent) 12%, transparent);
       transition: background 0.15s ease;
 
       &:hover,
       &:focus-visible {
-        background: hsl(222 32% 36% / 0.22);
+        background: color-mix(in srgb, var(--media-accent) 22%, transparent);
       }
     }
   }
