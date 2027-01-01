@@ -46,21 +46,20 @@
     }
 
     .media-heading > button {
-      width: var(--size);
-      height: var(--size);
+      width: 36px;
+      height: 36px;
       padding: 0;
       display: grid;
       place-items: center;
-      color: white;
+      color: var(--media-accent);
       border: 0;
       border-radius: 50%;
-      background: var(--media-accent);
-      box-shadow: 0 2px 4px hsl(30 50% 20% / 0.25);
+      background: color-mix(in srgb, var(--media-accent) 12%, transparent);
       transition: background 0.15s ease;
 
       &:hover,
       &:focus-visible {
-        background: var(--media-accent-dark);
+        background: color-mix(in srgb, var(--media-accent) 22%, transparent);
       }
     }
   }
