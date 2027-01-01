@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FormControl } from 'shared/controls/FormControl';
 import { useStorageContext } from 'shared/FirebaseContext';
-import { TickIcon } from 'shared/icons/Tick';
+import { PlusIcon } from 'shared/icons/Plus';
 import {
   categories,
   Category,
@@ -61,7 +61,7 @@ export function AddProjectForm() {
         </select>
       </div>
       <button type="submit" className="ghost">
-        <TickIcon width="24px" colour="var(--success-colour)" />
+        <PlusIcon width="20px" colour="var(--action-colour)" />
       </button>
     </form>
   );

@@ -79,6 +79,20 @@
 
     .projects-filter {
       grid-column: 2;
+
+      @media (width >= 900px) {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+
+        .project-search {
+          border-block-start: 0;
+          margin-block-start: 0;
+          padding-block-start: 0;
+          margin-inline: 0 4px;
+          width: 200px;
+        }
+      }
     }
 
     @media (width < 900px) {
