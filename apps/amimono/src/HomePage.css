@@ -8,10 +8,13 @@
   padding-block: var(--space-group) var(--space-block);
   padding-inline: 24px;
 
+  > .tabs > [role='tablist'] {
+    margin-bottom: var(--space-block);
+  }
+
   .tabs {
     [role='tablist'] {
       border-bottom: 0;
-      margin-bottom: var(--space-block);
     }
 
     [role='tab'] {

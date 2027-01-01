@@ -72,7 +72,6 @@
     display: flex;
     flex-wrap: wrap;
     align-content: flex-start;
-    margin-block-start: 16px;
     background-image: repeating-linear-gradient(
       to bottom,
       transparent 0 var(--shelf-height),
