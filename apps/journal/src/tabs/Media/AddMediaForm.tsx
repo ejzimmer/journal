@@ -16,7 +16,7 @@ export function AddMediaForm<T extends MediaDetails>({
     <Modal
       trigger={(props) => (
         <button {...props} className="outline icon" aria-label={ariaLabel}>
-          <PlusIcon width="26" strokeWidth="3.5" />
+          <PlusIcon width="21" strokeWidth="3.5" />
         </button>
       )}
     >
