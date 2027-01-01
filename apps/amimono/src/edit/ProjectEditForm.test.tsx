@@ -245,7 +245,7 @@ describe('editing a project', () => {
       await openEditForm(user, 'Cardigan');
 
       await user.type(
-        screen.getByRole('combobox', { name: 'Add yarn' }),
+        screen.getByRole('combobox', { name: 'Yarn' }),
         'Kid-Silk',
       );
       await user.click(screen.getByRole('option', { name: 'Kid-Silk' }));
@@ -305,7 +305,7 @@ describe('editing a project', () => {
         within(screen.getByRole('group', { name: 'Yarns' })).getByRole(
           'combobox',
         ),
-      ).toHaveAccessibleName('Add yarn');
+      ).toHaveAccessibleName('Yarn');
     });
 
     it('removes a yarn whose fields are all cleared', async () => {
@@ -336,7 +336,7 @@ describe('editing a project', () => {
         within(screen.getByRole('group', { name: 'Yarns' })).getByRole(
           'combobox',
         ),
-      ).toHaveAccessibleName('Add yarn');
+      ).toHaveAccessibleName('Yarn');
     });
 
     it('adds details to a project that had none', async () => {
@@ -348,7 +348,7 @@ describe('editing a project', () => {
         'Fair Isle tam',
       );
       await user.type(
-        screen.getByRole('combobox', { name: 'Add yarn' }),
+        screen.getByRole('combobox', { name: 'Yarn' }),
         'Jamieson',
       );
       await user.click(screen.getByRole('option', { name: 'Jamieson' }));

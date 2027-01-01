@@ -27,7 +27,7 @@ export function AddYarnPicker({ onAdd }: AddYarnPickerProps) {
 
   return (
     <Combobox
-      ariaLabel="Add yarn"
+      label="Yarn"
       value={undefined}
       options={options}
       onSearch={setSearchTerm}
