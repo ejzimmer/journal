@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { Tabs } from './Tabs';
+import './YearTabs.css';
 
 type YearTabsProps = {
   years: number[];
