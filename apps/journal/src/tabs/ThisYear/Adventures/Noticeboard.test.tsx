@@ -6,6 +6,7 @@ import {
 } from './AdventureStorageContext';
 import { Noticeboard } from './Noticeboard';
 import { Adventure } from './types';
+import { getToday } from 'shared/dates';
 
 const createAdventure = (
   id: string,
@@ -60,6 +61,7 @@ describe('Noticeboard', () => {
             description: 'Ride to Hurstbridge',
             modeId: 'cycling',
             isDone: true,
+            completedAt: getToday(),
           },
         ],
         modes: [],
