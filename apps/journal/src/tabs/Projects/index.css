@@ -66,6 +66,23 @@
     }
   }
 
+  .projects-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    place-self: center;
+    border: 2px solid var(--border-colour);
+    border-radius: 28px;
+    padding: 12px;
+    font-size: 1.2em;
+
+    &.wrapped .project-search {
+      border-block-start: 1px solid var(--border-colour);
+      margin-block-start: 4px;
+      padding-block-start: 12px;
+    }
+  }
+
   .projects-header {
     display: flex;
     justify-content: center;
@@ -93,25 +110,6 @@
       }
     }
   }
-
-
-  .projects-filter {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    place-self: center;
-    border: 2px solid var(--border-colour);
-    border-radius: 28px;
-    padding: 12px;
-    font-size: 1.2em;
-
-    &.wrapped .project-search {
-      border-block-start: 1px solid var(--border-colour);
-      margin-block-start: 4px;
-      padding-block-start: 12px;
-    }
-  }
-
   .category-filter {
     display: flex;
     flex-wrap: wrap;
