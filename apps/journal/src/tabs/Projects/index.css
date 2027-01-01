@@ -67,19 +67,17 @@
   }
 
   .projects-header {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    display: flex;
+    justify-content: center;
     align-items: center;
     gap: 24px;
 
-    .add-project-form {
-      grid-column: 1;
-      padding-inline: 0;
+    @media (width < 900px) {
+      flex-direction: column;
+      gap: 16px;
     }
 
     .projects-filter {
-      grid-column: 2;
-
       @media (width >= 900px) {
         flex-direction: row;
         align-items: center;
@@ -94,17 +92,8 @@
         }
       }
     }
-
-    @media (width < 900px) {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-
-      .add-project-form {
-        padding-inline: 16px;
-      }
-    }
   }
+
 
   .projects-filter {
     display: flex;
