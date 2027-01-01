@@ -2,6 +2,7 @@ import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderWithStorage } from 'shared/storageContextTestUtils';
 import { ProjectDetails, PROJECTS_KEY, ProjectSubtask } from '../../types';
+import { getToday } from 'shared/dates';
 import { Projects } from '.';
 
 const createProject = (
@@ -61,7 +62,7 @@ describe('Projects', () => {
       it('shows the in progress projects, then the ready ones, then the done ones', () => {
         renderProjects([
           createProject('sewing', 0, 'ready'),
-          createProject('weaving', 1, 'done'),
+          createProject('weaving', 1, 'done', { completedAt: getToday() }),
           createProject('knitting', 2, 'in_progress'),
           createProject('quilting', 3, 'ready'),
           createProject('spinning', 4, 'in_progress'),

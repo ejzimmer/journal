@@ -56,12 +56,6 @@
     padding-top: 24px;
   }
 
-  .future-projects {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
   .project-item {
     &.filtered-out {
       display: none;
@@ -89,6 +83,33 @@
     }
   }
 
+  .projects-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+
+    @media (width < 900px) {
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .projects-filter {
+      @media (width >= 900px) {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+
+        .project-search {
+          border-block-start: 0;
+          margin-block-start: 0;
+          padding-block-start: 0;
+          margin-inline: 0 4px;
+          width: 200px;
+        }
+      }
+    }
+  }
   .category-filter {
     display: flex;
     flex-wrap: wrap;

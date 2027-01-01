@@ -115,13 +115,16 @@ export function Projects() {
 
   return (
     <div className="projects-container">
-      <ProjectsFilter
-        categories={usedCategories}
-        checkedCategories={checkedCategories}
-        onChangeCategories={setFilterCategories}
-        search={search}
-        onChangeSearch={setSearch}
-      />
+      <div className="projects-header">
+        {isThisYearSelected && <AddProjectForm />}
+        <ProjectsFilter
+          categories={usedCategories}
+          checkedCategories={checkedCategories}
+          onChangeCategories={setFilterCategories}
+          search={search}
+          onChangeSearch={setSearch}
+        />
+      </div>
       <YearTabs
         years={years}
         selectedYear={selectedYear}
@@ -137,15 +140,12 @@ export function Projects() {
               isVisible={isProjectVisible}
               renderProject={renderProject}
             />
-            <div className="future-projects">
-              <ProjectList
-                className="ready-projects"
-                projects={findShownProjects('ready')}
-                isVisible={isProjectVisible}
-                renderProject={renderProject}
-              />
-              {isThisYearSelected && <AddProjectForm />}
-            </div>
+            <ProjectList
+              className="ready-projects"
+              projects={findShownProjects('ready')}
+              isVisible={isProjectVisible}
+              renderProject={renderProject}
+            />
             <ProjectList
               className="done-projects"
               projects={findShownProjects('done')}
